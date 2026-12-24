@@ -925,4 +925,144 @@ export const BOTS = {
     },
     choose: (s) => (s.channels < 3 ? 1 : s.cap < 9 ? 2 : s.channels < 4 ? 1 : s.week % 3 ? 0 : 2),
   },
+  'cau-ca': {
+    think(s) {
+      if (s.phase2 === 'keo') return { x: s.x, y: 300, btnDown: !s.rage && s.F < s.limit * 0.8 };
+      if (s.phase2 !== 'tha') return {};
+      const worth = [20, 45, 80, 140, 240, 420];
+      const pull = [17, 25, 32, 39, 48, 58];
+      let best = null;
+      for (const f of s.fish) {
+        if (f.y > s.depth || f.y < s.y - 160 || pull[f.k] > s.limit * 1.02) continue;
+        const t = Math.abs(f.y - s.y) / 290;
+        const fx = Math.max(60, Math.min(900, f.x + f.dir * 40 * t));
+        const cost = Math.max(t, Math.abs(fx - s.x) / 300) + 4;
+        const v = worth[f.k] / cost;
+        if (!best || v > best.v) best = { v, f, fx };
+      }
+      if (!best) return { x: 480, y: 300 };
+      return { x: best.fx, y: 300, btnDown: s.y > best.f.y };
+    },
+    choose: (s) => (s.limit < 50 ? 0 : s.depth < 1000 ? 1 : s.reel < 180 ? 2 : 0),
+  },
+  'trung-hoa': {
+    think(s, t, m) {
+      const at = (i) => ({ x: 208 + ((i % 8) + 0.5) * 68, y: 66 + (Math.floor(i / 8) + 0.5) * 68 });
+      if (s.fall > 0) { m.plan = null; return {}; }
+      if (!m.plan) {
+        if (m.wait > t) return {};
+        m.plan = s.find(6);
+        m.k = 0;
+        m.go = t + 0.9;
+        m.off = 0;
+      }
+      if (!m.plan.length) { m.plan = null; return {}; }
+      const p = at(m.plan[Math.min(m.k, m.plan.length - 1)]);
+      if (t < m.go) return { ...p, btnDown: s.path.length > 0 };
+      if (m.k >= m.plan.length) { if (!s.path.length || ++m.off > 40) { m.plan = null; m.wait = t + 0.4; } return { ...p, btnDown: false }; }
+      if (s.path.length > m.k) { m.k += 1; m.go = t + 0.09; return { ...p, btnDown: true }; }
+      // Kéo hụt thì nhả ra làm lại
+      if (t > m.go + 1.6) { m.plan = null; m.wait = t + 0.4; return { btnDown: false }; }
+      return { ...p, btnDown: true };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : 1),
+  },
+  'tha-keo': {
+    think(s) {
+      const q = s.candy;
+      if (!q || q.free || s.swap > 0) return {};
+      const p = s.pends[q.p];
+      const path = s.drop(p, s.t);
+      const off = Math.abs(path.x - s.mouthAt(s.t + path.t));
+      const stars = s.stars.every((z) => { for (let i = 0; i < path.pts.length; i += 2) if (Math.hypot(path.pts[i] - z.x, path.pts[i + 1] - z.y) < 34) return true; return false; });
+      return { btnDown: !path.hit && off < s.mouth.half * 0.4 && (stars || s.hunger < 0.5) };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.extra < 10 ? 0 : 1),
+  },
+  'dong-dat': {
+    think(s, t, m) {
+      if (m.round !== s.round) { m.round = s.round; m.at = 0; }
+      if (s.guess || s.known < 3) return { x: 480, y: 240 };
+      if (!m.at) m.at = t + 0.35;
+      if (t < m.at) return { x: s.src.x, y: s.src.y };
+      return { x: s.src.x, y: s.src.y, btnDown: Math.floor(t * 8) % 2 === 0 };
+    },
+    choose: (s) => (s.many < 5 ? 0 : s.shield < 2 ? 2 : 1),
+  },
+  'bi-dien': {
+    think(s) {
+      if (s.ready > 0) return { x: 480, y: 300, btnDown: s.ready < 2.4 };
+      const b = s.ball;
+      let hands = {};
+      const soon = b.y + b.vy * 0.05;
+      if (soon > 446 && b.vy > -40 && b.y < 520 && b.x > 384 && b.x < 576) hands = { x: b.x < 480 ? 340 : 620, y: 300, btnDown: true };
+      const pull = s.bumps.find((o) => o.q !== s.sign && Math.hypot(o.x - b.x, o.y - b.y) < 44);
+      const save = b.y > 380 && b.vy > 0 && s.bumps.some((o) => o.q === s.sign && Math.hypot(o.x - b.x, o.y - b.y) < 130);
+      return { ...hands, altDown: s.cool <= 0 && Boolean(pull || save) };
+    },
+    choose: (s) => (s.balls < 3 ? 0 : s.coolMax > 0.6 ? 1 : 0),
+  },
+  'nam-giay': {
+    think(s, t, m) {
+      if (s.stage !== 'làm') { m.tap = 0; return { x: 480, y: 280 }; }
+      const hit = (p) => { m.tap = m.tap || t + 0.25; return { x: p.x, y: p.y, btnDown: t > m.tap && Math.floor(t * 8) % 2 === 0 }; };
+      switch (s.mini) {
+        case 'dinh': return { btnDown: s.spot() > 0.93 };
+        case 'tu': return { btnDown: s.a < s.goal + s.b * 0.4 };
+        case 'khop': return { x: 200 + ((s.goal - 0.6) / 4.8) * 560, y: 430 };
+        case 'chon': case 'dem': return hit(s.list.find((p) => p.i === s.goal));
+        case 'du': return { btnDown: Math.cos(s.clock * s.b) < -0.86 };
+        case 'bat': { const p = s.list.filter((q) => !q.i && !q.on).sort((a, b) => b.y - a.y)[0]; return p ? { x: p.x, y: 430 } : {}; }
+        case 'cong': return { x: s.goal, y: 430 };
+        case 'can': return { x: 480 - (s.a * 2.4 + s.v * 0.9) * 240, y: 300 };
+        default: { const p = s.list.find((q) => q.on); return p ? { x: p.x, y: p.y, btnDown: Math.floor(t * 7) % 2 === 0 } : {}; }
+      }
+    },
+    choose: (s) => (s.hearts < 4 ? 0 : 1),
+  },
+  'dien-bao': {
+    think(s, t, m) {
+      const MORSE = { E: '.', T: '-', A: '.-', I: '..', N: '-.', M: '--', S: '...', O: '---', R: '.-.', D: '-..', U: '..-', K: '-.-', G: '--.', W: '.--', H: '....', L: '.-..', C: '-.-.', V: '...-', P: '.--.', B: '-...' };
+      if (m.until > t) return { btnDown: m.on };
+      if (m.on) { m.on = false; m.until = t + 0.14; return { btnDown: false }; }
+      if (m.code) { const c = m.code[0]; m.code = m.code.slice(1); m.on = true; m.until = t + (c === '-' ? 0.36 : 0.09); return { btnDown: true }; }
+      if (s.code) return {};
+      const list = (s.lock ? [s.lock] : s.ships.filter((q) => !q.away)).sort((a, b) => a.x - b.x);
+      if (!list.length) return {};
+      m.code = MORSE[list[0].word[list[0].at]];
+      m.until = t + 1;
+      m.on = false;
+      return {};
+    },
+    choose: (s) => (s.hearts < 4 ? 0 : s.horn < 2 ? 2 : 1),
+  },
+  'lang-sang': {
+    think(s, t, m) {
+      if (s.bub && s.bub.life < 5) return { x: s.bub.x, y: s.bub.y, btnDown: Math.floor(t * 6) % 2 === 0 };
+      if (!(m.next > t)) {
+        m.next = t + 0.5;
+        const h = s.has;
+        const want = [];
+        if (s.time > 60) {
+          if (h.nuoc < 4) want.push(1);
+          if (h.gio < 5) want.push(2);
+          if (h.nuoc >= 3 && h.nang < 6) want.push(3);
+          if (h.tram < 3 && s.gross > 8) want.push(5);
+          if (h.nuoc < 9) want.push(1);
+          if (h.gio < 12) want.push(2);
+          if (h.nang < 14) want.push(3);
+        }
+        if (h.binh < 6 && Math.min(...[0, 1, 2, 3].map((i) => s.cost(i))) > s.cap * 0.55) want.unshift(4);
+        const payback = (i) => { const add = i === 1 ? 1.3 : i === 2 ? 4.2 : i === 3 ? 5.4 : i === 5 ? s.gross * 0.11 : 1; return s.cost(i) / add; };
+        want.sort((a, b) => (a === 4 ? -1 : b === 4 ? 1 : payback(a) - payback(b)));
+        const top = want[0];
+        m.buy = top !== undefined && payback(top) < s.time * 0.3 ? top : 0;
+        if (s.cost(m.buy) > s.cap && h.binh < 7) m.buy = 4;
+      }
+      if (s.e >= s.cost(m.buy)) { m.go = m.go || t; return { x: 780, y: 62 + m.buy * 70 + 30, btnDown: t - m.go > 0.35 && Math.floor(t * 6) % 2 === 0 }; }
+      m.go = 0;
+      return { x: 92, y: 452, btnDown: Math.floor(t * 12) % 2 === 0 };
+    },
+    choose: (s) => (s.has.nha < 15 ? 0 : s.has.nha < 25 ? 1 : 0),
+  },
 };

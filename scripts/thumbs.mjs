@@ -53,9 +53,18 @@ const MOMENTS = {
   'nhay-tu': [1.5, 's.charging && s.u > 5.5 && s.jumps >= 1'],
   'trom-lissajous': [6, "s.on && s.lock.part !== 'R' && s.error > 0.1 && s.error < 0.25 && s.guardX > 0 && s.guardX < 0.3"],
   'cong-huong': [70, 's.crystals.filter((c) => Math.hypot(c.x - 480, (c.y - 282) * 1.6) < 440).length >= 6 && s.target?.resp > 0.8 && s.target.vib > 0.3'],
+  'cau-ca': [24, "s.phase2 === 'keo' && s.hooked && s.hooked.k >= 2 && s.F > s.limit * 0.6 && s.y > 200 && s.fish.filter((f) => Math.abs(f.y - s.y) < 230).length >= 6"],
+  'trung-hoa': [60, 's.path.length >= 5 && s.level >= 3 && s.tiles.some((q) => q.bolt)'],
+  'dien-bao': [70, 's.down && s.held > 0.2 && s.ships.filter((q) => !q.away && q.x < 860).length >= 3'],
+  'lang-sang': [100, 's.has.nha >= 22 && s.bub && s.bub.life > 5 && s.sun < 0.5 && s.has.gio > 3'],
+  'tha-keo': [34, 's.bars.length >= 1 && s.candy && s.candy.free && s.candy.y > 240 && s.candy.y < 360 && s.pends.length === 1'],
+  'dong-dat': [5, '!s.guess && s.known === 3 && s.stations.length === 3 && s.cities.filter((c) => c.state === "yen").length >= 2'],
+  'bi-dien': [40, 's.trail.length > 20 && s.speed > 420 && s.ball.y < 330 && s.ball.y > 150 && s.lamps.filter((l) => l.on).length >= 3'],
+  'nam-giay': [12, "s.mini === 'chon' && s.stage === 'làm' && s.clock > 0.2"],
 };
 // Bot quá nhanh nên bàn chơi hay trống: bày sẵn vài khách rồi mới chụp
 const STAGE = {
+  'dien-bao': "s.ships = [['SOS', 700, 0], ['R', 480, 1], ['NAM', 620, 2], ['K', 800, 3]].map(([word, x, lane]) => ({ word, at: 0, x, lane, v: 12, col: lane, away: 0 })); s.lock = null; s.code = '';",
   'co-nam-cham': 's.round = 5; s.load(); for (const q of [...s.board.bots, ...s.board.cars]) { q.px = q.x; q.py = q.y; }',
   'hai-quan': "do s.make(); while (!s.bag.things.some((q) => q.k === 'dao' || q.k === 'sung')); s.bag.x = 0; s.ray = 'x';",
   'tiem-vong-mau': 's.guests = []; s.paint = []; s.sent = null; for (let i = 0; i < 4; i++) s.spawn(); s.spawnT = 9;',

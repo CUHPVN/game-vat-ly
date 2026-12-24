@@ -259,4 +259,44 @@ export const PROFILES: Record<string, Profile> = {
     fit: 'Người thích quy hoạch nhẹ nhàng, học sinh thắc mắc vì sao điện thoại mất sóng.',
     only: 'Vừa là bài toán che kín bản đồ, vừa là bài toán tô màu: hai vùng chồng nhau phải khác kênh. Nhà mất sóng nói rõ lí do, do xa, do nhiễu hay do nghẽn.',
   },
+  'cau-ca': {
+    seg: 'tay', from: [['Ridiculous Fishing (Vlambeer)', 'thả lưỡi câu xuống thật sâu, càng sâu càng gặp cá quý'], ['Sega Bass Fishing (Sega)', 'canh lực căng dây khi cá vùng vẫy']],
+    fit: 'Người thích game thư giãn nhưng vẫn cần khéo tay, trẻ từ lớp 6.',
+    only: 'Thanh lực căng là một cái lực kế lò xo thật, chia vạch niutơn và giãn đúng theo lực. Cần câu cong bao nhiêu thì số chỉ bấy nhiêu.',
+  },
+  'trung-hoa': {
+    seg: 'do', from: [['Two Dots (Playdots)', 'kéo ngón tay nối các chấm, có số lượt mỗi bàn'], ['Best Fiends (Seriously)', 'chuỗi càng dài thưởng càng lớn']],
+    fit: 'Người chơi ghép hình trên điện thoại, học sinh mới làm quen số âm.',
+    only: 'Không ghép cùng màu mà ghép cho tổng bằng 0. Một hạt −3 lẻ loi thành cơ hội gom ba hạt cộng để kéo chuỗi dài.',
+  },
+  'dien-bao': {
+    seg: 'tay', from: [['ZType (PhobosLab)', 'gõ đúng chữ trên mục tiêu trước khi nó lao tới'], ['Duolingo', 'chữ mới được lặp lại nhiều, thuộc rồi thì thôi nhắc']],
+    fit: 'Người thích học một kĩ năng thật, hướng đạo sinh, người thích game một nút.',
+    only: 'Chơi xong là thuộc mã Morse thật. Gợi ý tự biến mất với từng chữ bạn đã thuộc, không cần chọn độ khó.',
+  },
+  'lang-sang': {
+    seg: 'quan', from: [['Cookie Clicker (Orteil)', 'bấm tay lúc đầu rồi mua máy làm thay'], ['AdVenture Capitalist (Hyper Hippo)', 'chọn mua món nào trước để lớn nhanh nhất']],
+    fit: 'Người thích game bấm và xây dần, chơi được bằng một tay.',
+    only: 'Có điểm kết: ba phút rưỡi là xong chứ không kéo dài vô tận. Mỗi máy phát có thời tiết riêng, và bạn thấy rõ bao nhiêu điện mất trên dây.',
+  },
+  'tha-keo': {
+    seg: 'nhanh', from: [['Cut the Rope (ZeptoLab)', 'cắt dây cho kẹo rơi vào miệng bé quái'], ['Stack (Ketchapp)', 'chỉ một nút, ăn thua ở lúc bấm']],
+    fit: 'Mọi lứa tuổi, hợp chơi vài phút trên điện thoại.',
+    only: 'Kẹo rời dây với đúng vận tốc của con lắc lúc đó. Đường chấm báo trước ngắn dần theo màn, cuối cùng bạn đoán được bằng mắt.',
+  },
+  'dong-dat': {
+    seg: 'do', from: [['GeoGuessr', 'suy luận từ manh mối rồi ghim một điểm lên bản đồ'], ['Missile Command (Atari)', 'giữ cho các thành phố không bị trúng']],
+    fit: 'Người thích suy luận nhanh, học sinh lớp 11 học về sóng.',
+    only: 'Thông tin tới dần theo tốc độ sóng thật. Đợi đủ ba vòng thì chắc chắn, đoán từ hai vòng thì cứu được nhiều người hơn.',
+  },
+  'bi-dien': {
+    seg: 'tay', from: [['3D Pinball: Space Cadet (Cinematronics)', 'gạt bi và thắp đèn trên bàn'], ['Ikaruga (Treasure)', 'một nút đổi cực, thứ đang hại bạn thành thứ có lợi']],
+    fit: 'Người lớn từng mê pinball trên Windows, học sinh lớp 11.',
+    only: 'Viên bi đổi dấu được giữa đường bay. Cả bàn là một bản đồ điện thế có màu, trũng thì hút, đồi thì đẩy, và cột năng lượng chạy đúng theo đó.',
+  },
+  'nam-giay': {
+    seg: 'nhanh', from: [['WarioWare (Nintendo)', 'loạt trò vài giây, chỉ hô một mệnh lệnh'], ['Dumb Ways to Die (Metro Trains Melbourne)', 'trò nhỏ nối nhau, nhanh dần, hỏng vài lần là hết']],
+    fit: 'Chơi cả lớp chuyền tay nhau, người chỉ có một phút rảnh.',
+    only: 'Mười trò đều là thao tác thật trên dao động kí và mạch RLC, nên ôn được cả bài thực hành mà không phải đọc chữ nào dài.',
+  },
 };

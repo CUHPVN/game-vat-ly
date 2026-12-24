@@ -25,7 +25,7 @@ const app = document.getElementById('app');
 if (app) {
   app.innerHTML = `
     <header><h1>Phòng chơi RLC</h1>
-    <p>${GAME_LIST.length} game nhỏ, mỗi game lấy ý từ một bài vật lí. Đi từ trên xuống là đi từ âm thanh lớp 7 tới mạch cộng hưởng.</p>
+    <p>${GAME_LIST.length} game nhỏ, mỗi game lấy ý từ một bài vật lí. Đi từ trên xuống là đi từ cái lò xo lớp 6 tới mạch cộng hưởng.</p>
     <a class="to-lessons" href="./bai-hoc.html">Đọc bài học: mục tiêu, nội dung, thí nghiệm</a>
     <a class="to-lessons alt" href="./thi-truong.html">Ý tưởng từng game và thị trường</a></header>
     <div class="segs" role="group" aria-label="Lọc theo kiểu người chơi"><button type="button" data-f="" aria-pressed="true">Tất cả</button>${(Object.keys(SEGMENTS) as Segment[]).map((k) => `<button type="button" data-f="${k}" aria-pressed="false">${SEGMENTS[k].name}</button>`).join('')}<button type="button" id="lucky">Chọn giúp tôi</button></div>

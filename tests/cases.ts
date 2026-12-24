@@ -74,4 +74,12 @@ export const CASES: Record<string, Case> = {
   'danh-lua': { secs: 240, good: num('leg', 7), idleEnds: 40, first: 10, lasts: 30 },
   'co-nam-cham': { secs: 200, good: num('round', 5), idleEnds: Infinity },
   'phu-song': { secs: 240, good: num('week', 7), idleEnds: 120, first: 16, lasts: 60 },
+  'cau-ca': { secs: 200, good: num('caught', 12), idleEnds: 100, first: 14, lasts: 60 },
+  'trung-hoa': { secs: 240, good: num('level', 5), idleEnds: Infinity, first: 10, lasts: 60 },
+  'dien-bao': { secs: 240, good: num('wave', 7), idleEnds: 90, first: 12, lasts: 50 },
+  'lang-sang': { secs: 240, good: (s) => (s as unknown as { has: { nha: number } }).has.nha >= 34, idleEnds: 205, first: 6, lasts: 180 },
+  'tha-keo': { secs: 150, good: num('fed', 25), idleEnds: 70, first: 8, lasts: 25 },
+  'dong-dat': { secs: 200, good: num('round', 12), idleEnds: 90, first: 16, lasts: 45 },
+  'bi-dien': { secs: 200, good: num('lit', 14), idleEnds: 90, first: 14, lasts: 40 },
+  'nam-giay': { secs: 200, good: num('n', 28), idleEnds: 60, first: 10, lasts: 30 },
 };

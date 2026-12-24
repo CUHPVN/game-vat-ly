@@ -1,6 +1,6 @@
 # Phòng chơi RLC
 
-Nhiều game web nhỏ, mỗi game đi kèm một bài vật lí liên quan đến dao động điện từ trong mạch RLC, từ âm thanh lớp 7 tới cộng hưởng lớp 12.
+Nhiều game web nhỏ, mỗi game đi kèm một bài vật lí liên quan đến dao động điện từ trong mạch RLC, từ cái lò xo lớp 6 tới cộng hưởng lớp 12.
 
 **Bài học (mục tiêu, nội dung, thí nghiệm, tự kiểm tra):** https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
 

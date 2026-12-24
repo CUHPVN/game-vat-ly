@@ -367,4 +367,28 @@ export const VL12: Record<string, Lesson> = {
     rlc: 'Trạm phát dùng mạch LC để tạo dao động đúng tần số, máy thu dùng mạch LC để cộng hưởng với tần số đó. Đổi kênh là chỉnh C.',
     inGame: 'Vòng tròn là nơi sóng còn đủ mạnh. Mỗi nhà bắt trạm gần nhất, có thêm trạm cùng kênh phủ tới là bị nhiễu. Sóng thật không tắt đột ngột ở mép như vậy.',
   },
+  'nam-giay': {
+    goals: [
+      'Đọc được chu kì, biên độ của tín hiệu trên màn hình dao động kí.',
+      'Nhận ra kí hiệu của điện trở, tụ điện, cuộn dây, bóng đèn, nguồn điện.',
+      'Tìm được tần số cộng hưởng bằng cách đổi tần số và nhìn biên độ.',
+    ],
+    content: [
+      'Trục ngang màn hình dao động kí là thời gian, trục dọc là điện áp.',
+      'Đếm số ô của một chu kì rồi nhân với thời gian mỗi ô thì ra chu kì T.',
+      'Đổi tần số máy phát từ từ: khi trùng tần số riêng của mạch thì biên độ vọt lên, đó là cộng hưởng.',
+      'Tín hiệu đo thật luôn lẫn nhiễu, nên cần chỉnh đồng bộ và lấy trung bình trước khi đọc số.',
+    ],
+    formulas: [['T = số ô × thời gian mỗi ô', 'đọc chu kì trên màn hình'], ['f = 1/T', 'tần số'], ['f₀ = 1/(2π√(LC))', 'tần số cộng hưởng']],
+    lab: {
+      name: 'Khởi động với dao động kí', tools: 'Dao động kí, máy phát tần số, một mạch RLC lắp sẵn, dây đo.',
+      steps: ['Nối máy phát vào kênh 1, chỉnh cho hình đứng yên trên màn.', 'Đếm số chu kì hiện ra, tính tần số rồi so với số trên máy phát.', 'Nối kênh 2 vào hai đầu điện trở của mạch RLC.', 'Quét tần số từ thấp lên cao, ghi lại chỗ hình ở kênh 2 cao nhất.'],
+    },
+    check: [
+      ['Một chu kì dài 5 ô, mỗi ô 0,2 ms. Tần số bằng bao nhiêu?', 'T = 1 ms nên f = 1000 Hz.'],
+      ['Đi qua chỗ cộng hưởng rồi tăng tần số tiếp thì biên độ thế nào?', 'Giảm xuống.'],
+    ],
+    rlc: 'Đây là bài khởi động cho cả phần thực hành: những thao tác lặp lại trong mọi thí nghiệm về mạch RLC.',
+    inGame: 'Đường cộng hưởng dùng đúng dạng đường cong thật. Vạch đồng hồ, thời gian và tốc độ đã được đơn giản đi để chơi trong vài giây.',
+  },
 };

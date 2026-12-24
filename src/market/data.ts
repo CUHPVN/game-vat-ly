@@ -4,7 +4,7 @@ import type { Segment } from '../games/profiles';
 export interface Fact { what: string; so: string; src: string; url: string; read: boolean }
 export const FACTS: { group: string; rows: Fact[] }[] = [
   { group: 'Điện thoại', rows: [
-    { what: 'Nửa đầu 2026, game phổ thông (casual) thu khoảng 11 tỉ USD, gần như đứng yên so với năm trước. Riêng giải đố thu 4,9 tỉ USD, hơn 44%.', so: 'Giải đố là nhóm đông và chịu chi nhất, nên có hẳn tám game kiểu này.', src: 'AppMagic', url: 'https://appmagic.rocks/research/casual-report-H12026', read: true },
+    { what: 'Nửa đầu 2026, game phổ thông (casual) thu khoảng 11 tỉ USD, gần như đứng yên so với năm trước. Riêng giải đố thu 4,9 tỉ USD, hơn 44%.', so: 'Giải đố là nhóm đông và chịu chi nhất, nên có hẳn mười game kiểu này.', src: 'AppMagic', url: 'https://appmagic.rocks/research/casual-report-H12026', read: true },
     { what: 'Nửa đầu 2026 có hơn 2.000 game xếp khối mới ra mắt, tăng 89%.', so: 'Ghép, xếp đang nóng nhưng rất chật. Muốn khác thì phải có luật riêng, không chỉ đổi hình.', src: 'AppMagic', url: 'https://appmagic.rocks/research/casual-report-H12026', read: true },
     { what: 'Hybrid-casual là mảng duy nhất tăng doanh thu mua trong game đáng kể, khoảng 20% một năm.', so: 'Công thức dễ sống: vào là chơi được ngay, sau mỗi chặng có một lựa chọn nâng cấp.', src: 'Sensor Tower, bản tóm lược của GameDev Reports', url: 'https://gamedevreports.substack.com/p/sensor-tower-state-of-gaming-2026', read: true },
     { what: 'Hill Climb Racing bản đầu, game hai nút từ 2012, vượt 2 tỉ lượt tải tháng 1/2026.', so: 'Vật lí lò xo, đà, thăng bằng tự nó đã vui và sống rất lâu.', src: 'Fingersoft', url: 'https://fingersoft.com/news/2026/01/15/hill-climb-racing-breaks-a-new-record-2-billion-downloads/', read: true },
@@ -16,7 +16,7 @@ export const FACTS: { group: string; rows: Fact[] }[] = [
   ] },
   { group: 'Game trên web', rows: [
     { what: 'Poki có hơn 100 triệu người chơi mỗi tháng năm 2026, so với 10 triệu năm 2020. Kiểu người chơi hay gặp nhất: vào nhiều lần một ngày, mỗi lần 11 tới 20 phút, chơi hai ba game.', so: 'Ván ngắn, thua là chơi lại ngay, và có nhiều game cạnh nhau để nhảy qua lại.', src: 'Poki, State of Web Gaming 2026', url: 'https://poki.com/blog/state-of-web-gaming-report-2026', read: true },
-    { what: 'Hypercasual và giải đố chiếm hơn 99% thời gian chơi game trên trình duyệt, riêng hypercasual 78,8%.', so: 'Trên web nên ưu tiên game một nút. Mười hai game ở đây chỉ dùng đúng một nút.', src: 'Outlook Respawn', url: 'https://respawn.outlookindia.com/gaming/gaming-news/hypercasual-and-puzzle-titles-dominate-99-of-web-browser-gaming', read: true },
+    { what: 'Hypercasual và giải đố chiếm hơn 99% thời gian chơi game trên trình duyệt, riêng hypercasual 78,8%.', so: 'Trên web nên ưu tiên game một nút. Mười bốn game ở đây chỉ dùng đúng một nút.', src: 'Outlook Respawn', url: 'https://respawn.outlookindia.com/gaming/gaming-news/hypercasual-and-puzzle-titles-dominate-99-of-web-browser-gaming', read: true },
     { what: 'Nhóm tuổi đông nhất trên trình duyệt là 16 tới 24. Nhóm chỉ chơi trên trình duyệt thì đa phần từ 55 tuổi trở lên. Gần một nửa lượt chơi trên Poki là từ điện thoại.', so: 'Chữ phải to, nút phải lớn, chạy được bằng ngón tay.', src: 'Geeky Gadgets, dẫn khảo sát của Google và Kantar', url: 'https://www.geeky-gadgets.com/browser-gaming-is-growing-fast/', read: true },
   ] },
   { group: 'Việt Nam và giáo dục', rows: [

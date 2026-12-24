@@ -485,4 +485,76 @@ export const VL11: Record<string, Lesson> = {
     rlc: 'Bếp là điện trở R: chỗ duy nhất trong mạch RLC làm mất điện năng. L và C chỉ cất năng lượng rồi trả lại.',
     inGame: 'Một giây chơi tính là một phút nấu. Đồng hồ trên nồi cộng P·t từng chút một, còn aptomat cộng công suất của cả bốn bếp.',
   },
+  'tha-keo': {
+    goals: [
+      'Tính được chu kì, tần số góc của con lắc đơn dao động điều hoà.',
+      'Xác định được vận tốc ở vị trí biên, vị trí cân bằng và vị trí bất kì.',
+      'Vận dụng để đoán chuyển động của vật ngay sau khi dây bị cắt.',
+    ],
+    content: [
+      'Vật dao động điều hoà có li độ x = A·cos(ωt + φ) và vận tốc v = −ωA·sin(ωt + φ).',
+      'Ở biên, vận tốc bằng 0. Ở vị trí cân bằng, tốc độ lớn nhất bằng ωA.',
+      'Con lắc đơn lệch góc nhỏ có chu kì chỉ phụ thuộc chiều dài dây và gia tốc rơi tự do.',
+      'Cắt dây ở biên thì vật rơi thẳng đứng. Cắt ở vị trí cân bằng thì vật bay ngang như ném ngang.',
+    ],
+    formulas: [['ω = √(g/l)', 'tần số góc của con lắc đơn'], ['T = 2π√(l/g)', 'chu kì'], ['v = ±ω√(A² − x²)', 'vận tốc tại li độ x']],
+    lab: {
+      name: 'Cắt dây con lắc', tools: 'Dây chỉ, viên tẩy, thước dây, kéo, điện thoại quay chậm, giấy lót sàn.',
+      steps: ['Buộc viên tẩy vào dây dài 60 cm, treo cách sàn 1 m.', 'Kéo lệch một góc nhỏ rồi thả. Đếm 10 dao động để tính chu kì.', 'Cắt dây lúc vật ở biên, đánh dấu chỗ rơi. Làm lại với lúc vật ở giữa.', 'Xem lại video quay chậm. Hai đường bay khác nhau thế nào?'],
+    },
+    check: [
+      ['Dây dài gấp 4 thì chu kì con lắc thay đổi ra sao?', 'Gấp đôi, vì T tỉ lệ với căn bậc hai của l.'],
+      ['Con lắc có ω = 3 rad/s, biên độ 10 cm. Tốc độ lớn nhất là bao nhiêu?', 'ωA = 30 cm/s.'],
+    ],
+    rlc: 'Trong mạch LC, điện tích trên tụ đóng vai li độ, dòng điện đóng vai vận tốc. Tụ đầy thì dòng bằng 0, tụ cạn thì dòng lớn nhất.',
+    inGame: 'Góc lệch theo đúng hàm cos với ω = √(g/l), viên kẹo rời dây với đúng vận tốc lúc đó rồi rơi theo trọng lực. Biên độ vẽ to hơn góc nhỏ để dễ nhìn.',
+  },
+  'dong-dat': {
+    goals: [
+      'Phân biệt được sóng ngang và sóng dọc theo phương dao động so với phương truyền.',
+      'Nêu được ví dụ chứng tỏ sóng truyền năng lượng mà không mang vật chất đi theo.',
+      'Tính được khoảng cách tới nguồn từ độ trễ giữa hai sóng có tốc độ khác nhau.',
+    ],
+    content: [
+      'Sóng ngang: các phần tử dao động vuông góc với phương truyền, như sóng trên dây.',
+      'Sóng dọc: các phần tử dao động dọc theo phương truyền, như sóng nén giãn trên lò xo và sóng âm.',
+      'Động đất phát ra cả hai. Sóng dọc P chạy nhanh nên tới trước, sóng ngang S chậm hơn nhưng rung mạnh hơn.',
+      'Sóng mang năng lượng của nguồn đi xa. Mặt đất chỉ rung tại chỗ chứ không chạy theo sóng.',
+    ],
+    formulas: [['Δt = d/v_S − d/v_P', 'độ trễ của sóng S so với sóng P'], ['d = Δt·v_P·v_S/(v_P − v_S)', 'khoảng cách tới tâm chấn']],
+    lab: {
+      name: 'Hai kiểu sóng trên một lò xo', tools: 'Lò xo mềm dài, băng dính màu, đồng hồ, bạn cùng nhóm.',
+      steps: ['Đặt lò xo trên sàn, hai người giữ hai đầu. Dán một mẩu băng màu ở giữa.', 'Lắc ngang một đầu: sóng ngang. Mẩu băng chạy theo hướng nào?', 'Đẩy dọc một đầu: sóng dọc. Mẩu băng chạy theo hướng nào?', 'Bấm giờ hai loại sóng đi hết lò xo, tính tốc độ mỗi loại.'],
+    },
+    check: [
+      ['Sóng P đi 6 km/s, sóng S đi 3,5 km/s. Trạm cách tâm chấn 84 km thì S trễ hơn P bao lâu?', '84/3,5 − 84/6 = 24 − 14 = 10 giây.'],
+      ['Vì sao một trạm không đủ để tìm ra tâm chấn?', 'Một trạm chỉ cho khoảng cách, tâm chấn có thể ở bất kì đâu trên vòng tròn đó.'],
+    ],
+    rlc: 'Sóng điện từ do mạch LC phát ra là sóng ngang. Máy định vị cũng tìm chỗ đứng bằng cách đo thời gian sóng tới từ nhiều nguồn rồi cho các vòng tròn cắt nhau.',
+    inGame: 'Game dùng P 6 km/s và S 3,5 km/s, một giây chơi bằng 20 giây thật. Mặt đất được coi là phẳng và đồng đều nên vòng tròn cắt nhau gọn gàng.',
+  },
+  'bi-dien': {
+    goals: [
+      'Nêu được công của lực điện chỉ phụ thuộc điểm đầu và điểm cuối, không phụ thuộc đường đi.',
+      'Nêu được thế năng của điện tích đặc trưng cho khả năng sinh công của điện trường.',
+      'Vận dụng W = q·V để giải thích sự đổi qua lại giữa thế năng điện và động năng.',
+    ],
+    content: [
+      'Điện tích q dịch chuyển trong điện trường đều thì lực điện sinh công A = q·E·d, với d là độ dài đại số dọc theo đường sức.',
+      'Đi thẳng hay đi vòng, công vẫn như nhau. Vì vậy mới nói được điện tích có thế năng.',
+      'Công của lực điện bằng độ giảm thế năng. Thế năng giảm bao nhiêu thì động năng tăng bấy nhiêu.',
+      'Thế năng tỉ lệ với q. Đổi dấu điện tích thì chỗ trũng thành chỗ cao, lực hút thành lực đẩy.',
+    ],
+    formulas: [['A = q·E·d', 'công của lực điện trong điện trường đều'], ['W = q·V', 'thế năng của điện tích tại nơi có điện thế V'], ['A = W_đầu − W_cuối', 'công bằng độ giảm thế năng']],
+    lab: {
+      name: 'Bóng bay lăn trên đồi điện', tools: 'Hai quả bóng bay, vải len, vụn giấy, sàn nhẵn, thước.',
+      steps: ['Cọ hai quả bóng bay vào vải len để chúng nhiễm điện cùng dấu.', 'Giữ một quả, đẩy quả kia lại gần rồi buông. Nó lăn đi bao xa?', 'Làm lại, lần này đẩy vào gần hơn. Quãng lăn dài hơn hay ngắn hơn?', 'Giải thích bằng thế năng: bạn đã nạp thêm năng lượng ở chỗ nào?'],
+    },
+    check: [
+      ['Điện tích 2 μC đi từ nơi 100 V tới nơi 40 V. Lực điện sinh công bao nhiêu?', 'A = q·(V₁ − V₂) = 2·10⁻⁶ × 60 = 1,2·10⁻⁴ J.'],
+      ['Điện tích đi một vòng rồi về đúng chỗ cũ, công của lực điện bằng bao nhiêu?', 'Bằng 0.'],
+    ],
+    rlc: 'Mạch LC cũng là trò đổi năng lượng như vậy: năng lượng điện trong tụ biến thành năng lượng từ trong cuộn dây rồi đổi ngược lại.',
+    inGame: 'Điện thế quanh mỗi trụ là kQ/r, lực đúng bằng độ dốc của nó, màu nền vẽ từ đó. Cú hất của trụ cùng dấu và lực gạt là thêm vào cho giống pinball.',
+  },
 };

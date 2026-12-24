@@ -310,4 +310,100 @@ export const THCS: Record<string, Lesson> = {
     rlc: 'Cột khí có tần số riêng tuỳ chiều dài, mạch LC có tần số riêng tuỳ L và C. Rót nước vào chai giống như giảm C: tần số riêng tăng lên.',
     inGame: 'Mực nước quyết định chiều dài cột khí, chiều dài cột khí quyết định nốt nhạc. Lúc hát lại, mỗi chai phát đúng tần số bạn đã rót.',
   },
+  'cau-ca': {
+    goals: [
+      'Nhận biết được hiện tượng biến dạng của lò xo.',
+      'Làm được thí nghiệm chứng minh độ giãn của lò xo treo thẳng đứng tỉ lệ với khối lượng vật treo.',
+      'Giải thích được vì sao lực kế đọc được lực, và vì sao không được kéo quá giới hạn của nó.',
+    ],
+    content: [
+      'Kéo hai đầu lò xo thì nó giãn ra. Thôi kéo thì nó tự co về chiều dài ban đầu.',
+      'Độ giãn là chiều dài lúc bị kéo trừ đi chiều dài ban đầu.',
+      'Treo vật nặng gấp hai, gấp ba thì độ giãn cũng gấp hai, gấp ba.',
+      'Lực kế là một lò xo có chia vạch. Kéo quá giới hạn thì lò xo không co về được nữa, lực kế hỏng.',
+    ],
+    formulas: [['Δl = l − l₀', 'độ giãn của lò xo'], ['F = k·Δl', 'lực đàn hồi, k là độ cứng (học kĩ ở lớp 10)']],
+    lab: {
+      name: 'Treo quả nặng vào lò xo', tools: 'Giá đỡ, lò xo, thước thẳng, các quả nặng giống nhau.',
+      steps: ['Treo lò xo lên giá, đo chiều dài ban đầu l₀.', 'Treo lần lượt 1, 2, 3 quả nặng, mỗi lần đo chiều dài l.', 'Tính độ giãn Δl = l − l₀ cho từng lần rồi ghi vào bảng.', 'Vẽ đồ thị Δl theo số quả nặng. Các điểm có thẳng hàng không?'],
+    },
+    check: [
+      ['Lò xo dài 25 cm, treo vật 10 g thì dài 25,5 cm. Treo vật 40 g thì dài bao nhiêu?', 'Giãn 4 × 0,5 = 2 cm, nên dài 27 cm.'],
+      ['Vì sao cần câu cong nhiều thì dễ đứt dây hơn?', 'Cong nhiều nghĩa là lực lớn, mà dây cũng chịu đúng lực đó.'],
+    ],
+    rlc: 'Vật treo lò xo kéo ra rồi thả sẽ dao động. Mạch LC dao động y như vậy: tụ điện đóng vai lò xo, cuộn dây đóng vai vật nặng.',
+    inGame: 'Lực căng tính bằng độ giãn nhân độ cứng, cập nhật từng khoảnh khắc. Sức cá và giới hạn đứt dây là số bịa để chơi cho vui.',
+  },
+  'trung-hoa': {
+    goals: [
+      'Trình bày được mô hình nguyên tử: hạt nhân mang điện dương ở giữa, các electron mang điện âm xếp thành lớp ở ngoài.',
+      'Giải thích được vì sao nguyên tử trung hoà về điện.',
+      'Tính được tổng điện tích của một nhóm hạt.',
+    ],
+    content: [
+      'Hạt nhân gồm proton mang điện tích +1 và neutron không mang điện.',
+      'Mỗi electron mang điện tích −1. Lớp trong cùng chứa tối đa 2 electron, lớp thứ hai tối đa 8.',
+      'Số proton bằng số electron nên cộng lại bằng 0: nguyên tử trung hoà về điện.',
+      'Thêm hoặc bớt electron thì tổng khác 0, vật bị nhiễm điện. Muốn hết nhiễm điện thì phải bù lại cho đủ.',
+    ],
+    formulas: [['số p = số e', 'điều kiện để nguyên tử trung hoà']],
+    lab: {
+      name: 'Làm mô hình nguyên tử carbon', tools: 'Bìa carton, giấy màu vàng, bi đỏ to, bi xanh nhỏ, keo.',
+      steps: ['Gắn bi đỏ vào giữa bìa làm hạt nhân.', 'Cắt hai vòng giấy vàng, dán quanh bi đỏ làm hai lớp electron.', 'Gắn 2 bi xanh lên vòng trong, 4 bi xanh lên vòng ngoài.', 'Bỏ bớt 1 bi xanh. Nguyên tử giờ mang điện gì?'],
+    },
+    check: [
+      ['Nguyên tử oxygen có 8 proton. Nó có mấy electron, xếp thế nào?', '8 electron: 2 ở lớp trong, 6 ở lớp ngoài.'],
+      ['Một hạt có 11 proton và 10 electron mang điện tích bao nhiêu?', '+1.'],
+    ],
+    rlc: 'Tụ điện lúc chưa nạp cũng trung hoà. Nạp điện là chuyển electron từ bản này sang bản kia, còn cộng cả hai bản thì vẫn bằng 0.',
+    inGame: 'Số trên hạt là điện tích, cộng trừ đúng như thật. Các ô +2, −3 là nhóm hạt gộp lại cho nhanh. Ô sét và lượt nối là luật chơi.',
+  },
+  'dien-bao': {
+    goals: [
+      'Lấy được ví dụ chứng tỏ dòng điện xoay chiều có tác dụng nhiệt, phát sáng, từ và sinh lí.',
+      'Giải thích được vì sao cuộn dây có dòng xoay chiều vẫn hút được sắt.',
+      'Nêu được quy tắc an toàn khi dùng điện lưới.',
+    ],
+    content: [
+      'Tác dụng nhiệt: ấm, máy sấy tóc, bình nước nóng nóng lên khi có dòng điện chạy qua.',
+      'Tác dụng phát sáng: đèn sợi đốt, đèn huỳnh quang sáng lên.',
+      'Tác dụng từ: cuộn dây có dòng xoay chiều hút được đinh sắt. Dòng đổi chiều 100 lần mỗi giây ở lưới 50 Hz, lõi sắt bị hút rồi nhả liên tục nên kêu ù ù.',
+      'Tác dụng sinh lí: dòng điện qua người làm cơ co giật, có thể ngừng tim. Không chạm vào điện lưới, không lại gần trạm biến thế.',
+    ],
+    lab: {
+      name: 'Cuộn dây hút đinh sắt', tools: 'Bộ nguồn xoay chiều điện áp thấp của phòng thí nghiệm, cuộn dây có lõi sắt, đinh sắt, công tắc. Không dùng điện lưới.',
+      steps: ['Mắc cuộn dây, công tắc và nguồn xoay chiều điện áp thấp thành mạch kín.', 'Đưa đinh sắt lại gần rồi đóng công tắc. Đinh có bị hút không?', 'Đóng ngắt công tắc theo nhịp tích, tè để nhắn một chữ cho bạn ngồi xa.', 'Đổi sang nguồn một chiều. Đinh vẫn bị hút, nhưng tiếng ù có còn không?'],
+    },
+    check: [
+      ['Quạt điện dùng tác dụng nào của dòng điện là chính?', 'Tác dụng từ.'],
+      ['Ở lưới 50 Hz, dòng điện đổi chiều bao nhiêu lần trong một giây?', '100 lần, vì mỗi chu kì đổi chiều hai lần.'],
+    ],
+    rlc: 'Máy điện báo không dây đời đầu dùng chính mạch LC: phóng tia lửa cho mạch dao động, sóng điện từ bay đi, bên kia nghe được tích và tè.',
+    inGame: 'Mã Morse trong game là mã quốc tế thật. Thời gian giữ phím được nới rộng hơn chuẩn để người mới theo kịp.',
+  },
+  'lang-sang': {
+    goals: [
+      'Nêu được sơ lược ưu điểm và nhược điểm của năng lượng mặt trời, gió, dòng sông và sóng biển.',
+      'Giải thích được vì sao nên dùng phối hợp nhiều nguồn và cần chỗ trữ điện.',
+      'Nêu được vài cách dùng năng lượng hiệu quả để bảo vệ môi trường.',
+    ],
+    content: [
+      'Năng lượng tái tạo có sẵn trong thiên nhiên và liên tục được bổ sung.',
+      'Nắng: sạch, không ồn, nhưng tấm pin đắt, hiệu suất thấp và ban đêm không có.',
+      'Gió: không phát thải, nhưng lúc mạnh lúc yếu, có tiếng ồn, ảnh hưởng tới chim.',
+      'Dòng sông: khá đều, công suất lớn, nhưng đập nước làm thay đổi dòng chảy và nơi ở của người và vật.',
+      'Dùng hiệu quả nghĩa là làm cùng một việc mà tốn ít năng lượng hơn, ví dụ thay đèn sợi đốt bằng đèn LED.',
+    ],
+    formulas: [['A = P·t', 'điện năng bằng công suất nhân thời gian'], ['hao phí giảm khi điện áp truyền tải tăng', 'học kĩ ở Vật lí 12, Bài 18']],
+    lab: {
+      name: 'Đèn chạy bằng gió và nắng', tools: 'Động cơ nhỏ gắn cánh quạt, tấm pin mặt trời nhỏ, đèn LED, vôn kế, quạt máy.',
+      steps: ['Nối động cơ có cánh quạt với vôn kế, cho quạt máy thổi vào. Đọc điện áp.', 'Đổi số quạt. Điện áp thay đổi thế nào?', 'Nối tấm pin với vôn kế, đo ngoài nắng, trong bóng râm và khi che kín.', 'Lập bảng ưu điểm và nhược điểm của hai nguồn vừa đo.'],
+    },
+    check: [
+      ['Vì sao nhà dùng pin mặt trời vẫn cần ắc quy hoặc điện lưới?', 'Vì ban đêm và lúc trời mưa tấm pin hầu như không phát điện.'],
+      ['Đèn LED 10 W thay đèn sợi đốt 60 W, thắp 5 giờ mỗi ngày thì mỗi ngày bớt bao nhiêu?', '50 W × 5 giờ = 250 Wh.'],
+    ],
+    rlc: 'Guồng nước và cối gió quay cuộn dây trong từ trường nên phát ra điện xoay chiều. Đó là nguồn nuôi các mạch RLC ở những bài sau.',
+    inGame: 'Nắng, gió đổi theo thời gian và hao phí dây tính theo phần trăm. Giá tiền, số kWh và thời gian một ngày chỉ là số để chơi.',
+  },
 };

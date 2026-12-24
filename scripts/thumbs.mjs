@@ -22,6 +22,13 @@ const MOMENTS = {
   'san-sam': [30, "s.storms.some((q) => q.state === 'xong' && q.guess && q.shown > 0.3 && q.shown < 1) && s.flash <= 0 && s.storms.some((q) => q.state === 'im')"],
   'gon-culong': [22, 's.moving && s.posts.length >= 3 && s.walls.length >= 1 && s.flyT > 0.4'],
   'loc-bui': [24, 's.dust.filter((d) => !d.done && d.y > 130).length >= 4 && Math.abs(s.U) > 0.45'],
+  'dua-pin': [9, 's.count <= 0 && s.me.v > 150 && s.me.s > 500 && s.cars.filter((c) => Math.abs(c.s - s.me.s) < 260).length >= 2'],
+  'dong-co': [7, 's.count <= 0 && s.after <= 0 && s.x > 20 && Math.abs(s.rx - s.x) < 13 && Math.abs(Math.sin(s.th)) > 0.6 && Math.abs(Math.sin(s.th)) < 0.9'],
+  'phanh-tu': [16, "s.braking && s.eddy > 900 && s.rocks.some((r) => !r.hit && r.y > s.y + 90 && r.y < s.y + 330) && s.gems.some((g) => !g.got && g.y > s.y && g.y < s.y + 340)"],
+  'tram-bien-ap': [6, 's.houses.length >= 5 && s.target?.fill > 0.4'],
+  'do-song': [44, 's.got > 0.45 && s.got < 0.8 && s.sharp && s.width < 0.6 && s.jams.length > 0 && Math.abs(s.f - s.sig) < 0.25'],
+  'lat-song': [14, 's.flip && s.out > 0.6 && s.combo > 5'],
+  'bong-ban-lc': [24, 's.mobs.length >= 4 && s.balls.length >= 2 && s.pause <= 0 && s.balls.every((b) => b.tail.length > 20)'],
   'khu-pho': [4, "s.busy > 0.3 && s.busy < 0.6"],
   'dau-bai-ohm': [10, "s.exact && s.busy <= 0 && s.inZone('atk').length > 1 && s.fight === 3"],
   'hai-dang': [30, 'Math.abs(s.light) > 0.9 && s.foes.filter((f) => f.d < 420).length >= 3 && s.boats.some((b) => b.d < 420)'],
@@ -31,12 +38,17 @@ const MOMENTS = {
   'trom-lissajous': [6, "s.on && s.lock.part !== 'R' && s.error > 0.1 && s.error < 0.25 && s.guardX > 0 && s.guardX < 0.3"],
   'cong-huong': [70, 's.crystals.filter((c) => Math.hypot(c.x - 480, (c.y - 282) * 1.6) < 440).length >= 6 && s.target?.resp > 0.8 && s.target.vib > 0.3'],
 };
+// Bot quá nhanh nên bàn chơi hay trống: bày sẵn vài khách rồi mới chụp
+const STAGE = {
+  'tram-bien-ap': `s.houses = [['nha', 127, 0.8], ['quan', 220, 0.6], ['den', 36, 0.9], ['xuong', 380, 0.5], ['xa', 110, 0.75]].map(([kind, need, w], slot) => ({ slot, kind, need, far: kind === 'xa', wait: 60 * w, max: 60, fill: 0, hot: 0, gone: 0, ok: false })); s.sel = 1; s.speed = 0.4; s.spawnT = 99`,
+};
 const only = process.argv.slice(2);
 const browser = await launch();
 await Promise.all(Object.entries(MOMENTS).filter(([slug]) => !only.length || only.includes(slug)).map(async ([slug, [from, test]]) => {
   const g = await openGame(browser, slug, { query: `test=1&seed=${slug === 'cong-huong' ? 7 : 42}` });
   await g.page.click('#b-start');
   await botPlay(g.page, slug, from);
+  if (STAGE[slug]) await g.page.evaluate((code) => (0, eval)(`(s) => { ${code} }`)(window.gameSim), STAGE[slug]);
   let found = false;
   for (let i = 0; i < 900 && !found; i++) {
     await botPlay(g.page, slug, 0.1);

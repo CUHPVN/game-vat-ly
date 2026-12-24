@@ -523,4 +523,99 @@ export const BOTS = {
     },
     choose: () => 0,
   },
+  'dua-pin': {
+    think(s) {
+      const m = s.me;
+      if (s.heat > 0.86) return {};
+      let ok = true;
+      for (let d = 0; d < 190; d += 14) {
+        const lim = s.safe(m.s + d) * 0.97;
+        if (m.v * m.v - 2 * 235 * d > lim * lim) ok = false;
+      }
+      return { btnDown: ok };
+    },
+    choose: () => 0,
+  },
+  'dong-co': {
+    think(s, t, m) {
+      if (s.count > 0 || s.after > 0) { m.done = undefined; return {}; }
+      const k = Math.round(s.th / Math.PI + 0.02);
+      const near = s.th + s.om / 60 >= k * Math.PI && Math.abs(s.th - k * Math.PI) < 0.5;
+      if (near && m.done !== k && s.om > 0) {
+        m.done = k;
+        return { btnDown: true };
+      }
+      // Bị hãm nửa vòng thì sửa lại chiều dòng
+      if (s.torque < -0.55 && s.lastT > 0.3) return { btnDown: true };
+      return {};
+    },
+    choose: (s) => (s.duel % 4 === 1 ? 1 : 0),
+  },
+  'phanh-tu': {
+    think(s) {
+      const next = s.rocks.filter((r) => !r.hit && r.y > s.y - 40).sort((a, b) => a.y - b.y)[0];
+      let x = 480;
+      if (next) {
+        const left = next.x0 - 250;
+        const right = 710 - next.x1;
+        x = left > right ? 250 + left / 2 : 710 - right / 2;
+        if (next.y - s.y > 330) x = s.x;
+      }
+      const m = s.matAt(s.y);
+      const gap = s.floor - s.y;
+      const cur = s.segs.find((q) => s.y < q.y1);
+      const late = next && Math.abs(x - s.x) / 430 > (next.y - s.y - 40) / Math.max(60, s.v);
+      const brake = m !== 'da' && ((cur === s.segs[s.segs.length - 1] ? s.v > 125 && gap < 420 : false) || (late && s.v > 150) || (s.v > 520 && s.juice > 60));
+      return { x, y: 300, btnDown: Boolean(brake) };
+    },
+    choose: (s) => (s.hull < 3 ? 2 : 0),
+  },
+  'tram-bien-ap': {
+    think(s, t, m) {
+      const live = s.houses.filter((h) => !h.gone);
+      if (!live.length) return {};
+      const cur = s.target;
+      const pick = !cur || (cur.fill < 0.1 && live.some((h) => h.wait < 4 && h !== cur && cur.wait > 9)) ? live.sort((a, b) => a.wait - b.wait)[0] : cur;
+      if (pick.slot !== s.sel) return { x: [130, 300, 470, 640, 810][pick.slot], y: 220, btnDown: (m.k = !m.k) };
+      if (pick.far !== s.high) return { altDown: (m.a = !m.a) };
+      const n = (pick.need / s.U1) * 100;
+      return { x: 150 + (n / 400) * 660, y: 480 };
+    },
+    choose: (s) => (s.hearts < 4 ? 2 : 0),
+  },
+  'do-song': {
+    think(s, t, m) {
+      const jam = s.jams.some((j) => Math.abs(j.f - s.sig) < (s.sharp ? 0.55 : 2));
+      const on = Math.abs(s.f - s.sig) < 0.5;
+      if (on) m.hold = true;
+      if (Math.abs(s.f - s.sig) > 1.5) m.hold = false;
+      return { x: s.px(s.sig + s.sv * 0.09), y: 300, btnDown: Boolean(m.hold) || (jam && on) };
+    },
+    choose: () => 0,
+  },
+  'lat-song': {
+    think(s) {
+      const a = s.wave(s.x + s.speed / 60);
+      if (s.part === 'lat') return { btnDown: a < 0 };
+      return { btnDown: Math.abs(a) < Math.max(0.6, s.vc * 0.98) };
+    },
+    choose: (s) => (s.charge < 35 ? 1 : 0),
+  },
+  'bong-ban-lc': {
+    think(s, t, m) {
+      let best = null;
+      let when = 9;
+      for (const b of s.balls) {
+        const d = b.vx < 0 ? (b.x - 106) / -b.vx : (854 - b.x) / b.vx;
+        if (d < when) { when = d; best = b; }
+      }
+      if (!best) return {};
+      let y = best.y + best.vy * when;
+      for (let i = 0; i < 4; i++) { if (y < 88) y = 176 - y; if (y > 472) y = 944 - y; }
+      // Đánh xoáy về phía con điện trở gần nhất
+      if (m.for !== best.vx > 0) { m.for = best.vx > 0; m.off = (Math.floor(t * 97) % 7) / 7 - 0.5; }
+      return { x: 480, y: y - m.off * s.half * 1.1, btnDown: when < 0.1 };
+    },
+    choose: () => 0,
+  },
 };

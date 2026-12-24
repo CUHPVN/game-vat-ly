@@ -51,4 +51,11 @@ export const CASES: Record<string, Case> = {
   'gon-culong': { secs: 240, good: num('hole', 10), idleEnds: Infinity },
   'loc-bui': { secs: 150, good: num('shift', 6), idleEnds: 90, first: 12, lasts: 45 },
   'tha-tu': { secs: 200, good: num('top', 6), idleEnds: Infinity, first: 8, lasts: 60 },
+  'dua-pin': { secs: 240, good: num('round', 5), idleEnds: 90, first: 45, lasts: 18 },
+  'dong-co': { secs: 200, good: num('duel', 6), idleEnds: 200, first: 12, lasts: 40 },
+  'phanh-tu': { secs: 200, good: num('station', 6), idleEnds: 40, first: 14, lasts: 20 },
+  'tram-bien-ap': { secs: 200, good: num('served', 25), idleEnds: 120, first: 14, lasts: 50 },
+  'do-song': { secs: 200, good: num('level', 6), idleEnds: 170, first: 12, lasts: 50 },
+  'lat-song': { secs: 200, good: num('stage', 6), idleEnds: 60, first: 8, lasts: 20 },
+  'bong-ban-lc': { secs: 200, good: num('wave', 6), idleEnds: 60, first: 12, lasts: 25 },
 };

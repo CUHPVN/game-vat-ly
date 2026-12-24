@@ -1,6 +1,6 @@
 # Bài học và game
 
-25 bài, mỗi bài một game. Tệp này sinh tự động bằng `npm run docs`, đừng sửa tay. Bản đọc trên web: https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
+32 bài, mỗi bài một game. Tệp này sinh tự động bằng `npm run docs`, đừng sửa tay. Bản đọc trên web: https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
 
 Nguồn bài: SGK Kết nối tri thức KHTN 7–9, Vật lí 11–12, Chuyên đề Vật lí 12 và tài liệu *Bài 4. Khảo sát mạch dao động điện từ*. Nội dung được viết lại ngắn gọn, không chép nguyên văn.
 
@@ -31,8 +31,15 @@ Nguyên tắc chung: vật lí là **luật chơi**, không phải câu hỏi. K
 | 21 | Vật lí 11, Bài 17 và 18: Điện trường, điện trường đều (trang 65–75) | [Xưởng Lọc Bụi](https://cuhpvn.github.io/game-vat-ly/loc-bui.html) | Egg, dòng Game & Watch (Nintendo); Color Switch | Khéo tay |
 | 22 | Vật lí 11, Bài 21: Tụ điện (trang 83–88) | [Tí Tụ Vượt Bão](https://cuhpvn.github.io/game-vat-ly/nhay-tu.html) | Tiao Yi Tiao, tức Jump Jump (Tencent) | Chơi nhanh |
 | 23 | Vật lí 11, Bài 21: Tụ điện, phần ghép tụ thành bộ (trang 86–87) | [Thả Tụ](https://cuhpvn.github.io/game-vat-ly/tha-tu.html) | Suika Game, tức trò ghép dưa hấu (Aladdin X) | Giải đố |
-| 24 | Tài liệu Bài 4, thí nghiệm 1–3: Đo Rx, Cx, Lx bằng dao động kí (mục III.3) | [Siêu Trộm Lissajous](https://cuhpvn.github.io/game-vat-ly/trom-lissajous.html) | Phá khoá trong Skyrim (Bethesda); Trò "được ăn cả, ngã về không" | Giải đố |
-| 25 | Tài liệu Bài 4, thí nghiệm 4: Cộng hưởng RLC nối tiếp và LC song song (mục III.3; Chuyên đề Vật lí 12, Bài 2) | [Tháp Cộng Hưởng](https://cuhpvn.github.io/game-vat-ly/cong-huong.html) | Vampire Survivors (poncle); Peggle (PopCap) | Chiến thuật |
+| 24 | Vật lí 11, Bài 24: Nguồn điện, Bài 26: Đo suất điện động và điện trở trong (trang 102–105, 111–113) | [Đua Xe Pin](https://cuhpvn.github.io/game-vat-ly/dua-pin.html) | Đồ chơi đua xe đường ray (slot car); F-Zero (Nintendo) | Khéo tay |
+| 25 | Vật lí 12, Bài 15: Lực từ tác dụng lên dòng điện, cảm ứng từ (trang 61–65) | [Thuyền Máy Tay](https://cuhpvn.github.io/game-vat-ly/dong-co.html) | Track & Field (Konami); Rhythm Heaven (Nintendo) | Khéo tay |
+| 26 | Vật lí 12, Bài 16: Từ thông, hiện tượng cảm ứng điện từ (trang 66–71) | [Giếng Phanh Từ](https://cuhpvn.github.io/game-vat-ly/phanh-tu.html) | Lunar Lander (Atari); Downwell (Moppin) | Khéo tay |
+| 27 | Vật lí 12, Bài 18: Ứng dụng hiện tượng cảm ứng điện từ, máy biến áp (trang 78–81) | [Trạm Biến Áp](https://cuhpvn.github.io/game-vat-ly/tram-bien-ap.html) | Mini Metro (Dinosaur Polo Club); Trò chỉnh nước cho khách ở tiệm trà sữa | Xoay xở |
+| 28 | Vật lí 12, Bài 19: Điện từ trường, sóng điện từ. Vật lí 11, Bài 11: Sóng điện từ (VL12 trang 82–85, VL11 trang 44–47) | [Điệp Viên Dò Sóng](https://cuhpvn.github.io/game-vat-ly/do-song.html) | Câu cá trong Stardew Valley (ConcernedApe) | Khéo tay |
+| 29 | Chuyên đề Vật lí 12, Bài 1: Dòng điện xoay chiều và chỉnh lưu (Chuyên đề học tập Vật lí 12) | [Lật Sóng](https://cuhpvn.github.io/game-vat-ly/lat-song.html) | Geometry Dash (RobTop Games); VVVVVV (Terry Cavanagh) | Chơi nhanh |
+| 30 | Tài liệu thực hành, Bài 4: Dao động điện từ trong mạch RLC (Bài 4, phần dao động tự do và tắt dần) | [Bóng Bàn LC](https://cuhpvn.github.io/game-vat-ly/bong-ban-lc.html) | Pong (Atari); Lethal League (Team Reptile) | Khéo tay |
+| 31 | Tài liệu Bài 4, thí nghiệm 1–3: Đo Rx, Cx, Lx bằng dao động kí (mục III.3) | [Siêu Trộm Lissajous](https://cuhpvn.github.io/game-vat-ly/trom-lissajous.html) | Phá khoá trong Skyrim (Bethesda); Trò "được ăn cả, ngã về không" | Giải đố |
+| 32 | Tài liệu Bài 4, thí nghiệm 4: Cộng hưởng RLC nối tiếp và LC song song (mục III.3; Chuyên đề Vật lí 12, Bài 2) | [Tháp Cộng Hưởng](https://cuhpvn.github.io/game-vat-ly/cong-huong.html) | Vampire Survivors (poncle); Peggle (PopCap) | Chiến thuật |
 
 ## Âm và từ
 
@@ -1082,9 +1089,340 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Điểm khác biệt: Gộp là phép ghép tụ song song: 1 + 1 = 2, 2 + 2 = 4 µF. Bấm phóng điện để tụ to nhất nổ, dọn chỗ quanh nó.
 - Hợp với: giải đố. Người thích game ghép, chơi thư giãn, mọi tuổi.
 
+### Vật lí 11, Bài 24: Nguồn điện, Bài 26: Đo suất điện động và điện trở trong
+
+*trang 102–105, 111–113. Game: [Đua Xe Pin](https://cuhpvn.github.io/game-vat-ly/dua-pin.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được ý nghĩa của suất điện động và điện trở trong của nguồn.
+- Mô tả được ảnh hưởng của điện trở trong lên hiệu điện thế giữa hai cực nguồn.
+- Trình bày được cách đo suất điện động và điện trở trong của pin bằng dụng cụ thực hành.
+
+**Nội dung**
+
+- Suất điện động ℰ là khả năng sinh công của nguồn. Bên trong nguồn có điện trở trong r.
+- Khi pin phát dòng I, một phần điện áp mất ngay bên trong pin: U = ℰ − I·r.
+- Rút dòng càng lớn thì điện áp càng tụt và pin càng nóng. Đoản mạch thì I = ℰ/r, rất nguy hiểm.
+- Đo nhiều cặp (I, U) rồi vẽ đồ thị: đường thẳng cắt trục U tại ℰ, độ dốc cho biết r.
+
+**Công thức**
+
+- `U = ℰ − I·r`: hiệu điện thế hai cực nguồn
+- `I = ℰ / (R + r)`: định luật Ohm cho toàn mạch
+
+**Thí nghiệm: Pin cũ, pin mới.** Dụng cụ: Một pin mới, một pin cũ, biến trở, ampe kế, vôn kế, công tắc, điện trở bảo vệ.
+
+1. Mắc pin với biến trở và ampe kế nối tiếp, vôn kế song song với pin.
+2. Đổi biến trở để có 5 cặp số (I, U). Chỉ đóng mạch lúc đọc số.
+3. Vẽ đồ thị U theo I, kéo dài đường thẳng tới trục U để tìm ℰ.
+4. Tính r từ độ dốc. So sánh pin cũ với pin mới.
+
+**Tự kiểm tra**
+
+- Pin 1,5 V có r = 0,5 Ω phát dòng 1 A. Điện áp hai cực là bao nhiêu? *U = 1,5 − 1 × 0,5 = 1 V.*
+- Vì sao pin cũ đo không tải vẫn gần 1,5 V mà lắp vào thì đồ chơi không chạy? *Vì điện trở trong đã tăng nhiều, khi có dòng thì điện áp tụt mạnh.*
+
+**Trong mạch RLC:** Nguồn thật nào cũng có điện trở trong. Trong mạch RLC nó cộng vào R và làm đỉnh cộng hưởng bớt nhọn.
+
+**Game Đua Xe Pin** (đua một nút)
+
+- **Giữ chuột** hoặc **Space** để bóp ga, nhả ra trước khúc cua tô đỏ.
+- Bóp ga là rút dòng: điện áp tụt, pin nóng dần, điện trở trong tăng nên xe ì. Nhả ga thì pin nguội lại.
+- Hai chặng đầu chỉ cần đừng về chót, từ chặng 3 phải về nhất hoặc nhì. Qua chặng được lắp thêm một món.
+- Kiến thức nằm ở đâu: Bóp ga là rút dòng: pin nóng, điện áp tụt, xe ì. Nhả ga đúng lúc vào cua thì vừa khỏi văng vừa cho pin nghỉ.
+- Lấy ý tưởng từ: *Đồ chơi đua xe đường ray (slot car)* (bóp ga trên đường ray, vào cua nhanh quá là văng); *F-Zero (Nintendo)* (tăng tốc phải trả bằng năng lượng).
+- Điểm khác biệt: Đối thủ thật là điện trở trong: ép ga liên tục thì pin nóng, điện áp tụt, xe chậm hơn cả người nhả ga đúng lúc.
+- Hợp với: khéo tay. Người thích đua xe nhưng chỉ muốn một nút.
+
+## Từ trường và cảm ứng
+
+Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ.
+
+### Vật lí 12, Bài 15: Lực từ tác dụng lên dòng điện, cảm ứng từ
+
+*trang 61–65. Game: [Thuyền Máy Tay](https://cuhpvn.github.io/game-vat-ly/dong-co.html)*
+
+**Mục tiêu cần đạt**
+
+- Xác định được điểm đặt, phương, chiều, độ lớn của lực từ lên đoạn dây mang dòng điện.
+- Dùng được quy tắc bàn tay trái.
+- Định nghĩa được cảm ứng từ B và nêu được đơn vị tesla.
+- Giải thích được vì sao khung dây có dòng điện quay được trong từ trường.
+
+**Nội dung**
+
+- Đoạn dây có dòng điện đặt trong từ trường chịu lực từ. Lực vuông góc với cả dòng điện lẫn từ trường.
+- Lực lớn nhất khi dây vuông góc với đường sức từ, bằng 0 khi dây song song với đường sức từ.
+- Đổi chiều dòng điện hoặc đổi chiều từ trường thì lực đổi chiều.
+- Khung dây trong từ trường bị hai lực ngược chiều làm quay. Muốn quay mãi một chiều thì cứ nửa vòng phải đảo dòng điện: đó là việc của cổ góp trong động cơ.
+
+**Công thức**
+
+- `F = B·I·l·sinα`: B (T), I (A), l (m), α: góc giữa dây và đường sức từ
+
+**Thí nghiệm: Động cơ một cục pin.** Dụng cụ: Pin 1,5 V, dây đồng sơn cách điện, hai kim băng, nam châm tròn, băng dính.
+
+1. Quấn 10 vòng dây thành khung tròn, chừa hai đầu thẳng.
+2. Một đầu cạo sạch sơn, đầu kia chỉ cạo nửa vòng để thay cho cổ góp.
+3. Gắn hai kim băng vào hai cực pin làm giá đỡ, đặt nam châm lên pin.
+4. Đặt khung lên giá, búng nhẹ cho quay. Đảo mặt nam châm xem nó quay ngược lại.
+
+**Tự kiểm tra**
+
+- Dây dài 0,2 m, I = 3 A, đặt vuông góc với từ trường B = 0,1 T. Tính F. *F = 0,1 × 3 × 0,2 = 0,06 N.*
+- Vì sao nếu cạo sạch sơn cả hai đầu thì khung chỉ lắc qua lắc lại? *Vì dòng điện không được ngắt hay đảo sau nửa vòng, nên lực kéo khung quay ngược về.*
+
+**Trong mạch RLC:** Cuộn dây trong từ trường vừa là động cơ, vừa là máy phát. Mỗi cuộn như vậy đều có độ tự cảm L.
+
+**Game Thuyền Máy Tay** (bấm đúng nhịp, đua tay đôi)
+
+- Nhìn khung dây quay giữa hai cực nam châm. Lúc nó dựng đứng thì **bấm** để đảo chiều dòng điện.
+- Bấm chuẩn thì khung được đẩy tiếp và quay nhanh hơn. Sớm hay muộn quá là lực từ kéo ngược lại.
+- Càng quay nhanh nhịp bấm càng dồn. Thắng thuyền trước mặt để gặp thuyền nhanh hơn, thua ba lần là hết.
+- Kiến thức nằm ở đâu: Bạn chính là cổ góp: bấm đảo dòng đúng lúc khung dây qua vị trí đứng thì thuyền tăng tốc, bấm sai thì hãm lại.
+- Lấy ý tưởng từ: *Track & Field (Konami)* (bấm để chạy đua với đối thủ); *Rhythm Heaven (Nintendo)* (bấm đúng nhịp chứ không bấm nhiều).
+- Điểm khác biệt: Càng quay nhanh thì nhịp bấm càng dồn, nhịp do chính bạn tạo ra. Bấm sớm hay muộn quá là tự phanh mình.
+- Hợp với: khéo tay. Thi hai người thay phiên, hợp giờ học động cơ điện.
+
+### Vật lí 12, Bài 16: Từ thông, hiện tượng cảm ứng điện từ
+
+*trang 66–71. Game: [Giếng Phanh Từ](https://cuhpvn.github.io/game-vat-ly/phanh-tu.html)*
+
+**Mục tiêu cần đạt**
+
+- Định nghĩa được từ thông và nêu được đơn vị weber.
+- Nêu được: dòng điện cảm ứng chỉ xuất hiện trong lúc từ thông qua mạch kín thay đổi.
+- Dùng được định luật Lenz để xác định chiều dòng điện cảm ứng.
+- Phát biểu được định luật Faraday về suất điện động cảm ứng.
+
+**Nội dung**
+
+- Từ thông Φ cho biết có bao nhiêu đường sức từ xuyên qua một diện tích.
+- Từ thông thay đổi càng nhanh thì suất điện động cảm ứng càng lớn.
+- Định luật Lenz: dòng điện cảm ứng luôn chống lại sự thay đổi đã sinh ra nó.
+- Nam châm rơi qua ống đồng bị dòng điện cảm ứng hãm lại. Rơi càng nhanh hãm càng mạnh, nhưng đứng yên thì không có lực hãm nào. Phanh điện từ của tàu và thang máy dựa vào đó.
+
+**Công thức**
+
+- `Φ = B·S·cosα`: Φ (Wb), B (T), S (m²)
+- `e = −N·ΔΦ/Δt`: N: số vòng dây; dấu trừ thể hiện định luật Lenz
+
+**Thí nghiệm: Nam châm rơi chậm.** Dụng cụ: Ống đồng hoặc ống nhôm dài 50 cm, ống nhựa cùng cỡ, viên nam châm mạnh, viên bi sắt cùng cỡ.
+
+1. Thả bi sắt qua ống đồng, bấm giờ.
+2. Thả nam châm qua ống nhựa, bấm giờ.
+3. Thả nam châm qua ống đồng, bấm giờ.
+4. Giải thích vì sao chỉ lần cuối rơi rất chậm dù đồng không hút nam châm.
+
+**Tự kiểm tra**
+
+- Khung 100 vòng, từ thông qua mỗi vòng giảm từ 0,02 Wb về 0 trong 0,1 s. Suất điện động là bao nhiêu? *|e| = 100 × 0,02 / 0,1 = 20 V.*
+- Phanh điện từ có giữ được thang máy đứng yên một chỗ không? *Không. Đứng yên thì từ thông không đổi nên không còn lực hãm, phải có thêm phanh cơ.*
+
+**Trong mạch RLC:** Đây là tính ì của cuộn dây L: dòng điện muốn đổi thì cuộn dây chống lại. Nhờ vậy năng lượng trong mạch LC không dừng ngay mà dao động.
+
+**Game Giếng Phanh Từ** (rơi tự do, căn tốc độ)
+
+- **Rê ngang** (hoặc **A** **D**) để lách mỏm đá, **giữ** để bật phanh từ.
+- Phanh chỉ ăn ở đoạn vách đồng, vách nhôm. Rơi càng nhanh phanh càng mạnh, rơi chậm thì gần như không hãm.
+- Đáp xuống trạm lúc kim còn ở vùng xanh. Giữ phanh lâu thì cạn pin.
+- Kiến thức nằm ở đâu: Khoang tàu là nam châm rơi trong giếng có các vòng đồng. Phanh chỉ ăn khi đang rơi nhanh, nên phải canh mà hãm.
+- Lấy ý tưởng từ: *Lunar Lander (Atari)* (hạ cánh nhẹ nhàng, tiết kiệm nhiên liệu); *Downwell (Moppin)* (rơi xuống giếng sâu, né hai bên).
+- Điểm khác biệt: Phanh từ chỉ mạnh khi đang rơi nhanh, rơi chậm thì gần như vô dụng. Không thể treo lơ lửng như tên lửa.
+- Hợp với: khéo tay. Người thích thử thách kiểm soát tốc độ.
+
+### Vật lí 12, Bài 18: Ứng dụng hiện tượng cảm ứng điện từ, máy biến áp
+
+*trang 78–81. Game: [Trạm Biến Áp](https://cuhpvn.github.io/game-vat-ly/tram-bien-ap.html)*
+
+**Mục tiêu cần đạt**
+
+- Giải thích được nguyên tắc hoạt động của máy biến áp dựa trên cảm ứng điện từ.
+- Dùng được tỉ số vòng dây để tính điện áp ra.
+- Giải thích được vì sao phải tăng điện áp khi truyền tải điện đi xa.
+- Kể được một số ứng dụng khác của cảm ứng điện từ như bếp từ, sạc không dây, đàn ghi ta điện.
+
+**Nội dung**
+
+- Máy biến áp gồm hai cuộn dây quấn trên chung một lõi thép. Dòng xoay chiều ở cuộn này tạo từ thông biến thiên qua cuộn kia.
+- Cuộn thứ cấp nhiều vòng hơn thì tăng áp, ít vòng hơn thì hạ áp.
+- Điện áp tăng bao nhiêu lần thì dòng điện giảm bấy nhiêu lần (nếu bỏ qua hao phí).
+- Hao phí trên đường dây là I²R. Tăng áp 10 lần thì hao phí giảm 100 lần. Máy biến áp không chạy được với dòng một chiều.
+
+**Công thức**
+
+- `U₂/U₁ = N₂/N₁`: N: số vòng dây mỗi cuộn
+- `P hao phí = P²·R / U²`: U: điện áp truyền tải, R: điện trở đường dây
+
+**Thí nghiệm: Máy biến áp tháo rời.** Dụng cụ: Bộ máy biến áp trường học (cuộn 200, 400, 800 vòng), nguồn xoay chiều 6 V, vôn kế xoay chiều.
+
+1. Lắp cuộn 200 vòng làm sơ cấp, 400 vòng làm thứ cấp.
+2. Nối nguồn 6 V xoay chiều, đo điện áp hai cuộn.
+3. Đổi cuộn thứ cấp 800 vòng rồi 200 vòng, đo lại.
+4. Lập bảng so sánh U₂/U₁ với N₂/N₁. Chỉ dùng nguồn an toàn, không cắm vào điện lưới.
+
+**Tự kiểm tra**
+
+- Cuộn sơ cấp 1000 vòng nối 220 V, thứ cấp 50 vòng. Điện áp ra là bao nhiêu? *220 × 50 / 1000 = 11 V.*
+- Nối máy biến áp vào pin một chiều thì cuộn thứ cấp có điện áp ổn định không? *Không, vì từ thông không đổi nên không có cảm ứng.*
+
+**Trong mạch RLC:** Máy biến áp là hai cuộn cảm L dùng chung từ trường. Sạc không dây còn thêm tụ C để hai bên cộng hưởng.
+
+**Game Trạm Biến Áp** (quản lí, tính nhẩm nhanh)
+
+- Rê ở thanh phía dưới để đổi số vòng cuộn ra N₂, cho điện tới nhà đúng mức ghi trên bảng.
+- **Bấm vào nhà** để chuyển đường dây sang đó. Quá áp là cháy bóng, chờ lâu là mất khách.
+- Nhà trên núi ở xa nên hao điện dọc đường: bấm **E**, **chuột phải** hoặc nút Cao thế.
+- Kiến thức nằm ở đâu: Đường điện tới với điện áp đủ kiểu, bạn chỉnh số vòng dây cho ra đúng mức mỗi nhà cần. Tăng áp trước khi đi xa thì ít hao.
+- Lấy ý tưởng từ: *Mini Metro (Dinosaur Polo Club)* (mạng lưới lớn dần tới lúc quá tải); *Trò chỉnh nước cho khách ở tiệm trà sữa* (pha đúng mức khách gọi).
+- Điểm khác biệt: Chỉnh tỉ số vòng dây để điện ra đúng mức nhà cần. Nhà ở xa thì phải tăng áp trước, nếu không điện rơi rụng dọc đường.
+- Hợp với: xoay xở. Người thích quản lí, thích con số khớp nhau.
+
+### Vật lí 12, Bài 19: Điện từ trường, sóng điện từ. Vật lí 11, Bài 11: Sóng điện từ
+
+*VL12 trang 82–85, VL11 trang 44–47. Game: [Điệp Viên Dò Sóng](https://cuhpvn.github.io/game-vat-ly/do-song.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được sóng điện từ là điện từ trường lan truyền trong không gian, truyền được cả trong chân không.
+- Mô tả được mô hình sóng điện từ: E và B vuông góc nhau, cùng vuông góc với phương truyền, biến thiên cùng pha.
+- Kể được các loại bức xạ trong thang sóng điện từ theo bước sóng.
+- Giải thích được cách máy thu chọn một đài nhờ mạch LC cộng hưởng.
+
+**Nội dung**
+
+- Điện trường biến thiên sinh ra từ trường, từ trường biến thiên sinh ra điện trường. Cứ thế lan đi thành sóng điện từ.
+- Trong chân không, sóng điện từ đi với tốc độ ánh sáng, c = 3·10⁸ m/s.
+- Từ bước sóng dài tới ngắn: sóng vô tuyến, sóng vi ba, hồng ngoại, ánh sáng nhìn thấy, tử ngoại, tia X, tia gamma.
+- Ăng-ten nhận mọi đài cùng lúc. Vặn tụ C cho mạch LC cộng hưởng đúng tần số một đài thì chỉ đài đó nghe rõ.
+
+**Công thức**
+
+- `λ = c/f`: c = 3·10⁸ m/s
+- `f = 1/(2π√(LC))`: tần số mạch chọn sóng thu được
+
+**Thí nghiệm: Radio không pin.** Dụng cụ: Cuộn dây quấn trên ống giấy, tụ xoay, điốt tách sóng, tai nghe trở kháng cao, dây ăng-ten dài.
+
+1. Mắc cuộn dây song song với tụ xoay, nối ăng-ten và dây đất.
+2. Nối điốt và tai nghe vào hai đầu mạch.
+3. Vặn chậm tụ xoay, dừng lại khi nghe rõ nhất.
+4. Đổi số vòng cuộn dây rồi dò lại: các đài dịch đi đâu? Không dựng ăng-ten khi trời dông.
+
+**Tự kiểm tra**
+
+- Đài phát 100 MHz có bước sóng bao nhiêu? *λ = 3·10⁸ / 10⁸ = 3 m.*
+- Tăng điện dung C thì mạch thu được sóng có tần số cao hơn hay thấp hơn? *Thấp hơn, vì f tỉ lệ nghịch với √C.*
+
+**Trong mạch RLC:** Đây là ứng dụng nổi tiếng nhất của mạch RLC: chọn đúng một tần số giữa hàng trăm tần số.
+
+**Game Điệp Viên Dò Sóng** (bám mục tiêu, giải mã)
+
+- **Rê ngang** để vặn tụ xoay, đưa đỉnh vàng trùng với đài đang phát.
+- **Giữ chuột** hoặc **Space** cho mạch nhọn lại: nghe rõ gấp bội nhưng dễ trượt khỏi đài.
+- Tránh đài phá sóng màu đỏ. Chép đủ chữ thì xong bản tin, mức bị dò đầy là lộ.
+- Kiến thức nằm ở đâu: Vặn tụ để bám theo tín hiệu đang trôi. Mạch nhọn (R nhỏ) nghe rất rõ nhưng dễ trượt, mạch tù thì dễ bám mà lẫn nhiễu.
+- Lấy ý tưởng từ: *Câu cá trong Stardew Valley (ConcernedApe)* (giữ khung trùng với con cá đang chạy).
+- Điểm khác biệt: Độ rộng khung bắt sóng do bạn chọn: mạch nhọn nghe rõ gấp bội nhưng dễ trượt, mạch tù dễ bám mà lẫn tạp âm.
+- Hợp với: khéo tay. Người thích không khí điệp viên, chơi có tai nghe càng hay.
+
 ## Mạch dao động RLC
 
 Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
+
+### Chuyên đề Vật lí 12, Bài 1: Dòng điện xoay chiều và chỉnh lưu
+
+*Chuyên đề học tập Vật lí 12. Game: [Lật Sóng](https://cuhpvn.github.io/game-vat-ly/lat-song.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được dòng điện xoay chiều đổi chiều liên tục theo hàm sin hoặc cosin.
+- Phân biệt được giá trị cực đại và giá trị hiệu dụng.
+- Giải thích được vai trò của điốt trong chỉnh lưu nửa chu kì và cả chu kì.
+- Giải thích được vì sao cần tụ điện để làm phẳng dòng điện sau chỉnh lưu.
+
+**Nội dung**
+
+- Dòng xoay chiều dương nửa chu kì rồi âm nửa chu kì. Điện thoại, máy tính lại cần dòng một chiều.
+- Điốt chỉ cho dòng đi một chiều. Một điốt giữ lại nửa sóng dương và bỏ nửa sóng âm.
+- Cầu bốn điốt lật cả nửa âm lên thành dương, không bỏ phí nửa nào.
+- Tụ điện nạp lúc sóng lên cao và nhả ra lúc sóng xuống thấp, nên điện áp ra đỡ nhấp nhô.
+
+**Công thức**
+
+- `i = I₀·cos(ωt + φ)`: I₀: giá trị cực đại
+- `I = I₀/√2, U = U₀/√2`: giá trị hiệu dụng; mạng điện 220 V có U₀ ≈ 311 V
+
+**Thí nghiệm: Nhìn điốt làm việc.** Dụng cụ: Nguồn xoay chiều 6 V, 4 điốt, điện trở 1 kΩ, tụ 470 µF, dao động kí.
+
+1. Nối nguồn với điện trở, xem hình sin trên dao động kí.
+2. Mắc thêm một điốt nối tiếp: nửa âm biến mất.
+3. Lắp cầu bốn điốt: nửa âm được lật lên.
+4. Mắc tụ song song với điện trở, chú ý đúng cực, xem đường nhấp nhô phẳng ra.
+
+**Tự kiểm tra**
+
+- Mạng điện 220 V có điện áp cực đại bao nhiêu? *220 × √2 ≈ 311 V.*
+- Chỉnh lưu cả chu kì hơn nửa chu kì ở điểm nào? *Dùng được cả hai nửa sóng nên dòng ra lớn hơn và đỡ nhấp nhô hơn.*
+
+**Trong mạch RLC:** Nguồn nuôi mạch RLC trong Bài 4 chính là dòng xoay chiều này. Tụ C san phẳng điện áp cũng là một cách dùng khác của mảnh ghép C.
+
+**Game Lật Sóng** (chạy một nút theo nhịp)
+
+- Sóng xuống dưới vạch (màu hồng) thì **giữ** để lật nó lên. Sóng ở trên thì thả ra.
+- Dòng chạy đúng chiều thì pin được sạc, chạy ngược thì pin tụt. Pin cạn là hết ván.
+- Mỗi chặng mua một điốt chặn dòng ngược. Đủ bốn cái thì máy tự lật, bạn giữ tụ để lấp chỗ sóng tụt.
+- Kiến thức nằm ở đâu: Sóng tới lúc dương lúc âm. Bạn lật nửa âm lên đúng lúc để sạc pin, bấm nhầm thì dòng chạy ngược.
+- Lấy ý tưởng từ: *Geometry Dash (RobTop Games)* (chạy theo nhạc, một nút, sai là trả giá); *VVVVVV (Terry Cavanagh)* (lật trọng lực thay vì nhảy).
+- Điểm khác biệt: Thứ bị lật là chính dòng điện. Bốn điốt là bốn nấc trợ giúp mua được, đủ bốn thì máy tự lật và bạn chuyển sang giữ tụ cho phẳng.
+- Hợp với: chơi nhanh. Người thích nhịp nhanh, học sinh lớp 12 học chỉnh lưu.
+
+### Tài liệu thực hành, Bài 4: Dao động điện từ trong mạch RLC
+
+*Bài 4, phần dao động tự do và tắt dần. Game: [Bóng Bàn LC](https://cuhpvn.github.io/game-vat-ly/bong-ban-lc.html)*
+
+**Mục tiêu cần đạt**
+
+- Mô tả được dao động điện từ trong mạch LC: năng lượng chuyển qua lại giữa tụ và cuộn dây.
+- Viết được công thức tần số riêng của mạch LC.
+- Giải thích được vai trò của R làm dao động tắt dần, và cách bù năng lượng để duy trì.
+
+**Nội dung**
+
+- Tụ đã nạp phóng điện qua cuộn dây. Cuộn dây "ì" nên dòng không dừng ngay mà nạp ngược cho tụ, rồi cứ thế lặp lại.
+- Khi tụ đầy thì dòng bằng 0, năng lượng nằm hết ở điện trường. Khi tụ rỗng thì dòng lớn nhất, năng lượng nằm hết ở từ trường.
+- L hoặc C càng lớn thì dao động càng chậm.
+- Dây luôn có điện trở nên biên độ giảm dần. Bơm thêm năng lượng đúng nhịp thì dao động được duy trì, như người đẩy đu.
+
+**Công thức**
+
+- `T = 2π√(LC)`: chu kì riêng
+- `f₀ = 1/(2π√(LC))`: tần số riêng
+- `W = ½CU² + ½LI²`: tổng năng lượng, giảm dần do R
+
+**Thí nghiệm: Nghe mạch LC tắt dần.** Dụng cụ: Tụ 100 µF, cuộn dây có lõi sắt, nguồn 9 V, công tắc hai ngả, dao động kí hoặc loa.
+
+1. Nạp tụ từ nguồn.
+2. Gạt công tắc để tụ phóng qua cuộn dây.
+3. Xem trên dao động kí: hình sin nhỏ dần.
+4. Mắc thêm điện trở nối tiếp rồi làm lại, so sánh tốc độ tắt.
+
+**Tự kiểm tra**
+
+- Tăng C lên 4 lần thì chu kì đổi thế nào? *Tăng 2 lần.*
+- Lúc tụ vừa phóng hết điện, dòng điện trong mạch thế nào? *Lớn nhất.*
+
+**Trong mạch RLC:** Đây là trái tim của mạch RLC: L và C ném năng lượng cho nhau, R lấy bớt mỗi lượt.
+
+**Game Bóng Bàn LC** (đỡ bóng, phá gạch)
+
+- **Rê lên xuống** (hoặc **W** **S**): hai vợt ở hai đầu bàn cùng chạy theo tay.
+- **Bấm** ngay trước khi bóng chạm vợt để bơm thêm năng lượng. Trượt bóng là mất một mảng lớn.
+- Bóng đập vỡ các con điện trở. Sạch bàn thì sang đợt mới, năng lượng về 0 là mạch tắt.
+- Kiến thức nằm ở đâu: Quả bóng năng lượng bay qua lại giữa tụ và cuộn dây. Đánh đúng lúc nó chạm bản thì được bơm thêm, đánh trượt là R nuốt mất.
+- Lấy ý tưởng từ: *Pong (Atari)* (bóng qua lại hai đầu bàn); *Lethal League (Team Reptile)* (đánh trúng thì bóng càng nhanh, càng đáng sợ).
+- Điểm khác biệt: Bạn đứng ở cả hai đầu bàn: tụ C và cuộn dây L. Bóng chính là năng lượng, đổi màu khi đổi dạng, và R ăn bớt sau mỗi lượt.
+- Hợp với: khéo tay. Chơi nhanh, thi điểm với bạn.
 
 ### Tài liệu Bài 4, thí nghiệm 1–3: Đo Rx, Cx, Lx bằng dao động kí
 

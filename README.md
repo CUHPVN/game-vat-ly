@@ -8,7 +8,9 @@ Nhiều game web nhỏ, mỗi game đi kèm một bài vật lí liên quan đ�
 
 **Chơi không cần mạng:** chạy `npm run build` rồi bấm đúp `choi-ngay/index.html`. Mỗi game là một tệp HTML riêng khoảng 100 KB, gửi lẻ từng tệp cũng chạy.
 
-**Danh sách bài và ý tưởng từng game:** [docs/bai-hoc-va-game.md](docs/bai-hoc-va-game.md)
+**Ý tưởng từng game, nhóm người chơi, số liệu thị trường:** https://cuhpvn.github.io/game-vat-ly/thi-truong.html
+
+**Bản chữ:** [bài học và game](docs/bai-hoc-va-game.md), [thị trường và ý tưởng](docs/nghien-cuu-thi-truong.md)
 
 ## Sửa code
 
@@ -29,6 +31,7 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Mức "người mới" dùng để đo độ khó | `tests/human.ts` (độ trễ, tốc độ tay, độ run), ngưỡng ở `tests/unit/feel.test.ts` |
 | Nội dung, mục tiêu từng bài | `src/lessons/`, rồi `npm run docs` |
 | Ý tưởng lấy từ game nào, khác biệt gì | `src/games/profiles.ts`, rồi `npm run docs` |
+| Số liệu thị trường, nguồn, nhận định | `src/market/data.ts`, rồi `npm run docs` |
 | Ảnh ở trang chọn game | `node scripts/thumbs.mjs`, rồi build lại |
 
 Mỗi game tách làm hai: `sim.ts` là luật chơi thuần, chạy được không cần trình duyệt nên kiểm thử được. `view.ts` chỉ đọc trạng thái rồi vẽ. Thêm `?test=1&seed=42` vào địa chỉ để chạy lại y hệt một ván.
@@ -37,7 +40,7 @@ Mỗi game tách làm hai: `sim.ts` là luật chơi thuần, chạy được kh
 
 1. Viết `src/games/<tên>/sim.ts` và `view.ts`, thêm mục vào `registry.ts`, `profiles.ts` và `src/lessons/`.
 2. `npm run pages` để sinh trang HTML và `main.ts`.
-3. Viết người chơi giả trong `tests/bots.js`, thêm một dòng vào `tests/cases.ts`, rồi đo độ khó: `VITE_LAB=<tên> npx vitest run --config vitest.lab.ts`.
+3. Viết người chơi giả trong `tests/bots.js`, thêm một dòng vào `tests/cases.ts`, rồi đo độ khó: `sh scripts/lab.sh <tên> [<tên> ...]` (các game đo song song).
 4. Thêm khoảnh khắc chụp ảnh vào `scripts/thumbs.mjs`, build, chạy `node scripts/thumbs.mjs <tên>`, build lại.
 
 Kiểm thử `complete.test.ts` sẽ báo nếu game nào còn thiếu bài học, hồ sơ, ảnh hay người chơi giả.

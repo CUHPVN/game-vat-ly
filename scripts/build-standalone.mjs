@@ -10,6 +10,7 @@ const out = resolve(root, 'choi-ngay');
 const pages = [
   { file: 'index.html', entry: 'src/hub/main.ts' },
   { file: 'bai-hoc.html', entry: 'src/lessons/main.ts' },
+  { file: 'thi-truong.html', entry: 'src/market/main.ts' },
   ...GAMES.map((g) => ({ file: `${g}.html`, entry: `src/games/${g}/main.ts` })),
 ];
 

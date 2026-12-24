@@ -26,6 +26,8 @@ export class ThaTuSim extends Sim {
   blast: { x: number; y: number; t: number; r: number } | null = null;
   private id = 0;
   private comboT = 0;
+  /** Cặp đã chạm nhau trong nhịp này, kể cả khi nảy ra ngay sau đó. */
+  private hits: [Ball, Ball][] = [];
 
   protected init(): void {
     this.balls = [];
@@ -136,6 +138,7 @@ export class ThaTuSim extends Sim {
       this.cool = 0.5;
       this.sfx('whoosh', 1.3);
     }
+    this.hits = [];
     for (let q = 0; q < 4; q++) this.physics(dt / 4);
     this.contacts();
     let danger = false;
@@ -177,6 +180,7 @@ export class ThaTuSim extends Sim {
           if (Math.abs(dx) > min || Math.abs(dy) > min) continue;
           const d = Math.hypot(dx, dy) || 0.01;
           if (d >= min) continue;
+          if (it === 0 && (a.k === b.k || a.k < 0 || b.k < 0)) this.hits.push([a, b]);
           const ma = a.r * a.r;
           const mb = b.r * b.r;
           const push = ((min - d) / d) * 0.85;
@@ -211,10 +215,8 @@ export class ThaTuSim extends Sim {
   }
 
   private contacts(): void {
-    for (let i = 0; i < this.balls.length; i++) for (let j = i + 1; j < this.balls.length; j++) {
-      const a = this.balls[i];
-      const b = this.balls[j];
-      if (Math.hypot(a.x - b.x, a.y - b.y) > a.r + b.r + 1.2) continue;
+    for (let i = 0; i < this.balls.length; i++) for (let j = i + 1; j < this.balls.length; j++) if (Math.hypot(this.balls[i].x - this.balls[j].x, this.balls[i].y - this.balls[j].y) <= this.balls[i].r + this.balls[j].r + 1.2) this.hits.push([this.balls[i], this.balls[j]]);
+    for (const [a, b] of this.hits) {
       if (a.k < 0 !== b.k < 0) {
         const [clip, c] = a.k < 0 ? [a, b] : [b, a];
         if (clip.age < 0.05) continue;

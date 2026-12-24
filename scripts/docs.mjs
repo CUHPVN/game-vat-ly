@@ -6,7 +6,7 @@ import { runnerImport } from 'vite';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const load = async (p) => (await runnerImport(resolve(root, p), { root, configFile: false, logLevel: 'error' })).module;
-const [{ GAME_LIST }, { LESSONS }, { PROFILES, SEGMENTS }, { STAGES }] = await Promise.all(['src/games/registry.ts', 'src/lessons/index.ts', 'src/games/profiles.ts', 'src/hub/stages.ts'].map(load));
+const [{ GAME_LIST, GAMES }, { LESSONS }, { PROFILES, SEGMENTS }, { STAGES }, { BETS, FACTS, LIMITS, SEG_NOTES }] = await Promise.all(['src/games/registry.ts', 'src/lessons/index.ts', 'src/games/profiles.ts', 'src/hub/stages.ts', 'src/market/data.ts'].map(load));
 const plain = (s) => s.replace(/<kbd>(.*?)<\/kbd>/g, '**$1**').replaceAll('|', '\\|');
 const site = 'https://cuhpvn.github.io/game-vat-ly';
 const out = [
@@ -37,4 +37,19 @@ STAGES.forEach((s, i) => {
   }
 });
 writeFileSync(resolve(root, 'docs/bai-hoc-va-game.md'), `${out.join('\n')}\n`);
+
+const mk = [
+  '# Thị trường và ý tưởng từng game', '',
+  `Sinh tự động bằng \`npm run docs\` từ \`src/market/data.ts\` và \`src/games/profiles.ts\`. Bản đọc trên web: ${site}/thi-truong.html`, '',
+  'Số liệu lấy ngày 25/12/2026.', '', '## Ý tưởng và điểm riêng', '',
+  '| Game | Nhóm | Lấy ý từ | Điểm riêng | Hợp với |', '|---|---|---|---|---|',
+  ...ordered.map((g) => { const p = PROFILES[g.slug]; return `| [${g.title}](${site}/${g.slug}.html) | ${SEGMENTS[p.seg].name} | ${p.from.map(([n, w]) => `**${n}**: ${w}`).join('; ')} | ${p.only} | ${p.fit} |`; }),
+  '', '## Năm nhóm người chơi',
+  ...Object.entries(SEGMENTS).flatMap(([k, v]) => ['', `### ${v.name}`, '', v.who, '', `- Chơi ở đâu: ${SEG_NOTES[k].where}`, `- Cần gì: ${SEG_NOTES[k].need}`, `- Nên game phải: ${SEG_NOTES[k].rule}`, `- Game: ${ordered.filter((g) => PROFILES[g.slug].seg === k).map((g) => g.title).join(', ')}`]),
+  '', '## Số liệu thị trường',
+  ...FACTS.flatMap((f) => ['', `### ${f.group}`, '', ...f.rows.map((r) => `- ${r.what} **Rút ra:** ${r.so} Nguồn: [${r.src}](${r.url})${r.read ? '' : ' (mới đọc phần tóm tắt)'}`)]),
+  '', '## Nên làm tiếp game nào', '', 'Phần này là nhận định của người làm, chưa phải số liệu.', '', ...BETS.map((b) => `- **${GAMES[b.slug].title}.** ${b.why} Rủi ro: ${b.risk}`),
+  '', '## Chỗ còn chưa chắc', '', ...LIMITS.map((x) => `- ${x}`),
+];
+writeFileSync(resolve(root, 'docs/nghien-cuu-thi-truong.md'), `${mk.join('\n')}\n`);
 console.log(ordered.length, 'bài');

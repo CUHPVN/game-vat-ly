@@ -26,12 +26,21 @@ if (app) {
   app.innerHTML = `
     <header><h1>Phòng chơi RLC</h1>
     <p>${GAME_LIST.length} game nhỏ, mỗi game lấy ý từ một bài vật lí. Đi từ trên xuống là đi từ âm thanh lớp 7 tới mạch cộng hưởng.</p>
-    <a class="to-lessons" href="./bai-hoc.html">Đọc bài học: mục tiêu, nội dung, thí nghiệm</a></header>
-    <div class="segs" role="group" aria-label="Lọc theo kiểu người chơi"><button type="button" data-f="" aria-pressed="true">Tất cả</button>${(Object.keys(SEGMENTS) as Segment[]).map((k) => `<button type="button" data-f="${k}" aria-pressed="false">${SEGMENTS[k].name}</button>`).join('')}</div>
+    <a class="to-lessons" href="./bai-hoc.html">Đọc bài học: mục tiêu, nội dung, thí nghiệm</a>
+    <a class="to-lessons alt" href="./thi-truong.html">Ý tưởng từng game và thị trường</a></header>
+    <div class="segs" role="group" aria-label="Lọc theo kiểu người chơi"><button type="button" data-f="" aria-pressed="true">Tất cả</button>${(Object.keys(SEGMENTS) as Segment[]).map((k) => `<button type="button" data-f="${k}" aria-pressed="false">${SEGMENTS[k].name}</button>`).join('')}<button type="button" id="lucky">Chọn giúp tôi</button></div>
     <p id="seg-note"></p>
     ${STAGES.map((s, i) => `<section><h2>${s.name}</h2><p>${s.note}</p>
       <div class="row">${GAME_LIST.filter((g) => g.stage === i + 1).map(card).join('')}</div></section>`).join('')}`;
-  const buttons = [...app.querySelectorAll<HTMLButtonElement>('.segs button')];
+  const buttons = [...app.querySelectorAll<HTMLButtonElement>('.segs button[data-f]')];
+  // Bốc ngẫu nhiên trong nhóm đang lọc, ưu tiên game chưa chơi
+  const lucky = document.getElementById('lucky');
+  if (lucky) lucky.onclick = () => {
+    const shown = [...app.querySelectorAll<HTMLAnchorElement>('a.game:not([hidden])')];
+    const fresh = shown.filter((g) => !g.querySelector('.best'));
+    const pool = fresh.length ? fresh : shown;
+    location.href = pool[Math.floor(Math.random() * pool.length)].href;
+  };
   for (const b of buttons) b.onclick = () => {
     const f = b.dataset.f ?? '';
     for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));

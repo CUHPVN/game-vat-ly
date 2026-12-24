@@ -1,4 +1,4 @@
-/** Nhóm người chơi, rút ra từ docs/nghien-cuu-thi-truong.md. */
+/** Nhóm người chơi, rút ra từ src/market/data.ts. */
 export const SEGMENTS = {
   nhanh: { name: 'Chơi nhanh', who: 'Người chơi web và điện thoại lúc rảnh vài phút, mọi tuổi. Một nút, một ngón tay, vào là hiểu.' },
   do: { name: 'Giải đố', who: 'Người thích suy nghĩ từng bước, không thích bị giục. Nhóm đông nhất trên điện thoại.' },

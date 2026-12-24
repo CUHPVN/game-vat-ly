@@ -48,7 +48,7 @@ async function phone(slug) {
 }
 
 const queue = [...GAMES];
-await Promise.all([1, 2, 3].map(async () => {
+await Promise.all([1, 2, 3, 4, 5].map(async () => {
   for (let slug = queue.shift(); slug; slug = queue.shift()) {
     const score = await desktop(slug);
     await phone(slug);
@@ -62,19 +62,38 @@ await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/index.html')).href);
 check((await hub.locator('a.game').count()) === GAMES.length, 'Trang chọn game không đủ số game');
 await hub.evaluate(() => document.fonts.ready.then(() => true));
 await hub.screenshot({ path: resolve(shots, 'index.png'), fullPage: true });
-for (const slug of GAMES) {
-  await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/index.html')).href);
-  await hub.click(`a[href="./${slug}.html"]`);
-  check(await hub.locator('#b-start').isVisible(), `Liên kết tới ${slug} hỏng`);
-  await hub.click('.back');
-  check((await hub.locator('a.game').count()) === GAMES.length, `${slug}: không quay lại được trang chọn`);
-}
+const links = [...GAMES];
+await Promise.all([1, 2, 3, 4].map(async () => {
+  const p = await ctx.newPage();
+  for (let slug = links.shift(); slug; slug = links.shift()) {
+    await p.goto(pathToFileURL(resolve(root, 'choi-ngay/index.html')).href);
+    await p.click(`a[href="./${slug}.html"]`);
+    check(await p.locator('#b-start').isVisible(), `Liên kết tới ${slug} hỏng`);
+    await p.click('.back');
+    check((await p.locator('a.game').count()) === GAMES.length, `${slug}: không quay lại được trang chọn`);
+  }
+  await p.close();
+}));
+await hub.click('#lucky');
+check(await hub.locator('#b-start').isVisible(), 'Nút chọn giúp không mở được game');
 // Trang bài học: đủ bài, bài nào cũng có mục tiêu, nội dung và dẫn đúng sang game
 await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/bai-hoc.html')).href);
 const les = await hub.evaluate(() => [...document.querySelectorAll('article')].map((a) => ({ id: a.id, goals: a.querySelectorAll('.goals li').length, content: a.querySelectorAll('.content li').length, play: a.querySelector('a.play')?.getAttribute('href') })));
 check(les.length === GAMES.length, `Trang bài học có ${les.length} bài, cần ${GAMES.length}`);
 for (const l of les) check(l.goals >= 2 && l.content >= 3 && l.play === `./${l.id}.html`, `Bài ${l.id} thiếu nội dung`);
 await hub.screenshot({ path: resolve(shots, 'bai-hoc.png') });
+// Trang thị trường: game nào cũng có nguồn ý tưởng, số liệu nào cũng có liên kết nguồn, lọc theo nhóm chạy được
+await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/thi-truong.html')).href);
+check((await hub.locator('.ideas article').count()) === GAMES.length, 'Trang thị trường thiếu game');
+check((await hub.locator('.facts section').count()) === (await hub.locator('.facts .src a[href^="https://"]').count()), 'Có số liệu thiếu nguồn');
+await hub.click('.pick button[data-f="quan"]');
+check((await hub.locator('.ideas article:visible').count()) < GAMES.length, 'Bộ lọc nhóm người chơi không chạy');
+await hub.setViewportSize({ width: 390, height: 800 });
+check(await hub.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Trang thị trường bị tràn ngang trên điện thoại');
+await hub.click('.pick button[data-f=""]');
+await hub.screenshot({ path: resolve(shots, 'thi-truong-nho.png') });
+await hub.setViewportSize({ width: 1280, height: 900 });
+await hub.screenshot({ path: resolve(shots, 'thi-truong.png') });
 await browser.close();
 if (fails.length) {
   console.error(`\nHỎNG ${fails.length} mục:\n- ${fails.join('\n- ')}`);

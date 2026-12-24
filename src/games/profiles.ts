@@ -339,4 +339,44 @@ export const PROFILES: Record<string, Profile> = {
     fit: 'Người thích khám phá thong thả, người chơi có đeo tai nghe.',
     only: 'Tai quan trọng hơn mắt. Tiếng máy dò là tần số lệch của mạch LC, cao hay trầm cho biết vàng hay sắt trước khi đào.',
   },
+  'nup-bong': {
+    seg: 'tay', from: [['Metal Gear (Konami)', 'lén sau lưng lính gác, chui vào thùng giấy khi bí'], ['Robbery Bob (Level Eight)', 'lẻn vào nhà, lấy đủ đồ rồi chuồn']],
+    fit: 'Người thích hồi hộp mà không thích bắn nhau, học sinh lớp 7.',
+    only: 'Bóng tối được tính từ đường đi của tia sáng, không vẽ sẵn. Đèn ống tạo ra dải nửa tối, đứng đó chỉ an toàn một nửa.',
+  },
+  'guong-doi': {
+    seg: 'tay', from: [['Pac-Man (Namco)', 'nhặt đồ trong lúc bị ma đuổi'], ['Nhà gương ở hội chợ', 'nhìn đâu cũng thấy mình mà không biết đi lối nào']],
+    fit: 'Người thích thử thách trí não, chơi từng ván ngắn.',
+    only: 'Thứ cần nhặt và thứ cần tránh đều vô hình ở phía thật. Phải lật ngược hình trong đầu, và cái gương còn xoay dần.',
+  },
+  'tau-ngam': {
+    seg: 'quan', from: [['Motherload (XGen Studios)', 'đi xuống sâu lấy đồ quý, về bán rồi nâng cấp'], ['Subnautica (Unknown Worlds)', 'ham thêm một món thì hết dưỡng khí']],
+    fit: 'Người thích khám phá và tính toán lời lỗ.',
+    only: 'Không có nút lên xuống. Bạn chỉ đổi trọng lượng của tàu, còn nổi hay chìm là do lực đẩy của nước quyết định, và mỗi thỏi vàng nhặt lên làm tàu ì hơn thấy rõ.',
+  },
+  'bap-benh': {
+    seg: 'do', from: [['Tricky Towers (WeirdBeard)', 'xếp đồ lên cao mà không được đổ'], ['Trò bập bênh ở sân trường', 'bạn nhỏ ngồi xa nâng được bạn to ngồi gần']],
+    fit: 'Người thích tính nhẩm, học sinh lớp 8, chơi cả nhà cùng góp ý.',
+    only: 'Cho thăng bằng sớm thì an toàn, chờ thêm vài con nữa thì điểm cao gấp nhiều lần. Về sau trục quay lệch khỏi giữa nên hai bên không còn đều.',
+  },
+  'cap-quang': {
+    seg: 'quan', from: [['Mini Motorways (Dinosaur Polo Club)', 'nối nhà mới mọc lên với phần còn lại của thành phố'], ['Flight Control (Firemint)', 'dùng ngón tay vẽ đường đi, càng lúc càng nhiều']],
+    fit: 'Người thích vẽ và sắp xếp, dùng màn hình cảm ứng càng hay.',
+    only: 'Nét vẽ được chấm bằng vật lí: bán kính cong nhỏ nhất tính từ góc tới hạn của sợi quang, chỗ nào gắt hơn là thấy ánh sáng lọt ra ngay chỗ đó.',
+  },
+  'chem-mau': {
+    seg: 'nhanh', from: [['Fruit Ninja (Halfbrick)', 'vung tay chém hoa quả, né bom'], ['Hue (Fiddlesticks Games)', 'đổi màu nền thì đồ vật hiện ra hoặc biến mất']],
+    fit: 'Người chơi điện thoại thích phản xạ nhanh. Người khó phân biệt màu sẽ thấy game này khó.',
+    only: 'Quả bom không khác gì hoa quả khi đèn đổi màu. Phải nhớ và suy luận chứ không chỉ nhanh tay.',
+  },
+  'san-anh': {
+    seg: 'tay', from: [['Pokémon Snap (HAL Laboratory)', 'chụp thú hoang, chấm điểm từng tấm'], ['Fatal Frame (Tecmo)', 'máy ảnh là vũ khí, để càng gần càng ăn đậm']],
+    fit: 'Người thích chụp ảnh, người thích cảm giác thót tim.',
+    only: 'Phải tự lấy nét bằng tay theo công thức thấu kính. Thú càng gần thì chỗ ảnh rõ dời càng nhanh, đúng như khi chụp thật.',
+  },
+  'tha-hang': {
+    seg: 'nhanh', from: [['Paperboy (Atari Games)', 'vừa chạy vừa ném báo trúng cửa từng nhà'], ['Canabalt (Adam Saltsman)', 'tự chạy tới trước, càng lúc càng nhanh']],
+    fit: 'Người có vài phút rảnh, học sinh lớp 10.',
+    only: 'Chọn độ cao là chọn mức cược: lên cao nhân ba điểm nhưng thùng rơi lâu hơn, phải thả sớm cả trăm mét.',
+  },
 };

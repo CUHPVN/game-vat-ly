@@ -48,7 +48,7 @@ async function phone(slug) {
 }
 
 const queue = [...GAMES];
-await Promise.all([1, 2, 3, 4, 5, 6, 7].map(async () => {
+await Promise.all([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(async () => {
   for (let slug = queue.shift(); slug; slug = queue.shift()) {
     const score = await desktop(slug);
     await phone(slug);

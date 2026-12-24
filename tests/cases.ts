@@ -90,4 +90,12 @@ export const CASES: Record<string, Case> = {
   'ca-ban': { secs: 200, good: num('eaten', 40), idleEnds: 60, first: 8, lasts: 40 },
   'quy-dao': { secs: 200, good: num('hops', 40), idleEnds: 60, first: 8, lasts: 25 },
   'do-kim-loai': { secs: 240, good: num('day', 4), idleEnds: 60, first: 20, lasts: 60 },
+  'nup-bong': { secs: 200, good: num('room', 5), idleEnds: 200, first: 25, lasts: 60 },
+  'guong-doi': { secs: 200, good: num('got', 35), idleEnds: 90, first: 10, lasts: 40 },
+  'tau-ngam': { secs: 200, good: num('trip', 4), idleEnds: 130, first: 50, lasts: 60 },
+  'bap-benh': { secs: 200, good: num('bal', 14), idleEnds: 160, first: 20, lasts: 60 },
+  'cap-quang': { secs: 200, good: num('linked', 25), idleEnds: 120, first: 14, lasts: 60 },
+  'chem-mau': { secs: 200, good: num('cut', 60), idleEnds: 60, first: 8, lasts: 40 },
+  'san-anh': { secs: 200, good: num('photos', 30), idleEnds: 60, first: 14, lasts: 40 },
+  'tha-hang': { secs: 200, good: num('helped', 30), idleEnds: 60, first: 14, lasts: 40 },
 };

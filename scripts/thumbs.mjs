@@ -69,6 +69,14 @@ const MOMENTS = {
   'ca-ban': [26, 's.jets.length >= 1 && s.bugs.length >= 5 && s.goggles <= 0 && s.jets[0].y < 300'],
   'quy-dao': [16, 's.hops >= 6 && !s.flying && s.target() > s.at && s.stars.some((q) => !q.got && q.x > s.x)'],
   'do-kim-loai': [60, 's.found && s.found.life > 0.6 && s.found.life < 1 && s.tide > 130 && s.crabs.length >= 2'],
+  'nup-bong': [30, 's.lamps.length >= 3 && s.alarm > 0.15 && s.alarm < 0.7 && !s.hidden && s.fish.some((f) => !f.got) && s.x > 260'],
+  'guong-doi': [9, 's.ghosts.length >= 2 && s.gems.length >= 2 && s.reveal <= 0 && s.me.v > 70 && s.goalAng === s.ang'],
+  'tau-ngam': [30, "s.y > 700 && s.blowing && s.loot.filter((q) => !q.got && Math.abs(q.y - s.y) < 230).length >= 3 && s.foes.some((f) => !f.dead && Math.abs(f.y - s.y) < 210)"],
+  'bap-benh': [20, 's.riders.length >= 4 && s.riders.every((r) => r.on) && s.falling <= 0'],
+  'cap-quang': [30, 's.drawing && s.pts.length > 50 && s.cables.length >= 1 && s.houses.length >= 3 && s.rocks.length >= 4'],
+  'chem-mau': [30, 's.halves.length >= 2 && s.fruits.length >= 3 && s.trail.length > 4'],
+  'san-anh': [40, "s.subjects.filter((q) => !q.gone).length >= 3 && s.aimed() && s.aimed().kind !== \'chim\' && s.sharp(s.aimed()) > 0.5 && s.aimed().d < 3.6 && s.album.length >= 4"],
+  'tha-hang': [22, 's.packs.length >= 1 && s.packs[0].y > 330 && s.sites.some((q) => !q.done && Math.abs(q.x - s.packs[0].x) < 150)'],
 };
 // Bot quá nhanh nên bàn chơi hay trống: bày sẵn vài khách rồi mới chụp
 const STAGE = {

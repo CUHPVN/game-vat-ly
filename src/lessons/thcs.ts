@@ -550,4 +550,173 @@ export const THCS: Record<string, Lesson> = {
     rlc: 'Ánh sáng là sóng điện từ. Tốc độ của nó trong một chất tuỳ vào chất đó phản ứng với điện trường và từ trường ra sao, cùng loại tính chất quyết định C của tụ và L của cuộn dây.',
     inGame: 'Chỗ nhìn thấy con bọ được tính bằng đúng định luật khúc xạ với n = 1,33. Tia nước được cho đi thẳng, bỏ qua trọng lực. Cá phun nước ngoài đời cũng phải tự bù độ lệch này.',
   },
+  'nup-bong': {
+    goals: [
+      'Nêu được ánh sáng là một dạng của năng lượng.',
+      'Biểu diễn được tia sáng và kể tên ba loại chùm sáng.',
+      'Vẽ được vùng tối do nguồn sáng hẹp và do nguồn sáng rộng.',
+    ],
+    content: [
+      'Ánh sáng truyền theo đường thẳng. Người ta vẽ đường truyền đó bằng một đường thẳng có mũi tên, gọi là tia sáng.',
+      'Chùm sáng có thể song song, hội tụ hoặc phân kì.',
+      'Nguồn sáng hẹp: sau vật chắn có vùng hoàn toàn không nhận được ánh sáng, gọi là vùng tối. Bóng rõ nét.',
+      'Nguồn sáng rộng: ngoài vùng tối còn có vùng tối không hoàn toàn, chỉ nhận được một phần ánh sáng. Mép bóng bị nhoè.',
+    ],
+    lab: {
+      name: 'Bóng nét và bóng nhoè', tools: 'Đèn pin nhỏ, đèn ống hoặc màn hình điện thoại sáng trắng, quả bóng nhỏ, tờ giấy trắng.',
+      steps: ['Tắt đèn phòng. Đặt quả bóng giữa đèn pin và tờ giấy.', 'Quan sát mép bóng, rồi đưa quả bóng lại gần và ra xa đèn.', 'Thay đèn pin bằng đèn ống hoặc màn hình điện thoại.', 'Vẽ các tia sáng đi sát mép quả bóng để giải thích hai loại bóng.'],
+    },
+    check: [
+      ['Vì sao trong phòng mổ người ta dùng dàn đèn nhiều bóng?', 'Nhiều đèn ở nhiều phía làm vùng tối của bàn tay gần như biến mất.'],
+      ['Đưa vật chắn lại gần đèn thì bóng trên tường to lên hay nhỏ đi?', 'To lên, vì các tia sát mép vật toè ra rộng hơn.'],
+    ],
+    rlc: 'Ánh sáng đi thẳng vì bước sóng của nó rất ngắn. Sóng vô tuyến từ mạch LC cũng là sóng điện từ nhưng bước sóng dài hơn hàng triệu lần, nên lượn được qua mép đồi và mái nhà.',
+    inGame: 'Vùng sáng được tính bằng cách kẻ tia từ đèn tới từng góc thùng, đúng luật truyền thẳng. Đèn ống được chia thành năm điểm sáng. Mèo bị phát hiện nhanh hay chậm là luật chơi.',
+  },
+  'guong-doi': {
+    goals: [
+      'Nêu được tính chất ảnh của vật qua gương phẳng.',
+      'Dựng được ảnh của một vật qua gương phẳng.',
+      'Vận dụng được định luật phản xạ trong vài trường hợp đơn giản.',
+    ],
+    content: [
+      'Ảnh qua gương phẳng là ảnh ảo: nhìn thấy nhưng không hứng được trên màn chắn.',
+      'Ảnh to bằng vật.',
+      'Khoảng cách từ một điểm của vật tới gương bằng khoảng cách từ ảnh của điểm đó tới gương.',
+      'Muốn dựng ảnh: kẻ đường vuông góc từ điểm tới gương rồi kéo dài thêm một đoạn bằng thế.',
+    ],
+    formulas: [['khoảng cách từ S\' tới gương = khoảng cách từ S tới gương', 'vật và ảnh đối xứng nhau qua mặt gương']],
+    lab: {
+      name: 'Ngọn nến thứ hai', tools: 'Tấm kính mỏng trong suốt, hai cây nến giống nhau, thước, tờ giấy trắng. Cẩn thận với lửa.',
+      steps: ['Dựng tấm kính thẳng đứng trên giấy, đặt nến 1 phía trước rồi thắp sáng.', 'Nhìn qua kính, dời nến 2 (không thắp) ở phía sau cho tới khi nó như đang cháy.', 'Đo khoảng cách từ mỗi cây nến tới tấm kính.', 'Đặt một tờ giấy vào chỗ nến 2. Có hứng được ảnh ngọn lửa không?'],
+    },
+    check: [
+      ['Bạn đứng cách gương 1,5 m. Ảnh của bạn cách bạn bao xa?', '3 m, vì ảnh cách gương 1,5 m ở phía bên kia.'],
+      ['Vì sao chữ AMBULANCE trên đầu xe cứu thương được viết ngược?', 'Để tài xế xe trước nhìn qua gương chiếu hậu thì đọc xuôi.'],
+    ],
+    rlc: 'Người làm ăng ten cũng dùng ảnh gương: mặt đất dẫn điện giống như một tấm gương, nên một ăng ten dựng trên đất hoạt động như thể có thêm một nửa nữa ở dưới đất.',
+    inGame: 'Vị trí của ảnh đúng theo phép đối xứng, kể cả khi gương xoay. Ma và ngọc chỉ hiện trong gương là luật chơi, ngoài đời vật nào có ảnh thì cũng nhìn thấy được trực tiếp.',
+  },
+  'tau-ngam': {
+    goals: [
+      'Nêu được lực đẩy Archimedes có phương, chiều như thế nào.',
+      'Tính được độ lớn của lực đẩy Archimedes.',
+      'Rút ra được điều kiện để một vật nổi lên hoặc chìm xuống.',
+    ],
+    content: [
+      'Vật nhúng trong chất lỏng bị đẩy thẳng đứng từ dưới lên.',
+      'Lực đẩy bằng trọng lượng của phần chất lỏng bị vật chiếm chỗ.',
+      'Lực đẩy nhỏ hơn trọng lượng thì vật chìm, lớn hơn thì vật nổi lên.',
+      'Nước mặn có trọng lượng riêng lớn hơn nước ngọt nên đẩy mạnh hơn.',
+      'Tàu ngầm giữ nguyên thể tích, chỉ thay đổi trọng lượng bằng cách bơm nước vào hoặc ra. Cá thì làm ngược lại: đổi thể tích bong bóng.',
+    ],
+    formulas: [['Fᴀ = d·V', 'd là trọng lượng riêng của chất lỏng, V là thể tích phần chìm'], ['nổi lên khi Fᴀ > P, chìm xuống khi Fᴀ < P', '']],
+    lab: {
+      name: 'Quả trứng lơ lửng', tools: 'Cốc thuỷ tinh cao, quả trứng sống, muối, thìa, nước.',
+      steps: ['Thả trứng vào nước máy, trứng chìm.', 'Vớt trứng ra, khuấy thêm từng thìa muối rồi thả lại.', 'Tìm lúc trứng lơ lửng ở giữa cốc.', 'Lúc đó lực đẩy và trọng lượng của trứng so với nhau thế nào?'],
+    },
+    check: [
+      ['Vật có thể tích 2 dm³ chìm hẳn trong nước, d = 10 000 N/m³. Lực đẩy bằng bao nhiêu?', 'Fᴀ = 10 000 × 0,002 = 20 N.'],
+      ['Tàu thép nặng hàng nghìn tấn sao vẫn nổi?', 'Vì thân tàu rỗng, chiếm chỗ rất nhiều nước nên lực đẩy đủ lớn.'],
+    ],
+    rlc: 'Phao bập bềnh trên mặt nước cũng là một dao động: nước đẩy lên, trọng lượng kéo xuống, ma sát với nước làm nó tắt dần. Phương trình của nó cùng dạng với mạch RLC.',
+    inGame: 'Lực đẩy, trọng lượng và gia tốc tính đúng công thức, hai mũi tên dài đúng tỉ lệ. Khối lượng đồ vật được chọn cho dễ chơi, chênh lệch nước mặn được phóng to từ khoảng 3% lên 10%.',
+  },
+  'bap-benh': {
+    goals: [
+      'Mô tả được tác dụng làm quay của lực.',
+      'Nêu được moment lực phụ thuộc độ lớn của lực và khoảng cách tới trục quay.',
+      'Lấy được ví dụ về đòn bẩy và giải thích vì sao nó cho ta lợi về lực.',
+    ],
+    content: [
+      'Lực có thể làm vật quay quanh một trục. Tác dụng đó đo bằng moment lực.',
+      'Lực càng lớn thì moment càng lớn. Giá của lực càng xa trục thì moment cũng càng lớn.',
+      'Đòn bẩy có điểm tựa O, cánh tay đòn là khoảng cách từ giá của lực tới O.',
+      'Đòn bẩy loại 1 có điểm tựa ở giữa hai lực, như bập bênh, kéo cắt giấy. Loại 2 có điểm tựa ở một đầu, như xe cút kít.',
+    ],
+    formulas: [['M = F·d', 'moment lực (học kĩ ở lớp 10)'], ['F₁·d₁ = F₂·d₂', 'điều kiện để đòn bẩy nằm cân bằng']],
+    lab: {
+      name: 'Cân bằng cây thước', tools: 'Thước 30 cm, bút chì tròn, vài đồng xu giống nhau.',
+      steps: ['Đặt thước lên bút chì sao cho nó nằm ngang.', 'Để 2 đồng xu cách trục 5 cm. Tìm chỗ đặt 1 đồng xu ở bên kia để thước cân bằng.', 'Đổi số đồng xu rồi làm lại, ghi khoảng cách.', 'Nhân số đồng xu với khoảng cách ở mỗi bên rồi so sánh.'],
+    },
+    check: [
+      ['Anh nặng 40 kg ngồi cách trục 1 m. Em nặng 20 kg phải ngồi cách trục bao xa?', '2 m, vì 40 × 1 = 20 × 2.'],
+      ['Vì sao tay nắm cửa đặt xa bản lề?', 'Cánh tay đòn dài nên chỉ cần lực nhỏ là đủ moment để mở cửa.'],
+    ],
+    rlc: 'Kim của đồng hồ đo điện quay được là nhờ moment: lực từ lên khung dây có dòng điện chạy qua tạo ra moment quay, lò xo tạo moment cản. Kim dừng ở chỗ hai moment bằng nhau.',
+    inGame: 'Phép nhân cân nặng với khoảng cách là đúng luật moment. Bỏ qua trọng lượng của thanh gỗ, kể cả khi trục lệch khỏi giữa. Voi chỉ nặng gấp tám lần chuột là để tính nhẩm cho dễ.',
+  },
+  'cap-quang': {
+    goals: [
+      'Nêu được điều kiện để có phản xạ toàn phần.',
+      'Tính được góc tới hạn.',
+      'Giải thích được cách ánh sáng đi trong sợi quang và hiện tượng ảo ảnh.',
+    ],
+    content: [
+      'Khi ánh sáng đi từ môi trường chiết suất lớn sang môi trường chiết suất nhỏ, tia khúc xạ lệch xa pháp tuyến hơn tia tới.',
+      'Tăng góc tới tới một giá trị gọi là góc tới hạn thì tia khúc xạ biến mất, toàn bộ ánh sáng bị phản xạ lại.',
+      'Sợi quang có lõi chiết suất lớn, vỏ chiết suất nhỏ hơn. Tia sáng đập vào thành dưới góc lớn hơn góc tới hạn nên cứ phản xạ mãi trong lõi.',
+      'Ngày nắng, lớp không khí sát mặt đường nóng nên chiết suất nhỏ, ánh sáng bị phản xạ toàn phần tạo ra ảo ảnh vũng nước.',
+    ],
+    formulas: [['sin i_th = n₂ / n₁', 'góc tới hạn, với n₁ > n₂'], ['i ≥ i_th', 'điều kiện phản xạ toàn phần']],
+    lab: {
+      name: 'Tia nước dẫn sáng', tools: 'Chai nhựa trong, đinh để dùi lỗ, đèn pin hoặc laser yếu, chậu, phòng tối. Không chiếu laser vào mắt.',
+      steps: ['Dùi một lỗ nhỏ gần đáy chai, bịt lại rồi đổ đầy nước.', 'Tắt đèn, mở lỗ cho nước chảy thành vòi cong.', 'Từ phía đối diện, chiếu đèn xuyên qua chai tới đúng lỗ.', 'Hứng tay ở cuối vòi nước. Vì sao ánh sáng đi cong theo nước?'],
+    },
+    check: [
+      ['Thuỷ tinh n = 1,5 đặt trong không khí. Góc tới hạn bằng bao nhiêu?', 'sin i = 1 : 1,5 ≈ 0,667 nên i ≈ 42°.'],
+      ['Chiếu sáng từ không khí vào nước có phản xạ toàn phần được không?', 'Không, vì đi từ chiết suất nhỏ sang chiết suất lớn.'],
+    ],
+    rlc: 'Internet cáp quang chở dữ liệu bằng ánh sáng, còn wifi và 4G chở bằng sóng vô tuyến do mạch dao động tạo ra. Cả hai đều là sóng điện từ, chỉ khác tần số.',
+    inGame: 'Bán kính cong nhỏ nhất tính từ góc tới hạn bằng công thức (R − a)/(R + a) = n₂/n₁, với a là bán kính lõi. Sợi trong game to hơn sợi thật rất nhiều nên chỗ rò nhìn thấy được, tỉ lệ rò là ước chừng.',
+  },
+  'chem-mau': {
+    goals: [
+      'Nêu được ánh sáng trắng gồm nhiều màu, lăng kính tách chúng ra.',
+      'Nêu được màu của vật phụ thuộc màu ánh sáng bị vật hấp thụ và phản xạ.',
+      'Giải thích được vì sao vật đổi màu khi đổi ánh đèn.',
+    ],
+    content: [
+      'Chiếu ánh sáng trắng qua lăng kính thì được dải màu từ đỏ tới tím.',
+      'Ánh sáng đơn sắc chỉ có một màu, đi qua lăng kính không bị tách nữa.',
+      'Dưới ánh sáng trắng, vật có màu nào là do nó phản xạ màu đó vào mắt và hấp thụ những màu còn lại.',
+      'Vật đen hấp thụ hết mọi màu. Vật trắng phản xạ hết mọi màu.',
+      'Tấm lọc màu lục chỉ cho ánh sáng lục đi qua.',
+    ],
+    formulas: [['màu nhìn thấy = màu của đèn và cũng là màu vật phản xạ được', 'cả hai điều phải đúng']],
+    lab: {
+      name: 'Kính lọc màu', tools: 'Giấy bóng kính đỏ và lục, đèn pin, vài tờ giấy hoặc hoa quả nhiều màu, phòng tối.',
+      steps: ['Bọc giấy bóng kính đỏ vào đèn pin.', 'Trong phòng tối, chiếu vào từng món. Ghi lại màu bạn thấy.', 'Đổi sang giấy bóng kính lục, làm lại.', 'Món nào trông gần như đen? Vì sao?'],
+    },
+    check: [
+      ['Chiếu đèn đỏ vào lá cây xanh trong phòng tối thì lá có màu gì?', 'Gần như đen, vì lá hấp thụ ánh sáng đỏ và không có ánh sáng lục để phản xạ.'],
+      ['Vì sao áo đen phơi nắng nóng nhanh hơn áo trắng?', 'Áo đen hấp thụ gần hết ánh sáng, năng lượng đó biến thành nhiệt.'],
+    ],
+    rlc: 'Mỗi màu là một tần số. Vật chỉ đáp lại một số tần số nhất định, giống mạch cộng hưởng RLC chỉ đáp lại mạnh ở gần tần số riêng của nó.',
+    inGame: 'Màu được rút gọn còn ba thành phần đỏ, lục, lam bật hoặc tắt. Hoa quả thật phản xạ cả một dải tần số nên dưới đèn đỏ vẫn còn thấy hơi mờ chứ không đen hẳn.',
+  },
+  'san-anh': {
+    goals: [
+      'Nêu được quang tâm, trục chính, tiêu điểm chính, tiêu cự của thấu kính.',
+      'Vẽ được ảnh của vật qua thấu kính.',
+      'Phân biệt được ảnh thật và ảnh ảo.',
+    ],
+    content: [
+      'Thấu kính hội tụ có rìa mỏng, gom chùm sáng song song về tiêu điểm chính F. Thấu kính phân kì có rìa dày, làm chùm sáng toè ra.',
+      'Tia qua quang tâm O đi thẳng. Tia song song với trục chính đi qua tiêu điểm chính.',
+      'Vật ở ngoài tiêu cự của thấu kính hội tụ cho ảnh thật ngược chiều, hứng được trên màn.',
+      'Vật lại gần thấu kính thì ảnh thật lùi ra xa. Máy ảnh phải dời ống kính theo để ảnh rơi đúng vào phim, gọi là lấy nét.',
+    ],
+    formulas: [['1/f = 1/d + 1/d\'', 'd là khoảng cách vật, d\' là khoảng cách ảnh thật (phần mở rộng)']],
+    lab: {
+      name: 'Hứng ảnh cửa sổ', tools: 'Kính lúp, tờ giấy trắng, thước, một cây nến hoặc bóng đèn nhỏ.',
+      steps: ['Đứng trong phòng, dùng kính lúp hứng ảnh cửa sổ lên giấy. Dời kính tới khi ảnh rõ nét.', 'Đo khoảng cách từ kính tới giấy, đó gần đúng là tiêu cự.', 'Đặt bóng đèn cách kính 40 cm, tìm lại chỗ ảnh rõ nét. Ghi khoảng cách.', 'Đưa đèn lại gần hơn nữa. Tờ giấy phải dời về phía nào?'],
+    },
+    check: [
+      ['Thấu kính f = 10 cm, vật cách 20 cm. Ảnh cách thấu kính bao xa?', '1/d\' = 1/10 − 1/20 = 1/20 nên d\' = 20 cm.'],
+      ['Chụp phong cảnh rất xa thì phim đặt ở đâu?', 'Ngay gần tiêu điểm, vì tia sáng từ vật rất xa coi như song song.'],
+    ],
+    rlc: 'Dò nét ảnh giống dò đài: xoay từ từ, qua đúng chỗ thì rõ nhất, lệch hai bên đều mờ đi. Đường cong độ nét trong game có dạng gần giống đường cộng hưởng của mạch RLC.',
+    inGame: 'Vị trí phim tính đúng công thức thấu kính với tiêu cự 50 mm, khoảng cách từ 1,1 tới 10 m. Độ nhoè tỉ lệ với độ lệch của phim. Thú dữ bỏ chạy vì đèn chớp là luật chơi, đừng thử ngoài đời.',
+  },
 };

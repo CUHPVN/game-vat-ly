@@ -581,4 +581,28 @@ export const VL11: Record<string, Lesson> = {
     rlc: 'Bóng của một điểm quay tròn đều là một dao động điều hoà. Vì vậy mạch RLC mới có tần số góc ω, có pha, và vẽ được bằng các vectơ quay.',
     inGame: 'Tốc độ bay bằng đúng tốc độ lúc quay, hướng bay đúng tiếp tuyến, không có trọng lực. Cọc nứt, bão cát là luật chơi.',
   },
+  'tha-hang': {
+    goals: [
+      'Phân tích được chuyển động ném ngang thành hai chuyển động thành phần.',
+      'Tính được thời gian rơi và tầm xa của vật ném ngang.',
+      'Nêu được thời gian rơi không phụ thuộc vận tốc ném.',
+    ],
+    content: [
+      'Theo phương ngang, vật đi đều với vận tốc ban đầu v₀.',
+      'Theo phương thẳng đứng, vật rơi tự do.',
+      'Hai chuyển động độc lập với nhau, xảy ra cùng lúc, ghép lại thành đường parabol.',
+      'Ném ngang nhiều vật từ cùng độ cao với vận tốc khác nhau thì chúng chạm đất cùng lúc, vật nào nhanh hơn thì bay xa hơn.',
+    ],
+    formulas: [['t = √(2H / g)', 'thời gian rơi'], ['L = v₀·√(2H / g)', 'tầm xa']],
+    lab: {
+      name: 'Hai đồng xu rơi cùng lúc', tools: 'Hai đồng xu, thước kẻ, bàn, điện thoại quay chậm.',
+      steps: ['Đặt một đồng xu sát mép bàn, đồng kia gác trên đầu thước thò ra ngoài.', 'Gạt mạnh thước để một đồng bay ngang, đồng kia rơi thẳng xuống.', 'Nghe tiếng chạm đất: một tiếng hay hai tiếng?', 'Quay phim chậm để kiểm tra lại. Gạt mạnh hơn thì kết quả có đổi không?'],
+    },
+    check: [
+      ['Máy bay ở độ cao 490 m, vận tốc 100 m/s, g = 9,8 m/s². Phải thả hàng trước mục tiêu bao xa?', 't = √(2·490/9,8) = 10 s nên L = 1000 m.'],
+      ['Bỏ qua lực cản, người ngồi trên máy bay thấy thùng hàng rơi theo đường nào?', 'Rơi thẳng xuống ngay dưới máy bay, vì cả hai có cùng vận tốc ngang.'],
+    ],
+    rlc: 'Trong ống tia của dao động kí, electron bay ngang qua giữa hai bản tụ rồi bị điện trường kéo lệch. Đường đi của nó cũng là nửa parabol, y như thùng hàng này, chỉ thay g bằng qE/m.',
+    inGame: 'Thùng hàng rơi đúng công thức, bỏ qua lực cản không khí như sách. Độ cao và tốc độ được thu nhỏ để vừa màn hình. Bè và xuồng trôi là thêm vào cho khó.',
+  },
 };

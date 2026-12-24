@@ -1243,4 +1243,168 @@ export const BOTS = {
     },
     choose: (s) => (s.coil < 100 ? 0 : s.walk < 220 ? 2 : s.shovel < 1.6 ? 1 : 0),
   },
+  'nup-bong': {
+    think(s, t, m) {
+      if (s.lit > 0.05 && s.alarm > 0.5 && s.cover > 0.12) return { x: s.x, y: s.y, btnDown: true };
+      const list = s.fish.filter((f) => !f.got).sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) - Math.hypot(b.x - s.x, b.y - s.y));
+      const goal = list[0] ?? { x: 900, y: 285 };
+      if (m.room !== s.room || !m.path || t > m.next || m.goal !== goal.x + goal.y) {
+        m.room = s.room; m.next = t + 0.3; m.goal = goal.x + goal.y;
+        const NX = 28; const NY = 14; const px = (i) => 69 + (i % NX) * 30.4; const py = (i) => 84 + Math.floor(i / NX) * 30.8;
+        const near = (x, y) => { let b = 0; let d = 1e9; for (let i = 0; i < NX * NY; i++) { const e = Math.hypot(px(i) - x, py(i) - y); if (e < d && s.free(px(i), py(i), 13)) { d = e; b = i; } } return b; };
+        const dist = new Array(NX * NY).fill(1e9); const prev = []; const open = [near(goal.x, goal.y)]; const from = near(s.x, s.y); dist[open[0]] = 0;
+        while (open.length) {
+          let k = 0; for (let i = 1; i < open.length; i++) if (dist[open[i]] < dist[open[k]]) k = i;
+          const a = open.splice(k, 1)[0]; if (a === from) break;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const x = (a % NX) + dx; const y = Math.floor(a / NX) + dy; if (x < 0 || y < 0 || x >= NX || y >= NY) continue;
+            const b = y * NX + x; if (!s.free(px(b), py(b), 13)) continue;
+            const w = dist[a] + 1 + s.lightAt(px(b), py(b)) * 9;
+            if (w < dist[b]) { if (dist[b] === 1e9) open.push(b); dist[b] = w; prev[b] = a; }
+          }
+        }
+        m.path = []; for (let i = from; i !== undefined && m.path.length < 90; i = prev[i]) m.path.push([px(i), py(i)]);
+        m.path.push([goal.x, goal.y]);
+      }
+      let to = m.path[Math.min(1, m.path.length - 1)];
+      for (let i = 2; i < Math.min(9, m.path.length); i++) {
+        const [px, py] = m.path[i]; let ok = true;
+        for (let k = 0; k <= 8 && ok; k++) ok = s.free(s.x + ((px - s.x) * k) / 8, s.y + ((py - s.y) * k) / 8, 11) && (s.lit > 0.05 || s.lightAt(s.x + ((px - s.x) * k) / 8, s.y + ((py - s.y) * k) / 8) < 0.05);
+        if (ok) to = m.path[i];
+      }
+      return { x: to[0], y: to[1] };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.speed < 190 ? 0 : 1),
+  },
+  'guong-doi': {
+    think(s) {
+      const gems = s.gems.map((g) => [Math.hypot(g.u - s.me.u, g.v - s.me.v) - (g.big ? 60 : 0), g]).sort((a, b) => a[0] - b[0]);
+      const g = gems[0]?.[1] ?? { u: 0, v: 110 };
+      let best = -1e9; let at = s.me;
+      for (let i = 0; i < 25; i++) {
+        const a = (i / 24) * Math.PI * 2; const go = i === 24 ? 0 : s.speed;
+        let k = 0; let last = s.me;
+        // Nhẩm trước gần một giây: vừa đi vừa xem ma sẽ ở đâu
+        for (const h of [0.1, 0.25, 0.4, 0.6, 0.8]) {
+          const p = { u: s.me.u + Math.cos(a) * go * h, v: Math.max(12, s.me.v + Math.sin(a) * go * h) };
+          const r = Math.hypot(p.u, p.v); if (r > 208) { p.u *= 208 / r; p.v *= 208 / r; }
+          for (const q of s.ghosts) { const d = Math.hypot(p.u - q.u - q.vu * h, p.v - q.v - q.vv * h); if (d < 48) k -= (48 - d) * 9 * (1.2 - h); }
+          if (h === 0.25) last = p;
+        }
+        k -= Math.hypot(last.u - g.u, last.v - g.v);
+        if (k > best) { best = k; at = last; }
+      }
+      return s.world(at);
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.sense < 68 ? 0 : 1),
+  },
+  'tau-ngam': {
+    think(s, t, m) {
+      if (s.y < 30 && s.cargo.length) return { x: s.x, y: 200, btnDown: true };
+      const kg = { so: 1, ngoc: 1, binh: 3, vang: 6, ruong: 9, khi: 0 };
+      const worth = { so: 10, ngoc: 35, binh: 50, vang: 130, ruong: 260, khi: 60 };
+      if (s.air > s.airMax - 1) m.home = false;
+      if (s.air < s.y / 115 + 5 || s.kg >= s.cap) m.home = true;
+      let goal = { x: s.x, y: -20 };
+      if (!m.home) {
+        const list = s.loot.filter((q) => !q.got && s.kg + kg[q.kind] <= s.cap && q.y / 115 + Math.abs(q.y - s.y) / 150 + 6 < s.air);
+        list.sort((a, b) => (Math.abs(a.x - s.x) + Math.abs(a.y - s.y) + 60) / worth[a.kind] ** 0.6 - (Math.abs(b.x - s.x) + Math.abs(b.y - s.y) + 60) / worth[b.kind] ** 0.6);
+        if (list.length) goal = list[0]; else m.home = true;
+      }
+      let x = goal.x;
+      for (const f of s.foes) if (!f.dead) { const dx = s.x - f.x; const dy = f.y - s.y; if (Math.abs(dx) < 76 && Math.abs(dy) < 150 && dy * (s.vy || 1) > -30) x = s.x + (dx >= 0 ? 170 : -170); }
+      return { x, y: 200, btnDown: s.y + s.vy * 0.8 > goal.y, altDown: s.kg > s.cap && Math.floor(t * 4) % 2 === 0 };
+    },
+    choose: (s) => (s.hearts < 3 ? 3 : s.airMax < 50 ? 1 : 0),
+  },
+  'bap-benh': {
+    think(s, t, m) {
+      if (s.falling > 0 || s.riders.some((r) => !r.on)) return {};
+      // Cứ hai con thì dừng lại nhẩm một lần
+      const turn = `${s.bal}/${Math.floor(s.riders.length / 2)}`;
+      if (m.turn !== turn) { m.turn = turn; m.plan = [turn]; return {}; }
+      const W = { chuot: 1, meo: 2, cho: 3, lon: 4, gau: 6, voi: 8, bong: -2 };
+      const M = s.moment; const w = W[s.line[0]]; const w2 = W[s.line[1]];
+      let best = -1e9; let at = 1;
+      for (let c = -6; c <= 6; c++) {
+        const d = c - s.piv; if (!d) continue;
+        const a = M + w * d;
+        let k = -Math.abs(a) * 0.5 - (Math.abs(a) > s.limit ? 500 : 0);
+        if (a === 0 && s.riders.length) k += 200;
+        for (let e = -6; e <= 6; e++) if (e !== s.piv && a + w2 * (e - s.piv) === 0) { k += 60; break; }
+        if (k > best) { best = k; at = c; }
+      }
+      return { x: 480 + at * 58, y: 300, btnDown: Math.floor(t * 6) % 2 === 0 };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : 1),
+  },
+  'cap-quang': {
+    think(s, t, m) {
+      if (!s.drawing) {
+        const list = s.houses.filter((h) => h.state === 'cho').sort((a, b) => a.left - b.left);
+        if (!list.length) { m.at = null; return { x: 82, y: 292 }; }
+        const h = list[0];
+        const from = [{ x: 82, y: 292, sig: 1, left: 99 }, ...s.houses.filter((q) => q.state === 'noi' && q.left > 5 && q.sig > 0.93)].sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y))[0];
+        if (m.at === from.x + h.x * 1000) return { x: from.x, y: from.y, btnDown: t > m.wait };
+        m.at = from.x + h.x * 1000; m.wait = t + 0.35;
+        const N = 30; const P = [];
+        for (let i = 0; i <= N; i++) P.push([from.x + ((h.x - from.x) * i) / N, from.y + ((h.y - from.y) * i) / N + Math.sin((i / N) * Math.PI) * 2]);
+        const solid = [...s.rocks, ...s.houses.filter((q) => q !== h && q !== from && q.state === 'cho').map((q) => ({ x: q.x, y: q.y, r: 18 }))];
+        for (let k = 0; k < 160; k++) for (let i = 1; i < N; i++) {
+          P[i][0] += ((P[i - 1][0] + P[i + 1][0]) / 2 - P[i][0]) * 0.5; P[i][1] += ((P[i - 1][1] + P[i + 1][1]) / 2 - P[i][1]) * 0.5;
+          for (const q of solid) { const dx = P[i][0] - q.x; const dy = P[i][1] - q.y; const d = Math.hypot(dx, dy) || 1; if (d < q.r + 30) { P[i][0] = q.x + (dx / d) * (q.r + 30); P[i][1] = q.y + (dy / d) * (q.r + 30); } }
+          P[i][1] = Math.max(82, Math.min(512, P[i][1]));
+        }
+        m.path = P; m.i = 0;
+        return { x: from.x, y: from.y, btnDown: t > m.wait };
+      }
+      m.at = null;
+      const hx = s.pts[s.pts.length - 2]; const hy = s.pts[s.pts.length - 1];
+      while (m.i < m.path.length - 1 && Math.hypot(m.path[m.i][0] - hx, m.path[m.i][1] - hy) < 46) m.i += 1;
+      return { x: m.path[m.i][0], y: m.path[m.i][1], btnDown: true };
+    },
+    choose: (s) => (s.hearts < 4 ? 2 : s.n2 > 1.15 ? 0 : 1),
+  },
+  'chem-mau': {
+    think(s, t, m) {
+      const list = s.fruits.filter((f) => !f.cut && f.known && f.y > 80 && f.y < 500).sort((a, b) => b.vy - a.vy);
+      if (!list.includes(m.f)) m.f = list[0];
+      const f = m.f;
+      if (!f) return { x: s.px, y: s.py };
+      const fx = f.x + f.vx * 0.06; const fy = f.y + f.vy * 0.06;
+      const dx = fx - s.px; const dy = fy - s.py; const d = Math.hypot(dx, dy) || 1;
+      const ex = fx + (dx / d) * 90; const ey = fy + (dy / d) * 90;
+      const bad = s.fruits.some((q) => { if (q.known || q.cut) return false; const k = Math.max(0, Math.min(1, ((q.x - s.px) * (ex - s.px) + (q.y - s.py) * (ey - s.py)) / ((d + 90) ** 2))); return Math.hypot(s.px + (ex - s.px) * k - q.x, s.py + (ey - s.py) * k - q.y) < 62; });
+      if (bad) return { x: s.px + (f.x > 480 ? -200 : 200), y: Math.max(100, f.y - 60) };
+      return { x: ex, y: ey, btnDown: true };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.missMax < 9 ? 1 : 0),
+  },
+  'san-anh': {
+    think(s, t) {
+      const q = s.subjects.filter((z) => !z.gone).sort((a, b) => (a.kind === 'chim' ? 5 : a.d) - (b.kind === 'chim' ? 5 : b.d))[0];
+      if (!q) return { x: s.x, y: 180 };
+      const d = q.kind === 'chim' ? q.d : Math.max(1.12, q.d - q.v * 0.12);
+      const mm = (0.05 * d) / (d - 0.05) * 1000;
+      const ready = q.kind === 'chim' || q.d < 3.4;
+      return { x: q.x, y: 112 + ((mm - 50.1) / 2.4) * 364, btnDown: ready && s.sharp(q) > 0.78 && Math.abs(q.x - s.x) < 60 && Math.floor(t * 8) % 2 === 0 };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.depth < 0.24 ? 0 : 1),
+  },
+  'tha-hang': {
+    think(s, t, m) {
+      const q = s.sites.filter((z) => !z.done && !z.missed && z.x > s.x - 10).sort((a, b) => a.x - b.x)[0];
+      let y = 235;
+      for (const p of s.poles) if (p.x > s.x - 40 && p.x < s.x + 330) y = Math.min(y, 470 - p.h - 42);
+      for (const b of s.birds) if (b.x > s.x - 40 && b.x < s.x + 300 && Math.abs(b.y - y) < 60) y = y > 130 ? b.y + 74 : b.y - 60;
+      if (q && m.sent !== q) {
+        const T = s.fallTime(s.y + 22, q.top);
+        const tx = q.kind === 'xuong' ? q.x + q.v * T : q.kind === 'be' ? q.x0 + Math.sin((q.ph + T) * 1.1) * 36 : q.x;
+        if (tx - s.x <= s.v * T + 4) { m.sent = q; m.up = t + 0.09; }
+      }
+      if (m.sent && !s.packs.length && t > m.up + 0.2 && !m.sent.done) m.sent = null;
+      return { x: 480, y, btnDown: t < (m.up ?? 0) };
+    },
+    choose: (s) => (s.hearts < 4 ? 2 : 1),
+  },
 };

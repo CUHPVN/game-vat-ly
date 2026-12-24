@@ -1,0 +1,27 @@
+@import '../shell/font.css';
+* { box-sizing: border-box; }
+body { margin: 0; background: #ece6d8; color: #24303a; font: 500 17px/1.45 "Baloo 2 Variable", "Segoe UI", system-ui, sans-serif; }
+#app { max-width: 1120px; margin: 0 auto; padding: 36px 24px 60px; }
+h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1; margin: 0 0 8px; font-weight: 800; }
+header p { max-width: 60ch; margin: 0; font-size: 19px; }
+section { margin-top: 38px; padding-left: 36px; position: relative; }
+/* Sợi dây đồng nối các chặng */
+section::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: -56px; width: 5px; background: #c4703a; border-radius: 3px; }
+section:last-child::before { bottom: 0; }
+section::after { content: ''; position: absolute; left: 0; top: 8px; width: 19px; height: 19px; border-radius: 50%; background: #ece6d8; border: 5px solid #c4703a; }
+h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 800; }
+section > p { margin: 0 0 14px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.game { display: flex; flex-direction: column; background: #fffdf7; color: inherit; text-decoration: none; border-radius: 18px; overflow: hidden; border: 3px solid #24303a; transition: transform .15s ease-out; }
+.game:hover { transform: translateY(-3px); }
+.game:focus-visible { outline: 4px solid #2b7bd6; outline-offset: 3px; }
+.shot { display: block; aspect-ratio: 16 / 9; border-bottom: 3px solid #24303a; overflow: hidden; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.body { display: flex; flex-direction: column; gap: 5px; padding: 12px 16px 14px; flex: 1; }
+.body b { font-size: 25px; line-height: 1.1; font-weight: 800; }
+.genre { align-self: flex-start; background: var(--c); color: var(--ci); font-weight: 700; font-size: 14px; border-radius: 8px; padding: 1px 10px; }
+.lesson { font-size: 14px; line-height: 1.4; margin-top: auto; padding-top: 8px; }
+.lesson i { font-style: normal; opacity: .75; }
+.best { font-weight: 800; font-size: 14px; }
+@media (max-width: 480px) { #app { padding: 24px 16px 40px; } section { padding-left: 26px; } .row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .game { transition: none; } }

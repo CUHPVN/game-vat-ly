@@ -1,0 +1,24 @@
+# Dependencies & builds
+node_modules/
+dist/
+choi-ngay/
+*.tsbuildinfo
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local

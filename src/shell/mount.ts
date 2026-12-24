@@ -1,0 +1,184 @@
+import './style.css';
+import { AudioEngine } from '../core/audio';
+import { InputManager } from '../core/input';
+import { GameLoop } from '../core/loop';
+import type { Sim } from '../core/sim';
+import { SafeStorage } from '../core/storage';
+import type { Choice, GameMeta, Phase } from '../core/types';
+import type { View } from './view';
+
+declare global {
+  interface Window {
+    advanceTime?: (ms: number) => void;
+    render_game_to_text?: () => string;
+    chooseOption?: (i: number) => void;
+    /** Chỉ có ở chế độ kiểm thử. */
+    gameSim?: Sim;
+  }
+}
+
+const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
+
+/** Dựng DOM (menu, HUD, tạm dừng, chọn nâng cấp, kết thúc) quanh một cặp mô phỏng + lớp vẽ. */
+export function mount<S extends Sim>(
+  meta: GameMeta,
+  createSim: (meta: GameMeta, storage: SafeStorage, seed: number) => S,
+  createView: (sim: S) => View<S>,
+): void {
+  const params = new URLSearchParams(location.search);
+  const test = params.get('test') === '1';
+  const seed = Number(params.get('seed')) || (test ? 42 : Date.now() % 1_000_000);
+  const storage = new SafeStorage();
+  const audio = new AudioEngine(storage);
+  const sim = createSim(meta, storage, seed);
+  sim.prime();
+  document.title = `${meta.title} – Phòng chơi RLC`;
+
+  const app = document.getElementById('app');
+  if (!app) throw new Error('Thiếu #app');
+  const t = meta.theme;
+  for (const [k, v] of Object.entries({ bg: t.bg, panel: t.panel, ink: t.ink, accent: t.accent, 'accent-ink': t.accentInk })) {
+    document.documentElement.style.setProperty(`--${k}`, v);
+  }
+  app.innerHTML = `
+    <div id="stage"></div>
+    <header id="hud" hidden>
+      <div class="chips">${meta.hud
+        .map((h) => `<span class="chip">${esc(h.label)} <b data-hud="${h.key}">–</b></span>`)
+        .join('')}</div>
+      <div class="chips">
+        <button class="chip btn" id="b-mute" type="button"></button>
+        <button class="chip btn" id="b-pause" type="button">Dừng</button>
+      </div>
+    </header>
+    ${meta.altButton ? `<button id="b-alt" type="button" hidden>${esc(meta.altButton)}</button>` : ''}
+    <section class="card" id="s-menu">
+      <a class="back" href="./index.html">Tất cả game</a>
+      <h1>${esc(meta.title)}</h1>
+      <p class="tag">${esc(meta.tagline)}</p>
+      <ol class="how">${meta.how.map((h) => `<li>${h}</li>`).join('')}</ol>
+      <button class="go" id="b-start" type="button">Chơi</button>
+      <p class="src">Từ bài: ${esc(meta.lesson)} <span>(${esc(meta.lessonRef)})</span></p>
+    </section>
+    <section class="card small" id="s-pause" hidden>
+      <h2>Tạm dừng</h2>
+      <button class="go" id="b-resume" type="button">Chơi tiếp</button>
+      <button class="alt" id="b-again" type="button">Chơi lại từ đầu</button>
+      <a class="alt" href="./index.html">Về danh sách game</a>
+    </section>
+    <section class="card wide" id="s-choice" hidden>
+      <h2 id="c-title"></h2><p class="tag" id="c-sub"></p><div id="c-opts"></div>
+    </section>
+    <section class="card" id="s-over" hidden>
+      <h2 id="o-title"></h2>
+      <p class="final"><b id="o-score"></b> <span id="o-unit">${esc(meta.scoreUnit ?? 'điểm')}</span></p>
+      <p class="best" id="o-best"></p>
+      <ul id="o-lines"></ul>
+      <p class="learn">${meta.learn}</p>
+      <button class="go" id="b-restart" type="button">Chơi lại</button>
+      <a class="alt" href="./index.html">Chọn game khác</a>
+    </section>
+    <p id="rotate">Xoay ngang điện thoại để chơi dễ hơn</p>`;
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
+  const stage = $('stage');
+  const view = createView(sim);
+  stage.appendChild(view.canvas);
+  view.resize();
+  const altBtn = document.getElementById('b-alt');
+  const input = new InputManager(view.canvas, view.toWorld, () => sim.togglePause(), altBtn);
+
+  const syncMute = (): void => {
+    $('b-mute').textContent = audio.isMuted() ? 'Bật tiếng' : 'Tắt tiếng';
+  };
+  syncMute();
+
+  sim.bus.on('hud', ({ key, value }) => {
+    for (const el of app.querySelectorAll(`[data-hud="${key}"]`)) el.textContent = value;
+  });
+  sim.bus.on('sfx', ({ name, pitch }) => audio.play(name, pitch));
+  sim.bus.on('tone', ({ freq, vol }) => audio.tone(freq, vol));
+  sim.bus.on('phase', (phase: Phase) => {
+    $('hud').hidden = phase === 'menu';
+    $('s-menu').hidden = phase !== 'menu';
+    $('s-pause').hidden = phase !== 'paused';
+    $('s-over').hidden = phase !== 'over';
+    if (altBtn) altBtn.hidden = phase !== 'playing';
+    if (phase !== 'playing') input.releaseAll();
+    if (phase === 'over') {
+      $('o-title').textContent = sim.result.title;
+      $('o-score').textContent = sim.score.toLocaleString('vi-VN');
+      $('o-best').textContent = sim.newBest ? 'Kỉ lục mới!' : `Kỉ lục: ${sim.best.toLocaleString('vi-VN')}`;
+      $('o-lines').innerHTML = sim.result.lines.map((l) => `<li>${esc(l)}</li>`).join('');
+      $('b-restart').focus({ preventScroll: true });
+    }
+  });
+  sim.bus.on('choice', (choice: Choice | null) => {
+    $('s-choice').hidden = !choice;
+    if (altBtn) altBtn.hidden = !!choice || sim.phase !== 'playing';
+    if (!choice) return;
+    input.releaseAll();
+    $('c-title').textContent = choice.title;
+    $('c-sub').textContent = choice.sub;
+    $('c-opts').innerHTML = choice.options
+      .map((o, i) => `<button class="opt" type="button" data-i="${i}" ${o.disabled ? 'disabled' : ''}>
+        <span class="ico">${esc(o.icon)}</span><b>${esc(o.title)}</b><span>${esc(o.desc)}</span>
+        ${o.price ? `<em>${esc(o.price)}</em>` : ''}</button>`)
+      .join('');
+  });
+  $('c-opts').addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.opt');
+    if (btn) sim.choose(Number(btn.dataset.i));
+  });
+  window.addEventListener('keydown', (e) => {
+    const n = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
+    if (n && sim.choice && sim.phase === 'playing') sim.choose(Number(n[1]) - 1);
+  });
+
+  const begin = (): void => {
+    audio.unlock();
+    (document.activeElement as HTMLElement | null)?.blur();
+    if (!test) sim.seed = Date.now() % 1_000_000;
+    input.releaseAll();
+    sim.start();
+  };
+  $('b-start').onclick = begin;
+  $('b-restart').onclick = begin;
+  $('b-again').onclick = begin;
+  $('b-resume').onclick = () => sim.togglePause();
+  $('b-pause').onclick = () => {
+    $('b-pause').blur();
+    sim.togglePause();
+  };
+  $('b-mute').onclick = () => {
+    $('b-mute').blur();
+    audio.toggleMute();
+    syncMute();
+  };
+
+  const loop = new GameLoop(sim, input, (dt) => view.render(dt), test);
+  const onResize = (): void => {
+    view.resize();
+    view.render(0);
+  };
+  window.addEventListener('resize', onResize);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && sim.phase === 'playing' && !test) sim.togglePause();
+  });
+  void document.fonts?.load('700 20px "Baloo 2 Variable"', 'Điện áp').then(() => view.render(0));
+
+  if (test || import.meta.env.DEV) {
+    window.advanceTime = (ms) => loop.stepManual(ms);
+    window.chooseOption = (i) => sim.choose(i);
+    window.gameSim = sim;
+    window.render_game_to_text = () =>
+      JSON.stringify({ game: meta.slug, phase: sim.phase, tick: sim.tick, score: sim.score, choice: sim.choice?.title ?? null, ...sim.debug() });
+  }
+  loop.start();
+  window.addEventListener('beforeunload', () => {
+    loop.dispose();
+    input.dispose();
+    audio.dispose();
+    sim.bus.clear();
+  }, { once: true });
+}

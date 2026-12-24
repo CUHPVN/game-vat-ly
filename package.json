@@ -1,0 +1,24 @@
+{
+  "name": "rlc-game-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "9 prototype game web từ các bài thực hành liên quan đến dao động điện từ trong mạch RLC.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && node scripts/build-standalone.mjs",
+    "verify:browser": "node scripts/verify-playtest.mjs",
+    "verify": "npm run typecheck && npm test && npm run build && npm run verify:browser"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@fontsource-variable/baloo-2": "^5.2.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

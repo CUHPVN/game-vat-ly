@@ -171,4 +171,211 @@ export const BOTS = {
     },
     choose: (s) => s.wave % 3,
   },
+  'dao-cuc': {
+    think(s) {
+      const wx = s.x + 230;
+      const ahead = s.rocks.filter((r) => r.x > wx - 30 && r.x < wx + 360).sort((a, b) => a.x - b.x);
+      const stars = s.stars.filter((q) => !q.got && q.x > wx && q.x < wx + 260);
+      let target = stars.length ? stars[0].y : 280;
+      if (ahead.length) {
+        const near = ahead.filter((r) => r.x < ahead[0].x + 40);
+        let best = -1e9;
+        for (let y = 130; y <= 430; y += 10) {
+          const v = Math.min(70, ...near.map((r) => Math.abs(s.rockY(r) - y) - r.r)) - Math.abs(y - 280) * 0.08 - Math.abs(y - s.y) * 0.06;
+          if (v > best) { best = v; target = y; }
+        }
+      }
+      const want = (target - s.y) * 5 - s.vy * 1.35 > 0 ? 1 : -1;
+      const up = s.zoneAt(wx + 12).up;
+      return { btnDown: s.pole * up !== want && s.tick % 5 < 2 };
+    },
+    choose: () => 0,
+  },
+  'doi-dan-duong': {
+    think(s, t, m) {
+      const bx = s.x + 250;
+      let top = -99;
+      let bot = 999;
+      for (let q = 0; q <= 150; q += 13) { const k = s.colAt(bx + q); top = Math.max(top, k.top); bot = Math.min(bot, k.bot); }
+      let y = (top + bot) / 2;
+      const moth = s.moths.find((q) => !q.eaten && q.x > bx && q.x < bx + 170);
+      if (moth) y = Math.max(top + 30, Math.min(bot - 30, moth.y));
+      const owl = s.owls.some((o) => o.mode === 'ngu' && o.x > bx - 60 && o.x < bx + 480 && o.wake > 0);
+      const go = t > (m.next ?? 0.3) && !owl;
+      if (go) m.next = t + 1.1;
+      return { x: 480, y, btnDown: go };
+    },
+    choose: () => 0,
+  },
+  'co-la-dinh': {
+    think(s, t, m) {
+      let gx;
+      let gy;
+      m.fill = s.charge < 25 ? true : s.charge > 72 ? false : m.fill;
+      if (m.fill) {
+        const g = s.rugs.map((r) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2, w: r.w, h: r.h })).sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) - Math.hypot(b.x - s.x, b.y - s.y))[0];
+        const a = t * 2.6;
+        gx = g.x + Math.cos(a) * g.w * 0.36;
+        gy = g.y + Math.sin(a) * g.h * 0.34;
+      } else {
+        const need = { tat: 34, banh: 38, sach: 52, goi: 68, gau: 80, ghe: 104 };
+        let best = 0;
+        for (const i of s.items) {
+          if (i.stuck || s.r < (need[i.kind] ?? 0) || s.metals.some((q) => Math.hypot(q.x - i.x, q.y - i.y) < q.r + s.r + 20)) continue;
+          const v = i.pts / (60 + Math.hypot(i.x - s.x, i.y - s.y));
+          if (v > best) { best = v; gx = i.x; gy = i.y; }
+        }
+        gx ??= 950; gy ??= 590;
+      }
+      let dx = gx - s.x;
+      let dy = gy - s.y;
+      const d = Math.hypot(dx, dy) || 1;
+      dx /= d; dy /= d;
+      for (const q of s.metals) {
+        const ex = s.x - q.x;
+        const ey = s.y - q.y;
+        const e = Math.hypot(ex, ey);
+        const near = q.r + s.r + 60;
+        if (e < near) { const k = (near - e) / 26; dx += ((ex - ey * 0.7) / e) * k; dy += ((ey + ex * 0.7) / e) * k; }
+      }
+      const n = Math.hypot(dx, dy) || 1;
+      return { x: 480 + (dx / n) * 170, y: 280 + (dy / n) * 170 };
+    },
+    choose: () => 0,
+  },
+  'xep-mach': {
+    think(s, t, m) {
+      if (s.flash > 0 || t < (m.next ?? 0.5)) return { btnDown: m.down ?? false, x: m.x, y: m.y };
+      if (!m.goal) {
+        const links = (cells) => {
+          // Số ô trống ít nhất cần lấp để nối hai cực (Dijkstra 0–1)
+          const dist = new Array(64).fill(99);
+          const q = [];
+          for (const r of s.left) if (s.grid[r * 8] !== 3) { dist[r * 8] = cells[r * 8] ? 0 : 1; q.push(r * 8); }
+          while (q.length) {
+            q.sort((a, b) => dist[a] - dist[b]);
+            const i = q.shift();
+            const x = i % 8;
+            for (const j of [x > 0 ? i - 1 : -1, x < 7 ? i + 1 : -1, i - 8, i + 8]) {
+              if (j < 0 || j > 63 || s.grid[j] === 3) continue;
+              const d = dist[i] + (cells[j] ? 0 : 1);
+              if (d < dist[j]) { dist[j] = d; q.push(j); }
+            }
+          }
+          return Math.min(...s.right.map((r) => dist[r * 8 + 7]));
+        };
+        let best = -1e9;
+        s.tray.forEach((p, i) => {
+          if (!p) return;
+          for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+            if (!s.fits(p, x, y)) continue;
+            const f = s.preview(p, x, y);
+            const cells = s.grid.map((g) => g === 1 || g === 2);
+            for (const [a, b] of p.cells) cells[(y + b) * 8 + x + a] = true;
+            let v = f ? 40 + f.current.filter((c) => c > 0).length * 3 : -links(cells) * 5;
+            // Ưu tiên ô khít nhau để khỏi rải khắp bàn
+            for (const [a, b] of p.cells) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              const gx = x + a + dx;
+              const gy = y + b + dy;
+              if (gx < 0 || gy < 0 || gx > 7 || gy > 7 || s.grid[gy * 8 + gx]) v += 0.6;
+            }
+            if (v > best) { best = v; m.goal = { i, x, y, w: p.w, h: p.h }; }
+          }
+        });
+        if (!m.goal) return {};
+        m.step = 0;
+      }
+      const g = m.goal;
+      m.step += 1;
+      if (m.step < 8) Object.assign(m, { x: 850, y: [150, 290, 430][g.i], down: false });
+      else if (m.step < 12) m.down = true;
+      else if (m.step < 34) { m.x = 272 + (g.x + g.w / 2) * 52; m.y = 78 + (g.y + g.h / 2) * 52 + 34; }
+      else { m.down = false; m.goal = null; m.next = t + 0.35; }
+      return { x: m.x, y: m.y, btnDown: m.down };
+    },
+    choose: () => 0,
+  },
+  'benh-vien-dien': {
+    think(s, t, m) {
+      if (s.wait > 0 || t < (m.next ?? 1)) return {};
+      m.next = t + 0.35;
+      if (m.p !== s.p || m.cuts !== s.breaks()) { m.p = s.p; m.cuts = s.breaks(); m.lo = 0; m.row = undefined; }
+      if (s.p.volts < 12) return { x: 262, y: 288, btnDown: true };
+      if (m.row === undefined || m.row < 0) { m.row = s.p.rows.findIndex((_, r) => !s.lit(r)); if (m.row < 0) { m.next = t; return {}; } m.lo = 0; m.hi = s.p.rows[m.row].length; }
+      if (s.lit(m.row)) { m.next = t; return {}; }
+      if (m.hi - m.lo === 1) return { x: s.nodeX(m.row, m.lo + 0.5), y: s.rowY(m.row), btnDown: true };
+      const mid = Math.floor((m.lo + m.hi) / 2);
+      if (s.volt(m.row, mid) > 6) m.lo = mid; else m.hi = mid;
+      return { x: s.nodeX(m.row, mid), y: s.rowY(m.row), btnDown: true };
+    },
+    choose: () => 0,
+  },
+  'ran-dong': {
+    think(s) {
+      let best = null;
+      let bv = -1e9;
+      for (const f of s.foods) {
+        if (f.kind === 'set') continue;
+        const w = f.kind === 'dong' ? (s.R > 1.6 ? 700 : 250) : f.kind === 'kim' ? (s.R > 4 ? 900 : -400) : f.kind === 'bac' ? 300 : 200;
+        const v = w - Math.hypot(f.x - s.x, f.y - s.y);
+        if (v > bv) { bv = v; best = f; }
+      }
+      const gx = best?.x ?? 480;
+      const gy = best?.y ?? 290;
+      const goal = Math.atan2(gy - s.y, gx - s.x);
+      let ba = goal;
+      let bs = -1e9;
+      const speed = Math.min(235, 122 + s.eaten * 2.2);
+      for (let k = -10; k <= 10; k++) {
+        const a = goal + k * 0.3;
+        let v = Math.cos(a - goal) * 60 - Math.abs(k);
+        let h = s.a;
+        let x = s.x;
+        let y = s.y;
+        for (let f = 0; f < 60; f += 3) {
+          const df = Math.atan2(Math.sin(a - h), Math.cos(a - h));
+          h += Math.max(-6, Math.min(6, df * 10)) / 20;
+          x += (Math.cos(h) * speed) / 20;
+          y += (Math.sin(h) * speed) / 20;
+          if (x < 44 || x > 916 || y < 82 || y > 496) v -= 9;
+          let hit = false;
+          for (let i = 16; i < s.count - f / 3; i += 3) { const [px, py] = s.at(i); if (Math.hypot(px - x, py - y) < s.width * 0.5 + 7) { hit = true; break; } }
+          if (hit) { v -= 400 - f * 5; break; }
+          if (s.foods.some((q) => q.kind === 'set' && Math.hypot(q.x - x, q.y - y) < 40)) v -= 12;
+        }
+        if (v > bs) { bs = v; ba = a; }
+      }
+      return { x: s.x + Math.cos(ba) * 120, y: s.y + Math.sin(ba) * 120 };
+    },
+    choose: () => 0,
+  },
+  'dem-tiec': {
+    think(s, t, m) {
+      if (t < (m.next ?? 0.5) || s.dark > 0) return {};
+      const spot = (i) => ({ x: 156 + (i % 4) * 216, y: i < 4 ? 158 : 352, btnDown: true });
+      const idle = s.on.findIndex((v, i) => v && !s.wants[i]);
+      m.next = t + 0.3;
+      if (idle >= 0) return spot(idle);
+      const room = (s.hour >= 3 ? s.base * 0.8 : s.limit) - 200 - s.load + s.fridge;
+      const order = s.wants.map((w, i) => ({ w, i })).filter((o) => o.w && !s.on[o.i]).sort((a, b) => a.w.wait - b.w.wait);
+      const pick = order.find((o) => s.watt[o.i] <= room);
+      if (pick) return spot(pick.i);
+      if (s.load > s.limit) { const i = s.on.map((v, k) => (v ? k : -1)).filter((k) => k >= 0).sort((a, b) => s.wants[b].need - s.wants[a].need)[0]; return spot(i); }
+      m.next = t + 0.05;
+      return {};
+    },
+    choose: () => 0,
+  },
+  'canh-cut': {
+    think(s) {
+      if (!s.air) return { btnDown: s.slope(s.x + 14) > 0.04 };
+      // Đang bay: chỉ đè khi sẽ đáp trúng sườn xuống
+      let x = s.x;
+      let y = s.y;
+      let vy = s.vy;
+      for (let k = 0; k < 90 && y < s.ground(x); k++) { vy += 2700 / 60; y += vy / 60; x += s.vx / 60; }
+      return { btnDown: s.slope(x) > 0.18 };
+    },
+    choose: () => 0,
+  },
 };

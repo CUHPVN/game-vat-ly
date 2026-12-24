@@ -1,0 +1,46 @@
+import { Sim } from '../src/core/sim';
+import type { SafeStorage } from '../src/core/storage';
+import type { GameMeta } from '../src/core/types';
+
+export type Any = Sim & { [k: string]: unknown };
+export type Ctor = new (m: GameMeta, st: SafeStorage, seed: number) => Sim;
+
+const mods = import.meta.glob<Record<string, unknown>>('../src/games/*/sim.ts', { eager: true });
+/** Lớp mô phỏng của một game: lớp duy nhất trong sim.ts kế thừa Sim. */
+export function simOf(slug: string): Ctor {
+  const found = Object.values(mods[`../src/games/${slug}/sim.ts`] ?? {}).find((v) => typeof v === 'function' && v.prototype instanceof Sim);
+  if (!found) throw new Error(`Không thấy mô phỏng của ${slug}`);
+  return found as Ctor;
+}
+
+export interface Case {
+  /** Người biết chơi được bao nhiêu giây, và phải đạt gì. */
+  secs: number;
+  good: (s: Any) => boolean;
+  /** Bỏ mặc bao lâu thì thua. Infinity: game chờ người chơi, không giục. */
+  idleEnds: number;
+  /** Người mới tay chậm phải có điểm trong ngần này giây, ván của họ kéo dài ít nhất `lasts` giây. Bỏ trống: game theo lượt, không đo tay. */
+  first?: number;
+  lasts?: number;
+}
+const num = (k: string, min: number) => (s: Any): boolean => (s[k] as number) >= min;
+
+export const CASES: Record<string, Case> = {
+  'doi-dan-duong': { secs: 120, good: num('eaten', 40), idleEnds: 60, first: 12, lasts: 25 },
+  'dao-cuc': { secs: 90, good: num('x', 12000), idleEnds: 30, first: 10, lasts: 15 },
+  'cau-tu': { secs: 240, good: num('trucks', 4), idleEnds: 80, first: 8, lasts: 60 },
+  'co-la-dinh': { secs: 180, good: num('r', 80), idleEnds: 80, first: 8, lasts: 70 },
+  'xep-mach': { secs: 300, good: num('level', 3), idleEnds: Infinity },
+  'khu-pho': { secs: 90, good: (s) => (s.served as number) >= 10 && (s.lives as number) > 0, idleEnds: 90, first: 25, lasts: 90 },
+  'benh-vien-dien': { secs: 240, good: num('cured', 12), idleEnds: 110, first: 25, lasts: 70 },
+  'ran-dong': { secs: 150, good: num('eaten', 30), idleEnds: Infinity, first: 10, lasts: 18 },
+  'dau-bai-ohm': { secs: 400, good: num('fight', 5), idleEnds: Infinity },
+  'dem-tiec': { secs: 240, good: num('hour', 5), idleEnds: 90, first: 20, lasts: 60 },
+  'hai-dang': { secs: 150, good: num('wave', 5), idleEnds: 60, first: 8, lasts: 90 },
+  'canh-cut': { secs: 120, good: num('x', 14000), idleEnds: 120, first: 12, lasts: 25 },
+  'du-cat-canh': { secs: 260, good: num('bestJump', 600), idleEnds: Infinity, first: 25, lasts: 90 },
+  'luot-song': { secs: 200, good: (s) => (s.stars as number[]).length === 3, idleEnds: 40, first: 5, lasts: 90 },
+  'nhay-tu': { secs: 60, good: num('jumps', 12), idleEnds: Infinity, first: 4, lasts: 45 },
+  'trom-lissajous': { secs: 200, good: num('score', 1500), idleEnds: 260, first: 80, lasts: 90 },
+  'cong-huong': { secs: 120, good: num('wave', 4), idleEnds: 60, first: 12, lasts: 60 },
+};

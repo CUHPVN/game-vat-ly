@@ -1,0 +1,182 @@
+/** Nhóm người chơi, rút ra từ docs/nghien-cuu-thi-truong.md. */
+export const SEGMENTS = {
+  nhanh: { name: 'Chơi nhanh', who: 'Người chơi web và điện thoại lúc rảnh vài phút, mọi tuổi. Một nút, một ngón tay, vào là hiểu.' },
+  do: { name: 'Giải đố', who: 'Người thích suy nghĩ từng bước, không thích bị giục. Nhóm đông nhất trên điện thoại.' },
+  chien: { name: 'Chiến thuật', who: 'Người chơi PC thích roguelike, đấu bài, thủ thành: tính trước vài nước, mỗi ván một khác.' },
+  tay: { name: 'Khéo tay', who: 'Học sinh, sinh viên thích phản xạ, nhịp điệu, đua kỉ lục với bạn bè.' },
+  quan: { name: 'Xoay xở', who: 'Người thích quản lí nhiều việc cùng lúc kiểu nấu ăn, mở tiệm.' },
+} as const;
+export type Segment = keyof typeof SEGMENTS;
+
+export interface Profile {
+  seg: Segment;
+  /** Game tham khảo và điều đã học từ nó. */
+  from: [string, string][];
+  /** Hợp với ai, dùng lúc nào. */
+  fit: string;
+  /** Điểm khác biệt so với game gốc. */
+  only: string;
+}
+
+export const PROFILES: Record<string, Profile> = {
+  'doi-dan-duong': {
+    seg: 'tay', from: [['Dark Echo (RAC7 Games)', 'vẽ âm thanh thành tia sáng trong bóng tối'], ['Flappy Bird (dotGears)', 'bay qua hang hẹp, ván ngắn, thua là chơi lại ngay']],
+    fit: 'Học sinh lớp 7 học bài phản xạ âm, người thích game không khí tối và căng.',
+    only: 'Mỗi tiếng kêu cho bạn nhìn thấy đường nhưng cũng đánh thức cú mèo. Vách đá dội âm rõ, rêu mềm nuốt âm: vật liệu quyết định bạn có thấy bẫy hay không.',
+  },
+  'dao-cuc': {
+    seg: 'nhanh', from: [['Flappy Bird (dotGears)', 'một nút, khó ngay từ giây đầu'], ['Ikaruga (Treasure)', 'đổi cực để biến thứ nguy hiểm thành có lợi']],
+    fit: 'Người chơi điện thoại lúc chờ xe, học sinh lớp 7 học bài nam châm.',
+    only: 'Nút bấm không làm tàu bay lên mà đổi cực N/S. Cùng một cọc nam châm, lúc là lực kéo, lúc là lực đẩy.',
+  },
+  'cau-tu': {
+    seg: 'tay', from: [['Máy gắp thú ở khu vui chơi', 'cảm giác vừa hụt vừa thèm gắp thêm'], ['World of Goo (2D Boy)', 'vật thể có trọng lượng, văng theo quán tính']],
+    fit: 'Trẻ từ lớp 5 trở lên, chơi trên máy chiếu cả lớp cổ vũ cũng vui.',
+    only: 'Lực hút bật tắt được, nên có thể quăng cả chùm sắt vào thùng. Ba nâng cấp là ba cách làm nam châm điện mạnh lên ngoài đời.',
+  },
+  'co-la-dinh': {
+    seg: 'nhanh', from: [['Katamari Damacy (Namco)', 'lăn, dính đồ, to dần lên'], ['Hole.io (Voodoo)', 'ván hai phút, dọn sạch bản đồ']],
+    fit: 'Người chơi nhanh mọi tuổi, học sinh lớp 8 học bài nhiễm điện.',
+    only: 'Phải lăn trên thảm len để tích điện thì mới hút được đồ, và phải tránh kim loại vì chạm vào là mất sạch điện.',
+  },
+  'xep-mach': {
+    seg: 'do', from: [['Block Blast! (Hungry Studio)', 'xếp ba khối một lượt lên bàn 8×8, không bị giục giờ'], ['Tetris', 'cảm giác xoá hàng']],
+    fit: 'Người thích giải đố thong thả, cả phụ huynh. Đây là thể loại tăng mạnh nhất đầu năm 2026.',
+    only: 'Không cần lấp đầy hàng, chỉ cần nối liền hai cực. Game giải mạch thật: ô có dòng điện chạy qua mới nổ, nhánh cụt ở lại, nhiều nhánh song song thì R nhỏ và điểm nhân lên.',
+  },
+  'khu-pho': {
+    seg: 'do', from: [['Pipe Mania (The Assembly Line)', 'xoay, ghép ống cho dòng chảy'], ['Overcooked (Ghost Town Games)', 'khách chờ có đồng hồ đếm ngược']],
+    fit: 'Người thích giải đố có chút áp lực, học sinh lớp 8 học mạch điện.',
+    only: 'Đường nối phải thành vòng kín quay về nguồn, và một vòng qua nhiều nhà thì điện yếu đi: tham quá là không đóng được mạch.',
+  },
+  'benh-vien-dien': {
+    seg: 'do', from: [['Dò mìn (Minesweeper)', 'mỗi con số là một manh mối'], ['Keep Talking and Nobody Explodes (Steel Crate Games)', 'máy móc cần xử lí trước khi hết giờ']],
+    fit: 'Người thích suy luận. Hợp làm hoạt động khởi động đầu tiết học đo U và I.',
+    only: 'Manh mối là số đo vôn kế thật. Biết đo ở giữa là tìm ra chỗ đứt trong 2–3 lần, đúng cách thợ điện làm.',
+  },
+  'ran-dong': {
+    seg: 'nhanh', from: [['Rắn săn mồi (Nokia)', 'luật ai cũng biết'], ['Slither.io (Lowtech Studios)', 'rê chuột là rắn uốn theo']],
+    fit: 'Ai từng chơi rắn săn mồi, học sinh lớp 9 học điện trở dây dẫn.',
+    only: 'Dài ra không chỉ khó tránh mình mà còn làm điện yếu đi thật theo R = ρl/S. Đèn tắt là thua, nên phải nhặt đồng cho dây to ra.',
+  },
+  'dau-bai-ohm': {
+    seg: 'chien', from: [['Slay the Spire (Mega Crit)', 'đấu bài theo lượt, thấy trước đòn của địch, thưởng sau mỗi trận'], ['Balatro (LocalThunk)', 'ghép bài cho khớp một con số để nhân điểm']],
+    fit: 'Người chơi PC thích roguelike đấu bài, học sinh lớp 9 trở lên.',
+    only: 'Bài không có số sát thương in sẵn. Cùng một lá, mắc song song thì thành đòn đánh, mắc nối tiếp thì thành khiên.',
+  },
+  'dem-tiec': {
+    seg: 'quan', from: [['Overcooked (Ghost Town Games)', 'khách gọi dồn dập, tay làm không kịp'], ['Diner Dash', 'giữ khách khỏi bỏ về']],
+    fit: 'Người thích game xoay xở, hợp chơi chung với gia đình.',
+    only: 'Thứ thiếu không phải tay mà là công suất. Bật ấm nước thì phải tắt máy sấy, quá mức là cả nhà tối om.',
+  },
+  'hai-dang': {
+    seg: 'tay', from: [['Plants vs. Zombies (PopCap)', 'địch tới theo đợt từ hai phía, chọn nâng cấp'], ["Luigi's Mansion (Nintendo)", 'đuổi ma bằng ánh sáng']],
+    fit: 'Người thích hành động có không khí, chơi bằng chuột hoặc ngón tay đều được.',
+    only: 'Không có nút bắn. Ánh sáng do tay bạn lắc nam châm sinh ra: ngừng tay là tối, lắc quá tay là cháy bóng.',
+  },
+  'thap-banh': {
+    seg: 'nhanh', from: [['Stack (Ketchapp)', 'một chạm, chồng tầng, phần thừa bị cắt']],
+    fit: 'Mọi người, ván dưới một phút, hợp thi điểm trong lớp.',
+    only: 'Bánh không trôi đều mà dao động điều hoà: qua giữa rất nhanh, ra mép thì chậm. Tầng nào cũng có chu kì riêng phải bắt nhịp lại.',
+  },
+  'canh-cut': {
+    seg: 'nhanh', from: [['Tiny Wings (Andreas Illiger)', 'đè để lao xuống dốc, thả để bay lên'], ["Alto's Adventure (Snowman)", 'cảnh tuyết, trượt mãi không dừng']],
+    fit: 'Người thích cảm giác trôi, tốc độ. Một ngón tay là chơi được.',
+    only: 'Có thước đo động năng và thế năng đổi chỗ cho nhau ngay trên màn hình. Pha lê tím nằm ở đáy dốc, đúng chỗ động năng lớn nhất, và chỉ đẩy mạnh khi bạn đang đè.',
+  },
+  'du-cat-canh': {
+    seg: 'nhanh', from: [['Learn to Fly (Light Bringer Games)', 'phóng xa hơn mỗi lượt nhờ mua nâng cấp'], ['Trò đu tre hội làng', 'bối cảnh Việt Nam']],
+    fit: 'Người thích nâng cấp dần, chơi đi chơi lại để phá kỉ lục.',
+    only: 'Lực phóng không phải canh thanh lực mà do bạn nhún đúng nhịp nhiều lần: cộng hưởng là cách chơi, không phải lời giải thích.',
+  },
+  'xe-trung': {
+    seg: 'tay', from: [['Hill Climb Racing (Fingersoft)', 'lái xe trên địa hình gồ ghề, giữ thăng bằng']],
+    fit: 'Người thích game xe vật lí, một trong những dòng game điện thoại sống lâu nhất.',
+    only: 'Bạn không lái mà chỉnh giảm xóc ngay lúc xe chạy. Mềm quá trứng nhảy mãi, cứng quá trứng nứt vì xóc thẳng.',
+  },
+  'luot-song': {
+    seg: 'tay', from: [['Guitar Hero (Harmonix)', 'bắt nốt theo giai điệu, có chuỗi nhân điểm'], ['Dao động kí trong phòng thí nghiệm', 'màn hình và cách đọc']],
+    fit: 'Người thích game nhạc nhưng ngại bấm nhanh.',
+    only: 'Không bấm nốt mà uốn cả đường sóng: rê ngang là cao độ, rê dọc là độ to. Bạn nghe được chính sóng mình đang vẽ.',
+  },
+  'vit-qua-dam': {
+    seg: 'do', from: [['Lemmings (DMA Design)', 'không điều khiển con vật, chỉ sửa môi trường cho chúng đi qua']],
+    fit: 'Người thích giải đố nhẹ, hình ảnh êm mắt.',
+    only: 'Công cụ duy nhất là hai nguồn sóng. Bạn tự tay làm ra dải nước lặng bằng giao thoa, hình sóng được tính thật từng điểm ảnh.',
+  },
+  'dan-bau': {
+    seg: 'tay', from: [['Trò đập chuột ở khu vui chơi', 'nhìn đâu đánh đó, càng lúc càng nhanh'], ['Rhythm Heaven (Nintendo)', 'nhịp nhạc đi cùng thao tác']],
+    fit: 'Người thích phản xạ, giáo viên dạy sóng dừng cần minh hoạ sống động.',
+    only: 'Một thao tác tác động lên cả sợi dây cùng lúc. Chọn số bụng là chọn chỗ nào bị hất và chỗ nào an toàn.',
+  },
+  'san-sam': {
+    seg: 'nhanh', from: [['GeoGuessr', 'đoán vị trí, càng sát càng nhiều điểm'], ['Bắn tàu (Battleship)', 'đánh dấu lên bản đồ chưa biết']],
+    fit: 'Chơi theo nhóm, cả lớp cùng đếm giây.',
+    only: 'Manh mối là khoảng im lặng giữa chớp và sấm. Đây là game mà tai và khả năng đếm quan trọng hơn mắt.',
+  },
+  'gon-culong': {
+    seg: 'do', from: [['Angry Birds Space (Rovio)', 'đường bay cong quanh vật hút'], ['Desert Golfing (Justin Smith)', 'một cú kéo, một lỗ, chơi mãi']],
+    fit: 'Người thích giải đố bằng cú đánh, mỗi lỗ dưới 30 giây.',
+    only: 'Có cả vật hút lẫn vật đẩy, và bạn đổi được dấu điện tích của bóng giữa đường bay một lần mỗi cú đánh.',
+  },
+  'loc-bui': {
+    seg: 'tay', from: [['Egg, dòng Game & Watch (Nintendo)', 'hứng đồ rơi bốn phía, nhanh dần'], ['Color Switch', 'màu quyết định đúng sai']],
+    fit: 'Người thích phản xạ ngắn, học sinh lớp 11 học điện trường đều.',
+    only: 'Một cần gạt điều khiển mọi hạt cùng lúc, nhưng hạt dương và hạt âm lệch ngược nhau. Phải tìm nhịp để cả hai cùng vào đúng thùng.',
+  },
+  'nhay-tu': {
+    seg: 'nhanh', from: [['Tiao Yi Tiao, tức Jump Jump (Tencent)', 'giữ lâu nhảy xa, đáp giữa được thưởng']],
+    fit: 'Người chơi điện thoại, ván một phút.',
+    only: 'Lực nhảy tăng theo đường cong nạp tụ chứ không tăng đều, mỗi mái nhà là một tụ khác, và tham quá thì nổ.',
+  },
+  'tha-tu': {
+    seg: 'do', from: [['Suika Game, tức trò ghép dưa hấu (Aladdin X)', 'thả đồ tròn, hai cái giống nhau chạm nhau thì gộp']],
+    fit: 'Người thích game ghép, chơi thư giãn, mọi tuổi.',
+    only: 'Gộp là phép ghép tụ song song: 1 + 1 = 2, 2 + 2 = 4 µF. Bấm phóng điện để tụ to nhất nổ, dọn chỗ quanh nó.',
+  },
+  'dua-pin': {
+    seg: 'tay', from: [['Đồ chơi đua xe đường ray (slot car)', 'bóp ga trên đường ray, vào cua nhanh quá là văng'], ['F-Zero (Nintendo)', 'tăng tốc phải trả bằng năng lượng']],
+    fit: 'Người thích đua xe nhưng chỉ muốn một nút.',
+    only: 'Đối thủ thật là điện trở trong: ép ga liên tục thì pin nóng, điện áp tụt, xe chậm hơn cả người nhả ga đúng lúc.',
+  },
+  'dong-co': {
+    seg: 'tay', from: [['Track & Field (Konami)', 'bấm để chạy đua với đối thủ'], ['Rhythm Heaven (Nintendo)', 'bấm đúng nhịp chứ không bấm nhiều']],
+    fit: 'Thi hai người thay phiên, hợp giờ học động cơ điện.',
+    only: 'Càng quay nhanh thì nhịp bấm càng dồn, nhịp do chính bạn tạo ra. Bấm sớm hay muộn quá là tự phanh mình.',
+  },
+  'phanh-tu': {
+    seg: 'tay', from: [['Lunar Lander (Atari)', 'hạ cánh nhẹ nhàng, tiết kiệm nhiên liệu'], ['Downwell (Moppin)', 'rơi xuống giếng sâu, né hai bên']],
+    fit: 'Người thích thử thách kiểm soát tốc độ.',
+    only: 'Phanh từ chỉ mạnh khi đang rơi nhanh, rơi chậm thì gần như vô dụng. Không thể treo lơ lửng như tên lửa.',
+  },
+  'tram-bien-ap': {
+    seg: 'quan', from: [['Mini Metro (Dinosaur Polo Club)', 'mạng lưới lớn dần tới lúc quá tải'], ['Trò chỉnh nước cho khách ở tiệm trà sữa', 'pha đúng mức khách gọi']],
+    fit: 'Người thích quản lí, thích con số khớp nhau.',
+    only: 'Chỉnh tỉ số vòng dây để điện ra đúng mức nhà cần. Nhà ở xa thì phải tăng áp trước, nếu không điện rơi rụng dọc đường.',
+  },
+  'do-song': {
+    seg: 'tay', from: [['Câu cá trong Stardew Valley (ConcernedApe)', 'giữ khung trùng với con cá đang chạy']],
+    fit: 'Người thích không khí điệp viên, chơi có tai nghe càng hay.',
+    only: 'Độ rộng khung bắt sóng do bạn chọn: mạch nhọn nghe rõ gấp bội nhưng dễ trượt, mạch tù dễ bám mà lẫn tạp âm.',
+  },
+  'lat-song': {
+    seg: 'nhanh', from: [['Geometry Dash (RobTop Games)', 'chạy theo nhạc, một nút, sai là trả giá'], ['VVVVVV (Terry Cavanagh)', 'lật trọng lực thay vì nhảy']],
+    fit: 'Người thích nhịp nhanh, học sinh lớp 12 học chỉnh lưu.',
+    only: 'Thứ bị lật là chính dòng điện. Bốn điốt là bốn nấc trợ giúp mua được, đủ bốn thì máy tự lật và bạn chuyển sang giữ tụ cho phẳng.',
+  },
+  'bong-ban-lc': {
+    seg: 'tay', from: [['Pong (Atari)', 'bóng qua lại hai đầu bàn'], ['Lethal League (Team Reptile)', 'đánh trúng thì bóng càng nhanh, càng đáng sợ']],
+    fit: 'Chơi nhanh, thi điểm với bạn.',
+    only: 'Bạn đứng ở cả hai đầu bàn: tụ C và cuộn dây L. Bóng chính là năng lượng, đổi màu khi đổi dạng, và R ăn bớt sau mỗi lượt.',
+  },
+  'trom-lissajous': {
+    seg: 'do', from: [['Phá khoá trong Skyrim (Bethesda)', 'xoay thật khẽ để tìm điểm mở'], ['Trò "được ăn cả, ngã về không"', 'đi tiếp hay mang tiền về']],
+    fit: 'Người thích căng thẳng và liều, sinh viên sắp làm thí nghiệm Bài 4.',
+    only: 'Ổ khoá là hình Lissajous thật trên dao động kí. Chơi xong là biết cách đo R, L, C trong phòng thí nghiệm.',
+  },
+  'cong-huong': {
+    seg: 'chien', from: [['Vampire Survivors (poncle)', 'quái tràn tới, chọn nâng cấp sau mỗi đợt'], ['Peggle (PopCap)', 'khoảnh khắc nổ dây chuyền đã mắt']],
+    fit: 'Người chơi PC thích sinh tồn, xây lối chơi.',
+    only: 'Vũ khí là tần số. Quái không mất máu vì bị bắn mà tự rung tới vỡ khi bạn phát đúng tần số riêng của nó, rồi kéo cả bầy vỡ theo.',
+  },
+};

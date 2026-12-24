@@ -3,18 +3,19 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
+import { GAMES } from './games.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = resolve(root, 'choi-ngay');
-const GAMES = ['cau-tu', 'khu-pho', 'dau-bai-ohm', 'hai-dang', 'du-cat-canh', 'luot-song', 'nhay-tu', 'trom-lissajous', 'cong-huong'];
 const pages = [
   { file: 'index.html', entry: 'src/hub/main.ts' },
+  { file: 'bai-hoc.html', entry: 'src/lessons/main.ts' },
   ...GAMES.map((g) => ({ file: `${g}.html`, entry: `src/games/${g}/main.ts` })),
 ];
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const { file, entry } of pages) {
+async function bundle({ file, entry }) {
   const result = await build({
     root,
     configFile: false,
@@ -37,6 +38,13 @@ for (const { file, entry } of pages) {
     .replace('</head>', () => `  <style>${css}</style>\n  </head>`)
     .replace(/<script type="module" src="[^"]+"><\/script>/, () => `<script type="module">${js.replaceAll('</script', '<\\/script')}</script>`);
   await writeFile(resolve(out, file), page);
-  console.log(`${file.padEnd(22)} ${(Buffer.byteLength(page) / 1024).toFixed(0)} KB`);
+  return `${file} ${(Buffer.byteLength(page) / 1024).toFixed(0)} KB`;
 }
+// Build vài trang cùng lúc cho nhanh
+const queue = [...pages];
+const sizes = [];
+await Promise.all(Array.from({ length: 4 }, async () => {
+  for (let p = queue.shift(); p; p = queue.shift()) sizes.push(await bundle(p));
+}));
+console.log(sizes.sort().join('\n'));
 console.log(`\nXong. Mở ${resolve(out, 'index.html')}`);

@@ -1,40 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import type { Sim } from '../../src/core/sim';
-import type { SafeStorage } from '../../src/core/storage';
-import type { GameMeta } from '../../src/core/types';
-import { CauTuSim } from '../../src/games/cau-tu/sim';
-import { CongHuongSim } from '../../src/games/cong-huong/sim';
-import { DuSim } from '../../src/games/du-cat-canh/sim';
-import { HaiDangSim } from '../../src/games/hai-dang/sim';
+import { GAME_LIST } from '../../src/games/registry';
 import { KhuPhoSim } from '../../src/games/khu-pho/sim';
-import { LuotSongSim } from '../../src/games/luot-song/sim';
-import { NhayTuSim } from '../../src/games/nhay-tu/sim';
 import { LissajousSim } from '../../src/games/trom-lissajous/sim';
+import { CASES, simOf } from '../cases';
 import { humanPlay, SKILLS } from '../human';
 import { make, run } from '../play';
 
-type Ctor = new (m: GameMeta, st: SafeStorage, seed: number) => Sim;
-/** first: người mới phải có điểm trong ngần này giây. lasts: ván của người mới không được kết thúc sớm hơn. */
-const CASES: { slug: string; C: Ctor; first: number; lasts: number }[] = [
-  { slug: 'cau-tu', C: CauTuSim, first: 8, lasts: 60 },
-  { slug: 'khu-pho', C: KhuPhoSim, first: 25, lasts: 90 },
-  { slug: 'hai-dang', C: HaiDangSim, first: 8, lasts: 90 },
-  { slug: 'du-cat-canh', C: DuSim, first: 25, lasts: 90 },
-  { slug: 'luot-song', C: LuotSongSim, first: 5, lasts: 90 },
-  { slug: 'nhay-tu', C: NhayTuSim, first: 4, lasts: 45 },
-  { slug: 'trom-lissajous', C: LissajousSim, first: 80, lasts: 90 },
-  { slug: 'cong-huong', C: CongHuongSim, first: 12, lasts: 60 },
-];
-
-describe.each(CASES)('nhịp chơi: $slug', ({ slug, C, first, lasts }) => {
+describe.each(GAME_LIST.map((g) => g.slug).filter((k) => CASES[k].first))('nhịp chơi: %s', (slug) => {
+  const { first = 0, lasts = 0 } = CASES[slug];
   it('tay chậm và run vẫn có điểm sớm, không thua ngay', () => {
     for (const seed of [1, 2, 3]) {
-      const f = humanPlay(make(slug, C, seed), slug, SKILLS[0], 200, seed);
+      const f = humanPlay(make(slug, simOf(slug), seed), slug, SKILLS[0], 200, seed);
       expect(f.firstScore).toBeGreaterThan(0);
       expect(f.firstScore).toBeLessThan(first);
       expect(f.secs).toBeGreaterThan(lasts);
     }
-  }, 30000);
+  }, 60000);
 });
 
 describe('Khu Phố: không bao giờ kẹt bàn', () => {

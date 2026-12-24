@@ -75,7 +75,8 @@ export interface SimEvents {
 
 export interface GameMeta {
   slug: string;
-  no: number;
+  /** Chặng trên trang chính, xem STAGES trong src/hub/main.ts. */
+  stage: number;
   title: string;
   genre: string;
   tagline: string;

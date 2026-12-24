@@ -58,7 +58,7 @@ export function mount<S extends Sim>(
       <p class="tag">${esc(meta.tagline)}</p>
       <ol class="how">${meta.how.map((h) => `<li>${h}</li>`).join('')}</ol>
       <button class="go" id="b-start" type="button">Chơi</button>
-      <p class="src">Từ bài: ${esc(meta.lesson)} <span>(${esc(meta.lessonRef)})</span></p>
+      <p class="src">Từ bài: <a href="./bai-hoc.html#${meta.slug}">${esc(meta.lesson)}</a> <span>(${esc(meta.lessonRef)})</span></p>
     </section>
     <section class="card small" id="s-pause" hidden>
       <h2>Tạm dừng</h2>
@@ -76,6 +76,7 @@ export function mount<S extends Sim>(
       <ul id="o-lines"></ul>
       <p class="learn">${meta.learn}</p>
       <button class="go" id="b-restart" type="button">Chơi lại</button>
+      <a class="alt" href="./bai-hoc.html#${meta.slug}">Xem bài học</a>
       <a class="alt" href="./index.html">Chọn game khác</a>
     </section>
     <p id="rotate">Xoay ngang điện thoại để chơi dễ hơn</p>`;

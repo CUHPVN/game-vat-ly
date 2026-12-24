@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "9 prototype game web từ các bài thực hành liên quan đến dao động điện từ trong mạch RLC.",
+  "description": "Game web nhỏ từ các bài vật lí liên quan đến dao động điện từ trong mạch RLC.",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "pages": "node scripts/pages.mjs",
+    "docs": "node scripts/docs.mjs",
     "build": "tsc --noEmit && node scripts/build-standalone.mjs",
     "verify:browser": "node scripts/verify-playtest.mjs",
     "verify": "npm run typecheck && npm test && npm run build && npm run verify:browser"

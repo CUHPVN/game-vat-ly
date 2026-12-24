@@ -1,0 +1,296 @@
+import type { Lesson } from './types';
+
+/** Vật lí 11: dao động, sóng, điện trường, dòng điện. */
+export const VL11: Record<string, Lesson> = {
+  'thap-banh': {
+    goals: [
+      'Nêu được dao động điều hoà là dao động có li độ biến đổi theo hàm cosin (hay sin) của thời gian.',
+      'Xác định được biên độ, chu kì, tần số, tần số góc, pha từ đồ thị hoặc phương trình.',
+      'Mô tả được vận tốc, gia tốc tại vị trí biên và vị trí cân bằng.',
+    ],
+    content: [
+      'Li độ x = A·cos(ωt + φ). A là biên độ, ω là tần số góc, φ là pha ban đầu.',
+      'Ở hai biên vật dừng lại một chút rồi quay đầu: tốc độ bằng 0, gia tốc lớn nhất.',
+      'Qua vị trí cân bằng vật chạy nhanh nhất, gia tốc bằng 0.',
+      'Gia tốc luôn hướng về vị trí cân bằng và tỉ lệ với li độ: a = −ω²x.',
+    ],
+    formulas: [['ω = 2π/T = 2πf', 'T (s), f (Hz), ω (rad/s)'], ['v = −ωA·sin(ωt + φ)', 'tốc độ lớn nhất là ωA, khi qua vị trí cân bằng'], ['a = −ω²x', 'gia tốc luôn kéo vật về giữa']],
+    lab: {
+      name: 'Bóng của con lắc', tools: 'Con lắc lò xo hoặc con lắc đơn, điện thoại quay chậm, thước, phần mềm phân tích video.',
+      steps: ['Quay chậm con lắc dao động trước thước.', 'Đánh dấu vị trí ở từng khung hình, vẽ đồ thị li độ theo thời gian.', 'Đọc biên độ A và chu kì T trên đồ thị.', 'So sánh khoảng cách giữa các dấu ở gần biên và ở giữa: chỗ nào thưa là chỗ đó vật đi nhanh.'],
+    },
+    check: [
+      ['Vật dao động với A = 5 cm, T = 2 s. Tốc độ cực đại là bao nhiêu?', 'ωA = π × 5 ≈ 15,7 cm/s.'],
+      ['Lúc nào vật dao động đổi chiều chuyển động?', 'Khi tới một trong hai biên, x = ±A.'],
+    ],
+    rlc: 'Điện tích trên tụ của mạch LC cũng biến đổi đúng theo hàm cosin này. Chỉ cần thay x bằng q và v bằng i.',
+    inGame: 'Bánh trượt theo hàm cosin: qua giữa rất nhanh, tới mép thì chậm lại. Muốn thả trúng giữa phải bấm sớm hơn một chút.',
+  },
+  'canh-cut': {
+    goals: [
+      'Viết được biểu thức động năng, thế năng và cơ năng của vật dao động điều hoà.',
+      'Phân tích được sự chuyển hoá qua lại giữa động năng và thế năng.',
+      'Giải thích được vì sao cơ năng không đổi nếu bỏ qua ma sát.',
+    ],
+    content: [
+      'Xuống dốc: thế năng đổi thành động năng, vật nhanh lên. Lên dốc: ngược lại.',
+      'Trong dao động điều hoà, động năng lớn nhất ở vị trí cân bằng, thế năng lớn nhất ở biên.',
+      'Bỏ qua ma sát thì tổng hai phần (cơ năng) không đổi và tỉ lệ với bình phương biên độ.',
+      'Có ma sát thì cơ năng giảm dần, muốn duy trì phải bù năng lượng đúng lúc.',
+    ],
+    formulas: [['Wđ = ½mv²', 'động năng'], ['Wt = ½mω²x²', 'thế năng'], ['W = Wđ + Wt = ½mω²A²', 'cơ năng, không đổi khi không có ma sát']],
+    lab: {
+      name: 'Bi lăn trong máng cong', tools: 'Máng cong hình chữ U, bi thép, thước, điện thoại quay chậm.',
+      steps: ['Thả bi từ độ cao đã đo ở một bên máng.', 'Ghi độ cao bi lên tới ở bên kia sau 1, 2, 3 lượt.', 'Tính phần trăm cơ năng còn lại sau mỗi lượt.', 'Lót thêm vải rồi làm lại để thấy vai trò của ma sát.'],
+    },
+    check: [
+      ['Ở li độ nào thì động năng bằng thế năng?', 'Khi x = ±A/√2.'],
+      ['Tăng biên độ gấp đôi thì cơ năng tăng mấy lần?', '4 lần.'],
+    ],
+    rlc: 'Mạch LC làm y hệt: năng lượng điện trường ½CU² trong tụ và năng lượng từ trường ½LI² trong cuộn dây đổi qua đổi lại, tổng không đổi nếu R = 0.',
+    inGame: 'Đè xuống lúc xuống dốc để đổi thế năng thành tốc độ, thả ra lúc lên dốc để bay. Đè sai lúc là mất đà.',
+  },
+  'du-cat-canh': {
+    goals: [
+      'Nêu được ví dụ thực tế về dao động tắt dần, dao động cưỡng bức và cộng hưởng.',
+      'Nêu được nguyên nhân dao động tắt dần là lực ma sát và lực cản của môi trường.',
+      'Phát biểu được điều kiện cộng hưởng: tần số ngoại lực bằng tần số riêng.',
+      'Đánh giá được khi nào cộng hưởng có lợi, khi nào có hại.',
+    ],
+    content: [
+      'Dao động tắt dần có biên độ giảm theo thời gian. Lực cản càng lớn thì tắt càng nhanh.',
+      'Dao động cưỡng bức do ngoại lực tuần hoàn duy trì, có tần số bằng tần số ngoại lực.',
+      'Khi tần số ngoại lực tới gần tần số riêng, biên độ tăng vọt: hiện tượng cộng hưởng.',
+      'Hộp đàn, lò vi sóng nhờ cộng hưởng mà hoạt động. Cầu, toà nhà phải tránh cộng hưởng.',
+    ],
+    lab: {
+      name: 'Con lắc rủ nhau đung đưa', tools: 'Sợi dây căng ngang, 5 con lắc dài khác nhau, trong đó hai con dài bằng nhau.',
+      steps: ['Treo các con lắc lên cùng một sợi dây căng ngang.', 'Kéo một trong hai con lắc dài bằng nhau rồi thả.', 'Quan sát con lắc nào đung đưa theo mạnh nhất.', 'Giải thích: con có cùng chiều dài thì cùng tần số riêng nên cộng hưởng.'],
+    },
+    check: [
+      ['Đẩy xích đu lúc nào thì hiệu quả nhất?', 'Đẩy đúng nhịp riêng của xích đu, cùng chiều nó đang chuyển động.'],
+      ['Vì sao đoàn người qua cầu treo không nên bước đều?', 'Nhịp bước có thể trùng tần số riêng của cầu, gây cộng hưởng làm cầu rung mạnh.'],
+    ],
+    rlc: 'Mạch RLC là bản điện của cái đu: L như khối lượng, 1/C như độ cứng, R như ma sát, nguồn xoay chiều như người đẩy.',
+    inGame: 'Nhún đúng nhịp thì đu lên cao dần, sai nhịp thì tự hãm mình. Ngừng nhún là đu tắt dần.',
+  },
+  'xe-trung': {
+    goals: [
+      'Mô tả được dao động tắt dần khi lực cản nhỏ, vừa và lớn.',
+      'Giải thích được vì sao xe cần bộ giảm xóc và vì sao giảm xóc quá cứng hay quá mềm đều không tốt.',
+      'Nhận ra được cộng hưởng khi mặt đường gồ ghề đều đặn.',
+    ],
+    content: [
+      'Lực cản nhỏ: xe nhún nhiều lần mới hết. Lực cản quá lớn: xe trở về rất chậm và truyền thẳng cú xóc lên thùng.',
+      'Ở mức vừa đủ (tắt dần tới hạn), vật về vị trí cân bằng nhanh nhất mà không nhún lại.',
+      'Ổ gà cách đều nhau tạo thành ngoại lực tuần hoàn. Đi đúng tốc độ xấu thì cộng hưởng, xe nảy tung.',
+      'Đổi tốc độ là đổi tần số xóc, nhờ đó thoát khỏi cộng hưởng.',
+    ],
+    formulas: [['m·a = −k·x − b·v', 'k: độ cứng lò xo, b: hệ số cản'], ['b tới hạn = 2√(k·m)', 'mức cản để hết nhún nhanh nhất']],
+    lab: {
+      name: 'Lò xo trong nước', tools: 'Lò xo, quả nặng, cốc nước, cốc dầu ăn, đồng hồ bấm giây.',
+      steps: ['Treo quả nặng vào lò xo, kéo xuống 3 cm rồi thả, đếm số lần nhún tới khi dừng.', 'Nhúng quả nặng vào nước rồi làm lại.', 'Nhúng vào dầu rồi làm lại.', 'Vẽ phác ba đồ thị li độ theo thời gian và so sánh.'],
+    },
+    check: [
+      ['Giảm xóc ô tô bị hỏng (cản quá nhỏ) thì xe đi thế nào?', 'Nhún nhiều lần sau mỗi ổ gà, khó lái.'],
+      ['Xe chạy qua gờ cách nhau 5 m với tốc độ 10 m/s. Tần số xóc là bao nhiêu?', 'f = v/d = 2 Hz.'],
+    ],
+    rlc: 'Đổi R trong mạch RLC cho đúng ba kiểu này: R nhỏ thì dao động lâu, R lớn thì tắt lịm, và có một mức tới hạn R = 2√(L/C).',
+    inGame: 'Kéo núm giảm xóc theo mặt đường để trứng khỏi vỡ. Mềm quá thì nhún mãi, cứng quá thì xóc thẳng.',
+  },
+  'luot-song': {
+    goals: [
+      'Nối được micro với dao động kí để quan sát sóng âm.',
+      'Đọc được chu kì trên màn hình và tính được tần số f = 1/T.',
+      'Tính được giá trị trung bình và sai số của phép đo.',
+      'Phân biệt được độ cao (theo tần số) và độ to (theo biên độ).',
+    ],
+    content: [
+      'Micro đổi dao động âm thành dao động điện cùng tần số. Dao động kí vẽ nó theo thời gian.',
+      'Chu kì T = số ô ngang của một chu kì × thời gian mỗi ô (TIME/DIV).',
+      'Âm càng cao thì sóng trên màn càng dày. Âm càng to thì sóng càng cao.',
+      'Hình bị trôi thì chỉnh núm đồng bộ (TRIGGER, LEVEL) cho đứng yên rồi mới đọc.',
+    ],
+    formulas: [['f = 1/T', 'T đọc trên màn hình (s), f (Hz)']],
+    lab: {
+      name: 'Đo tần số âm thoa', tools: 'Dao động kí, micro, âm thoa 440 Hz, búa cao su (hoặc phần mềm dao động kí trên điện thoại).',
+      steps: ['Nối micro vào kênh 1, chọn TIME/DIV khoảng 1 ms.', 'Gõ âm thoa rồi đưa sát micro, chỉnh cho hình đứng yên.', 'Đếm số ô của một chu kì, ghi ba lần đo với TIME/DIV khác nhau.', 'Tính f, giá trị trung bình, sai số, rồi so với số ghi trên âm thoa.'],
+    },
+    check: [
+      ['Một chu kì dài 5 ô, mỗi ô 0,5 ms. Tần số là bao nhiêu?', 'T = 2,5 ms nên f = 400 Hz.'],
+      ['Gõ âm thoa mạnh hơn thì hình trên màn thay đổi thế nào?', 'Sóng cao hơn, chu kì không đổi.'],
+    ],
+    rlc: 'Dao động kí chính là "mắt" để nhìn mạch RLC trong Bài 4. Biết đọc T và biên độ ở đây là dùng được ngay.',
+    inGame: 'Rê ngang đổi tần số, rê dọc đổi biên độ. Tần số gần đúng thì máy khoá nhịp, giống núm TRIGGER.',
+  },
+  'vit-qua-dam': {
+    goals: [
+      'Nêu được thế nào là hai nguồn kết hợp.',
+      'Giải thích được vì sao có chỗ dao động rất mạnh, có chỗ đứng yên khi hai sóng gặp nhau.',
+      'Dùng được hiệu đường đi để đoán một điểm là cực đại hay cực tiểu.',
+    ],
+    content: [
+      'Hai nguồn cùng tần số và có độ lệch pha không đổi là hai nguồn kết hợp.',
+      'Chỗ hai sóng tới cùng pha thì tăng cường nhau (cực đại). Chỗ tới ngược pha thì triệt tiêu nhau (cực tiểu).',
+      'Hai nguồn cùng pha: cực đại khi hiệu đường đi là số nguyên lần λ, cực tiểu khi là số nguyên lẻ nửa λ.',
+      'Ánh sáng cũng giao thoa được, đó là bằng chứng ánh sáng có tính chất sóng.',
+    ],
+    formulas: [['d₂ − d₁ = kλ', 'cực đại (hai nguồn cùng pha)'], ['d₂ − d₁ = (k + ½)λ', 'cực tiểu'], ['λ = v/f', 'tăng tần số thì bước sóng ngắn lại, các vân sít nhau hơn'], ['λ = i·a/D', 'giao thoa ánh sáng: i là khoảng vân, a là khoảng cách hai khe, D là khoảng cách tới màn']],
+    lab: {
+      name: 'Hai đầu kim trên khay nước', tools: 'Khay nước, cần rung có hai mũi nhọn, đèn chiếu, máy phát tần số (hoặc mô phỏng trên máy tính).',
+      steps: ['Cho hai mũi chạm mặt nước rung cùng tần số.', 'Chiếu đèn từ trên, quan sát các đường đứng yên trên đáy khay.', 'Tăng tần số, xem các đường sít lại hay thưa ra.', 'Đo khoảng cách giữa hai cực đại liền nhau trên đoạn nối hai nguồn, suy ra λ (bằng 2 lần khoảng đó).'],
+    },
+    check: [
+      ['Một điểm cách hai nguồn cùng pha 12 cm và 15 cm, λ = 2 cm. Điểm đó dao động thế nào?', 'Hiệu đường đi 3 cm = 1,5λ nên là cực tiểu.'],
+      ['Tai nghe chống ồn hoạt động dựa vào đâu?', 'Nó phát ra âm ngược pha với tiếng ồn để hai âm triệt tiêu nhau.'],
+    ],
+    rlc: 'Trong mạch RLC, điện áp trên L và trên C ngược pha nhau. Lúc cộng hưởng chúng triệt tiêu đúng kiểu này, nên cả mạch chỉ còn R.',
+    inGame: 'Bạn đổi nhịp của hai máy tạo sóng để dời dải nước lặng tới chỗ đàn vịt đang bơi.',
+  },
+  'dan-bau': {
+    goals: [
+      'Giải thích được sự tạo thành sóng dừng từ sóng tới và sóng phản xạ.',
+      'Xác định được nút và bụng sóng, khoảng cách giữa hai nút liên tiếp.',
+      'Viết được điều kiện có sóng dừng trên dây hai đầu cố định và dây một đầu tự do.',
+    ],
+    content: [
+      'Hai sóng giống nhau chạy ngược chiều trên cùng một dây tạo thành sóng dừng.',
+      'Nút là điểm luôn đứng yên, bụng là điểm dao động mạnh nhất. Hai nút liên tiếp cách nhau λ/2.',
+      'Dây hai đầu cố định chỉ rung mạnh ở những tần số nhất định: f₁, 2f₁, 3f₁… Đó là các hoạ âm.',
+      'Đàn, sáo, khèn đều phát ra nốt nhạc nhờ sóng dừng. Bấm phím đàn là đổi chiều dài dây.',
+    ],
+    formulas: [['L = n·λ/2', 'dây hai đầu cố định, n = 1, 2, 3…'], ['L = (2n + 1)·λ/4', 'một đầu cố định, một đầu tự do; n = 0, 1, 2…'], ['fₙ = n·v/(2L)', 'v: tốc độ truyền sóng trên dây']],
+    lab: {
+      name: 'Đếm bụng sóng', tools: 'Dây đàn hồi, máy rung, máy phát tần số, quả nặng, thước.',
+      steps: ['Căng dây dài L bằng quả nặng, một đầu gắn máy rung.', 'Tăng dần tần số tới khi thấy rõ 1 bụng, ghi f₁.', 'Tăng tiếp để có 2, 3, 4 bụng, ghi các tần số.', 'Kiểm tra fₙ có xấp xỉ n·f₁ không, rồi tính tốc độ v = 2L·f₁.'],
+    },
+    check: [
+      ['Dây 1,2 m hai đầu cố định rung với 3 bụng. Bước sóng bao nhiêu?', 'λ = 2L/3 = 0,8 m.'],
+      ['Chạm nhẹ vào điểm chính giữa dây đàn rồi gảy thì nghe âm thế nào?', 'Âm cao gấp đôi tần số, vì điểm giữa thành nút nên chỉ còn các hoạ âm chẵn.'],
+    ],
+    rlc: 'Dây đàn chỉ rung mạnh ở tần số riêng của nó. Mạch RLC cũng vậy, chỉ khác là có một tần số riêng.',
+    inGame: 'Đổi số bụng sóng để hất sâu văng khỏi dây, còn bọ rùa thì phải nằm đúng nút mới an toàn.',
+  },
+  'san-sam': {
+    goals: [
+      'Trình bày được cách đo tốc độ truyền âm trong không khí nhờ hiện tượng sóng dừng.',
+      'Tính được tốc độ âm từ tần số và khoảng cách giữa hai vị trí âm to nhất.',
+      'Vận dụng được s = v·t để ước lượng khoảng cách từ thời gian âm truyền.',
+    ],
+    content: [
+      'Đặt loa ở miệng ống có pít-tông. Kéo pít-tông, tới vị trí có sóng dừng thì âm nghe to hẳn.',
+      'Hai vị trí liên tiếp nghe to nhất cách nhau nửa bước sóng: d = l₂ − l₁ = λ/2.',
+      'Vậy v = λf = 2df. Ở điều kiện thường v khoảng 340 m/s.',
+      'Ánh sáng gần như tới ngay, còn tiếng sấm đi chậm hơn nhiều. Đếm giây từ lúc thấy chớp tới lúc nghe sấm: cứ 3 giây là khoảng 1 km.',
+    ],
+    formulas: [['v = 2·d·f', 'd = l₂ − l₁'], ['s = v·t', 'v ≈ 340 m/s trong không khí']],
+    lab: {
+      name: 'Đo tốc độ âm bằng ống cộng hưởng', tools: 'Ống thuỷ tinh có pít-tông, loa nhỏ, máy phát tần số (hoặc ứng dụng điện thoại), thước.',
+      steps: ['Đặt loa phát f khoảng 500 Hz sát miệng ống.', 'Kéo pít-tông từ miệng ống ra xa, đánh dấu l₁ khi âm to nhất lần đầu.', 'Kéo tiếp tới lần to nhất thứ hai, ghi l₂. Lặp lại ba lần.', 'Tính d, v = 2df và sai số.'],
+    },
+    check: [
+      ['Với f = 500 Hz, đo được l₁ = 16 cm, l₂ = 50 cm. Tính v.', 'd = 0,34 m nên v = 2 × 0,34 × 500 = 340 m/s.'],
+      ['Thấy chớp, 6 giây sau nghe sấm. Sét cách bao xa?', 'Khoảng 340 × 6 ≈ 2 km.'],
+    ],
+    rlc: 'Dò vị trí âm to nhất là dò cộng hưởng bằng tai. Thí nghiệm 4 của Bài 4 làm y như vậy với dòng điện.',
+    inGame: 'Thấy chớp rồi đếm tới lúc nghe sấm để đoán sét ở vòng nào. Đoán đúng thì thu được năng lượng.',
+  },
+  'gon-culong': {
+    goals: [
+      'Phát biểu và viết được định luật Coulomb cho hai điện tích điểm trong chân không.',
+      'Mô tả được lực hút, đẩy giữa các điện tích cùng dấu, trái dấu.',
+      'Dự đoán được lực thay đổi thế nào khi đổi khoảng cách hoặc độ lớn điện tích.',
+    ],
+    content: [
+      'Hai điện tích cùng dấu đẩy nhau, trái dấu hút nhau. Lực nằm trên đường nối hai điện tích.',
+      'Lực tỉ lệ thuận với tích độ lớn hai điện tích, tỉ lệ nghịch với bình phương khoảng cách.',
+      'Khoảng cách giảm một nửa thì lực mạnh gấp 4.',
+      'Nhiều điện tích cùng tác dụng thì cộng các lực theo quy tắc vectơ.',
+    ],
+    formulas: [['F = k·|q₁q₂| / r²', 'k = 9·10⁹ N·m²/C², q (C), r (m)']],
+    lab: {
+      name: 'Hai quả bóng bay ghét nhau', tools: 'Hai bóng bay nhỏ, chỉ, vải len, thước đo góc.',
+      steps: ['Treo hai bóng cạnh nhau bằng chỉ dài như nhau.', 'Cọ cả hai bằng len rồi buông ra, quan sát chúng tách nhau.', 'Đo góc lệch của dây khi cọ ít và khi cọ nhiều.', 'Nhận xét quan hệ giữa điện tích với lực đẩy.'],
+    },
+    check: [
+      ['Hai điện tích cách nhau r hút nhau lực F. Đưa ra xa 3r thì lực còn bao nhiêu?', 'F/9.'],
+      ['Hai quả cầu nhỏ đẩy nhau. Kết luận gì về dấu điện tích?', 'Chúng cùng dấu, cùng dương hoặc cùng âm.'],
+    ],
+    rlc: 'Lực này giữ điện tích trái dấu bám trên hai bản tụ, và đẩy chúng chạy khi tụ phóng điện.',
+    inGame: 'Bóng mang điện dương: cột dương đẩy, cột âm hút. Đi càng sát cột thì đường bóng càng cong.',
+  },
+  'loc-bui': {
+    goals: [
+      'Nêu được khái niệm điện trường, cường độ điện trường E = F/q.',
+      'Mô tả được điện trường đều giữa hai bản phẳng và tính được E = U/d.',
+      'Mô tả được quỹ đạo của điện tích bay vuông góc với đường sức trong điện trường đều.',
+      'Giải thích được nguyên tắc của ống phóng tia điện tử và máy lọc bụi tĩnh điện.',
+    ],
+    content: [
+      'Quanh điện tích có điện trường. Điện trường tác dụng lực lên điện tích khác đặt trong nó.',
+      'Giữa hai bản phẳng song song tích điện trái dấu là điện trường đều: các đường sức song song, cách đều.',
+      'Hạt mang điện bay vào vuông góc với đường sức thì đi theo đường parabol, giống vật ném ngang.',
+      'Hạt dương lệch về bản âm, hạt âm lệch về bản dương. Đảo cực hai bản thì cả hai đổi hướng.',
+    ],
+    formulas: [['E = U/d', 'U: hiệu điện thế giữa hai bản (V), d: khoảng cách hai bản (m), E (V/m)'], ['F = q·E', 'lực điện, cùng chiều E nếu q > 0']],
+    lab: {
+      name: 'Tia nước biết né', tools: 'Vòi nước chảy nhỏ và đều, thước nhựa hoặc lược, vải len.',
+      steps: ['Mở vòi cho tia nước mảnh, đều.', 'Cọ thước vào len rồi đưa lại gần tia nước, không chạm.', 'Quan sát tia nước cong về phía thước.', 'So sánh độ cong khi cọ ít, cọ nhiều, khi để gần và để xa.'],
+    },
+    check: [
+      ['Hai bản cách nhau 2 cm, hiệu điện thế 100 V. Tính E.', 'E = 100 / 0,02 = 5000 V/m.'],
+      ['Electron bay vào giữa hai bản, bản trên dương. Nó lệch về đâu?', 'Lệch lên trên, về phía bản dương.'],
+    ],
+    rlc: 'Dao động kí trong Bài 4 lái tia electron bằng hai cặp bản như vậy. Khoảng giữa hai bản tụ C cũng là điện trường đều.',
+    inGame: 'Hạt bụi rơi giữa hai bản. Bạn đổi điện áp để lái hạt dương, hạt âm vào đúng thùng.',
+  },
+  'nhay-tu': {
+    goals: [
+      'Nêu được cấu tạo tụ điện và ý nghĩa của điện dung C.',
+      'Đọc được các thông số ghi trên tụ: điện dung và điện áp tối đa.',
+      'Tính được năng lượng tụ điện tích trữ.',
+      'Kể được một số ứng dụng của tụ điện trong đời sống.',
+    ],
+    content: [
+      'Tụ điện gồm hai vật dẫn đặt gần nhau, ngăn cách bằng lớp cách điện.',
+      'Cùng điện áp, tụ có điện dung lớn hơn thì tích được nhiều điện tích hơn: Q = CU.',
+      'Nạp qua điện trở: lúc đầu nhanh, càng đầy càng chậm. Tụ lớn thì nạp lâu hơn.',
+      'Vượt quá điện áp tối đa, lớp cách điện bị đánh thủng và tụ hỏng.',
+    ],
+    formulas: [['Q = C·U', 'Q (C), C (F), U (V)'], ['W = ½·C·U²', 'năng lượng tụ tích trữ (J)']],
+    lab: {
+      name: 'Đèn LED tắt từ từ', tools: 'Tụ hoá 1000 µF – 16 V và 2200 µF – 16 V, pin 9 V, LED, điện trở 1 kΩ, đồng hồ bấm giây.',
+      steps: ['Nạp tụ bằng pin, chú ý đúng cực dương, cực âm.', 'Ngắt pin, cho tụ phóng qua điện trở và LED.', 'Bấm giờ xem LED sáng bao lâu với mỗi tụ.', 'So sánh và giải thích. Không dùng nguồn vượt điện áp ghi trên tụ.'],
+    },
+    check: [
+      ['Tụ 2,5 µF nạp tới 350 V tích được bao nhiêu năng lượng?', 'W = ½ × 2,5·10⁻⁶ × 350² ≈ 0,15 J.'],
+      ['Tăng điện áp gấp đôi thì năng lượng của tụ tăng mấy lần?', '4 lần, vì W tỉ lệ với U².'],
+    ],
+    rlc: 'Đây là chữ C trong RLC: nơi năng lượng nằm dưới dạng điện trường trước khi chạy sang cuộn dây.',
+    inGame: 'Giữ nút là nạp tụ. Năng lượng ½CU² quyết định nhảy xa hay gần, quá điện áp ghi trên tụ là nổ.',
+  },
+  'dua-pin': {
+    goals: [
+      'Nêu được ý nghĩa của suất điện động và điện trở trong của nguồn.',
+      'Mô tả được ảnh hưởng của điện trở trong lên hiệu điện thế giữa hai cực nguồn.',
+      'Trình bày được cách đo suất điện động và điện trở trong của pin bằng dụng cụ thực hành.',
+    ],
+    content: [
+      'Suất điện động ℰ là khả năng sinh công của nguồn. Bên trong nguồn có điện trở trong r.',
+      'Khi pin phát dòng I, một phần điện áp mất ngay bên trong pin: U = ℰ − I·r.',
+      'Rút dòng càng lớn thì điện áp càng tụt và pin càng nóng. Đoản mạch thì I = ℰ/r, rất nguy hiểm.',
+      'Đo nhiều cặp (I, U) rồi vẽ đồ thị: đường thẳng cắt trục U tại ℰ, độ dốc cho biết r.',
+    ],
+    formulas: [['U = ℰ − I·r', 'hiệu điện thế hai cực nguồn'], ['I = ℰ / (R + r)', 'định luật Ohm cho toàn mạch']],
+    lab: {
+      name: 'Pin cũ, pin mới', tools: 'Một pin mới, một pin cũ, biến trở, ampe kế, vôn kế, công tắc, điện trở bảo vệ.',
+      steps: ['Mắc pin với biến trở và ampe kế nối tiếp, vôn kế song song với pin.', 'Đổi biến trở để có 5 cặp số (I, U). Chỉ đóng mạch lúc đọc số.', 'Vẽ đồ thị U theo I, kéo dài đường thẳng tới trục U để tìm ℰ.', 'Tính r từ độ dốc. So sánh pin cũ với pin mới.'],
+    },
+    check: [
+      ['Pin 1,5 V có r = 0,5 Ω phát dòng 1 A. Điện áp hai cực là bao nhiêu?', 'U = 1,5 − 1 × 0,5 = 1 V.'],
+      ['Vì sao pin cũ đo không tải vẫn gần 1,5 V mà lắp vào thì đồ chơi không chạy?', 'Vì điện trở trong đã tăng nhiều, khi có dòng thì điện áp tụt mạnh.'],
+    ],
+    rlc: 'Nguồn thật nào cũng có điện trở trong. Trong mạch RLC nó cộng vào R và làm đỉnh cộng hưởng bớt nhọn.',
+    inGame: 'Bóp ga là rút dòng: pin nóng, điện áp tụt, xe ì. Nhả ga đúng lúc vào cua thì vừa khỏi văng vừa cho pin nghỉ.',
+  },
+};

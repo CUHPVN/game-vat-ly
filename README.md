@@ -1,6 +1,8 @@
 # Phòng chơi RLC
 
-9 prototype game web, mỗi game lấy ý từ một bài thực hành liên quan đến dao động điện từ trong mạch RLC, từ lớp 7 tới tài liệu Bài 4.
+Nhiều game web nhỏ, mỗi game đi kèm một bài vật lí liên quan đến dao động điện từ trong mạch RLC, từ âm thanh lớp 7 tới cộng hưởng lớp 12.
+
+**Bài học (mục tiêu, nội dung, thí nghiệm, tự kiểm tra):** https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
 
 **Chơi ngay:** https://cuhpvn.github.io/game-vat-ly/
 
@@ -25,9 +27,20 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Menu, HUD, hộp nâng cấp | `src/shell/` |
 | Âm thanh | `src/core/audio.ts` |
 | Mức "người mới" dùng để đo độ khó | `tests/human.ts` (độ trễ, tốc độ tay, độ run), ngưỡng ở `tests/unit/feel.test.ts` |
+| Nội dung, mục tiêu từng bài | `src/lessons/`, rồi `npm run docs` |
+| Ý tưởng lấy từ game nào, khác biệt gì | `src/games/profiles.ts`, rồi `npm run docs` |
 | Ảnh ở trang chọn game | `node scripts/thumbs.mjs`, rồi build lại |
 
 Mỗi game tách làm hai: `sim.ts` là luật chơi thuần, chạy được không cần trình duyệt nên kiểm thử được. `view.ts` chỉ đọc trạng thái rồi vẽ. Thêm `?test=1&seed=42` vào địa chỉ để chạy lại y hệt một ván.
+
+### Thêm một game
+
+1. Viết `src/games/<tên>/sim.ts` và `view.ts`, thêm mục vào `registry.ts`, `profiles.ts` và `src/lessons/`.
+2. `npm run pages` để sinh trang HTML và `main.ts`.
+3. Viết người chơi giả trong `tests/bots.js`, thêm một dòng vào `tests/cases.ts`, rồi đo độ khó: `VITE_LAB=<tên> npx vitest run --config vitest.lab.ts`.
+4. Thêm khoảnh khắc chụp ảnh vào `scripts/thumbs.mjs`, build, chạy `node scripts/thumbs.mjs <tên>`, build lại.
+
+Kiểm thử `complete.test.ts` sẽ báo nếu game nào còn thiếu bài học, hồ sơ, ảnh hay người chơi giả.
 
 Đẩy lên nhánh `main` thì GitHub Actions tự kiểm thử, build và cập nhật trang chơi.
 

@@ -3,9 +3,11 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
+import { GAMES } from './games.mjs';
+
+export { GAMES };
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const GAMES = ['cau-tu', 'khu-pho', 'dau-bai-ohm', 'hai-dang', 'du-cat-canh', 'luot-song', 'nhay-tu', 'trom-lissajous', 'cong-huong'];
 
 export async function launch() {
   for (const channel of [undefined, 'chrome', 'msedge']) {

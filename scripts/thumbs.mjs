@@ -6,6 +6,14 @@ import { botPlay, launch, openGame, root } from './browser.mjs';
 
 const MOMENTS = {
   'cau-tu': [6, 's.load >= 5 && s.mag.y < 330 && s.mag.x > 350 && s.mag.x < 640'],
+  'doi-dan-duong': [14, "s.pulses.some((p) => p.r > 260 && p.r < 420) && s.moths.filter((m) => m.lit > 0.4 && !m.eaten && m.x > s.x + 280 && m.x < s.x + 900).length >= 2 && s.owls.some((o) => o.lit > 0.3 && o.x > s.x + 400 && o.x < s.x + 900)"],
+  'dao-cuc': [12, 's.rocks.filter((r) => r.x > s.x + 280 && r.x < s.x + 800).length >= 2 && s.stars.filter((q) => !q.got && q.x > s.x + 260 && q.x < s.x + 900).length >= 2 && Math.abs(s.vy) > 60'],
+  'co-la-dinh': [40, 's.r > 60 && s.charge > 32 && s.items.filter((i) => !i.stuck && Math.hypot(i.x - s.x, i.y - s.y) < 300).length > 16'],
+  'xep-mach': [14, 's.flow && s.flash > 0.3 && s.flow.current.filter((c) => c > 0).length >= 10'],
+  'benh-vien-dien': [14, 's.p.rows.length >= 2 && s.probes >= 2 && s.probe && s.wait <= 0 && !s.p.cured'],
+  'ran-dong': [18, 's.len > 260 && s.glow > 0.45 && s.foods.length >= 5 && s.mice.length >= 1 && s.x > 300 && s.x < 700'],
+  'dem-tiec': [50, 's.on.filter(Boolean).length >= 2 && s.wants.filter(Boolean).length >= 4 && s.load > s.limit * 0.6 && s.stars > 3'],
+  'canh-cut': [14, 's.air && s.airT > 0.35 && s.ground(s.x) - s.y > 70 && s.y > 130 && (s.fish.some((f) => !f.got && f.x > s.x + 60 && f.x < s.x + 500) || s.gems.some((g) => !g.got && g.x > s.x + 60 && g.x < s.x + 500))'],
   'khu-pho': [4, "s.busy > 0.3 && s.busy < 0.6"],
   'dau-bai-ohm': [10, "s.exact && s.busy <= 0 && s.inZone('atk').length > 1 && s.fight === 3"],
   'hai-dang': [30, 'Math.abs(s.light) > 0.9 && s.foes.filter((f) => f.d < 420).length >= 3 && s.boats.some((b) => b.d < 420)'],

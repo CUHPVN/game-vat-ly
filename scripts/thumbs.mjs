@@ -61,6 +61,14 @@ const MOMENTS = {
   'dong-dat': [5, '!s.guess && s.known === 3 && s.stations.length === 3 && s.cities.filter((c) => c.state === "yen").length >= 2'],
   'bi-dien': [40, 's.trail.length > 20 && s.speed > 420 && s.ball.y < 330 && s.ball.y > 150 && s.lamps.filter((l) => l.on).length >= 3'],
   'nam-giay': [12, "s.mini === 'chon' && s.stage === 'làm' && s.clock > 0.2"],
+  'bi-bang': [50, "s.mode === 'truot' && s.cur.who === 0 && s.stones.filter((q) => q.on).length >= 3 && s.cur.x > 430 && s.cur.x < 640"],
+  'doi-nang-luong': [70, 's.orb && s.orb.steps >= 2 && s.sources.length >= 2 && s.guests.filter(Boolean).length >= 2 && s.machines.length >= 6'],
+  'chay-tau': [40, 's.trains.length >= 5 && s.clash.length >= 1 && s.hold && s.stations.length >= 5'],
+  'guong-ma': [95, 's.ghosts.filter((g) => g.d < 430).length >= 3 && s.rays().length >= 1 && s.ghosts.some((g) => g.hot > 0.5)'],
+  'tau-luon': [16, "s.feats.some((f) => f.kind === 'nui' && f.x > s.x + 180 && f.x < s.x + 420) && s.feats.some((f) => f.kind !== 'nui' && !f.done && f.x > s.x + 430 && f.x < s.x + 700)"],
+  'ca-ban': [26, 's.jets.length >= 1 && s.bugs.length >= 5 && s.goggles <= 0 && s.jets[0].y < 300'],
+  'quy-dao': [16, 's.hops >= 6 && !s.flying && s.target() > s.at && s.stars.some((q) => !q.got && q.x > s.x)'],
+  'do-kim-loai': [60, 's.found && s.found.life > 0.6 && s.found.life < 1 && s.tide > 130 && s.crabs.length >= 2'],
 };
 // Bot quá nhanh nên bàn chơi hay trống: bày sẵn vài khách rồi mới chụp
 const STAGE = {

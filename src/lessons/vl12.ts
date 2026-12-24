@@ -391,4 +391,29 @@ export const VL12: Record<string, Lesson> = {
     rlc: 'Đây là bài khởi động cho cả phần thực hành: những thao tác lặp lại trong mọi thí nghiệm về mạch RLC.',
     inGame: 'Đường cộng hưởng dùng đúng dạng đường cong thật. Vạch đồng hồ, thời gian và tốc độ đã được đơn giản đi để chơi trong vài giây.',
   },
+  'do-kim-loai': {
+    goals: [
+      'Viết được công thức chu kì và tần số dao động riêng của mạch LC.',
+      'Giải thích được vì sao kim loại lại gần cuộn dây thì tần số dao động thay đổi.',
+      'Nêu được cách máy dò phân biệt sắt với kim loại không nhiễm từ.',
+    ],
+    content: [
+      'Tụ C phóng điện qua cuộn dây L tạo ra dao động có tần số riêng f = 1/(2π√(LC)).',
+      'Cuộn dây của máy dò chính là L. Cái gì làm thay đổi từ trường quanh nó thì làm thay đổi L.',
+      'Sắt bị từ hoá, làm từ trường mạnh lên, L tăng nên f giảm.',
+      'Vàng, bạc, đồng, nhôm không bị từ hoá, nhưng từ trường biến thiên sinh ra dòng điện cảm ứng trong chúng. Dòng này chống lại từ trường ban đầu nên L giảm, f tăng.',
+      'Tần số lệch rất ít nên máy so nó với một mạch chuẩn, rồi phát ra tiếng có tần số bằng độ lệch đó.',
+    ],
+    formulas: [['T = 2π√(LC)', 'chu kì dao động riêng'], ['f = 1 / (2π√(LC))', 'tần số riêng'], ['L giảm 1% thì f tăng khoảng 0,5%', 'vì f tỉ lệ nghịch với căn bậc hai của L']],
+    lab: {
+      name: 'Máy dò kim loại bằng mạch LC', tools: 'Cuộn dây, tụ điện, máy phát tần số và dao động kí của phòng thực hành, lõi sắt, thanh nhôm hoặc đồng.',
+      steps: ['Lắp mạch LC, tìm tần số cộng hưởng khi không có kim loại, ghi lại f₀.', 'Đưa lõi sắt vào gần cuộn dây, tìm lại tần số cộng hưởng.', 'Thay sắt bằng thanh nhôm hoặc đồng, tìm lại lần nữa.', 'So sánh ba giá trị. Tính L trong từng trường hợp từ f và C đã biết.'],
+    },
+    check: [
+      ['Mạch có L = 1 mH, C = 10 nF. Tần số riêng là bao nhiêu?', '√(LC) = √(10⁻¹¹) ≈ 3,16·10⁻⁶ s, nên f ≈ 50 kHz.'],
+      ['Đưa một vật lại gần, tần số giảm. Vật đó có thể là gì?', 'Sắt hoặc thép, vì chúng làm L tăng.'],
+    ],
+    rlc: 'Đây là một ứng dụng trực tiếp của mạch dao động LC: đo tần số để biết L thay đổi ra sao.',
+    inGame: 'Chiều lệch của tần số theo loại kim loại là đúng thật. Máy thật còn phải lọc nhiễu của đất và nước mặn. Độ lệch trong game được phóng đại để nghe cho rõ.',
+  },
 };

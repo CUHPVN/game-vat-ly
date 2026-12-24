@@ -557,4 +557,28 @@ export const VL11: Record<string, Lesson> = {
     rlc: 'Mạch LC cũng là trò đổi năng lượng như vậy: năng lượng điện trong tụ biến thành năng lượng từ trong cuộn dây rồi đổi ngược lại.',
     inGame: 'Điện thế quanh mỗi trụ là kQ/r, lực đúng bằng độ dốc của nó, màu nền vẽ từ đó. Cú hất của trụ cùng dấu và lực gạt là thêm vào cho giống pinball.',
   },
+  'quy-dao': {
+    goals: [
+      'Nêu được chuyển động tròn đều là gì, định nghĩa được radian và tốc độ góc.',
+      'Vận dụng được v = ω·r và mối liên hệ giữa ω, T và f.',
+      'Nêu được vectơ vận tốc luôn theo tiếp tuyến, còn lực hướng tâm luôn hướng vào tâm.',
+    ],
+    content: [
+      'Chuyển động tròn đều có tốc độ không đổi, nhưng hướng vận tốc đổi liên tục.',
+      'Tốc độ góc ω là góc quay được trong một giây, đơn vị rad/s. Một vòng là 2π rad.',
+      'Cùng tốc độ v, bán kính càng nhỏ thì ω càng lớn, chu kì càng ngắn.',
+      'Phải có lực hướng vào tâm thì vật mới quay tròn. Mất lực đó, vật văng ra theo phương tiếp tuyến.',
+    ],
+    formulas: [['ω = 2π / T = 2π·f', 'tốc độ góc'], ['v = ω·r', 'tốc độ'], ['a = v² / r = ω²·r', 'gia tốc hướng tâm']],
+    lab: {
+      name: 'Quay cục tẩy và nhìn bóng của nó', tools: 'Cục tẩy, dây nhẹ, đèn pin, bức tường, đồng hồ bấm giây. Làm ở chỗ trống người.',
+      steps: ['Buộc tẩy vào dây dài 50 cm, quay đều trong mặt phẳng nằm ngang.', 'Đếm thời gian 10 vòng để tính T và ω.', 'Chiếu đèn từ bên cạnh, ngang tầm mặt phẳng quay. Nhìn bóng cục tẩy trên tường.', 'Bóng nhanh nhất ở đâu, dừng lại ở đâu? So với con lắc thì sao?'],
+    },
+    check: [
+      ['Vật quay bán kính 0,5 m, mỗi vòng 2 giây. Tính ω và v.', 'ω = π ≈ 3,14 rad/s, v ≈ 1,57 m/s.'],
+      ['Đang quay mà dây đứt thì vật bay về hướng nào?', 'Bay thẳng theo tiếp tuyến tại chỗ dây đứt.'],
+    ],
+    rlc: 'Bóng của một điểm quay tròn đều là một dao động điều hoà. Vì vậy mạch RLC mới có tần số góc ω, có pha, và vẽ được bằng các vectơ quay.',
+    inGame: 'Tốc độ bay bằng đúng tốc độ lúc quay, hướng bay đúng tiếp tuyến, không có trọng lực. Cọc nứt, bão cát là luật chơi.',
+  },
 };

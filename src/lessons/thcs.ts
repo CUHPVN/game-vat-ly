@@ -406,4 +406,148 @@ export const THCS: Record<string, Lesson> = {
     rlc: 'Guồng nước và cối gió quay cuộn dây trong từ trường nên phát ra điện xoay chiều. Đó là nguồn nuôi các mạch RLC ở những bài sau.',
     inGame: 'Nắng, gió đổi theo thời gian và hao phí dây tính theo phần trăm. Giá tiền, số kWh và thời gian một ngày chỉ là số để chơi.',
   },
+  'bi-bang': {
+    goals: [
+      'Nêu được lực ma sát là lực tiếp xúc, xuất hiện ở chỗ hai vật chạm nhau.',
+      'Phân biệt được ma sát trượt và ma sát nghỉ.',
+      'Lấy được ví dụ về lúc ma sát cản trở và lúc ma sát thúc đẩy chuyển động.',
+    ],
+    content: [
+      'Nhìn thì nhẵn, nhưng phóng to lên thì mặt nào cũng gồ ghề. Hai mặt gồ ghề cọ vào nhau sinh ra ma sát.',
+      'Ma sát trượt xuất hiện khi vật trượt trên mặt vật khác, nó làm vật chậm dần rồi dừng.',
+      'Ma sát nghỉ giữ cho vật đứng yên dù đang bị kéo hoặc đẩy.',
+      'Ma sát không phải lúc nào cũng có hại: đi bộ, phanh xe, vặn nắp chai đều nhờ có ma sát.',
+    ],
+    formulas: [['s = v² / (2a)', 'quãng đường trượt tới lúc dừng, a là độ giảm tốc do ma sát (học kĩ ở lớp 10)']],
+    lab: {
+      name: 'Đo ma sát trên các mặt khác nhau', tools: 'Khối gỗ có móc, lực kế, giấy nhám, mặt bàn nhẵn, tấm kính.',
+      steps: ['Đặt khối gỗ lên mặt bàn, móc lực kế rồi kéo thật nhẹ. Đọc số chỉ khi gỗ chưa nhúc nhích.', 'Kéo mạnh dần cho tới khi gỗ trượt đều, ghi số chỉ lực kế.', 'Làm lại trên giấy nhám và trên kính.', 'Xếp các mặt theo thứ tự ma sát từ nhỏ tới lớn.'],
+    },
+    check: [
+      ['Vì sao lốp xe có rãnh?', 'Rãnh giúp lốp bám đường và thoát nước, nhờ vậy ma sát đủ lớn để phanh được.'],
+      ['Quét băng trước viên bi thì vì sao bi đi xa hơn?', 'Chỗ vừa quét trơn hơn, ma sát nhỏ đi nên bi mất tốc độ chậm hơn.'],
+    ],
+    rlc: 'Điện trở R trong mạch làm đúng việc của ma sát: nó lấy dần năng lượng của dao động. R càng lớn, dao động càng mau tắt.',
+    inGame: 'Bi giảm tốc đều trên cùng một loại băng, quét băng làm ma sát còn một nửa. Con số một nửa là để chơi, ngoài đời quét băng chỉ giảm được ít hơn.',
+  },
+  'doi-nang-luong': {
+    goals: [
+      'Kể được các dạng năng lượng thường gặp và ví dụ cho từng dạng.',
+      'Lấy được ví dụ năng lượng chuyển từ dạng này sang dạng khác, từ vật này sang vật khác.',
+      'Phát biểu được định luật bảo toàn năng lượng và chỉ ra phần năng lượng hao phí.',
+    ],
+    content: [
+      'Các dạng thường gặp: động năng, thế năng hấp dẫn, hoá năng, điện năng, quang năng, nhiệt năng, năng lượng âm.',
+      'Đèn pin đổi hoá năng thành điện năng, rồi thành quang năng và nhiệt năng.',
+      'Năng lượng không tự sinh ra hoặc tự mất đi. Nó chỉ chuyển từ dạng này sang dạng khác, hoặc truyền từ vật này sang vật khác.',
+      'Lần chuyển nào cũng có một phần hao phí, thường là nhiệt. Đèn LED nhận 100 J điện thì cho khoảng 80 J ánh sáng, còn 20 J thành nhiệt.',
+    ],
+    formulas: [['có ích + hao phí = ban đầu', 'định luật bảo toàn năng lượng'], ['hiệu suất = có ích : ban đầu', 'tính ra phần trăm']],
+    lab: {
+      name: 'Quả bóng nảy', tools: 'Bóng tennis, thước cuộn, băng dính màu, điện thoại quay phim.',
+      steps: ['Dán băng dính đánh dấu độ cao 1 m trên tường.', 'Thả bóng từ mốc 1 m, quay phim lại để đọc độ cao lần nảy đầu tiên.', 'Tính xem bóng giữ được bao nhiêu phần trăm độ cao.', 'Phần còn thiếu đã biến thành những dạng năng lượng nào?'],
+    },
+    check: [
+      ['Máy sấy tóc đổi điện năng thành những dạng nào?', 'Nhiệt năng, động năng của gió, và một ít năng lượng âm.'],
+      ['Thả bóng từ 1 m, bóng nảy lên 60 cm. Năng lượng có bị mất không?', 'Không. Khoảng 40% đã biến thành nhiệt và âm lúc chạm đất.'],
+    ],
+    rlc: 'Mạch LC là một xưởng đổi năng lượng tí hon: năng lượng điện trường trong tụ đổi thành năng lượng từ trường trong cuộn dây rồi đổi ngược lại, còn R rút bớt thành nhiệt.',
+    inGame: 'Mỗi máy có hiệu suất riêng, làm tròn theo máy thật. Tấm pin mặt trời được nới từ khoảng 20% lên 50% cho dễ chơi. Xưởng nóng lên theo đúng số jun hao phí.',
+  },
+  'chay-tau': {
+    goals: [
+      'Vẽ được đồ thị quãng đường – thời gian cho chuyển động thẳng.',
+      'Đọc được từ đồ thị: quãng đường, tốc độ, thời gian đi và lúc đứng yên.',
+      'Tìm được chỗ và lúc hai vật gặp nhau từ đồ thị.',
+    ],
+    content: [
+      'Trục đứng ghi quãng đường s, trục ngang ghi thời gian t.',
+      'Đi với tốc độ không đổi thì đồ thị là một đường thẳng nghiêng. Càng nhanh thì đường càng dốc.',
+      'Đứng yên thì đồ thị là đoạn nằm ngang.',
+      'Hai đường cắt nhau nghĩa là cùng một lúc, hai vật ở cùng một chỗ.',
+    ],
+    formulas: [['v = s / t', 'tốc độ, bằng độ dốc của đồ thị']],
+    lab: {
+      name: 'Vẽ đồ thị đi bộ của bạn', tools: 'Thước cuộn, phấn, đồng hồ bấm giây, giấy kẻ ô.',
+      steps: ['Vạch phấn mỗi 2 m trên sân, dài 20 m.', 'Một bạn đi đều, bạn khác đọc thời gian mỗi khi qua một vạch.', 'Làm lại, lần này đứng lại 5 giây ở giữa đường.', 'Vẽ hai đồ thị lên cùng một tờ giấy. Chỗ đứng lại trông thế nào?'],
+    },
+    check: [
+      ['Đồ thị nằm ngang từ phút thứ 10 tới phút thứ 15 nghĩa là gì?', 'Vật đứng yên 5 phút.'],
+      ['Hai tàu chạy ngược chiều trên một đường ray, đồ thị cắt nhau ở giữa hai ga. Chuyện gì xảy ra?', 'Hai tàu đâm nhau. Phải cho một tàu chờ ở ga để chỗ cắt nhau rơi đúng vào ga.'],
+    ],
+    rlc: 'Dao động kí cũng vẽ một đồ thị theo thời gian, chỉ khác là trục đứng ghi điện áp. Đọc quen đồ thị này thì đọc được cả đồ thị dao động của mạch RLC.',
+    inGame: 'Tàu chạy đều giữa hai ga nên các đoạn đều thẳng, đúng như sách. Thời gian khởi hành và dừng được bỏ qua. Một phút trong game là một giây thật.',
+  },
+  'guong-ma': {
+    goals: [
+      'Vẽ được và gọi tên được tia tới, tia phản xạ, pháp tuyến, góc tới, góc phản xạ.',
+      'Phát biểu được định luật phản xạ ánh sáng.',
+      'Phân biệt được phản xạ và phản xạ khuếch tán.',
+    ],
+    content: [
+      'Pháp tuyến là đường vuông góc với mặt gương tại điểm tới. Các góc đều đo từ pháp tuyến.',
+      'Tia phản xạ nằm trong mặt phẳng tới, và góc phản xạ bằng góc tới.',
+      'Xoay gương một góc thì tia phản xạ quay một góc gấp đôi.',
+      'Mặt nhẵn hắt các tia song song về cùng một hướng nên thấy được ảnh. Mặt gồ ghề hắt ra khắp nơi nên không thấy ảnh.',
+    ],
+    formulas: [['i\' = i', 'góc phản xạ bằng góc tới']],
+    lab: {
+      name: 'Chiếu sáng vào điểm cho trước', tools: 'Đèn pin có khe hẹp hoặc đèn laser yếu dùng trong lớp học, gương phẳng nhỏ, thước đo góc, tờ giấy trắng. Không chiếu laser vào mắt.',
+      steps: ['Đặt gương dựng đứng trên giấy, kẻ pháp tuyến.', 'Chiếu tia sáng là là mặt giấy tới chân pháp tuyến, đánh dấu tia tới và tia phản xạ.', 'Đo hai góc. Đổi góc tới rồi đo lại ba lần.', 'Đánh dấu một điểm bất kì, tính xem phải đặt gương thế nào để tia sáng tới đó, rồi thử.'],
+    },
+    check: [
+      ['Tia tới hợp với mặt gương góc 30°. Góc phản xạ bằng bao nhiêu?', 'Góc tới đo từ pháp tuyến là 60°, nên góc phản xạ cũng là 60°.'],
+      ['Vì sao mặt hồ gợn sóng không soi được bóng cây?', 'Mặt nước gồ ghề nên ánh sáng bị hắt ra nhiều hướng, đó là phản xạ khuếch tán.'],
+    ],
+    rlc: 'Ánh sáng là sóng điện từ, cùng loại với sóng mà mạch LC phát ra. Sóng vô tuyến cũng bật lại khi gặp tấm kim loại, ăng ten chảo dùng đúng định luật này.',
+    inGame: 'Hướng tia phản xạ được tính đúng theo định luật. Sức nóng của tia sáng và chuyện đèn đom đóm trị được ma là bịa cho vui.',
+  },
+  'tau-luon': {
+    goals: [
+      'Viết được biểu thức tính động năng và thế năng của vật ở gần mặt đất.',
+      'Nêu được cơ năng là tổng của động năng và thế năng.',
+      'Phân tích được sự chuyển hoá năng lượng khi vật lên cao, xuống thấp, và khi có ma sát.',
+    ],
+    content: [
+      'Động năng là năng lượng do chuyển động: nặng gấp đôi thì gấp đôi, nhanh gấp đôi thì gấp bốn.',
+      'Thế năng trọng trường là năng lượng do ở trên cao, so với một mốc mà ta chọn.',
+      'Lên cao thì động năng đổi thành thế năng nên vật chậm lại. Xuống thấp thì ngược lại.',
+      'Không có ma sát thì cơ năng giữ nguyên. Có ma sát thì một phần cơ năng biến thành nhiệt, vật không lên lại được độ cao cũ.',
+    ],
+    formulas: [['Wđ = ½·m·v²', 'động năng'], ['Wt = P·h', 'thế năng trọng trường'], ['Wc = ½·m·v² + P·h', 'cơ năng']],
+    lab: {
+      name: 'Con lắc có quay về chỗ cũ không', tools: 'Dây chỉ, vật nặng nhỏ, giá treo, tờ bìa có vạch ngang.',
+      steps: ['Treo vật nặng, đặt tờ bìa phía sau.', 'Kéo vật tới ngang một vạch rồi thả nhẹ. Đánh dấu độ cao nó lên được ở bên kia.', 'Để con lắc đi lại 10 lần rồi đánh dấu lần nữa.', 'Vật nhanh nhất ở đâu? Phần cơ năng thiếu đi đã thành gì?'],
+    },
+    check: [
+      ['Vật 1,5 kg rơi từ 4 m. Bỏ qua lực cản, tốc độ lúc sắp chạm đất là bao nhiêu? Lấy P = 10m.', 'v² = 2·10·4 = 80 nên v ≈ 8,9 m/s, không phụ thuộc khối lượng.'],
+      ['Vì sao đỉnh thứ hai của tàu lượn phải thấp hơn đỉnh thứ nhất?', 'Vì dọc đường ma sát đã lấy mất một phần cơ năng.'],
+    ],
+    rlc: 'Trong mạch LC, năng lượng trong tụ giống thế năng, năng lượng trong cuộn dây giống động năng. Tổng hai phần giữ nguyên nếu R = 0 và giảm dần nếu có R, giống hệt vạch cam trong game.',
+    inGame: 'Tốc độ tính từ cơ năng còn lại tại từng độ cao, đúng công thức. Ma sát lấy đi một lượng đều theo quãng đường. Ắc quy cộng thêm cơ năng là luật chơi.',
+  },
+  'ca-ban': {
+    goals: [
+      'Nêu được khi truyền từ môi trường này sang môi trường khác, tia sáng có thể bị khúc xạ.',
+      'Phát biểu được định luật khúc xạ và nêu được chiết suất là gì.',
+      'Giải thích được vì sao nhìn vật qua mặt nước thì thấy nó lệch chỗ.',
+    ],
+    content: [
+      'Tia sáng bị gãy khúc tại mặt phân cách giữa hai môi trường trong suốt.',
+      'Với hai môi trường cho trước, tỉ số sin i chia sin r không đổi.',
+      'Chiết suất của một môi trường bằng tốc độ ánh sáng trong chân không chia cho tốc độ trong môi trường đó. Nước có n ≈ 1,33.',
+      'Mắt luôn cho rằng ánh sáng đi thẳng, nên thấy vật nằm trên đường kéo dài của tia sáng cuối cùng tới mắt, chứ không phải chỗ thật.',
+    ],
+    formulas: [['sin i / sin r = n₂ / n₁', 'định luật khúc xạ ánh sáng'], ['n = c / v', 'chiết suất tuyệt đối']],
+    lab: {
+      name: 'Đồng xu hiện ra', tools: 'Cốc sứ không trong suốt, đồng xu, bình nước.',
+      steps: ['Đặt đồng xu ở đáy cốc. Lùi lại tới khi thành cốc vừa che khuất đồng xu.', 'Giữ nguyên đầu, nhờ bạn rót nước từ từ vào cốc.', 'Ghi lại mực nước lúc nhìn thấy đồng xu.', 'Vẽ đường đi của tia sáng từ đồng xu tới mắt.'],
+    },
+    check: [
+      ['Tia sáng từ không khí vào nước với góc tới 60°, góc khúc xạ 40°. Chiết suất của nước là bao nhiêu?', 'sin 60° : sin 40° ≈ 1,35.'],
+      ['Đứng trên bờ muốn xiên cá thì nhắm vào đâu?', 'Nhắm xuống dưới chỗ nhìn thấy, vì cá thật ở sâu hơn.'],
+    ],
+    rlc: 'Ánh sáng là sóng điện từ. Tốc độ của nó trong một chất tuỳ vào chất đó phản ứng với điện trường và từ trường ra sao, cùng loại tính chất quyết định C của tụ và L của cuộn dây.',
+    inGame: 'Chỗ nhìn thấy con bọ được tính bằng đúng định luật khúc xạ với n = 1,33. Tia nước được cho đi thẳng, bỏ qua trọng lực. Cá phun nước ngoài đời cũng phải tự bù độ lệch này.',
+  },
 };

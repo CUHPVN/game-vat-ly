@@ -9,9 +9,13 @@ Số liệu lấy ngày 25/12/2026.
 | Game | Nhóm | Lấy ý từ | Điểm riêng | Hợp với |
 |---|---|---|---|---|
 | [Cần Câu Lò Xo](https://cuhpvn.github.io/game-vat-ly/cau-ca.html) | Khéo tay | **Ridiculous Fishing (Vlambeer)**: thả lưỡi câu xuống thật sâu, càng sâu càng gặp cá quý; **Sega Bass Fishing (Sega)**: canh lực căng dây khi cá vùng vẫy | Thanh lực căng là một cái lực kế lò xo thật, chia vạch niutơn và giãn đúng theo lực. Cần câu cong bao nhiêu thì số chỉ bấy nhiêu. | Người thích game thư giãn nhưng vẫn cần khéo tay, trẻ từ lớp 6. |
+| [Bi Đá Băng](https://cuhpvn.github.io/game-vat-ly/bi-bang.html) | Chiến thuật | **Mario & Sonic tại Thế vận hội mùa đông (Sega)**: ném bi đá rồi quét băng cho nó đi tới; **8 Ball Pool (Miniclip)**: đấu theo lượt, tính đường va chạm | Bạn điều khiển ma sát chứ không điều khiển viên bi. Băng nhám và băng bóng đổi chỗ mỗi ván, và máy cũng phải tính theo đúng mặt băng đó. | Người thích đấu trí từng lượt, chơi thong thả, từ lớp 6 trở lên. |
+| [Xưởng Đổi Năng Lượng](https://cuhpvn.github.io/game-vat-ly/doi-nang-luong.html) | Xoay xở | **Overcooked (Ghost Town Games)**: khách sốt ruột, làm nhanh kẻo họ bỏ đi; **Flow Free (Big Duck Games)**: kéo một đường liền, tránh chỗ vướng | Không có công thức để thuộc: bạn tự tìm đường đổi năng lượng, và mỗi jun bị hao đều hiện ra thành nhiệt làm nóng xưởng. | Người thích game phục vụ khách, học sinh lớp 6 học về các dạng năng lượng. |
 | [Trung Hoà](https://cuhpvn.github.io/game-vat-ly/trung-hoa.html) | Giải đố | **Two Dots (Playdots)**: kéo ngón tay nối các chấm, có số lượt mỗi bàn; **Best Fiends (Seriously)**: chuỗi càng dài thưởng càng lớn | Không ghép cùng màu mà ghép cho tổng bằng 0. Một hạt −3 lẻ loi thành cơ hội gom ba hạt cộng để kéo chuỗi dài. | Người chơi ghép hình trên điện thoại, học sinh mới làm quen số âm. |
+| [Chạy Tàu Đường Đơn](https://cuhpvn.github.io/game-vat-ly/chay-tau.html) | Giải đố | **Mini Metro (Dinosaur Polo Club)**: bản đồ tối giản, tàu dày dần lên; **Conduct THIS! (Northplay)**: cho tàu dừng đúng lúc để khỏi đâm nhau | Bạn không lái tàu mà sửa đồ thị quãng đường – thời gian. Nhìn thấy tai nạn trước cả chục giây, đúng cách người điều độ đường sắt làm việc. | Người thích sắp xếp và lập kế hoạch, dân mê tàu hoả. |
 | [Dàn Chai Hát](https://cuhpvn.github.io/game-vat-ly/chai-hat.html) | Chơi nhanh | **Perfect Slices và các game "canh vừa đủ" trên điện thoại**: giữ rồi nhả đúng lúc, xong ngay trong vài giây; **Rhythm Heaven (Nintendo)**: mỗi thao tác đúng góp một nốt vào bài hát | Bạn chơi bằng tai: tiếng rót nước cao dần báo sắp tới vạch. Chai rót lệch thì lúc hát lại nghe lệch thật, nên lỗi của mình thành trò cười. | Học sinh lớp 7, trẻ em chơi cùng bố mẹ, lớp học có loa. |
 | [Dơi Dẫn Đường](https://cuhpvn.github.io/game-vat-ly/doi-dan-duong.html) | Khéo tay | **Dark Echo (RAC7 Games)**: vẽ âm thanh thành tia sáng trong bóng tối; **Flappy Bird (dotGears)**: bay qua hang hẹp, ván ngắn, thua là chơi lại ngay | Mỗi tiếng kêu cho bạn nhìn thấy đường nhưng cũng đánh thức cú mèo. Vách đá dội âm rõ, rêu mềm nuốt âm: vật liệu quyết định bạn có thấy bẫy hay không. | Học sinh lớp 7 học bài phản xạ âm, người thích game không khí tối và căng. |
+| [Gương Trừ Ma](https://cuhpvn.github.io/game-vat-ly/guong-ma.html) | Chơi nhanh | **Luigi's Mansion (Nintendo)**: dùng ánh sáng để trị ma; **The Legend of Zelda: Ocarina of Time (Nintendo)**: khiên gương hắt tia sáng vào mục tiêu | Không được ngắm thẳng vào kẻ địch. Phải ngắm vào chính giữa nguồn sáng và mục tiêu, mà nguồn sáng lại luôn di chuyển. | Người thích phản xạ nhanh, học sinh lớp 7. |
 | [Đảo Cực](https://cuhpvn.github.io/game-vat-ly/dao-cuc.html) | Chơi nhanh | **Flappy Bird (dotGears)**: một nút, khó ngay từ giây đầu; **Ikaruga (Treasure)**: đổi cực để biến thứ nguy hiểm thành có lợi | Nút bấm không làm tàu bay lên mà đổi cực N/S. Cùng một cọc nam châm, lúc là lực kéo, lúc là lực đẩy. | Người chơi điện thoại lúc chờ xe, học sinh lớp 7 học bài nam châm. |
 | [Cẩu Từ](https://cuhpvn.github.io/game-vat-ly/cau-tu.html) | Khéo tay | **Máy gắp thú ở khu vui chơi**: cảm giác vừa hụt vừa thèm gắp thêm; **World of Goo (2D Boy)**: vật thể có trọng lượng, văng theo quán tính | Lực hút bật tắt được, nên có thể quăng cả chùm sắt vào thùng. Ba nâng cấp là ba cách làm nam châm điện mạnh lên ngoài đời. | Trẻ từ lớp 5 trở lên, chơi trên máy chiếu cả lớp cổ vũ cũng vui. |
 | [Cọ Là Dính](https://cuhpvn.github.io/game-vat-ly/co-la-dinh.html) | Chơi nhanh | **Katamari Damacy (Namco)**: lăn, dính đồ, to dần lên; **Hole.io (Voodoo)**: ván hai phút, dọn sạch bản đồ | Phải lăn trên thảm len để tích điện thì mới hút được đồ, và phải tránh kim loại vì chạm vào là mất sạch điện. | Người chơi nhanh mọi tuổi, học sinh lớp 8 học bài nhiễm điện. |
@@ -19,12 +23,15 @@ Số liệu lấy ngày 25/12/2026.
 | [Khu Phố Mất Điện](https://cuhpvn.github.io/game-vat-ly/khu-pho.html) | Giải đố | **Pipe Mania (The Assembly Line)**: xoay, ghép ống cho dòng chảy; **Overcooked (Ghost Town Games)**: khách chờ có đồng hồ đếm ngược | Đường nối phải thành vòng kín quay về nguồn, và một vòng qua nhiều nhà thì điện yếu đi: tham quá là không đóng được mạch. | Người thích giải đố có chút áp lực, học sinh lớp 8 học mạch điện. |
 | [Vườn Điện](https://cuhpvn.github.io/game-vat-ly/vuon-dien.html) | Chiến thuật | **Plants vs. Zombies (PopCap)**: giữ từng luống, mỗi loại cây trị một loại địch; **Kingdom Rush (Ironhide)**: nâng cấp trụ giữa các đợt | Các trụ trên một luống mắc nối tiếp nên đặt thêm trụ làm cả luống yếu đi, thêm pin thì mạnh lên tới lúc nổ cầu chì. Trụ nào bị gặm đứt là cả luống tắt. | Người thích thủ thành, học sinh lớp 8 vừa học các tác dụng của dòng điện. |
 | [Bệnh Viện Đồ Điện](https://cuhpvn.github.io/game-vat-ly/benh-vien-dien.html) | Giải đố | **Dò mìn (Minesweeper)**: mỗi con số là một manh mối; **Keep Talking and Nobody Explodes (Steel Crate Games)**: máy móc cần xử lí trước khi hết giờ | Manh mối là số đo vôn kế thật. Biết đo ở giữa là tìm ra chỗ đứt trong 2–3 lần, đúng cách thợ điện làm. | Người thích suy luận. Hợp làm hoạt động khởi động đầu tiết học đo U và I. |
+| [Thợ Đường Ray](https://cuhpvn.github.io/game-vat-ly/tau-luon.html) | Khéo tay | **Line Rider (Boštjan Čadež)**: vẽ đường cho nhân vật trượt theo; **RollerCoaster Tycoon (Chris Sawyer)**: tàu lượn đủ đà thì mới qua được đỉnh | Vẽ ray ngay lúc tàu đang chạy, và luôn thấy vạch cơ năng cùng hai cột động năng, thế năng đổi chỗ cho nhau. | Người thích game sáng tạo và tốc độ, học sinh lớp 9. |
+| [Cá Bắn Bọ](https://cuhpvn.github.io/game-vat-ly/ca-ban.html) | Khéo tay | **Duck Hunt (Nintendo)**: ngắm bắn những con bay ngang; **Hungry Shark Evolution (Ubisoft)**: luôn đói, phải ăn liên tục mới sống | Mục tiêu bạn thấy không phải là chỗ cần bắn. Độ lệch tính theo định luật khúc xạ và đổi theo chỗ bạn đứng. | Người thích game bắn nhẹ nhàng, học sinh lớp 9. |
 | [Rắn Dây Đồng](https://cuhpvn.github.io/game-vat-ly/ran-dong.html) | Chơi nhanh | **Rắn săn mồi (Nokia)**: luật ai cũng biết; **Slither.io (Lowtech Studios)**: rê chuột là rắn uốn theo | Dài ra không chỉ khó tránh mình mà còn làm điện yếu đi thật theo R = ρl/S. Đèn tắt là thua, nên phải nhặt đồng cho dây to ra. | Ai từng chơi rắn săn mồi, học sinh lớp 9 học điện trở dây dẫn. |
 | [Đấu Bài Ôm](https://cuhpvn.github.io/game-vat-ly/dau-bai-ohm.html) | Chiến thuật | **Slay the Spire (Mega Crit)**: đấu bài theo lượt, thấy trước đòn của địch, thưởng sau mỗi trận; **Balatro (LocalThunk)**: ghép bài cho khớp một con số để nhân điểm | Bài không có số sát thương in sẵn. Cùng một lá, mắc song song thì thành đòn đánh, mắc nối tiếp thì thành khiên. | Người chơi PC thích roguelike đấu bài, học sinh lớp 9 trở lên. |
 | [Đêm Tiệc Quá Tải](https://cuhpvn.github.io/game-vat-ly/dem-tiec.html) | Xoay xở | **Overcooked (Ghost Town Games)**: khách gọi dồn dập, tay làm không kịp; **Diner Dash**: giữ khách khỏi bỏ về | Thứ thiếu không phải tay mà là công suất. Bật ấm nước thì phải tắt máy sấy, quá mức là cả nhà tối om. | Người thích game xoay xở, hợp chơi chung với gia đình. |
 | [Hải Đăng Đêm Ma](https://cuhpvn.github.io/game-vat-ly/hai-dang.html) | Khéo tay | **Plants vs. Zombies (PopCap)**: địch tới theo đợt từ hai phía, chọn nâng cấp; **Luigi's Mansion (Nintendo)**: đuổi ma bằng ánh sáng | Không có nút bắn. Ánh sáng do tay bạn lắc nam châm sinh ra: ngừng tay là tối, lắc quá tay là cháy bóng. | Người thích hành động có không khí, chơi bằng chuột hoặc ngón tay đều được. |
 | [Điện Báo Viên](https://cuhpvn.github.io/game-vat-ly/dien-bao.html) | Khéo tay | **ZType (PhobosLab)**: gõ đúng chữ trên mục tiêu trước khi nó lao tới; **Duolingo**: chữ mới được lặp lại nhiều, thuộc rồi thì thôi nhắc | Chơi xong là thuộc mã Morse thật. Gợi ý tự biến mất với từng chữ bạn đã thuộc, không cần chọn độ khó. | Người thích học một kĩ năng thật, hướng đạo sinh, người thích game một nút. |
 | [Làng Sáng Đèn](https://cuhpvn.github.io/game-vat-ly/lang-sang.html) | Xoay xở | **Cookie Clicker (Orteil)**: bấm tay lúc đầu rồi mua máy làm thay; **AdVenture Capitalist (Hyper Hippo)**: chọn mua món nào trước để lớn nhanh nhất | Có điểm kết: ba phút rưỡi là xong chứ không kéo dài vô tận. Mỗi máy phát có thời tiết riêng, và bạn thấy rõ bao nhiêu điện mất trên dây. | Người thích game bấm và xây dần, chơi được bằng một tay. |
+| [Nhảy Quỹ Đạo](https://cuhpvn.github.io/game-vat-ly/quy-dao.html) | Chơi nhanh | **Super Mario Galaxy (Nintendo)**: nhảy từ hành tinh nhỏ này sang hành tinh khác; **Temple Run (Imangi Studios)**: luôn có thứ đuổi sau lưng | Bóng của nhân vật dưới đất cho thấy chuyển động tròn và dao động điều hoà là một, đúng cách sách lớp 11 định nghĩa pha và tần số góc. | Người có vài phút rảnh, chơi bằng một ngón tay. |
 | [Tháp Bánh Dao Động](https://cuhpvn.github.io/game-vat-ly/thap-banh.html) | Chơi nhanh | **Stack (Ketchapp)**: một chạm, chồng tầng, phần thừa bị cắt | Bánh không trôi đều mà dao động điều hoà: qua giữa rất nhanh, ra mép thì chậm. Tầng nào cũng có chu kì riêng phải bắt nhịp lại. | Mọi người, ván dưới một phút, hợp thi điểm trong lớp. |
 | [Thả Kẹo](https://cuhpvn.github.io/game-vat-ly/tha-keo.html) | Chơi nhanh | **Cut the Rope (ZeptoLab)**: cắt dây cho kẹo rơi vào miệng bé quái; **Stack (Ketchapp)**: chỉ một nút, ăn thua ở lúc bấm | Kẹo rời dây với đúng vận tốc của con lắc lúc đó. Đường chấm báo trước ngắn dần theo màn, cuối cùng bạn đoán được bằng mắt. | Mọi lứa tuổi, hợp chơi vài phút trên điện thoại. |
 | [Cánh Cụt Trượt Đồi](https://cuhpvn.github.io/game-vat-ly/canh-cut.html) | Chơi nhanh | **Tiny Wings (Andreas Illiger)**: đè để lao xuống dốc, thả để bay lên; **Alto's Adventure (Snowman)**: cảnh tuyết, trượt mãi không dừng | Có thước đo động năng và thế năng đổi chỗ cho nhau ngay trên màn hình. Pha lê tím nằm ở đáy dốc, đúng chỗ động năng lớn nhất, và chỉ đẩy mạnh khi bạn đang đè. | Người thích cảm giác trôi, tốc độ. Một ngón tay là chơi được. |
@@ -64,6 +71,7 @@ Số liệu lấy ngày 25/12/2026.
 | [Bài Véctơ](https://cuhpvn.github.io/game-vat-ly/bai-vecto.html) | Chiến thuật | **Balatro (LocalThunk)**: xếp bộ lấy điểm nhân hệ số, gắn thẻ đổi luật giữa các vòng; **Slay the Spire (Mega Crit)**: chọn một trong ba phần thưởng để dựng lối chơi | Lá bài là mũi tên có hướng. Bộ bài mạnh nhất lại là bộ triệt tiêu nhau, và phép tính Pytago nằm ngay trong cách tính điểm. | Người mê đấu bài trên PC, học sinh lớp 12 thấy giản đồ vectơ khó hình dung. |
 | [Bầy Nhiễu](https://cuhpvn.github.io/game-vat-ly/bay-nhieu.html) | Chiến thuật | **Vampire Survivors (poncle)**: chỉ điều khiển chạy, vũ khí tự đánh, lên cấp chọn một trong ba; **Brotato (Blobfish)**: ván ngắn, dựng bộ đồ khác nhau mỗi lần | Ba vũ khí là ba linh kiện thật. Ghép L với C thì mạch tự dao động, chu kì đổi theo √(LC): lên cấp thì sóng mạnh hơn nhưng thưa hơn. | Người chơi PC thích roguelike ván ngắn năm phút. |
 | [Thí Nghiệm 5 Giây](https://cuhpvn.github.io/game-vat-ly/nam-giay.html) | Chơi nhanh | **WarioWare (Nintendo)**: loạt trò vài giây, chỉ hô một mệnh lệnh; **Dumb Ways to Die (Metro Trains Melbourne)**: trò nhỏ nối nhau, nhanh dần, hỏng vài lần là hết | Mười trò đều là thao tác thật trên dao động kí và mạch RLC, nên ôn được cả bài thực hành mà không phải đọc chữ nào dài. | Chơi cả lớp chuyền tay nhau, người chỉ có một phút rảnh. |
+| [Săn Kho Báu](https://cuhpvn.github.io/game-vat-ly/do-kim-loai.html) | Xoay xở | **SteamWorld Dig (Image & Form)**: đào, bán, nâng cấp đồ nghề; **Dave the Diver (Mintrocket)**: ham lấy thêm một món hay quay về cho kịp | Tai quan trọng hơn mắt. Tiếng máy dò là tần số lệch của mạch LC, cao hay trầm cho biết vàng hay sắt trước khi đào. | Người thích khám phá thong thả, người chơi có đeo tai nghe. |
 
 ## Năm nhóm người chơi
 
@@ -74,7 +82,7 @@ Người chơi web và điện thoại lúc rảnh vài phút, mọi tuổi. M�
 - Chơi ở đâu: Web và điện thoại, lúc chờ xe, giữa hai tiết học.
 - Cần gì: Hiểu trong ba giây, thua thì chơi lại ngay.
 - Nên game phải: Một nút, ván một hai phút, điểm hiện ngay từ những giây đầu.
-- Game: Dàn Chai Hát, Đảo Cực, Cọ Là Dính, Rắn Dây Đồng, Tháp Bánh Dao Động, Thả Kẹo, Cánh Cụt Trượt Đồi, Đu Cất Cánh, Vượn Đu Dây, Ếch Cưỡi Sóng, Thợ Săn Sấm, Tí Tụ Vượt Bão, Đoàn Electron, Lật Sóng, Tín Hiệu Vượt Ải, Thí Nghiệm 5 Giây
+- Game: Dàn Chai Hát, Gương Trừ Ma, Đảo Cực, Cọ Là Dính, Rắn Dây Đồng, Nhảy Quỹ Đạo, Tháp Bánh Dao Động, Thả Kẹo, Cánh Cụt Trượt Đồi, Đu Cất Cánh, Vượn Đu Dây, Ếch Cưỡi Sóng, Thợ Săn Sấm, Tí Tụ Vượt Bão, Đoàn Electron, Lật Sóng, Tín Hiệu Vượt Ải, Thí Nghiệm 5 Giây
 
 ### Giải đố
 
@@ -83,7 +91,7 @@ Người thích suy nghĩ từng bước, không thích bị giục. Nhóm đôn
 - Chơi ở đâu: Điện thoại, buổi tối ở nhà, chơi một mình.
 - Cần gì: Được nghĩ, không bị giục, thấy mình khéo.
 - Nên game phải: Không đồng hồ đếm ngược hoặc đếm rất nới, mỗi bàn một ý mới, phản ứng dây chuyền sướng tay.
-- Game: Trung Hoà, Xếp Mạch, Khu Phố Mất Điện, Bệnh Viện Đồ Điện, Trạm Báo Động Đất, Vịt Qua Đầm, Gôn Cu-lông, San Điện, Thả Tụ, Siêu Trộm Lissajous
+- Game: Trung Hoà, Chạy Tàu Đường Đơn, Xếp Mạch, Khu Phố Mất Điện, Bệnh Viện Đồ Điện, Trạm Báo Động Đất, Vịt Qua Đầm, Gôn Cu-lông, San Điện, Thả Tụ, Siêu Trộm Lissajous
 
 ### Chiến thuật
 
@@ -92,7 +100,7 @@ Người chơi PC thích roguelike, đấu bài, thủ thành: tính trước v�
 - Chơi ở đâu: PC, mỗi lần ngồi nửa tiếng trở lên.
 - Cần gì: Tính trước vài nước, thử lối chơi khác mỗi ván.
 - Nên game phải: Chọn một trong ba món sau mỗi chặng, số hiện rõ để tính được, càng về sau càng khó.
-- Game: Vườn Điện, Đấu Bài Ôm, Cờ Nam Châm, Tháp Cộng Hưởng, Bài Véctơ, Bầy Nhiễu
+- Game: Bi Đá Băng, Vườn Điện, Đấu Bài Ôm, Cờ Nam Châm, Tháp Cộng Hưởng, Bài Véctơ, Bầy Nhiễu
 
 ### Khéo tay
 
@@ -101,7 +109,7 @@ Học sinh, sinh viên thích phản xạ, nhịp điệu, đua kỉ lục với
 - Chơi ở đâu: Học sinh, sinh viên trên cả PC lẫn điện thoại.
 - Cần gì: Thấy mình lên tay, khoe kỉ lục.
 - Nên game phải: Có bậc "chuẩn" và "gần chuẩn", chuỗi liên tiếp nhân điểm, tốc độ tăng dần.
-- Game: Cần Câu Lò Xo, Dơi Dẫn Đường, Cẩu Từ, Hải Đăng Đêm Ma, Điện Báo Viên, Xe Chở Trứng, Lướt Sóng Âm, Đàn Bầu Bắt Sâu, Xưởng Lọc Bụi, Pinball Tích Điện, Đua Xe Pin, Thuyền Máy Tay, Giếng Phanh Từ, Đánh Lửa, Điệp Viên Dò Sóng, Bóng Bàn LC
+- Game: Cần Câu Lò Xo, Dơi Dẫn Đường, Cẩu Từ, Thợ Đường Ray, Cá Bắn Bọ, Hải Đăng Đêm Ma, Điện Báo Viên, Xe Chở Trứng, Lướt Sóng Âm, Đàn Bầu Bắt Sâu, Xưởng Lọc Bụi, Pinball Tích Điện, Đua Xe Pin, Thuyền Máy Tay, Giếng Phanh Từ, Đánh Lửa, Điệp Viên Dò Sóng, Bóng Bàn LC
 
 ### Xoay xở
 
@@ -110,13 +118,13 @@ Người thích quản lí nhiều việc cùng lúc kiểu nấu ăn, mở ti�
 - Chơi ở đâu: Máy tính bảng, PC, hợp chơi cùng gia đình hoặc trong lớp.
 - Cần gì: Bận rộn mà vẫn kiểm soát được.
 - Nên game phải: Khách có thanh kiên nhẫn, việc dồn lên từ từ, nâng cấp làm nhẹ tay hơn.
-- Game: Đêm Tiệc Quá Tải, Làng Sáng Đèn, Hải Quan Tia, Tiệm Vòng Màu, Bếp Điện Bốn Nồi, Giữ Nhịp 50, Trạm Biến Áp, Phủ Sóng
+- Game: Xưởng Đổi Năng Lượng, Đêm Tiệc Quá Tải, Làng Sáng Đèn, Hải Quan Tia, Tiệm Vòng Màu, Bếp Điện Bốn Nồi, Giữ Nhịp 50, Trạm Biến Áp, Phủ Sóng, Săn Kho Báu
 
 ## Số liệu thị trường
 
 ### Điện thoại
 
-- Nửa đầu 2026, game phổ thông (casual) thu khoảng 11 tỉ USD, gần như đứng yên so với năm trước. Riêng giải đố thu 4,9 tỉ USD, hơn 44%. **Rút ra:** Giải đố là nhóm đông và chịu chi nhất, nên có hẳn mười game kiểu này. Nguồn: [AppMagic](https://appmagic.rocks/research/casual-report-H12026)
+- Nửa đầu 2026, game phổ thông (casual) thu khoảng 11 tỉ USD, gần như đứng yên so với năm trước. Riêng giải đố thu 4,9 tỉ USD, hơn 44%. **Rút ra:** Giải đố là nhóm đông và chịu chi nhất, nên có mười một game kiểu này. Nguồn: [AppMagic](https://appmagic.rocks/research/casual-report-H12026)
 - Nửa đầu 2026 có hơn 2.000 game xếp khối mới ra mắt, tăng 89%. **Rút ra:** Ghép, xếp đang nóng nhưng rất chật. Muốn khác thì phải có luật riêng, không chỉ đổi hình. Nguồn: [AppMagic](https://appmagic.rocks/research/casual-report-H12026)
 - Hybrid-casual là mảng duy nhất tăng doanh thu mua trong game đáng kể, khoảng 20% một năm. **Rút ra:** Công thức dễ sống: vào là chơi được ngay, sau mỗi chặng có một lựa chọn nâng cấp. Nguồn: [Sensor Tower, bản tóm lược của GameDev Reports](https://gamedevreports.substack.com/p/sensor-tower-state-of-gaming-2026)
 - Hill Climb Racing bản đầu, game hai nút từ 2012, vượt 2 tỉ lượt tải tháng 1/2026. **Rút ra:** Vật lí lò xo, đà, thăng bằng tự nó đã vui và sống rất lâu. Nguồn: [Fingersoft](https://fingersoft.com/news/2026/01/15/hill-climb-racing-breaks-a-new-record-2-billion-downloads/)
@@ -124,13 +132,13 @@ Người thích quản lí nhiều việc cùng lúc kiểu nấu ăn, mở ti�
 ### PC
 
 - Slay the Spire 2 đạt đỉnh khoảng 575.000 người chơi cùng lúc trên Steam ba ngày sau khi ra mắt (tháng 3/2026), gấp hơn 13 lần đỉnh của Balatro. **Rút ra:** Người chơi PC vẫn mê đấu bài tính nước đi. Định luật Ohm hợp làm luật bài vì phép nhân chia ngắn. Nguồn: [PC Gamer](https://www.pcgamer.com/games/roguelike/analysts-say-slay-the-spire-2-is-the-best-performing-deckbuilder-of-all-time-and-the-competition-isnt-close/)
-- Game roguelike trên Steam thu khoảng 400 triệu USD năm 2025, tăng 80%. Balatro bán hơn 7 triệu bản. **Rút ra:** Mỗi ván một khác và chọn một trong ba món nâng cấp là lí do chơi lại tốt nhất, nên hơn một nửa số game ở đây có. Nguồn: [Icon Era, dẫn số của Alinea và Playstack](https://icon-era.com/statistics/roguelike-sales/)
+- Game roguelike trên Steam thu khoảng 400 triệu USD năm 2025, tăng 80%. Balatro bán hơn 7 triệu bản. **Rút ra:** Mỗi ván một khác và chọn một trong ba món nâng cấp là lí do chơi lại tốt nhất, nên hai phần ba số game ở đây có. Nguồn: [Icon Era, dẫn số của Alinea và Playstack](https://icon-era.com/statistics/roguelike-sales/)
 - Vampire Survivors chỉ cần điều khiển hướng đi, còn tấn công tự động. **Rút ra:** Bớt nút thì người mới vào được ngay. Các game ở đây chỉ cần rê tay và một hai nút. Nguồn: [The Conversation](https://theconversation.com/vampire-survivors-how-developers-used-gambling-psychology-to-create-a-bafta-winning-game-203613)
 
 ### Game trên web
 
 - Poki có hơn 100 triệu người chơi mỗi tháng năm 2026, so với 10 triệu năm 2020. Kiểu người chơi hay gặp nhất: vào nhiều lần một ngày, mỗi lần 11 tới 20 phút, chơi hai ba game. **Rút ra:** Ván ngắn, thua là chơi lại ngay, và có nhiều game cạnh nhau để nhảy qua lại. Nguồn: [Poki, State of Web Gaming 2026](https://poki.com/blog/state-of-web-gaming-report-2026)
-- Hypercasual và giải đố chiếm hơn 99% thời gian chơi game trên trình duyệt, riêng hypercasual 78,8%. **Rút ra:** Trên web nên ưu tiên game một nút. Mười bốn game ở đây chỉ dùng đúng một nút. Nguồn: [Outlook Respawn](https://respawn.outlookindia.com/gaming/gaming-news/hypercasual-and-puzzle-titles-dominate-99-of-web-browser-gaming)
+- Hypercasual và giải đố chiếm hơn 99% thời gian chơi game trên trình duyệt, riêng hypercasual 78,8%. **Rút ra:** Trên web nên ưu tiên game một nút. Mười lăm game ở đây chỉ dùng đúng một nút. Nguồn: [Outlook Respawn](https://respawn.outlookindia.com/gaming/gaming-news/hypercasual-and-puzzle-titles-dominate-99-of-web-browser-gaming)
 - Nhóm tuổi đông nhất trên trình duyệt là 16 tới 24. Nhóm chỉ chơi trên trình duyệt thì đa phần từ 55 tuổi trở lên. Gần một nửa lượt chơi trên Poki là từ điện thoại. **Rút ra:** Chữ phải to, nút phải lớn, chạy được bằng ngón tay. Nguồn: [Geeky Gadgets, dẫn khảo sát của Google và Kantar](https://www.geeky-gadgets.com/browser-gaming-is-growing-fast/)
 
 ### Việt Nam và giáo dục

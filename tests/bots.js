@@ -1065,4 +1065,182 @@ export const BOTS = {
     },
     choose: (s) => (s.has.nha < 15 ? 0 : s.has.nha < 25 ? 1 : 0),
   },
+  'bi-bang': {
+    think(s, t, m) {
+      const id = s.round * 10 + s.turn;
+      if (s.mode === 'ngam') {
+        if (m.id !== id) { m.id = id; m.p = s.plan(0, s.spin); m.foe = m.p.v > 450; }
+        const goal = (m.p.v * (m.foe ? 1 : 0.97) - 220) / 480;
+        return { x: 772, y: 290 + Math.tan(m.p.ang) * 676, btnDown: s.clock < 11 && s.wait <= 0 && !(s.charging && s.power >= goal) };
+      }
+      const q = s.cur;
+      if (s.mode === 'truot' && q && q.on && q.who === 0 && s.wait <= 0) {
+        const v = Math.hypot(q.vx, q.vy) || 1;
+        return { x: 772, y: 290, btnDown: !m.foe && q.x + ((v * v) / 248) * (q.vx / v) < 764 };
+      }
+      return { x: 772, y: 290 };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.heavy < 1.5 ? 1 : 0),
+  },
+  'doi-nang-luong': {
+    think(s, t, m) {
+      const gate = 868;
+      if (!s.orb) {
+        if (m.press && t < m.press) return { x: 66, y: m.sy, btnDown: true };
+        if (m.press) { m.press = 0; m.way = null; m.rest = t + 0.15; }
+        if ((m.rest ?? 0) > t) return {};
+        let top = null;
+        for (const g of s.guests) {
+          if (!g || g.glad > 0) continue;
+          for (const src of s.sources) {
+            const r = s.route(src.en, g.want);
+            if (!r || src.cool > 0) continue;
+            const v = Math.min(1, r.j / (g.need - g.got)) - r.path.length * 0.08 - (g.left / g.max) * 0.4;
+            if (!top || v > top.v) top = { v, g, src, r };
+          }
+        }
+        if (!top) return { x: 66, y: 272 };
+        if (Math.hypot(s.cx - 66, s.cy - top.src.y) > 34) return { x: 66, y: top.src.y };
+        // Tìm đường tránh những máy sẽ đổi nhầm
+        const gridX = [150, 215, 369, 523, 690, 768];
+        const gridY = [80, 205, 339, 470];
+        const nodes = gridX.flatMap((x) => gridY.map((y) => ({ x, y })));
+        const far = (a, b, c) => { const L = (b.x - a.x) ** 2 + (b.y - a.y) ** 2 || 1; const u = Math.max(0, Math.min(1, ((c.x - a.x) * (b.x - a.x) + (c.y - a.y) * (b.y - a.y)) / L)); return Math.hypot(c.x - a.x - (b.x - a.x) * u, c.y - a.y - (b.y - a.y) * u); };
+        const walk = (a, b, en, skip) => {
+          const free = (p, q) => s.machines.every((z) => z === skip || z.k.from !== en || far(p, q, z) > 52);
+          if (free(a, b)) return [b];
+          const all = [a, ...nodes, b];
+          const dist = all.map(() => 1e9); const prev = all.map(() => -1); const done = all.map(() => false);
+          dist[0] = 0;
+          for (;;) {
+            let k = -1;
+            all.forEach((_, i) => { if (!done[i] && dist[i] < 1e9 && (k < 0 || dist[i] < dist[k])) k = i; });
+            if (k < 0) return [b];
+            if (k === all.length - 1) break;
+            done[k] = true;
+            all.forEach((p, i) => { const d = Math.hypot(p.x - all[k].x, p.y - all[k].y) + 12; if (!done[i] && d < 330 && dist[k] + d < dist[i] && free(all[k], p)) { dist[i] = dist[k] + d; prev[i] = k; } });
+          }
+          const out = [];
+          for (let k = all.length - 1; k > 0; k = prev[k]) out.unshift(all[k]);
+          return out;
+        };
+        m.way = [];
+        let from = { x: 66, y: top.src.y };
+        let en = top.src.en;
+        for (const z of top.r.path) { m.way.push(...walk(from, { x: z.x, y: z.y, turn: z.k.to }, en, z)); from = z; en = z.k.to; }
+        m.way.push(...walk(from, { x: gate, y: top.g.y }, en, null));
+        m.press = t + 0.6; m.sy = top.src.y;
+        return { x: 66, y: top.src.y, btnDown: true };
+      }
+      if (!m.way || !m.way.length) return { btnDown: false };
+      const p = m.way[0];
+      const d = Math.hypot(s.orb.x - p.x, s.orb.y - p.y);
+      if (p.turn ? s.orb.en === p.turn && d < 34 : d < 20) { m.way.shift(); if (!m.way.length) return { x: p.x, y: p.y, btnDown: false }; }
+      return { x: m.way[0].x, y: m.way[0].y, btnDown: true };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : 0),
+  },
+  'chay-tau': {
+    think(s, t, m) {
+      if (s.hold) {
+        m.press = 0;
+        if (m.go === undefined) return { btnDown: false };
+        const done = Math.abs(s.cx - m.go) < 14;
+        if (done) { m.go = undefined; m.next = t + 0.25; return { x: m.go, y: m.y, btnDown: false }; }
+        return { x: m.go, y: m.y, btnDown: true };
+      }
+      if (m.press && t < m.press) return { x: m.px, y: m.y, btnDown: true };
+      m.press = 0;
+      m.go = undefined;
+      if ((m.next ?? 0) > t) return {};
+      if (m.plan && s.hover && s.hover.id === m.plan.id && s.hover.k === m.plan.k && Math.hypot(s.cx - m.plan.x, s.cy - m.plan.y) < 26) {
+        m.go = Math.min(940, s.cx + m.plan.w * (730 / 18)); m.y = m.plan.y; m.px = s.cx; m.press = t + 0.6; m.plan = null;
+        return { x: s.cx, y: s.cy, btnDown: true };
+      }
+      if (m.plan && t < m.plan.until) return { x: m.plan.x, y: m.plan.y };
+      m.plan = null;
+      m.next = t + 0.2;
+      const c = s.clash[0];
+      if (!c) return {};
+      let top = null;
+      for (const id of [c.a, c.b]) {
+        const q = s.trains.find((z) => z.id === id);
+        if (!q) continue;
+        const n = s.nodes(q);
+        for (let k = 0; k < n.length - 1; k++) {
+          if (n[k].go < s.t + 0.5 || n[k].at > c.t || s.xOf(n[k].go) > 900) continue;
+          for (let w = 0.5; w <= 9; w += 0.5) {
+            const wait = [...q.wait]; wait[k] += w;
+            const mine = s.nodes(q, wait);
+            let bad = 0;
+            for (const o of s.trains) if (o !== q) bad += s.crossings([mine, s.nodes(o)], s.t, [0, 1]).filter((z) => z.t < s.t + 15).length;
+            const cost = bad * 14 + w;
+            if (!top || cost < top.cost) top = { cost, id, k, w, x: s.xOf(n[k].go + 0.35), y: n[k].y + Math.sign(n[k + 1].y - n[k].y) * q.v * 0.35, until: t + 1.3 };
+          }
+        }
+      }
+      m.plan = top;
+      return top ? { x: top.x, y: top.y } : {};
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.stations.length < 8 ? 0 : 1),
+  },
+  'guong-ma': {
+    think(s) {
+      const g = [...s.ghosts].sort((a, b) => (a.d - 40) / a.v - (b.d - 40) / b.v)[0];
+      if (!g) return { btnDown: s.fog > 0 };
+      const lamp = [...s.lamps].sort((a, b) => Math.abs(Math.atan2(Math.sin(a.a - g.a), Math.cos(a.a - g.a))) - Math.abs(Math.atan2(Math.sin(b.a - g.a), Math.cos(b.a - g.a))))[0];
+      const n = s.aimFor(lamp.a, g.a);
+      return { x: 480 + Math.cos(n) * 170, y: 296 + Math.sin(n) * 170, btnDown: s.fog > 0 };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.lamps.length < 3 ? 0 : 1),
+  },
+  'tau-luon': {
+    think(s) {
+      const next = s.feats.filter((f) => !f.done && f.x > s.front - 40).sort((a, b) => a.x - b.x);
+      const f = next.find((q) => q.kind !== 'sao' && q.kind !== 'pin' && q.x < s.front + 230) ?? next[0];
+      let h = 180;
+      if (f) h = f.kind === 'nui' ? f.h + 34 : f.kind === 'dam' ? f.h - 78 : f.kind === 'cong' ? f.h * 0.55 : f.h - 20;
+      h = Math.min(h, s.energyAt(s.front + 60) - 40);
+      return { x: 700, y: 496 - Math.max(20, h) };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.loss > 0.03 ? 0 : 1),
+  },
+  'ca-ban': {
+    think(s, t) {
+      const b = s.bird;
+      if (b && b.t > 0 && Math.abs(s.x - b.x) < 78) return { x: b.x > 480 ? b.x - 260 : b.x + 260, y: 200 };
+      const list = s.bugs.filter((q) => q.kind !== 'ong' && q.x > 30 && q.x < 930).sort((p, q) => Math.abs(p.x - s.x) - Math.abs(q.x - s.x));
+      const q = list.find((z) => !s.bugs.some((o) => o.kind === 'ong' && Math.abs(Math.atan2(o.x - s.x, 452 - o.y) - Math.atan2(z.x - s.x, 452 - z.y)) < 0.09));
+      if (!q) return { x: 480, y: 200 };
+      const lead = Math.hypot(q.x - s.x, 452 - q.y) / 980;
+      const x = q.x + q.vx * lead * (q.kind === 'chuon' ? 0.5 : 1);
+      return { x, y: q.y, btnDown: s.ammo > 0 && Math.abs(s.aim.x - x) < 26 && Math.floor(t * 5) % 2 === 0 };
+    },
+    choose: (s) => (s.hearts < 2 ? 2 : s.ammoMax < 9 ? 1 : 2),
+  },
+  'quy-dao': {
+    think(s) {
+      if (s.flying) return {};
+      const i = s.target();
+      if (i <= s.at) return {};
+      const p = s.posts[i];
+      const L = Math.hypot(s.vx, s.vy);
+      return { btnDown: Math.abs((p.x - s.x) * s.vy - (p.y - s.y) * s.vx) / L < p.r * 0.55 };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : 1),
+  },
+  'do-kim-loai': {
+    think(s, t, m) {
+      if (m.day !== s.day) { m.day = s.day; m.known = new Set(); m.lane = 0; }
+      for (const q of s.items) if (!q.dug && s.pullOf(q) > 0.13) m.known.add(q);
+      const list = [...m.known].filter((q) => !q.dug && q.y > s.tide + 8).sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) - Math.hypot(b.x - s.x, b.y - s.y));
+      if (list.length) return { x: list[0].x, y: list[0].y, btnDown: Math.hypot(list[0].x - s.x, list[0].y - s.y) < 18 };
+      const step = s.coil * 0.95;
+      const y = Math.min(384, Math.max(118 + Math.floor(m.lane / 2) * step, s.tide + 34));
+      const x = [480, 880, 880, 80, 80, 880, 880, 80, 80, 880, 880, 80][Math.min(11, m.lane)];
+      if (Math.abs(s.x - x) < 30 && Math.abs(s.y - y) < 30) m.lane += 1;
+      return { x, y };
+    },
+    choose: (s) => (s.coil < 100 ? 0 : s.walk < 220 ? 2 : s.shovel < 1.6 ? 1 : 0),
+  },
 };

@@ -299,4 +299,44 @@ export const PROFILES: Record<string, Profile> = {
     fit: 'Chơi cả lớp chuyền tay nhau, người chỉ có một phút rảnh.',
     only: 'Mười trò đều là thao tác thật trên dao động kí và mạch RLC, nên ôn được cả bài thực hành mà không phải đọc chữ nào dài.',
   },
+  'bi-bang': {
+    seg: 'chien', from: [['Mario & Sonic tại Thế vận hội mùa đông (Sega)', 'ném bi đá rồi quét băng cho nó đi tới'], ['8 Ball Pool (Miniclip)', 'đấu theo lượt, tính đường va chạm']],
+    fit: 'Người thích đấu trí từng lượt, chơi thong thả, từ lớp 6 trở lên.',
+    only: 'Bạn điều khiển ma sát chứ không điều khiển viên bi. Băng nhám và băng bóng đổi chỗ mỗi ván, và máy cũng phải tính theo đúng mặt băng đó.',
+  },
+  'doi-nang-luong': {
+    seg: 'quan', from: [['Overcooked (Ghost Town Games)', 'khách sốt ruột, làm nhanh kẻo họ bỏ đi'], ['Flow Free (Big Duck Games)', 'kéo một đường liền, tránh chỗ vướng']],
+    fit: 'Người thích game phục vụ khách, học sinh lớp 6 học về các dạng năng lượng.',
+    only: 'Không có công thức để thuộc: bạn tự tìm đường đổi năng lượng, và mỗi jun bị hao đều hiện ra thành nhiệt làm nóng xưởng.',
+  },
+  'chay-tau': {
+    seg: 'do', from: [['Mini Metro (Dinosaur Polo Club)', 'bản đồ tối giản, tàu dày dần lên'], ['Conduct THIS! (Northplay)', 'cho tàu dừng đúng lúc để khỏi đâm nhau']],
+    fit: 'Người thích sắp xếp và lập kế hoạch, dân mê tàu hoả.',
+    only: 'Bạn không lái tàu mà sửa đồ thị quãng đường – thời gian. Nhìn thấy tai nạn trước cả chục giây, đúng cách người điều độ đường sắt làm việc.',
+  },
+  'guong-ma': {
+    seg: 'nhanh', from: [['Luigi\'s Mansion (Nintendo)', 'dùng ánh sáng để trị ma'], ['The Legend of Zelda: Ocarina of Time (Nintendo)', 'khiên gương hắt tia sáng vào mục tiêu']],
+    fit: 'Người thích phản xạ nhanh, học sinh lớp 7.',
+    only: 'Không được ngắm thẳng vào kẻ địch. Phải ngắm vào chính giữa nguồn sáng và mục tiêu, mà nguồn sáng lại luôn di chuyển.',
+  },
+  'tau-luon': {
+    seg: 'tay', from: [['Line Rider (Boštjan Čadež)', 'vẽ đường cho nhân vật trượt theo'], ['RollerCoaster Tycoon (Chris Sawyer)', 'tàu lượn đủ đà thì mới qua được đỉnh']],
+    fit: 'Người thích game sáng tạo và tốc độ, học sinh lớp 9.',
+    only: 'Vẽ ray ngay lúc tàu đang chạy, và luôn thấy vạch cơ năng cùng hai cột động năng, thế năng đổi chỗ cho nhau.',
+  },
+  'ca-ban': {
+    seg: 'tay', from: [['Duck Hunt (Nintendo)', 'ngắm bắn những con bay ngang'], ['Hungry Shark Evolution (Ubisoft)', 'luôn đói, phải ăn liên tục mới sống']],
+    fit: 'Người thích game bắn nhẹ nhàng, học sinh lớp 9.',
+    only: 'Mục tiêu bạn thấy không phải là chỗ cần bắn. Độ lệch tính theo định luật khúc xạ và đổi theo chỗ bạn đứng.',
+  },
+  'quy-dao': {
+    seg: 'nhanh', from: [['Super Mario Galaxy (Nintendo)', 'nhảy từ hành tinh nhỏ này sang hành tinh khác'], ['Temple Run (Imangi Studios)', 'luôn có thứ đuổi sau lưng']],
+    fit: 'Người có vài phút rảnh, chơi bằng một ngón tay.',
+    only: 'Bóng của nhân vật dưới đất cho thấy chuyển động tròn và dao động điều hoà là một, đúng cách sách lớp 11 định nghĩa pha và tần số góc.',
+  },
+  'do-kim-loai': {
+    seg: 'quan', from: [['SteamWorld Dig (Image & Form)', 'đào, bán, nâng cấp đồ nghề'], ['Dave the Diver (Mintrocket)', 'ham lấy thêm một món hay quay về cho kịp']],
+    fit: 'Người thích khám phá thong thả, người chơi có đeo tai nghe.',
+    only: 'Tai quan trọng hơn mắt. Tiếng máy dò là tần số lệch của mạch LC, cao hay trầm cho biết vàng hay sắt trước khi đào.',
+  },
 };

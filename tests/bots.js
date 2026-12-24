@@ -618,4 +618,160 @@ export const BOTS = {
     },
     choose: () => 0,
   },
+  'vuon-dien': {
+    think(s, t, m) {
+      const plan = [['bep', 5], ['den', 3], ['pin', 0], ['binh', 4], ['pin', 1], ['rao', 6], ['pin', 2]];
+      const cell = (r, c) => ({ x: 178 + 92 * (c + 0.5), y: 72 + 86 * (r + 0.5), btnDown: (m.k = !m.k) });
+      const dead = s.devs.find((d) => d.hp <= 0);
+      if (dead) return s.cash >= 15 ? cell(dead.row, dead.col) : {};
+      const danger = (r) => s.bugs.filter((b) => b.row === r).reduce((q, b) => q + b.hp * (b.x < 500 ? 2 : 1), 0);
+      const rows = [0, 1, 2, 3].map((r) => ({ r, n: s.row(r).length })).filter((q) => q.n < 7).sort((a, b) => a.n - b.n || danger(b.r) - danger(a.r));
+      const gun = s.devs.filter((d) => d.kind !== 'pin').sort((a, b) => a.lv - b.lv || danger(b.row) - danger(a.row))[0];
+      if (!rows.length || (rows[0].n >= 3 && gun.lv < 2)) return gun && s.upCost(gun) && s.cash >= s.upCost(gun) + 15 ? cell(gun.row, gun.col) : {};
+      const { r } = rows[0];
+      const step = plan.find(([, c]) => !s.at(r, c));
+      const [kind, c] = step;
+      if (s.cash < { bep: 50, den: 50, binh: 60, rao: 40, pin: 40 }[kind] || s.preview(kind, r) > s.fuse) return {};
+      if (s.sel !== kind) return { x: 96 + ['bep', 'den', 'binh', 'rao', 'pin'].indexOf(kind) * 132, y: 480, btnDown: (m.k = !m.k) };
+      return cell(r, c);
+    },
+    choose: (s) => { const i = s.choice.options.findIndex((o) => /Dây|Bóng|Bán/.test(o.title)); return i < 0 ? 0 : i; },
+  },
+  'bai-vecto': {
+    think(s, t, m) {
+      if (s.busy > 0) { m.plan = null; return {}; }
+      if (!m.plan) {
+        const n = s.hand.length;
+        let best = null;
+        for (let mask = 1; mask < 1 << n; mask++) {
+          const cards = s.hand.filter((_, i) => mask & (1 << i));
+          if (cards.length > 5) continue;
+          const r = s.evaluate(cards);
+          if (!best || r.pts > best.pts) best = { pts: r.pts, ids: cards.map((c) => c.id) };
+        }
+        const need = (s.goal - s.got) / s.plays;
+        // Bài chưa đủ mạnh thì giữ bộ tốt nhất, đổi những lá còn lại
+        if (best.pts < need && s.swaps > 0) m.plan = { swap: true, ids: s.hand.filter((c) => !best.ids.includes(c.id)).slice(0, 4).map((c) => c.id) };
+        else m.plan = { ids: best.ids };
+        if (!m.plan.ids.length) m.plan = { ids: best.ids };
+      }
+      const n = s.hand.length;
+      const at = (id) => { const i = s.hand.findIndex((c) => c.id === id); return { x: 480 + (i - (n - 1) / 2) * Math.min(104, 760 / n), y: 452, btnDown: (m.k = !m.k) }; };
+      const extra = s.picked.find((id) => !m.plan.ids.includes(id));
+      if (extra !== undefined) return at(extra);
+      const next = m.plan.ids.find((id) => !s.picked.includes(id));
+      if (next !== undefined) return at(next);
+      const swap = m.plan.swap;
+      m.k = !m.k;
+      if (m.k) m.plan = null;
+      return { x: 838, y: swap ? 334 : 262, btnDown: m.k };
+    },
+    choose: (s) => { const i = s.choice.options.findIndex((o) => /Hệ số Q|Tay dài|Đóng mạch|Lõi|Tụ|Tay rộng/.test(o.title)); return i < 0 ? 0 : i; },
+  },
+  'giu-nhip': {
+    think(s, t, m) {
+      const top = [500, 300, 200];
+      const y = (i, v) => 486 - (Math.max(0, Math.min(top[i], v)) / top[i]) * 156;
+      const soon = (s.net(s.t + 5) + s.net(s.t + 8) + s.net(s.t + 2)) / 3;
+      const coal = Math.max(0, Math.min(500, soon - (s.lake > 45 ? 95 : 35)));
+      const rest = s.net(s.t + 0.25) - s.out[0];
+      const gas = s.lake < 25 ? rest * 0.75 : rest > 270 ? rest - 230 : 0;
+      const want = [coal, rest - s.out[2], gas];
+      const err = [Math.abs(s.want[0] - coal) / 30, Math.abs(s.want[1] - want[1]) / 9, Math.abs(s.want[2] - gas) / 30];
+      m.wait = (m.wait ?? 0) - 1;
+      if (m.i === undefined || (m.wait <= 0 && err[m.i] < 1)) {
+        const i = err.indexOf(Math.max(...err));
+        if (i !== m.i) { m.i = i; m.wait = 20; return { x: [112, 305, 498][i], y: y(i, want[i]), btnDown: false }; }
+      }
+      return { x: [112, 305, 498][m.i], y: y(m.i, want[m.i]), btnDown: true };
+    },
+    choose: (s) => (s.hearts < 4 ? 2 : 0),
+  },
+  'tiem-vong-mau': {
+    think(s, t, m) {
+      const live = s.guests.filter((g) => !g.gone).sort((a, b) => a.wait - b.wait);
+      const paint = live.filter((g) => g.kind !== 'doc');
+      const tap = (x, y) => ({ x, y, btnDown: (m.k = !m.k) });
+      if (s.sent) return {};
+      if (s.paint.length) {
+        const g = paint.find((q) => s.paint.every((b, i) => q.bands[i] === b));
+        return g ? tap(69 + g.bands[s.paint.length] * 91.4, 484) : tap(668, 366);
+      }
+      const g = live[0];
+      if (!g) return {};
+      if (g.kind === 'doc') return tap([150, 370, 590, 810][g.seat] + (g.opts.indexOf(g.ohm) - 1) * 66, 268);
+      return tap(69 + g.bands[0] * 91.4, 484);
+    },
+    choose: (s) => (s.hearts < 4 ? 2 : 0),
+  },
+  'hai-quan': {
+    think(s, t, m) {
+      const b = s.bag;
+      if (b.out || b.x < -20) return {};
+      const tap = (x, y) => ({ x, y, btnDown: (m.k = !m.k) });
+      const ray = (k) => tap([118, 290, 462, 634][['thuong', 'ngoai', 'tim', 'x'].indexOf(k)], 472);
+      // Phải mất vài giây rê kính mới thấy hết
+      const look = s.max - s.time;
+      if (look < 1.8 + b.things.length * 0.22) return { x: 480 + Math.cos(t * 2.2) * 190, y: 226 + Math.sin(t * 3.1) * 60 };
+      const beast = b.things.find((q) => q.bad && !q.got && (q.k === 'meo' || q.k === 'rua'));
+      if (beast) return s.ray === 'ngoai' ? tap(beast.x, beast.y) : ray('ngoai');
+      const fake = b.stamps.find((q) => q.fake && !q.got);
+      if (fake) return s.ray === 'tim' ? tap(fake.x, fake.y) : ray('tim');
+      const gun = b.things.find((q) => q.bad && !q.got);
+      if (gun) return s.ray === 'x' ? tap(gun.x, gun.y) : ray('x');
+      if (s.ray === 'x' && s.unlocked.includes('ngoai')) return ray('ngoai');
+      return tap(842, 472);
+    },
+    choose: (s) => (s.hearts < 4 ? 2 : 0),
+  },
+  'san-dien': {
+    think(s, t, m) {
+      if (s.spark || s.win > 0) return {};
+      const step = s.lv.path[s.used];
+      if (!step) return { x: 78, y: 488, btnDown: (m.k = !m.k) };
+      if (step.flip !== s.flip) return { x: 230, y: 488, btnDown: (m.k = !m.k) };
+      const c = s.caps[s.sel < 0 ? step.a : s.sel === step.a ? step.b : s.sel];
+      return { x: c.x, y: 300, btnDown: (m.k = !m.k) };
+    },
+    choose: () => 0,
+  },
+  'vuot-ai': {
+    think(s) {
+      const g = s.gates.find((q) => !q.done && q.x > s.x - 40);
+      if (!g) return {};
+      const [lo, hi] = s.span(g);
+      let y = s.open(g);
+      // Chọn chỗ gần nhất đủ rộng thay vì luôn đi giữa
+      if (g.k === 'L') y = Math.max(lo + 46, Math.min(400, s.y));
+      if (g.k === 'C') y = Math.min(hi - 46, Math.max(150, s.y));
+      if (g.k === 'ss' && Math.min(lo - 74, 486 - hi) > 90) y = s.y < (lo + hi) / 2 ? lo - 46 : hi + 46;
+      return { btnDown: s.y + s.vy * 0.24 > y };
+    },
+    choose: () => 0,
+  },
+  'bay-nhieu': {
+    think(s) {
+      let fx = 0;
+      let fy = 0;
+      for (const q of s.mobs) {
+        const dx = s.x - q.x;
+        const dy = s.y - q.y;
+        const d = Math.hypot(dx, dy) - q.r;
+        if (d < 210) { const k = (q.k === 'trum' ? 3 : 1) * ((210 - d) / 210) ** 2 * 2.2; fx += (dx / (d + q.r + 1)) * k; fy += (dy / (d + q.r + 1)) * k; }
+      }
+      let best = null;
+      for (const g of s.gems) { const d = Math.hypot(g.x - s.x, g.y - s.y); if (!best || d / g.n < best.d) best = { d: d / g.n, g }; }
+      if (best) { const d = Math.hypot(best.g.x - s.x, best.g.y - s.y) || 1; fx += ((best.g.x - s.x) / d) * 0.8; fy += ((best.g.y - s.y) / d) * 0.8; }
+      // Lách ngang khi bị dồn thẳng mặt
+      const l = Math.hypot(fx, fy) || 1;
+      return { x: 480 + (fx / l) * 140, y: 285 + (fy / l) * 140 };
+    },
+    choose(s) {
+      const order = ['Cuộn', 'Tụ', 'Pin', 'Điện trở', 'Điốt', 'Dây', 'Nam'];
+      let best = 0;
+      let rank = 99;
+      s.choice.options.forEach((o, i) => { const r = order.findIndex((k) => o.title.startsWith(k)); if (r < rank) { rank = r; best = i; } });
+      return best;
+    },
+  },
 };

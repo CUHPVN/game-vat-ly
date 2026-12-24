@@ -263,4 +263,27 @@ export const THCS: Record<string, Lesson> = {
     rlc: 'Đây là lí do cuộn dây L "ì": dòng qua nó đổi thì nó tự sinh điện áp chống lại. Và nguồn xoay chiều nuôi mạch RLC cũng sinh ra theo cách này.',
     inGame: 'Đèn chỉ sáng khi tay đang lắc. Đẩy vào sáng đèn này, rút ra sáng đèn kia, lắc nhanh thì sáng mạnh.',
   },
+  'vuon-dien': {
+    goals: [
+      'Kể được bốn tác dụng của dòng điện: nhiệt, phát sáng, hoá học, sinh lí.',
+      'Nêu được ví dụ thật cho từng tác dụng.',
+      'Nhận ra các thiết bị mắc nối tiếp có cùng dòng điện, và đứt một chỗ là cả mạch ngừng.',
+    ],
+    content: [
+      'Tác dụng nhiệt: dây dẫn nóng lên khi có dòng điện, như bếp điện, bàn là, ấm đun.',
+      'Tác dụng phát sáng: bóng đèn sợi đốt, đèn LED, đèn huỳnh quang.',
+      'Tác dụng hoá học: dòng điện qua dung dịch làm chất bám vào điện cực, dùng để mạ kim loại.',
+      'Tác dụng sinh lí: dòng điện qua cơ thể làm co cơ, tê liệt. Dùng đúng liều thì chữa bệnh, còn điện gia đình thì có thể chết người.',
+    ],
+    lab: {
+      name: 'Mạ đồng lên chìa khoá', tools: 'Pin 3 V, dây dẫn, cốc dung dịch copper(II) sulfate loãng, một thanh đồng, một chìa khoá sắt đã rửa sạch, găng tay.',
+      steps: ['Nối thanh đồng với cực dương, chìa khoá với cực âm.', 'Nhúng cả hai vào dung dịch, không để chúng chạm nhau.', 'Đợi vài phút, quan sát màu chìa khoá.', 'Đổi chỗ hai cực rồi so sánh. Rửa tay sau khi làm.'],
+    },
+    check: [
+      ['Bàn là và đèn sợi đốt dùng tác dụng nào của dòng điện?', 'Bàn là dùng tác dụng nhiệt. Đèn sợi đốt dùng cả nhiệt lẫn phát sáng.'],
+      ['Mắc nối tiếp hai bóng đèn, tháo một bóng ra thì bóng kia thế nào?', 'Tắt, vì mạch bị hở.'],
+    ],
+    rlc: 'Tác dụng nhiệt chính là vai trò của R: mỗi lần dòng điện chạy qua lại, một phần năng lượng thành nhiệt nên dao động tắt dần.',
+    inGame: 'Mỗi máy là một tác dụng của dòng điện. Dòng trên luống tính bằng U : R nên phải cân giữa số pin và số máy.',
+  },
 };

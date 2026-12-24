@@ -317,4 +317,76 @@ export const VL11: Record<string, Lesson> = {
     rlc: 'Nguồn thật nào cũng có điện trở trong. Trong mạch RLC nó cộng vào R và làm đỉnh cộng hưởng bớt nhọn.',
     inGame: 'Bóp ga là rút dòng: pin nóng, điện áp tụt, xe ì. Nhả ga đúng lúc vào cua thì vừa khỏi văng vừa cho pin nghỉ.',
   },
+  'hai-quan': {
+    goals: [
+      'Kể được các loại bức xạ trong thang sóng điện từ theo thứ tự bước sóng.',
+      'Nêu được cách tạo ra, tính chất và ứng dụng chính của tia hồng ngoại, tử ngoại, tia X.',
+      'Giải thích được vì sao tia tử ngoại và tia X có thể gây hại cho cơ thể.',
+    ],
+    content: [
+      'Sóng điện từ truyền trong chân không với tốc độ 3·10⁸ m/s, từ sóng vô tuyến dài hàng kilômét tới tia gamma ngắn hơn cả nguyên tử.',
+      'Hồng ngoại (760 nm tới 1 mm) do vật ấm phát ra: camera nhiệt, điều khiển TV.',
+      'Tử ngoại (10 tới 400 nm) làm một số chất phát quang, diệt khuẩn, làm đen da.',
+      'Tia X (khoảng 0,03 tới 3 nm) xuyên qua thịt, vải, bị kim loại và xương cản lại. Dùng chụp phim, soi hành lí, chiếu nhiều thì hại tế bào.',
+    ],
+    formulas: [['c = λ·f', 'bước sóng càng ngắn thì tần số càng cao']],
+    lab: {
+      name: 'Nhìn tia hồng ngoại bằng điện thoại', tools: 'Điều khiển TV, điện thoại có camera, đèn soi tiền (tử ngoại yếu), vài tờ tiền.',
+      steps: ['Chĩa đầu điều khiển vào camera rồi bấm nút, xem trên màn hình có chấm sáng không.', 'Nhìn bằng mắt thường để so sánh.', 'Rọi đèn soi tiền lên tờ tiền, tìm chỗ phát sáng.', 'Không nhìn thẳng vào đèn tử ngoại.'],
+    },
+    check: [
+      ['Vì sao người chụp X-quang phải đứng sau tường chì?', 'Tia X có thể gây hại tế bào nếu chiếu nhiều lần, còn chì cản tia X rất tốt.'],
+      ['Tia nào giúp tìm người lạc trong rừng ban đêm?', 'Hồng ngoại, vì cơ thể ấm phát ra nhiều hơn cây cối xung quanh.'],
+    ],
+    rlc: 'Mạch dao động LC phát và thu được sóng điện từ ở vùng vô tuyến. Các bức xạ trong game là họ hàng tần số cao hơn của nó.',
+    inGame: 'Chọn đúng loại tia thì mới thấy đúng thứ cần tìm. Tia X xuyên thấu nhưng rọi lâu vào con vật thì bị phạt.',
+  },
+  'san-dien': {
+    goals: [
+      'Hiểu điện dung là khả năng tích điện: cùng điện áp, C lớn thì chứa nhiều điện tích hơn.',
+      'Tính được điện áp chung khi nối hai tụ đã tích điện với nhau.',
+      'Giải thích được vì sao khi nối thì năng lượng bị hao dù điện tích không mất.',
+    ],
+    content: [
+      'Điện tích của tụ Q = C·U. Hình dung cái bình: C là độ rộng đáy, U là mực nước, Q là lượng nước.',
+      'Điện tích dương chạy từ nơi điện thế cao sang nơi điện thế thấp, dừng khi hai bên bằng nhau.',
+      'Nối cùng cực thì điện tích cộng lại. Nối ngược cực thì điện tích trung hoà bớt.',
+      'Năng lượng sau khi nối nhỏ hơn trước, phần hao thành nhiệt trên dây và tia lửa.',
+    ],
+    formulas: [['Q = C·U', 'C: điện dung (F), U: hiệu điện thế (V)'], ['U = (C₁U₁ + C₂U₂)/(C₁ + C₂)', 'điện áp chung khi nối cùng cực'], ['W = ½·C·U²', 'năng lượng của tụ']],
+    lab: {
+      name: 'San điện giữa hai tụ', tools: 'Hai tụ hoá 1000 μF và 2200 μF loại 16 V, pin 9 V, điện trở 100 Ω, vôn kế, dây nối.',
+      steps: ['Tích điện tụ 1000 μF bằng pin 9 V, đo điện áp.', 'Kiểm tra tụ 2200 μF đang ở 0 V.', 'Nối hai tụ cùng cực qua điện trở 100 Ω, đợi vài giây rồi đo.', 'So với giá trị tính 9 × 1000 : 3200 ≈ 2,8 V. Luôn nối đúng cực của tụ hoá.'],
+    },
+    check: [
+      ['Tụ 1 μF đang 12 V nối cùng cực với tụ 2 μF đang 0 V. Điện áp chung là bao nhiêu?', '12 × 1 : 3 = 4 V.'],
+      ['Tụ lớn hay tụ nhỏ bị đổi điện áp nhiều hơn khi nối với nhau?', 'Tụ nhỏ, vì cùng một lượng điện tích thì tụ nhỏ đổi mức nhiều hơn.'],
+    ],
+    rlc: 'Nếu trên dây nối có thêm cuộn cảm L thì điện không dừng lại khi hai bên bằng nhau mà vọt qua rồi quay về: đó là dao động điện từ.',
+    inGame: 'Mực trong bình là điện áp, đáy bình là điện dung. Mỗi lần nối, game tính đúng công thức bảo toàn điện tích.',
+  },
+  'tiem-vong-mau': {
+    goals: [
+      'Đọc được trị số điện trở qua ba vòng màu.',
+      'Đổi được giữa Ω, kΩ, MΩ.',
+      'Tính được điện trở tương đương của hai điện trở giống nhau mắc nối tiếp.',
+    ],
+    content: [
+      'Điện trở quá nhỏ để in số nên người ta sơn vòng màu. Mỗi màu ứng với một chữ số từ 0 tới 9.',
+      'Vòng một và vòng hai là hai chữ số, vòng ba là số chữ số 0 thêm vào sau. Vòng vàng kim cuối cùng là sai số 5%.',
+      'Ví dụ vàng, tím, đỏ: 47 rồi thêm hai số 0 là 4700 Ω, tức 4,7 kΩ.',
+      'Trị số bán sẵn theo dãy chuẩn: 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82.',
+    ],
+    formulas: [['R = (10a + b)·10ᶜ', 'a, b, c: chữ số của vòng 1, 2, 3'], ['I = U/R', 'định luật Ohm']],
+    lab: {
+      name: 'Đọc màu rồi đo lại', tools: 'Mười điện trở khác nhau, đồng hồ đa năng, giấy bút.',
+      steps: ['Đọc vòng màu của từng con, ghi trị số.', 'Đo lại bằng đồng hồ ở thang Ω.', 'Tính phần trăm lệch, xem có nằm trong 5% không.', 'Mắc hai con giống nhau nối tiếp rồi đo.'],
+    },
+    check: [
+      ['Đỏ, đỏ, nâu là bao nhiêu ôm?', '22 thêm một số 0: 220 Ω.'],
+      ['Điện trở 10 kΩ sơn màu gì?', '10 thêm ba số 0: nâu, đen, cam.'],
+    ],
+    rlc: 'Bài thực hành mạch RLC luôn bắt đầu bằng việc chọn đúng con R. Đọc nhầm một vòng là lệch mười lần, đồ thị tắt dần sẽ khác hẳn.',
+    inGame: 'Sơn đúng ba vòng cho khách, và đọc ngược từ màu ra số. Nhãn bong dần nên cuối cùng phải nhớ thật.',
+  },
 };

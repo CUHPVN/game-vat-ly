@@ -58,4 +58,12 @@ export const CASES: Record<string, Case> = {
   'do-song': { secs: 200, good: num('level', 6), idleEnds: 170, first: 12, lasts: 50 },
   'lat-song': { secs: 200, good: num('stage', 6), idleEnds: 60, first: 8, lasts: 20 },
   'bong-ban-lc': { secs: 200, good: num('wave', 6), idleEnds: 60, first: 12, lasts: 25 },
+  'vuon-dien': { secs: 300, good: num('wave', 8), idleEnds: 120, first: 35, lasts: 90 },
+  'bai-vecto': { secs: 200, good: num('round', 6), idleEnds: Infinity },
+  'giu-nhip': { secs: 200, good: num('day', 5), idleEnds: 90, first: 12, lasts: 50 },
+  'tiem-vong-mau': { secs: 200, good: num('served', 25), idleEnds: 130, first: 14, lasts: 60 },
+  'hai-quan': { secs: 200, good: num('done', 22), idleEnds: 170, first: 16, lasts: 60 },
+  'san-dien': { secs: 200, good: num('n', 20), idleEnds: Infinity },
+  'vuot-ai': { secs: 120, good: num('passed', 30), idleEnds: 40, first: 8, lasts: 20 },
+  'bay-nhieu': { secs: 300, good: (s) => s.t > 200, idleEnds: 120, first: 12, lasts: 60 },
 };

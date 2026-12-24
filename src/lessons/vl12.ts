@@ -199,4 +199,100 @@ export const VL12: Record<string, Lesson> = {
     rlc: 'Đích đến của cả chuỗi bài: R, L, C ráp lại và tự chọn ra tần số của mình.',
     inGame: 'Phát đúng tần số riêng thì pha lê rung mạnh dần tới vỡ. Bẫy LC song song chặn đúng tần số sóng địch.',
   },
+  'giu-nhip': {
+    goals: [
+      'Mô tả được cấu tạo máy phát điện xoay chiều: phần tạo từ trường và cuộn dây, một phần đứng yên, một phần quay.',
+      'Tính được tần số từ tốc độ quay và số cặp cực.',
+      'Giải thích được vì sao công suất phát phải luôn bằng công suất tiêu thụ.',
+    ],
+    content: [
+      'Rôto là nam châm quay làm từ thông qua các cuộn dây biến thiên đều, sinh ra suất điện động xoay chiều.',
+      'Tần số f = n·p, với n là số vòng mỗi giây, p là số cặp cực. Rôto một cặp cực phải quay 50 vòng mỗi giây để có 50 Hz.',
+      'Khi tải tăng, dòng trong cuộn dây tạo lực từ hãm rôto lại. Muốn giữ tốc độ thì phải đẩy thêm hơi nước hoặc nước.',
+      'Điện lưới gần như không trữ được nên người điều độ phải dự báo và điều chỉnh từng phút.',
+    ],
+    formulas: [['f = n·p', 'n: vòng/giây, p: số cặp cực'], ['e = NBSω·sin(ωt + φ)', 'suất điện động của khung dây quay']],
+    lab: {
+      name: 'Đèn càng sáng càng nặng tay', tools: 'Máy phát điện quay tay của phòng thí nghiệm, ba bóng đèn nhỏ, công tắc.',
+      steps: ['Quay máy đều tay khi chưa nối đèn, cảm nhận lực.', 'Bật lần lượt một, hai, ba bóng mắc song song.', 'Giữ nguyên tốc độ quay, xem tay phải dùng lực thế nào.', 'Thử giữ nguyên lực tay, xem tốc độ quay đổi ra sao.'],
+    },
+    check: [
+      ['Rôto có 4 cặp cực, muốn phát 50 Hz thì quay bao nhiêu vòng mỗi phút?', '50 : 4 = 12,5 vòng/giây, tức 750 vòng/phút.'],
+      ['Cả thành phố đột ngột bật điều hoà, tần số lưới tăng hay giảm?', 'Giảm, cho tới khi các nhà máy phát thêm.'],
+    ],
+    rlc: 'Máy phát là nguồn cưỡng bức cho mạch RLC. Tần số lệch khỏi 50 Hz thì cảm kháng, dung kháng và điểm cộng hưởng của thiết bị đều lệch theo.',
+    inGame: 'Kim tần số lên khi phát thừa, xuống khi phát thiếu, đúng như rôto thật. Đường dự báo giúp bạn đẩy nhà máy chậm đi trước.',
+  },
+  'vuot-ai': {
+    goals: [
+      'Nêu được cuộn cảm cản dòng xoay chiều nhiều hơn khi tần số tăng, tụ điện thì ngược lại.',
+      'Giải thích được vì sao LC nối tiếp chỉ cho một dải tần số đi qua, LC song song chặn dải đó.',
+      'Kể được ứng dụng: chia loa trầm loa bổng, lọc nhiễu, chọn đài.',
+    ],
+    content: [
+      'Cảm kháng Z_L = 2πfL: f lớn thì Z_L lớn, nên L cho tần số thấp đi qua.',
+      'Dung kháng Z_C = 1/(2πfC): f lớn thì Z_C nhỏ, nên C cho tần số cao đi qua.',
+      'LC nối tiếp: tại f₀ hai trở kháng triệt tiêu nhau, dòng lớn nhất.',
+      'LC song song: tại f₀ hai dòng ngược pha triệt tiêu ở mạch ngoài, dòng nhỏ nhất.',
+    ],
+    formulas: [['Z_L = 2πfL', 'cảm kháng (Ω)'], ['Z_C = 1/(2πfC)', 'dung kháng (Ω)'], ['f₀ = 1/(2π√(LC))', 'tần số cộng hưởng']],
+    lab: {
+      name: 'Nghe thử bộ lọc', tools: 'Loa nhỏ 8 Ω, điện thoại phát nhạc qua mạch khuếch đại, tụ 10 μF không phân cực, cuộn dây 1 mH.',
+      steps: ['Phát một bài có cả trống lẫn chuông.', 'Mắc tụ nối tiếp với loa, nghe xem tiếng nào mất.', 'Thay tụ bằng cuộn dây, nghe lại.', 'Ghi lại linh kiện nào hợp với loa bổng, linh kiện nào hợp với loa trầm.'],
+    },
+    check: [
+      ['Muốn loa trầm chỉ nhận tiếng trầm thì mắc nối tiếp với nó linh kiện gì?', 'Cuộn dây, vì cuộn dây chặn tần số cao.'],
+      ['Dòng một chiều (f = 0) có qua được tụ điện không?', 'Không, vì Z_C lớn vô cùng.'],
+    ],
+    rlc: 'Đây chính là phần cốt lõi của mạch RLC: khe hẹp của LC nối tiếp trong game là đỉnh nhọn trên đồ thị cộng hưởng.',
+    inGame: 'Độ cao của bạn là tần số. L chặn phía trên, C chặn phía dưới, LC nối tiếp chừa một khe, LC song song chặn khúc giữa.',
+  },
+  'bai-vecto': {
+    goals: [
+      'Vẽ được giản đồ vectơ của mạch RLC nối tiếp.',
+      'Tính được điện áp hai đầu mạch từ điện áp trên từng linh kiện.',
+      'Nêu được điều kiện cộng hưởng: U_L = U_C.',
+    ],
+    content: [
+      'Cùng một dòng điện chạy qua, nhưng điện áp trên L sớm pha 90°, trên C trễ pha 90° so với điện áp trên R.',
+      'Vì lệch pha nên không cộng số thường mà cộng như mũi tên: R nằm ngang, L chỉ lên, C chỉ xuống.',
+      'L và C ngược chiều nên trừ nhau. Khi bằng nhau thì chỉ còn R: mạch cộng hưởng, dòng lớn nhất.',
+      'Vôn kế đo hai đầu L hoặc C có thể chỉ số lớn hơn cả điện áp nguồn.',
+    ],
+    formulas: [['U² = U_R² + (U_L − U_C)²', 'cộng vectơ điện áp'], ['Z = √(R² + (Z_L − Z_C)²)', 'tổng trở'], ['tanφ = (Z_L − Z_C)/R', 'độ lệch pha']],
+    lab: {
+      name: 'Tổng không bằng tổng', tools: 'Nguồn xoay chiều 6 V, điện trở 100 Ω, cuộn dây, tụ 10 μF, vôn kế xoay chiều.',
+      steps: ['Mắc R, L, C nối tiếp vào nguồn 6 V xoay chiều.', 'Đo điện áp trên từng linh kiện và hai đầu mạch.', 'Cộng ba số thường, so với điện áp hai đầu mạch.', 'Vẽ ba mũi tên đúng tỉ lệ, đo độ dài mũi tên tổng. Chỉ dùng nguồn an toàn dưới 12 V.'],
+    },
+    check: [
+      ['U_R = 30 V, U_L = 60 V, U_C = 20 V. Điện áp hai đầu mạch là bao nhiêu?', '√(30² + 40²) = 50 V.'],
+      ['Khi nào điện áp hai đầu mạch bằng đúng U_R?', 'Khi U_L = U_C, tức là cộng hưởng.'],
+    ],
+    rlc: 'Bài này chính là mạch RLC nối tiếp. Lá Tần số cao làm L dài ra và C ngắn lại, đúng như khi vặn máy phát tần.',
+    inGame: 'Đánh bài là cộng mũi tên. Muốn điểm cao thì hoặc xếp thẳng hàng, hoặc khéo cho L và C triệt tiêu.',
+  },
+  'bay-nhieu': {
+    goals: [
+      'Nêu được vai trò của từng linh kiện trong mạch dao động: C tích năng lượng điện, L tích năng lượng từ, R tiêu hao.',
+      'Viết được công thức chu kì dao động riêng của mạch LC.',
+      'Dự đoán được chu kì đổi thế nào khi tăng L hoặc C.',
+    ],
+    content: [
+      'Tụ điện nạp đầy rồi phóng rất nhanh, như đèn flash.',
+      'Cuộn dây chống lại sự thay đổi của dòng điện, giống vật nặng khó dừng lại.',
+      'Điện trở biến năng lượng điện thành nhiệt nên làm dao động tắt dần.',
+      'Ghép L với C, năng lượng chạy qua chạy lại giữa hai bên với chu kì riêng.',
+    ],
+    formulas: [['T = 2π√(LC)', 'L tính bằng henry, C tính bằng fara'], ['W = ½CU² + ½LI²', 'năng lượng điện từ của mạch']],
+    lab: {
+      name: 'Đổi tụ, xem chu kì', tools: 'Bộ thí nghiệm mạch dao động: cuộn dây, vài tụ khác nhau, khoá K, nguồn, dao động kí hoặc cảm biến điện áp.',
+      steps: ['Nạp tụ rồi đóng khoá sang cuộn dây, ghi đồ thị u(t).', 'Đo chu kì giữa hai đỉnh liên tiếp.', 'Thay tụ có điện dung gấp bốn, đo lại.', 'So sánh: chu kì phải dài gấp đôi.'],
+    },
+    check: [
+      ['Tăng C lên 4 lần, L giữ nguyên, chu kì đổi thế nào?', 'Tăng gấp đôi, vì T tỉ lệ với √C.'],
+      ['Mạch thật chỉ có L và C, sao dao động vẫn tắt?', 'Vì dây dẫn và cuộn dây luôn có điện trở, năng lượng thành nhiệt dần.'],
+    ],
+    rlc: 'Đây là bảng phân vai của cả mạch RLC, gói gọn trong ba vũ khí.',
+    inGame: 'R là vùng nóng, C là tia phóng, L là vòng dây quay. Có đủ L và C thì đồng hồ góc phải bắt đầu dao động và phát sóng.',
+  },
 };

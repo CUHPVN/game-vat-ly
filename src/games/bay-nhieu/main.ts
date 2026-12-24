@@ -1,0 +1,6 @@
+import { mount } from '../../shell/mount';
+import { GAMES } from '../registry';
+import { BayNhieuSim } from './sim';
+import { BayNhieuView } from './view';
+
+mount(GAMES['bay-nhieu'], (m, st, seed) => new BayNhieuSim(m, st, seed), (sim) => new BayNhieuView(sim));

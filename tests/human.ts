@@ -10,9 +10,9 @@ export const SKILLS: Skill[] = [
   { name: 'quen', delay: 0.26, speed: 1500, aim: 11, timing: 0.05, think: 3.5 },
 ];
 /** Game bấm đúng nhịp thì người chơi đoán trước được, nên chỉ có sai số bấm chứ không có độ trễ. */
-const RHYTHM = new Set(['du-cat-canh', 'nhay-tu', 'dao-cuc', 'canh-cut', 'thap-banh', 'dong-co', 'lat-song', 'dua-pin']);
+const RHYTHM = new Set(['du-cat-canh', 'nhay-tu', 'dao-cuc', 'canh-cut', 'thap-banh', 'dong-co', 'lat-song', 'dua-pin', 'vuot-ai']);
 /** Game bấm chọn: tay phải rê tới nơi rồi mới bấm. */
-const CLICK = new Set(['khu-pho', 'dau-bai-ohm', 'benh-vien-dien', 'dem-tiec', 'san-sam']);
+const CLICK = new Set(['khu-pho', 'dau-bai-ohm', 'benh-vien-dien', 'dem-tiec', 'san-sam', 'vuon-dien', 'bai-vecto', 'tiem-vong-mau', 'hai-quan', 'san-dien']);
 
 export interface Feel { secs: number; score: number; firstScore: number; firstHurt: number; modals: number; quiet: number; hurts: Record<string, number>; sim: Sim }
 

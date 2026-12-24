@@ -179,4 +179,44 @@ export const PROFILES: Record<string, Profile> = {
     fit: 'Người chơi PC thích sinh tồn, xây lối chơi.',
     only: 'Vũ khí là tần số. Quái không mất máu vì bị bắn mà tự rung tới vỡ khi bạn phát đúng tần số riêng của nó, rồi kéo cả bầy vỡ theo.',
   },
+  'vuon-dien': {
+    seg: 'chien', from: [['Plants vs. Zombies (PopCap)', 'giữ từng luống, mỗi loại cây trị một loại địch'], ['Kingdom Rush (Ironhide)', 'nâng cấp trụ giữa các đợt']],
+    fit: 'Người thích thủ thành, học sinh lớp 8 vừa học các tác dụng của dòng điện.',
+    only: 'Các trụ trên một luống mắc nối tiếp nên đặt thêm trụ làm cả luống yếu đi, thêm pin thì mạnh lên tới lúc nổ cầu chì. Trụ nào bị gặm đứt là cả luống tắt.',
+  },
+  'hai-quan': {
+    seg: 'quan', from: [['Papers, Please (Lucas Pope)', 'soi giấy tờ, quyết định nhanh trong lúc hàng người dài ra'], ['Hidden Folks (Adriaan de Jongh)', 'tìm vật giấu trong tranh']],
+    fit: 'Người thích game tìm đồ và làm thám tử, chơi được cùng gia đình.',
+    only: 'Mỗi loại tia cho thấy một lớp khác của cùng chiếc vali. Tia X nhìn rõ nhất nhưng hại con vật, nên phải soi hồng ngoại trước.',
+  },
+  'san-dien': {
+    seg: 'do', from: [['Các game Water Sort', 'rót qua rót lại giữa các ống'], ['Câu đố đong nước bằng hai bình', 'đạt đúng một mức với ít bước nhất']],
+    fit: 'Người thích câu đố ngắn, không đồng hồ, nghĩ bao lâu cũng được.',
+    only: 'Không chọn được rót bao nhiêu: hai bình luôn tự cân bằng mức, bình to kéo bình nhỏ theo. Có kiểu nối ngược cực làm điện trừ nhau.',
+  },
+  'tiem-vong-mau': {
+    seg: 'quan', from: [['Papa\'s Pizzeria (Flipline)', 'phục vụ khách theo phiếu, khách chờ lâu thì bực'], ['Cook, Serve, Delicious! (Vertigo)', 'nhớ công thức thành phản xạ tay']],
+    fit: 'Học sinh và thợ điện tử mới vào nghề muốn thuộc bảng màu điện trở.',
+    only: 'Nhãn số trên lọ màu bong dần khi bạn bán giỏi. Chơi một lúc là thuộc bảng màu điện trở thật ngoài đời.',
+  },
+  'giu-nhip': {
+    seg: 'quan', from: [['Mini Metro (Dinosaur Polo Club)', 'giữ hệ thống sống sót khi nhu cầu cứ tăng'], ['FTL (Subset Games)', 'chia công suất giữa các bộ phận trong lúc căng']],
+    fit: 'Người thích mô phỏng, học sinh lớp 12, ai tò mò vì sao lưới điện phải đúng 50 Hz.',
+    only: 'Thứ phải giữ là nhịp quay của rôto. Có đường dự báo để đoán trước, và nghe được lưới điện lên giọng hay xuống giọng.',
+  },
+  'vuot-ai': {
+    seg: 'nhanh', from: [['Geometry Dash (RobTop), màn bay hình sóng', 'giữ để lên, nhả để xuống'], ['Jetpack Joyride (Halfbrick)', 'một nút, chạy mãi, nhặt đồ dẫn đường']],
+    fit: 'Người chơi web và điện thoại thích game một nút. Học sinh lớp 12 học cảm kháng, dung kháng.',
+    only: 'Độ cao chính là tần số, vệt sóng sau lưng dày thưa theo độ cao. Hình dạng cửa nào cũng do linh kiện thật quyết định, nhìn kí hiệu là biết phải đi đâu.',
+  },
+  'bai-vecto': {
+    seg: 'chien', from: [['Balatro (LocalThunk)', 'xếp bộ lấy điểm nhân hệ số, gắn thẻ đổi luật giữa các vòng'], ['Slay the Spire (Mega Crit)', 'chọn một trong ba phần thưởng để dựng lối chơi']],
+    fit: 'Người mê đấu bài trên PC, học sinh lớp 12 thấy giản đồ vectơ khó hình dung.',
+    only: 'Lá bài là mũi tên có hướng. Bộ bài mạnh nhất lại là bộ triệt tiêu nhau, và phép tính Pytago nằm ngay trong cách tính điểm.',
+  },
+  'bay-nhieu': {
+    seg: 'chien', from: [['Vampire Survivors (poncle)', 'chỉ điều khiển chạy, vũ khí tự đánh, lên cấp chọn một trong ba'], ['Brotato (Blobfish)', 'ván ngắn, dựng bộ đồ khác nhau mỗi lần']],
+    fit: 'Người chơi PC thích roguelike ván ngắn năm phút.',
+    only: 'Ba vũ khí là ba linh kiện thật. Ghép L với C thì mạch tự dao động, chu kì đổi theo √(LC): lên cấp thì sóng mạnh hơn nhưng thưa hơn.',
+  },
 };

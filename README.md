@@ -32,6 +32,8 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Nội dung, mục tiêu từng bài | `src/lessons/`, rồi `npm run docs` |
 | Ý tưởng lấy từ game nào, khác biệt gì | `src/games/profiles.ts`, rồi `npm run docs` |
 | Số liệu thị trường, nguồn, nhận định | `src/market/data.ts`, rồi `npm run docs` |
+| Mốc huy chương đồng, bạc, vàng | `sh scripts/lab-all.sh` đo lại rồi ghi `src/games/medals.ts` |
+| Ba game hôm nay, chuỗi ngày | `src/games/progress.ts` |
 | Ảnh ở trang chọn game | `node scripts/thumbs.mjs`, rồi build lại |
 
 Mỗi game tách làm hai: `sim.ts` là luật chơi thuần, chạy được không cần trình duyệt nên kiểm thử được. `view.ts` chỉ đọc trạng thái rồi vẽ. Thêm `?test=1&seed=42` vào địa chỉ để chạy lại y hệt một ván.

@@ -59,6 +59,18 @@ kbd {
 .final { margin: 0; font-size: 20px; }
 .final b { font-size: 50px; line-height: 1; font-weight: 800; }
 .best { margin: 0 0 8px; }
+.medals { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; font-size: 14px; }
+.medal { border-radius: 8px; padding: 1px 10px; font-weight: 700; color: inherit; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.medal.on.m0, #toast.m0 { background: #c9824a; color: #1f1207; }
+.medal.on.m1, #toast.m1 { background: #c3ccd6; color: #1b222a; }
+.medal.on.m2, #toast.m2 { background: #f3c02e; color: #2a1e00; }
+.goal { font-weight: 700; padding: 1px 0; }
+#o-medals { margin: 0 0 8px; }
+.more { display: flex; gap: 8px; }
+.more .alt { flex: 1 1 0; width: auto; display: grid; place-items: center; line-height: 1.2; }
+#toast { position: absolute; left: 50%; top: calc(56px + env(safe-area-inset-top)); transform: translateX(-50%); margin: 0; padding: 6px 22px; border-radius: 14px; font-weight: 800; font-size: 22px; pointer-events: none; animation: drop .28s ease-out; }
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -18px); } }
+@media (prefers-reduced-motion: reduce) { #toast { animation: none; } }
 #o-lines { margin: 0 0 10px; padding-left: 20px; }
 .learn { margin: 0 0 6px; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 24%, transparent); font-size: 16px; }
 #c-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
@@ -74,4 +86,19 @@ kbd {
 .opt em { font-style: normal; font-weight: 800; margin-top: auto; }
 #rotate { display: none; position: absolute; inset: auto 0 96px; text-align: center; margin: 0; color: var(--panel); font-weight: 700; pointer-events: none; }
 @media (max-width: 640px) and (orientation: portrait) { #rotate { display: block; } #hud { flex-wrap: wrap; } }
-@media (max-height: 460px) { .card { padding: 12px 20px; font-size: 15px; } .card h1 { font-size: 28px; } .how { margin-bottom: 8px; } .chip { font-size: 13px; padding: 1px 9px; } }
+/* Điện thoại nằm ngang: chia hai cột để nút chính luôn nằm trong màn hình */
+@media (max-height: 460px) {
+  .card { padding: 12px 20px; font-size: 15px; }
+  .card h1 { font-size: 28px; }
+  .how { margin-bottom: 8px; }
+  .chip { font-size: 13px; padding: 1px 9px; }
+  .go, .alt { padding: 8px; }
+  .final b { font-size: 38px; }
+  #toast { top: 40px; font-size: 18px; }
+}
+@media (max-height: 460px) and (min-width: 600px) {
+  #s-menu, #s-over { width: min(760px, calc(100vw - 24px)); display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-content: center; }
+  #s-menu .how { grid-area: 1 / 2 / 3 / 3; align-self: center; margin: 0; font-size: 14px; }
+  #s-menu .head, #s-menu .foot { grid-column: 1; }
+  .learn { font-size: 14px; padding: 8px 12px; }
+}

@@ -508,5 +508,10 @@ const list: GameMeta[] = [
   },
 ];
 
-export const GAME_LIST: readonly GameMeta[] = list;
+/** Thứ tự trong một chặng: theo lớp rồi theo số bài, tài liệu thực hành và chuyên đề để cuối. */
+const place = (g: GameMeta): number => {
+  const m = /^(?:KHTN|Vật lí) (\d+), Bài (\d+)/.exec(g.lesson);
+  return m ? Number(m[1]) * 100 + Number(m[2]) : 9999;
+};
+export const GAME_LIST: readonly GameMeta[] = [...list].sort((a, b) => a.stage - b.stage || place(a) - place(b));
 export const GAMES: Record<string, GameMeta> = Object.fromEntries(list.map((g) => [g.slug, g]));

@@ -68,9 +68,9 @@ export class PhanhTuSim extends Sim {
     this.segs.push({ y0: y, y1: this.floor - last, mat: 'da' }, { y0: this.floor - last, y1: this.floor + 40, mat: lvl > 0.4 && this.rng.next() < 0.4 ? 'nhom' : 'dong' });
     // Mỏm đá chỉ mọc cuối đoạn kim loại hoặc đầu đoạn đá, để kịp hãm trước khi lách
     let side = this.rng.next() < 0.5;
-    const easy = Math.max(0, 3 - this.station) / 3;
+    const easy = Math.max(0, 4 - this.station) / 4;
     for (let q = this.y + 640 + easy * 260; q < this.floor - last - 40; q += this.rng.range(450, 620) + easy * 230 - lvl * 130) {
-      const w = this.rng.range(180, 262 + lvl * 34) - easy * 50;
+      const w = this.rng.range(180, 262 + lvl * 34) - easy * 80;
       const mid = this.station > 1 && this.rng.next() < 0.25;
       if (mid) {
         const c = this.rng.range(WL + 190, WR - 190);

@@ -8,6 +8,7 @@ section { margin-top: 38px; padding-left: 36px; position: relative; }
 /* Sợi dây đồng nối các chặng */
 section::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: -56px; width: 5px; background: #c4703a; border-radius: 3px; }
 section:last-child::before { bottom: 0; }
+.daily::before, .daily::after { content: none; }
 section::after { content: ''; position: absolute; left: 0; top: 8px; width: 19px; height: 19px; border-radius: 50%; background: #ece6d8; border: 5px solid #c4703a; }
 h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 800; }
 section > p { margin: 0 0 14px; }
@@ -37,5 +38,37 @@ section > p { margin: 0 0 14px; }
 .lesson { font-size: 14px; line-height: 1.4; margin-top: auto; padding-top: 8px; }
 .lesson i { font-style: normal; opacity: .75; }
 .best { font-weight: 800; font-size: 14px; }
-@media (max-width: 480px) { #app { padding: 24px 16px 40px; } section { padding-left: 26px; } .row { grid-template-columns: 1fr; } }
+.best i, .tally i { font-style: normal; font-weight: 700; border-radius: 8px; padding: 1px 9px; margin-right: 7px; }
+.m0 { background: #c9824a; color: #1f1207; }
+.m1 { background: #c3ccd6; color: #1b222a; }
+.m2 { background: #f3c02e; color: #2a1e00; }
+.tally { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; font-size: 17px; font-weight: 700; }
+.daily { margin-top: 28px; padding: 18px 22px 22px; background: #24303a; color: #fffdf7; border-radius: 22px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.three a { color: inherit; text-decoration: none; display: grid; gap: 2px; line-height: 1.25; }
+.three img { display: block; width: 100%; height: auto; border-radius: 12px; margin-bottom: 6px; }
+.three b { font-size: 20px; font-weight: 800; }
+.three a:hover b { text-decoration: underline; }
+.three a:focus-visible { outline: 4px solid #6db1ff; outline-offset: 4px; border-radius: 12px; }
+.three span { font-size: 15px; }
+.three .ok span { color: #ffd25a; font-weight: 800; }
+/* Điện thoại: hai cột gọn, bớt lời để đỡ phải cuộn dài */
+@media (max-width: 600px) {
+  #app { padding: 24px 14px 40px; }
+  section { padding-left: 24px; }
+  section::before { left: 5px; }
+  section::after { width: 15px; height: 15px; border-width: 4px; }
+  .row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .game { border-radius: 14px; }
+  .body { padding: 8px 10px 10px; gap: 4px; }
+  .body b { font-size: 18px; }
+  .body > span:not([class]) { display: none; }
+  .genre { font-size: 12px; padding: 1px 7px; }
+  .lesson { font-size: 12px; line-height: 1.3; }
+  .best { font-size: 12px; }
+  .daily { padding: 14px 14px 16px; }
+  .three { gap: 10px; }
+  .three b { font-size: 15px; }
+  .three span { font-size: 13px; }
+}
 @media (prefers-reduced-motion: reduce) { .game { transition: none; } }

@@ -147,14 +147,24 @@ export class PhuSongSim extends Sim {
     for (const h of this.homes) {
       h.pop = Math.max(0, h.pop - dt * 3);
       const r = this.signal(h.x, h.y);
+      const was = h.sig;
       h.by = r.by;
       h.sig = r.sig;
       if (r.by >= 0 && r.sig === 'tot') { const q = this.towers[r.by]; q.load += 1; if (q.load > this.cap) h.sig = 'nghen'; }
+      if (h.sig === 'tot' && was !== 'tot') { h.pop = 1; this.sfx('coin', 0.9 + (ok % 6) * 0.08); }
       if (h.sig === 'tot') { ok += 1; h.wait = Math.max(0, h.wait - dt * 4); } else h.wait += dt;
     }
     this.hud('homes', `${ok}/${this.homes.length}`);
     this.bank += ok * dt * 0.9;
-    if (this.bank >= 10) { this.bank -= 10; this.paid += 10; this.addScore(10); }
+    if (this.bank >= 10) {
+      this.bank -= 10;
+      this.paid += 10;
+      this.addScore(10);
+      // Tiền cước nổi lên từ một nhà đang có sóng, để thấy thành phố đang sống
+      const happy = this.homes.filter((h) => h.sig === 'tot');
+      const h = happy[this.paid / 10 % happy.length];
+      if (h) this.fx('float', h.x, h.y - 18, { text: '+10', tone: 'good', size: 18 });
+    }
     const mad = this.homes.find((h) => h.wait > this.patience);
     if (!mad) return;
     this.homes = this.homes.filter((h) => h !== mad);

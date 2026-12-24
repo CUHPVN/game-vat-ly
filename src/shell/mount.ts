@@ -5,6 +5,7 @@ import { GameLoop } from '../core/loop';
 import type { Sim } from '../core/sim';
 import { SafeStorage } from '../core/storage';
 import type { Choice, GameMeta, Phase } from '../core/types';
+import { MEDAL_NAMES, medalAt, medalsOf, nextGame, saveDay } from '../games/progress';
 import type { View } from './view';
 
 declare global {
@@ -53,12 +54,13 @@ export function mount<S extends Sim>(
     </header>
     ${meta.altButton ? `<button id="b-alt" type="button" hidden>${esc(meta.altButton)}</button>` : ''}
     <section class="card" id="s-menu">
-      <a class="back" href="./index.html">Tất cả game</a>
+      <div class="head"><a class="back" href="./index.html">Tất cả game</a>
       <h1>${esc(meta.title)}</h1>
-      <p class="tag">${esc(meta.tagline)}</p>
+      <p class="tag">${esc(meta.tagline)}</p></div>
       <ol class="how">${meta.how.map((h) => `<li>${h}</li>`).join('')}</ol>
-      <button class="go" id="b-start" type="button">Chơi</button>
-      <p class="src">Từ bài: <a href="./bai-hoc.html#${meta.slug}">${esc(meta.lesson)}</a> <span>(${esc(meta.lessonRef)})</span></p>
+      <div class="foot"><button class="go" id="b-start" type="button">Chơi</button>
+      <p class="medals" id="m-medals"></p>
+      <p class="src">Từ bài: <a href="./bai-hoc.html#${meta.slug}">${esc(meta.lesson)}</a> <span>(${esc(meta.lessonRef)})</span></p></div>
     </section>
     <section class="card small" id="s-pause" hidden>
       <h2>Tạm dừng</h2>
@@ -70,15 +72,16 @@ export function mount<S extends Sim>(
       <h2 id="c-title"></h2><p class="tag" id="c-sub"></p><div id="c-opts"></div>
     </section>
     <section class="card" id="s-over" hidden>
-      <h2 id="o-title"></h2>
+      <div class="res"><h2 id="o-title"></h2>
       <p class="final"><b id="o-score"></b> <span id="o-unit">${esc(meta.scoreUnit ?? 'điểm')}</span></p>
       <p class="best" id="o-best"></p>
-      <ul id="o-lines"></ul>
+      <p class="medals" id="o-medals"></p>
+      <ul id="o-lines"></ul></div><div class="act">
       <p class="learn">${meta.learn}</p>
       <button class="go" id="b-restart" type="button">Chơi lại</button>
-      <a class="alt" href="./bai-hoc.html#${meta.slug}">Xem bài học</a>
-      <a class="alt" href="./index.html">Chọn game khác</a>
+      <div class="more"><a class="alt" href="./bai-hoc.html#${meta.slug}">Xem bài học</a><a class="alt" href="./${nextGame(meta.slug).slug}.html">Tiếp: ${esc(nextGame(meta.slug).title)}</a><a class="alt" href="./index.html">Tất cả game</a></div></div>
     </section>
+    <p id="toast" role="status" hidden></p>
     <p id="rotate">Xoay ngang điện thoại để chơi dễ hơn</p>`;
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -97,6 +100,25 @@ export function mount<S extends Sim>(
   sim.bus.on('hud', ({ key, value }) => {
     for (const el of app.querySelectorAll(`[data-hud="${key}"]`)) el.textContent = value;
   });
+  // Huy chương: mốc nào đã có thì tô màu, qua mốc mới giữa ván thì báo ngay
+  const marks = medalsOf(meta.slug);
+  const medals = (score: number): string => marks.map((m, i) => `<span class="medal m${i} ${score >= m ? 'on' : ''}">${MEDAL_NAMES[i]} ${m.toLocaleString('vi-VN')}</span>`).join('');
+  let had = 0;
+  let toastEnd = 0;
+  $('m-medals').innerHTML = medals(sim.best);
+  sim.bus.on('hud', ({ key }) => {
+    if (key !== 'score' || sim.phase !== 'playing') return;
+    const now = medalAt(meta.slug, sim.score);
+    if (now <= had) return;
+    had = now;
+    const el = $('toast');
+    el.textContent = `Huy chương ${MEDAL_NAMES[now - 1].toLowerCase()}!`;
+    el.className = `m${now - 1}`;
+    el.hidden = false;
+    audio.play('win', 1.25);
+    window.clearTimeout(toastEnd);
+    toastEnd = window.setTimeout(() => { el.hidden = true; }, 2200);
+  });
   sim.bus.on('sfx', ({ name, pitch }) => audio.play(name, pitch));
   sim.bus.on('tone', ({ freq, vol }) => audio.tone(freq, vol));
   sim.bus.on('phase', (phase: Phase) => {
@@ -110,6 +132,10 @@ export function mount<S extends Sim>(
       $('o-title').textContent = sim.result.title;
       $('o-score').textContent = sim.score.toLocaleString('vi-VN');
       $('o-best').textContent = sim.newBest ? 'Kỉ lục mới!' : `Kỉ lục: ${sim.best.toLocaleString('vi-VN')}`;
+      const got = medalAt(meta.slug, Math.max(sim.best, sim.score));
+      $('o-medals').innerHTML = medals(Math.max(sim.best, sim.score)) + (got < 3 ? `<span class="goal">Còn ${(marks[got] - sim.score).toLocaleString('vi-VN')} ${esc(meta.scoreUnit ?? 'điểm')} nữa là ${MEDAL_NAMES[got].toLowerCase()}</span>` : '');
+      $('toast').hidden = true;
+      saveDay(storage, meta.slug, sim.score);
       $('o-lines').innerHTML = sim.result.lines.map((l) => `<li>${esc(l)}</li>`).join('');
       $('b-restart').focus({ preventScroll: true });
     }
@@ -141,6 +167,7 @@ export function mount<S extends Sim>(
     (document.activeElement as HTMLElement | null)?.blur();
     if (!test) sim.seed = Date.now() % 1_000_000;
     input.releaseAll();
+    had = medalAt(meta.slug, sim.best);
     sim.start();
   };
   $('b-start').onclick = begin;

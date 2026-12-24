@@ -24,15 +24,15 @@ export class ThapBanhSim extends Sim {
   hue = 0;
   bestCombo = 0;
   perfects = 0;
-  spare = 2;
+  spare = 3;
 
   protected init(): void {
     this.layers = [{ x: 480, w: 260, hue: 0, deco: 0 }];
     this.chunks = [];
     this.w = 240;
     this.combo = this.bestCombo = this.perfects = this.sway = 0;
-    this.spare = 2;
-    this.hud('spare', '♥♥');
+    this.spare = 3;
+    this.hud('spare', '♥♥♥');
     this.newLayer();
     this.hud('floors', 0);
     this.hud('combo', '0');
@@ -53,7 +53,7 @@ export class ThapBanhSim extends Sim {
     const n = this.layers.length;
     const lvl = Math.min(1, n / 45);
     this.A = this.rng.range(190, 300);
-    this.T = this.rng.range(3.2, 3.8) - lvl * 1.65;
+    this.T = this.rng.range(3.2, 3.8) + Math.max(0, 8 - n) * 0.1 - lvl * 1.65;
     this.ph = this.rng.next() < 0.5 ? 0 : Math.PI;
     // Thỉnh thoảng có tầng tắt dần: chờ lâu thì dễ nhưng mất điểm thưởng nhanh tay
     this.damp = n > 6 && this.rng.next() < 0.22 ? 0.22 : 0;
@@ -70,7 +70,7 @@ export class ThapBanhSim extends Sim {
     const x = this.fx0 + this.vx0 * 0.12 - this.lean;
     const off = x - top.x;
     const y = this.topY;
-    if (Math.abs(off) < 11) {
+    if (Math.abs(off) < (this.layers.length < 10 ? 16 : 11)) {
       this.combo += 1;
       this.perfects += 1;
       this.bestCombo = Math.max(this.bestCombo, this.combo);
@@ -99,7 +99,7 @@ export class ThapBanhSim extends Sim {
           this.hud('spare', '♥'.repeat(this.spare) || '–');
           this.w = Math.max(this.w, 170);
           top.w = Math.max(top.w, 190);
-          this.fx('float', 480, y - 50, { text: this.spare ? 'Rơi rồi! Còn một đế dự phòng' : 'Rơi rồi! Đế cuối cùng', tone: 'bad', size: 28 });
+          this.fx('float', 480, y - 50, { text: this.spare ? `Rơi rồi! Còn ${this.spare} đế dự phòng` : 'Rơi rồi! Đế cuối cùng', tone: 'bad', size: 28 });
           this.hud('combo', '0');
           this.newLayer();
           return;

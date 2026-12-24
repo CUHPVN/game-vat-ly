@@ -195,7 +195,8 @@ export class LissajousSim extends Sim {
     this.lastRead = k.part === 'R' ? `Rx = R₀ = ${Math.round(k.r0)} Ω` : k.part === 'C' ? `Zc = R₀ = ${Math.round(k.r0)} Ω, vậy C = ${vn(1e6 / (w * z), 2)} µF` : `ZL = R₀ = ${Math.round(k.r0)} Ω, vậy L = ${vn((z / w) * 1000, 1)} mH`;
     this.readT = 3.2;
     this.fx('burst', 330, 250, { tone: 'good', n: 26 });
-    this.fx('float', 330, 150, { text: 'Tách!', tone: 'good', size: 40 });
+    this.addScore(10 + this.li * 5);
+    this.fx('float', 330, 150, { text: `Tách! +${10 + this.li * 5}`, tone: 'good', size: 40 });
     this.sfx('clank', 0.7);
     this.hitStop(4);
     this.fx('shake', 0, 0, { n: 5 });

@@ -10,9 +10,9 @@ export const SKILLS: Skill[] = [
   { name: 'quen', delay: 0.26, speed: 1500, aim: 11, timing: 0.05, think: 3.5 },
 ];
 /** Game bấm đúng nhịp thì người chơi đoán trước được, nên chỉ có sai số bấm chứ không có độ trễ. */
-const RHYTHM = new Set(['du-cat-canh', 'nhay-tu', 'dao-cuc', 'canh-cut']);
+const RHYTHM = new Set(['du-cat-canh', 'nhay-tu', 'dao-cuc', 'canh-cut', 'thap-banh']);
 /** Game bấm chọn: tay phải rê tới nơi rồi mới bấm. */
-const CLICK = new Set(['khu-pho', 'dau-bai-ohm', 'benh-vien-dien', 'dem-tiec']);
+const CLICK = new Set(['khu-pho', 'dau-bai-ohm', 'benh-vien-dien', 'dem-tiec', 'san-sam']);
 
 export interface Feel { secs: number; score: number; firstScore: number; firstHurt: number; modals: number; quiet: number; hurts: Record<string, number>; sim: Sim }
 
@@ -63,6 +63,12 @@ export function humanPlay(sim: Sim, slug: string, k: Skill, seconds: number, see
       } else if (rest <= 0) {
         const plan = mem.plan;
         const c = bot.think(sim, t, mem);
+        // Đếm nhẩm không chuẩn: khoảng cách đoán được lệch vài phần trăm tới hơn chục phần trăm
+        if (slug === 'san-sam' && c.btnDown && c.x !== undefined && c.y !== undefined) {
+          const e = 1 + (rnd() + rnd()) * k.timing * 2.4;
+          c.x = 480 + (c.x - 480) * e;
+          c.y = 500 + (c.y - 500) * e;
+        }
         // Vừa nghĩ ra một đường nối mới: người thật phải nhìn bàn vài giây
         if (mem.plan !== plan && (mem.plan as unknown[])?.length) rest = k.think;
         if (c.btnDown || c.altDown) goal = c;

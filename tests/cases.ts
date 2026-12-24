@@ -43,4 +43,12 @@ export const CASES: Record<string, Case> = {
   'nhay-tu': { secs: 60, good: num('jumps', 12), idleEnds: Infinity, first: 4, lasts: 45 },
   'trom-lissajous': { secs: 200, good: num('score', 1500), idleEnds: 260, first: 80, lasts: 90 },
   'cong-huong': { secs: 120, good: num('wave', 4), idleEnds: 60, first: 12, lasts: 60 },
+  'thap-banh': { secs: 180, good: (s) => (s.layers as unknown[]).length > 25, idleEnds: 170, first: 12, lasts: 13 },
+  'xe-trung': { secs: 200, good: num('market', 4), idleEnds: 200, first: 25, lasts: 30 },
+  'vit-qua-dam': { secs: 200, good: num('saved', 25), idleEnds: 120, first: 30, lasts: 50 },
+  'dan-bau': { secs: 200, good: num('verse', 5), idleEnds: 90, first: 10, lasts: 40 },
+  'san-sam': { secs: 200, good: num('caught', 14), idleEnds: 170, first: 20, lasts: 60 },
+  'gon-culong': { secs: 240, good: num('hole', 10), idleEnds: Infinity },
+  'loc-bui': { secs: 150, good: num('shift', 6), idleEnds: 90, first: 12, lasts: 45 },
+  'tha-tu': { secs: 200, good: num('top', 6), idleEnds: Infinity, first: 8, lasts: 60 },
 };

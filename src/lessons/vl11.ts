@@ -145,7 +145,7 @@ export const VL11: Record<string, Lesson> = {
       ['Tai nghe chống ồn hoạt động dựa vào đâu?', 'Nó phát ra âm ngược pha với tiếng ồn để hai âm triệt tiêu nhau.'],
     ],
     rlc: 'Trong mạch RLC, điện áp trên L và trên C ngược pha nhau. Lúc cộng hưởng chúng triệt tiêu đúng kiểu này, nên cả mạch chỉ còn R.',
-    inGame: 'Bạn đổi nhịp của hai máy tạo sóng để dời dải nước lặng tới chỗ đàn vịt đang bơi.',
+    inGame: 'Rê chuột là chỉnh độ lệch pha giữa hai máy để dời dải nước lặng tới đàn vịt. Bấm là đổi bước sóng, các dải thưa ra hay dày lại.',
   },
   'dan-bau': {
     goals: [
@@ -193,7 +193,7 @@ export const VL11: Record<string, Lesson> = {
       ['Thấy chớp, 6 giây sau nghe sấm. Sét cách bao xa?', 'Khoảng 340 × 6 ≈ 2 km.'],
     ],
     rlc: 'Dò vị trí âm to nhất là dò cộng hưởng bằng tai. Thí nghiệm 4 của Bài 4 làm y như vậy với dòng điện.',
-    inGame: 'Thấy chớp rồi đếm tới lúc nghe sấm để đoán sét ở vòng nào. Đoán đúng thì thu được năng lượng.',
+    inGame: 'Thấy chớp rồi đếm tới lúc nghe sấm để đoán sét ở vòng nào. Đoán sai thì dông tiến lại gần chòi.',
   },
   'gon-culong': {
     goals: [
@@ -217,7 +217,7 @@ export const VL11: Record<string, Lesson> = {
       ['Hai quả cầu nhỏ đẩy nhau. Kết luận gì về dấu điện tích?', 'Chúng cùng dấu, cùng dương hoặc cùng âm.'],
     ],
     rlc: 'Lực này giữ điện tích trái dấu bám trên hai bản tụ, và đẩy chúng chạy khi tụ phóng điện.',
-    inGame: 'Bóng mang điện dương: cột dương đẩy, cột âm hút. Đi càng sát cột thì đường bóng càng cong.',
+    inGame: 'Bóng mang điện dương: cột dương đẩy, cột âm hút. Đi càng sát cột thì đường bóng càng cong. Chạm cột thì bóng nhiễm điện cùng dấu và bật ra.',
   },
   'loc-bui': {
     goals: [
@@ -268,6 +268,30 @@ export const VL11: Record<string, Lesson> = {
     ],
     rlc: 'Đây là chữ C trong RLC: nơi năng lượng nằm dưới dạng điện trường trước khi chạy sang cuộn dây.',
     inGame: 'Giữ nút là nạp tụ. Năng lượng ½CU² quyết định nhảy xa hay gần, quá điện áp ghi trên tụ là nổ.',
+  },
+  'tha-tu': {
+    goals: [
+      'Phân biệt được cách ghép tụ nối tiếp và ghép tụ song song.',
+      'Tính được điện dung của bộ tụ trong trường hợp đơn giản.',
+      'Chọn được cách ghép để có điện dung lớn hơn hoặc chịu được hiệu điện thế cao hơn.',
+    ],
+    content: [
+      'Ghép song song: các tụ chung hai đầu nên cùng hiệu điện thế, điện tích cộng lại, điện dung cộng lại. Bộ tụ tích điện tốt hơn từng tụ.',
+      'Ghép nối tiếp: các tụ mang cùng điện tích, hiệu điện thế chia cho từng tụ. Điện dung của bộ nhỏ hơn tụ nhỏ nhất.',
+      'Hai tụ bằng nhau: song song thì gấp đôi, nối tiếp thì còn một nửa.',
+      'Ngược với điện trở: điện trở nối tiếp mới cộng, tụ điện song song mới cộng.',
+    ],
+    formulas: [['Song song: C = C₁ + C₂', 'cùng U, Q = Q₁ + Q₂'], ['Nối tiếp: 1/C = 1/C₁ + 1/C₂', 'cùng Q, U = U₁ + U₂']],
+    lab: {
+      name: 'Hai tụ nối thế nào thì đèn sáng lâu hơn?', tools: 'Hai tụ hoá 1000 µF, pin 9 V, đèn LED kèm điện trở 1 kΩ, dây cắm, đồng hồ bấm giây.',
+      steps: ['Nạp một tụ bằng pin (đúng cực), rồi cho phóng qua LED, bấm giờ tới lúc tắt.', 'Ghép hai tụ song song, nạp rồi phóng, bấm giờ lại.', 'Ghép hai tụ nối tiếp, làm tương tự.', 'So sánh ba thời gian: song song lâu nhất, nối tiếp nhanh nhất.'],
+    },
+    check: [
+      ['Ba tụ 2 µF, 3 µF, 4 µF ghép song song được bao nhiêu?', 'C = 2 + 3 + 4 = 9 µF.'],
+      ['Có hai tụ 10 µF, muốn được 5 µF thì ghép thế nào?', 'Ghép nối tiếp: 1/C = 1/10 + 1/10 nên C = 5 µF.'],
+    ],
+    rlc: 'Đổi điện dung C là đổi tần số riêng của mạch RLC. Ghép thêm tụ song song thì C tăng, tần số riêng giảm.',
+    inGame: 'Hai tụ giống nhau chạm nhau là ghép song song nên số trên tụ cộng lại. Kẹp nối tiếp làm tụ còn một nửa.',
   },
   'dua-pin': {
     goals: [

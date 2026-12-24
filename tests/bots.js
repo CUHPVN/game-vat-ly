@@ -378,4 +378,149 @@ export const BOTS = {
     },
     choose: () => 0,
   },
+  'thap-banh': {
+    think(s, t, m) {
+      if (s.fall >= 0 || s.tau < 0.3) { m.down = false; return {}; }
+      const top = s.layers[s.layers.length - 1];
+      const off = s.shadow - s.lean - top.x;
+      const go = Math.abs(off) < 7 || (m.off !== undefined && m.off * off < 0 && Math.abs(m.off - off) < 60);
+      m.off = off;
+      if (go) m.off = undefined;
+      return { btnDown: go };
+    },
+    choose: () => 0,
+  },
+  'xe-trung': {
+    think(s) {
+      const p = s.partAt(s.x + 40);
+      const z = { phang: 0.7, oga: 0.45, gonthua: 1.3, gonday: 0.1, bac: 0.6, cau: 0.7 }[p.kind];
+      return { x: 180 + 600 * ((z - 0.06) / 1.9) ** (1 / 1.6), y: 300 };
+    },
+    choose: () => 0,
+  },
+  'vit-qua-dam': {
+    think(s, t, m) {
+      const ducks = s.ducks.filter((d) => !d.done && d.x < 930).sort((a, b) => a.hp * 400 + a.x - b.hp * 400 - b.x).slice(0, 4);
+      if (!ducks.length) return {};
+      let best = 1e9;
+      let pick = null;
+      [120, 82, 56].forEach((lam, li) => {
+        for (const g of ducks) {
+          const ref = s.path(g.x, g.y);
+          let cost = li === s.li ? 0 : 0.18;
+          ducks.forEach((d, k) => { cost += Math.abs(Math.sin((Math.PI * (s.path(d.x, d.y) - ref)) / lam)) * (1.5 - d.hp * 0.5) * (d.x < 420 ? 1.6 : 1) * (k ? 1 : 1.3); });
+          for (const c of s.crocs) cost += (1 - Math.abs(Math.sin((Math.PI * (s.path(c.x, c.y) - ref)) / lam))) * 0.5;
+          if (cost < best) { best = cost; pick = { li, g }; }
+        }
+      });
+      const click = pick.li !== s.li && t > (m.next ?? 0);
+      if (click) m.next = t + 0.3;
+      return { x: pick.g.x, y: pick.g.y, btnDown: click };
+    },
+    choose: () => 0,
+  },
+  'dan-bau': {
+    think(s, t, m) {
+      if (s.cool > 0 || t < (m.next ?? 0.6)) return { x: m.x };
+      let best = 0;
+      let bn = 0;
+      for (let n = 1; n <= s.maxN; n++) {
+        let v = 0;
+        for (const b of s.bugs) {
+          if (b.out || b.age < 0.35) continue;
+          const a = s.wave(b.x, n);
+          if (b.kind === 'rua') v -= a > 0.45 ? 5 : 0;
+          else if (a > (b.kind === 'sung' ? 0.88 : 0.7)) v += b.kind === 'vang' ? 3 : 1 + b.bite * 0.25;
+        }
+        if (v > best) { best = v; bn = n; }
+      }
+      const urgent = s.bugs.some((b) => !b.out && b.kind !== 'rua' && b.bite > 3.4);
+      if (!bn || (best < 1.8 && !urgent)) return { x: m.x };
+      m.x = s.touch(bn);
+      m.next = t + 0.3;
+      return { x: m.x, y: 400, btnDown: s.n === bn };
+    },
+    choose: () => 0,
+  },
+  'san-sam': {
+    think(s, t, m) {
+      const q = s.storms.find((k) => k.state === 'ngam' && k.wait > 0.25);
+      if (!q || t < (m.next ?? 0)) return {};
+      m.next = t + 0.4;
+      const p = s.pos(q);
+      return { x: p.x, y: p.y, btnDown: true };
+    },
+    choose: () => 0,
+  },
+  'gon-culong': {
+    think(s, t, m) {
+      if (s.moving || s.sink > 0) { m.shot = null; m.step = 0; return {}; }
+      if (!m.shot) {
+        let best = 1e9;
+        for (let a = 0; a < 48; a++) for (let v = 110; v <= 680; v += 63) {
+          const q = { x: s.ball.x, y: s.ball.y, vx: Math.cos((a / 48) * 6.2832) * v, vy: Math.sin((a / 48) * 6.2832) * v, sign: s.ball.sign };
+          let d = 0;
+          for (let i = 0; i < 130; i++) {
+            if (s.move(q, 1 / 40) === 'cup') { d = -100 + i * 0.1; break; }
+            if (q.vx === 0 && q.vy === 0) break;
+          }
+          if (!d) d = Math.hypot(q.x - s.cup.x, q.y - s.cup.y) + (s.posts.some((p) => Math.hypot(p.x - q.x, p.y - q.y) < 60) ? 300 : 0);
+          if (d < best) { best = d; m.shot = { a: (a / 48) * 6.2832, v }; }
+        }
+        m.step = 0;
+      }
+      m.step += 1;
+      const pull = m.shot.v / 3.6 + 14;
+      const at = { x: s.ball.x - Math.cos(m.shot.a) * pull, y: s.ball.y - Math.sin(m.shot.a) * pull };
+      if (m.step < 6) return { x: s.ball.x, y: s.ball.y };
+      if (m.step < 30) return { ...at, btnDown: true };
+      return at;
+    },
+    choose: () => 0,
+  },
+  'loc-bui': {
+    think(s) {
+      let top = 0;
+      let u = 0;
+      for (const d of s.dust) {
+        if (d.done) continue;
+        const b = s.bins.find((k) => k.q === d.q);
+        const left = Math.max(0.12, (452 - d.y) / d.vy);
+        const need = (d.q * d.m * (b.to - d.x)) / (215 * left);
+        const slack = Math.abs(b.to - d.x) < b.w * 0.36 ? 0.35 : 1;
+        const urge = (Math.abs(need) * slack + 0.05) / left;
+        if (urge > top) { top = urge; u = Math.abs(b.to - d.x) < 8 ? 0 : need * 1.5; }
+      }
+      return { x: 480 + Math.max(-1, Math.min(1, u)) * 230, y: 300 };
+    },
+    choose: () => 0,
+  },
+  'tha-tu': {
+    think(s, t, m) {
+      if (s.cool > 0 || t < (m.next ?? 0.5)) return { x: m.x };
+      m.next = t + 0.65;
+      if (s.charge >= 100 && s.balls.some((b) => b.y - b.r < 260)) return { x: m.x, altDown: true };
+      const r = s.radius(s.hold);
+      const open = (x, b) => !s.balls.some((o) => o !== b && o.y < b.y && Math.abs(o.x - x) < o.r + r);
+      let x = null;
+      if (s.hold >= 0) {
+        const same = s.balls.filter((b) => b.k === s.hold && open(b.x, b)).sort((a, b) => a.y - b.y)[0];
+        if (same) x = same.x;
+      } else x = s.balls.slice().sort((a, b) => a.y - a.r - b.y + b.r)[0]?.x;
+      if (x === null || x === undefined) {
+        // Không có đôi: thả vào chỗ thấp nhất, ưu tiên tụ to bên trái
+        let best = -1e9;
+        for (let q = 300 + r; q <= 660 - r; q += 12) {
+          let h = 512;
+          let under = null;
+          for (const b of s.balls) if (Math.abs(b.x - q) < b.r + r) { const y = b.y - Math.sqrt((b.r + r) ** 2 - (b.x - q) ** 2); if (y < h) { h = y; under = b; } }
+          const v = h * 0.6 - Math.abs(q - (620 - s.hold * 90)) * 0.25 - (under ? Math.abs(under.k - s.hold - 1) * 22 : 0);
+          if (v > best) { best = v; x = q; }
+        }
+      }
+      m.x = x;
+      return { x, y: 300, btnDown: true };
+    },
+    choose: () => 0,
+  },
 };

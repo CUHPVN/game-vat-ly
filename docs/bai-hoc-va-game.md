@@ -1,6 +1,6 @@
 # Bài học và game
 
-17 bài, mỗi bài một game. Tệp này sinh tự động bằng `npm run docs`, đừng sửa tay. Bản đọc trên web: https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
+25 bài, mỗi bài một game. Tệp này sinh tự động bằng `npm run docs`, đừng sửa tay. Bản đọc trên web: https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
 
 Nguồn bài: SGK Kết nối tri thức KHTN 7–9, Vật lí 11–12, Chuyên đề Vật lí 12 và tài liệu *Bài 4. Khảo sát mạch dao động điện từ*. Nội dung được viết lại ngắn gọn, không chép nguyên văn.
 
@@ -19,12 +19,20 @@ Nguyên tắc chung: vật lí là **luật chơi**, không phải câu hỏi. K
 | 9 | KHTN 9, Bài 11 và 12: Định luật Ohm, mạch nối tiếp và song song (trang 53–63) | [Đấu Bài Ôm](https://cuhpvn.github.io/game-vat-ly/dau-bai-ohm.html) | Slay the Spire (Mega Crit); Balatro (LocalThunk) | Chiến thuật |
 | 10 | KHTN 9, Bài 13: Năng lượng của dòng điện và công suất điện (trang 64–66) | [Đêm Tiệc Quá Tải](https://cuhpvn.github.io/game-vat-ly/dem-tiec.html) | Overcooked (Ghost Town Games); Diner Dash | Xoay xở |
 | 11 | KHTN 9, Bài 14: Cảm ứng điện từ, nguyên tắc tạo ra dòng điện xoay chiều (trang 67–71; nâng cao: Vật lí 12, Bài 17, trang 72) | [Hải Đăng Đêm Ma](https://cuhpvn.github.io/game-vat-ly/hai-dang.html) | Plants vs. Zombies (PopCap); Luigi's Mansion (Nintendo) | Khéo tay |
-| 12 | Vật lí 11, Bài 5: Động năng, thế năng, sự chuyển hoá năng lượng trong dao động điều hoà (trang 20–23) | [Cánh Cụt Trượt Đồi](https://cuhpvn.github.io/game-vat-ly/canh-cut.html) | Tiny Wings (Andreas Illiger); Alto's Adventure (Snowman) | Chơi nhanh |
-| 13 | Vật lí 11, Bài 6: Dao động tắt dần, dao động cưỡng bức, cộng hưởng (trang 24–27) | [Đu Cất Cánh](https://cuhpvn.github.io/game-vat-ly/du-cat-canh.html) | Learn to Fly (Light Bringer Games); Trò đu tre hội làng | Chơi nhanh |
-| 14 | Vật lí 11, Bài 10: Thực hành đo tần số của sóng âm (trang 41–43) | [Lướt Sóng Âm](https://cuhpvn.github.io/game-vat-ly/luot-song.html) | Guitar Hero (Harmonix); Dao động kí trong phòng thí nghiệm | Khéo tay |
-| 15 | Vật lí 11, Bài 21: Tụ điện (trang 83–88) | [Tí Tụ Vượt Bão](https://cuhpvn.github.io/game-vat-ly/nhay-tu.html) | Tiao Yi Tiao, tức Jump Jump (Tencent) | Chơi nhanh |
-| 16 | Tài liệu Bài 4, thí nghiệm 1–3: Đo Rx, Cx, Lx bằng dao động kí (mục III.3) | [Siêu Trộm Lissajous](https://cuhpvn.github.io/game-vat-ly/trom-lissajous.html) | Phá khoá trong Skyrim (Bethesda); Trò "được ăn cả, ngã về không" | Giải đố |
-| 17 | Tài liệu Bài 4, thí nghiệm 4: Cộng hưởng RLC nối tiếp và LC song song (mục III.3; Chuyên đề Vật lí 12, Bài 2) | [Tháp Cộng Hưởng](https://cuhpvn.github.io/game-vat-ly/cong-huong.html) | Vampire Survivors (poncle); Peggle (PopCap) | Chiến thuật |
+| 12 | Vật lí 11, Bài 1 tới 3: Dao động điều hoà, vận tốc và gia tốc (trang 6–16) | [Tháp Bánh Dao Động](https://cuhpvn.github.io/game-vat-ly/thap-banh.html) | Stack (Ketchapp) | Chơi nhanh |
+| 13 | Vật lí 11, Bài 5: Động năng, thế năng, sự chuyển hoá năng lượng trong dao động điều hoà (trang 20–23) | [Cánh Cụt Trượt Đồi](https://cuhpvn.github.io/game-vat-ly/canh-cut.html) | Tiny Wings (Andreas Illiger); Alto's Adventure (Snowman) | Chơi nhanh |
+| 14 | Vật lí 11, Bài 6: Dao động tắt dần, dao động cưỡng bức, cộng hưởng (trang 24–27) | [Đu Cất Cánh](https://cuhpvn.github.io/game-vat-ly/du-cat-canh.html) | Learn to Fly (Light Bringer Games); Trò đu tre hội làng | Chơi nhanh |
+| 15 | Vật lí 11, Bài 6: Dao động tắt dần. Tài liệu Bài 4: các chế độ tắt dần của mạch RLC (trang 24–27) | [Xe Chở Trứng](https://cuhpvn.github.io/game-vat-ly/xe-trung.html) | Hill Climb Racing (Fingersoft) | Khéo tay |
+| 16 | Vật lí 11, Bài 10: Thực hành đo tần số của sóng âm (trang 41–43) | [Lướt Sóng Âm](https://cuhpvn.github.io/game-vat-ly/luot-song.html) | Guitar Hero (Harmonix); Dao động kí trong phòng thí nghiệm | Khéo tay |
+| 17 | Vật lí 11, Bài 12: Giao thoa sóng (trang 48–51) | [Vịt Qua Đầm](https://cuhpvn.github.io/game-vat-ly/vit-qua-dam.html) | Lemmings (DMA Design) | Giải đố |
+| 18 | Vật lí 11, Bài 13: Sóng dừng (trang 52–54) | [Đàn Bầu Bắt Sâu](https://cuhpvn.github.io/game-vat-ly/dan-bau.html) | Trò đập chuột ở khu vui chơi; Rhythm Heaven (Nintendo) | Khéo tay |
+| 19 | Vật lí 11, Bài 15: Thực hành đo tốc độ truyền âm (trang 58–59) | [Thợ Săn Sấm](https://cuhpvn.github.io/game-vat-ly/san-sam.html) | GeoGuessr; Bắn tàu (Battleship) | Chơi nhanh |
+| 20 | Vật lí 11, Bài 16: Lực tương tác giữa hai điện tích (trang 61–64) | [Gôn Cu-lông](https://cuhpvn.github.io/game-vat-ly/gon-culong.html) | Angry Birds Space (Rovio); Desert Golfing (Justin Smith) | Giải đố |
+| 21 | Vật lí 11, Bài 17 và 18: Điện trường, điện trường đều (trang 65–75) | [Xưởng Lọc Bụi](https://cuhpvn.github.io/game-vat-ly/loc-bui.html) | Egg, dòng Game & Watch (Nintendo); Color Switch | Khéo tay |
+| 22 | Vật lí 11, Bài 21: Tụ điện (trang 83–88) | [Tí Tụ Vượt Bão](https://cuhpvn.github.io/game-vat-ly/nhay-tu.html) | Tiao Yi Tiao, tức Jump Jump (Tencent) | Chơi nhanh |
+| 23 | Vật lí 11, Bài 21: Tụ điện, phần ghép tụ thành bộ (trang 86–87) | [Thả Tụ](https://cuhpvn.github.io/game-vat-ly/tha-tu.html) | Suika Game, tức trò ghép dưa hấu (Aladdin X) | Giải đố |
+| 24 | Tài liệu Bài 4, thí nghiệm 1–3: Đo Rx, Cx, Lx bằng dao động kí (mục III.3) | [Siêu Trộm Lissajous](https://cuhpvn.github.io/game-vat-ly/trom-lissajous.html) | Phá khoá trong Skyrim (Bethesda); Trò "được ăn cả, ngã về không" | Giải đố |
+| 25 | Tài liệu Bài 4, thí nghiệm 4: Cộng hưởng RLC nối tiếp và LC song song (mục III.3; Chuyên đề Vật lí 12, Bài 2) | [Tháp Cộng Hưởng](https://cuhpvn.github.io/game-vat-ly/cong-huong.html) | Vampire Survivors (poncle); Peggle (PopCap) | Chiến thuật |
 
 ## Âm và từ
 
@@ -516,6 +524,53 @@ Lớp 9. Mảnh ghép R, và cách nam châm sinh ra dòng điện.
 
 Lớp 11. Cộng hưởng, tắt dần, giao thoa: những thứ mạch RLC cũng làm y như vậy.
 
+### Vật lí 11, Bài 1 tới 3: Dao động điều hoà, vận tốc và gia tốc
+
+*trang 6–16. Game: [Tháp Bánh Dao Động](https://cuhpvn.github.io/game-vat-ly/thap-banh.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được dao động điều hoà là dao động có li độ biến đổi theo hàm cosin (hay sin) của thời gian.
+- Xác định được biên độ, chu kì, tần số, tần số góc, pha từ đồ thị hoặc phương trình.
+- Mô tả được vận tốc, gia tốc tại vị trí biên và vị trí cân bằng.
+
+**Nội dung**
+
+- Li độ x = A·cos(ωt + φ). A là biên độ, ω là tần số góc, φ là pha ban đầu.
+- Ở hai biên vật dừng lại một chút rồi quay đầu: tốc độ bằng 0, gia tốc lớn nhất.
+- Qua vị trí cân bằng vật chạy nhanh nhất, gia tốc bằng 0.
+- Gia tốc luôn hướng về vị trí cân bằng và tỉ lệ với li độ: a = −ω²x.
+
+**Công thức**
+
+- `ω = 2π/T = 2πf`: T (s), f (Hz), ω (rad/s)
+- `v = −ωA·sin(ωt + φ)`: tốc độ lớn nhất là ωA, khi qua vị trí cân bằng
+- `a = −ω²x`: gia tốc luôn kéo vật về giữa
+
+**Thí nghiệm: Bóng của con lắc.** Dụng cụ: Con lắc lò xo hoặc con lắc đơn, điện thoại quay chậm, thước, phần mềm phân tích video.
+
+1. Quay chậm con lắc dao động trước thước.
+2. Đánh dấu vị trí ở từng khung hình, vẽ đồ thị li độ theo thời gian.
+3. Đọc biên độ A và chu kì T trên đồ thị.
+4. So sánh khoảng cách giữa các dấu ở gần biên và ở giữa: chỗ nào thưa là chỗ đó vật đi nhanh.
+
+**Tự kiểm tra**
+
+- Vật dao động với A = 5 cm, T = 2 s. Tốc độ cực đại là bao nhiêu? *ωA = π × 5 ≈ 15,7 cm/s.*
+- Lúc nào vật dao động đổi chiều chuyển động? *Khi tới một trong hai biên, x = ±A.*
+
+**Trong mạch RLC:** Điện tích trên tụ của mạch LC cũng biến đổi đúng theo hàm cosin này. Chỉ cần thay x bằng q và v bằng i.
+
+**Game Tháp Bánh Dao Động** (một chạm, xếp tầng)
+
+- **Bấm chuột** hoặc **Space** để thả tầng bánh. Phần thừa ra ngoài bị cắt bỏ.
+- Nhìn bóng của bánh trên đỉnh tháp mà bấm. Bóng vàng là chuẩn, chuẩn ba lần liền thì bánh nở rộng lại.
+- Mỗi tầng một chu kì T, một biên độ A. Rơi hẳn ra ngoài thì mất một đế dự phòng, hết đế là hết ván.
+- Kiến thức nằm ở đâu: Bánh trượt theo hàm cosin: qua giữa rất nhanh, tới mép thì chậm lại. Muốn thả trúng giữa phải bấm sớm hơn một chút.
+- Lấy ý tưởng từ: *Stack (Ketchapp)* (một chạm, chồng tầng, phần thừa bị cắt).
+- Điểm khác biệt: Bánh không trôi đều mà dao động điều hoà: qua giữa rất nhanh, ra mép thì chậm. Tầng nào cũng có chu kì riêng phải bắt nhịp lại.
+- Hợp với: chơi nhanh. Mọi người, ván dưới một phút, hợp thi điểm trong lớp.
+
 ### Vật lí 11, Bài 5: Động năng, thế năng, sự chuyển hoá năng lượng trong dao động điều hoà
 
 *trang 20–23. Game: [Cánh Cụt Trượt Đồi](https://cuhpvn.github.io/game-vat-ly/canh-cut.html)*
@@ -605,6 +660,52 @@ Lớp 11. Cộng hưởng, tắt dần, giao thoa: những thứ mạch RLC cũn
 - Điểm khác biệt: Lực phóng không phải canh thanh lực mà do bạn nhún đúng nhịp nhiều lần: cộng hưởng là cách chơi, không phải lời giải thích.
 - Hợp với: chơi nhanh. Người thích nâng cấp dần, chơi đi chơi lại để phá kỉ lục.
 
+### Vật lí 11, Bài 6: Dao động tắt dần. Tài liệu Bài 4: các chế độ tắt dần của mạch RLC
+
+*trang 24–27. Game: [Xe Chở Trứng](https://cuhpvn.github.io/game-vat-ly/xe-trung.html)*
+
+**Mục tiêu cần đạt**
+
+- Mô tả được dao động tắt dần khi lực cản nhỏ, vừa và lớn.
+- Giải thích được vì sao xe cần bộ giảm xóc và vì sao giảm xóc quá cứng hay quá mềm đều không tốt.
+- Nhận ra được cộng hưởng khi mặt đường gồ ghề đều đặn.
+
+**Nội dung**
+
+- Lực cản nhỏ: xe nhún nhiều lần mới hết. Lực cản quá lớn: xe trở về rất chậm và truyền thẳng cú xóc lên thùng.
+- Ở mức vừa đủ (tắt dần tới hạn), vật về vị trí cân bằng nhanh nhất mà không nhún lại.
+- Ổ gà cách đều nhau tạo thành ngoại lực tuần hoàn. Đi đúng tốc độ xấu thì cộng hưởng, xe nảy tung.
+- Đổi tốc độ là đổi tần số xóc, nhờ đó thoát khỏi cộng hưởng.
+
+**Công thức**
+
+- `m·a = −k·x − b·v`: k: độ cứng lò xo, b: hệ số cản
+- `b tới hạn = 2√(k·m)`: mức cản để hết nhún nhanh nhất
+
+**Thí nghiệm: Lò xo trong nước.** Dụng cụ: Lò xo, quả nặng, cốc nước, cốc dầu ăn, đồng hồ bấm giây.
+
+1. Treo quả nặng vào lò xo, kéo xuống 3 cm rồi thả, đếm số lần nhún tới khi dừng.
+2. Nhúng quả nặng vào nước rồi làm lại.
+3. Nhúng vào dầu rồi làm lại.
+4. Vẽ phác ba đồ thị li độ theo thời gian và so sánh.
+
+**Tự kiểm tra**
+
+- Giảm xóc ô tô bị hỏng (cản quá nhỏ) thì xe đi thế nào? *Nhún nhiều lần sau mỗi ổ gà, khó lái.*
+- Xe chạy qua gờ cách nhau 5 m với tốc độ 10 m/s. Tần số xóc là bao nhiêu? *f = v/d = 2 Hz.*
+
+**Trong mạch RLC:** Đổi R trong mạch RLC cho đúng ba kiểu này: R nhỏ thì dao động lâu, R lớn thì tắt lịm, và có một mức tới hạn R = 2√(L/C).
+
+**Game Xe Chở Trứng** (giữ thăng bằng, nâng cấp)
+
+- Rê chuột **trái/phải** (hoặc **A** **D**) để chỉnh giảm xóc mềm hay cứng.
+- Gợn thưa dễ cộng hưởng nên cần cứng. Gợn dày thì để mềm cho lò xo nuốt hết. Ổ gà, bậc cao thì để vừa.
+- Tới chợ thì bán trứng, nhận vỉ mới và chọn một món nâng cấp. Hết sạch trứng là thua.
+- Kiến thức nằm ở đâu: Kéo núm giảm xóc theo mặt đường để trứng khỏi vỡ. Mềm quá thì nhún mãi, cứng quá thì xóc thẳng.
+- Lấy ý tưởng từ: *Hill Climb Racing (Fingersoft)* (lái xe trên địa hình gồ ghề, giữ thăng bằng).
+- Điểm khác biệt: Bạn không lái mà chỉnh giảm xóc ngay lúc xe chạy. Mềm quá trứng nhảy mãi, cứng quá trứng nứt vì xóc thẳng.
+- Hợp với: khéo tay. Người thích game xe vật lí, một trong những dòng game điện thoại sống lâu nhất.
+
 ### Vật lí 11, Bài 10: Thực hành đo tần số của sóng âm
 
 *trang 41–43. Game: [Lướt Sóng Âm](https://cuhpvn.github.io/game-vat-ly/luot-song.html)*
@@ -651,9 +752,242 @@ Lớp 11. Cộng hưởng, tắt dần, giao thoa: những thứ mạch RLC cũn
 - Điểm khác biệt: Không bấm nốt mà uốn cả đường sóng: rê ngang là cao độ, rê dọc là độ to. Bạn nghe được chính sóng mình đang vẽ.
 - Hợp với: khéo tay. Người thích game nhạc nhưng ngại bấm nhanh.
 
+### Vật lí 11, Bài 12: Giao thoa sóng
+
+*trang 48–51. Game: [Vịt Qua Đầm](https://cuhpvn.github.io/game-vat-ly/vit-qua-dam.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được thế nào là hai nguồn kết hợp.
+- Giải thích được vì sao có chỗ dao động rất mạnh, có chỗ đứng yên khi hai sóng gặp nhau.
+- Dùng được hiệu đường đi để đoán một điểm là cực đại hay cực tiểu.
+
+**Nội dung**
+
+- Hai nguồn cùng tần số và có độ lệch pha không đổi là hai nguồn kết hợp.
+- Chỗ hai sóng tới cùng pha thì tăng cường nhau (cực đại). Chỗ tới ngược pha thì triệt tiêu nhau (cực tiểu).
+- Hai nguồn cùng pha: cực đại khi hiệu đường đi là số nguyên lần λ, cực tiểu khi là số nguyên lẻ nửa λ.
+- Ánh sáng cũng giao thoa được, đó là bằng chứng ánh sáng có tính chất sóng.
+
+**Công thức**
+
+- `d₂ − d₁ = kλ`: cực đại (hai nguồn cùng pha)
+- `d₂ − d₁ = (k + ½)λ`: cực tiểu
+- `λ = v/f`: tăng tần số thì bước sóng ngắn lại, các vân sít nhau hơn
+- `λ = i·a/D`: giao thoa ánh sáng: i là khoảng vân, a là khoảng cách hai khe, D là khoảng cách tới màn
+
+**Thí nghiệm: Hai đầu kim trên khay nước.** Dụng cụ: Khay nước, cần rung có hai mũi nhọn, đèn chiếu, máy phát tần số (hoặc mô phỏng trên máy tính).
+
+1. Cho hai mũi chạm mặt nước rung cùng tần số.
+2. Chiếu đèn từ trên, quan sát các đường đứng yên trên đáy khay.
+3. Tăng tần số, xem các đường sít lại hay thưa ra.
+4. Đo khoảng cách giữa hai cực đại liền nhau trên đoạn nối hai nguồn, suy ra λ (bằng 2 lần khoảng đó).
+
+**Tự kiểm tra**
+
+- Một điểm cách hai nguồn cùng pha 12 cm và 15 cm, λ = 2 cm. Điểm đó dao động thế nào? *Hiệu đường đi 3 cm = 1,5λ nên là cực tiểu.*
+- Tai nghe chống ồn hoạt động dựa vào đâu? *Nó phát ra âm ngược pha với tiếng ồn để hai âm triệt tiêu nhau.*
+
+**Trong mạch RLC:** Trong mạch RLC, điện áp trên L và trên C ngược pha nhau. Lúc cộng hưởng chúng triệt tiêu đúng kiểu này, nên cả mạch chỉ còn R.
+
+**Game Vịt Qua Đầm** (giải đố, dẫn đường)
+
+- **Rê chuột** (hoặc phím mũi tên): dải nước lặng luôn đi qua con trỏ. Đặt nó lên đàn vịt.
+- **Bấm chuột** hoặc **Space** để đổi tần số: các dải lặng thưa ra hoặc dày lại, đủ cho hai ba đàn cùng lúc.
+- Cá sấu tới thì cho nó nằm vào chỗ sóng mạnh nhất tới khi say sóng.
+- Kiến thức nằm ở đâu: Rê chuột là chỉnh độ lệch pha giữa hai máy để dời dải nước lặng tới đàn vịt. Bấm là đổi bước sóng, các dải thưa ra hay dày lại.
+- Lấy ý tưởng từ: *Lemmings (DMA Design)* (không điều khiển con vật, chỉ sửa môi trường cho chúng đi qua).
+- Điểm khác biệt: Công cụ duy nhất là hai nguồn sóng. Bạn tự tay làm ra dải nước lặng bằng giao thoa, hình sóng được tính thật từng điểm ảnh.
+- Hợp với: giải đố. Người thích giải đố nhẹ, hình ảnh êm mắt.
+
+### Vật lí 11, Bài 13: Sóng dừng
+
+*trang 52–54. Game: [Đàn Bầu Bắt Sâu](https://cuhpvn.github.io/game-vat-ly/dan-bau.html)*
+
+**Mục tiêu cần đạt**
+
+- Giải thích được sự tạo thành sóng dừng từ sóng tới và sóng phản xạ.
+- Xác định được nút và bụng sóng, khoảng cách giữa hai nút liên tiếp.
+- Viết được điều kiện có sóng dừng trên dây hai đầu cố định và dây một đầu tự do.
+
+**Nội dung**
+
+- Hai sóng giống nhau chạy ngược chiều trên cùng một dây tạo thành sóng dừng.
+- Nút là điểm luôn đứng yên, bụng là điểm dao động mạnh nhất. Hai nút liên tiếp cách nhau λ/2.
+- Dây hai đầu cố định chỉ rung mạnh ở những tần số nhất định: f₁, 2f₁, 3f₁… Đó là các hoạ âm.
+- Đàn, sáo, khèn đều phát ra nốt nhạc nhờ sóng dừng. Bấm phím đàn là đổi chiều dài dây.
+
+**Công thức**
+
+- `L = n·λ/2`: dây hai đầu cố định, n = 1, 2, 3…
+- `L = (2n + 1)·λ/4`: một đầu cố định, một đầu tự do; n = 0, 1, 2…
+- `fₙ = n·v/(2L)`: v: tốc độ truyền sóng trên dây
+
+**Thí nghiệm: Đếm bụng sóng.** Dụng cụ: Dây đàn hồi, máy rung, máy phát tần số, quả nặng, thước.
+
+1. Căng dây dài L bằng quả nặng, một đầu gắn máy rung.
+2. Tăng dần tần số tới khi thấy rõ 1 bụng, ghi f₁.
+3. Tăng tiếp để có 2, 3, 4 bụng, ghi các tần số.
+4. Kiểm tra fₙ có xấp xỉ n·f₁ không, rồi tính tốc độ v = 2L·f₁.
+
+**Tự kiểm tra**
+
+- Dây 1,2 m hai đầu cố định rung với 3 bụng. Bước sóng bao nhiêu? *λ = 2L/3 = 0,8 m.*
+- Chạm nhẹ vào điểm chính giữa dây đàn rồi gảy thì nghe âm thế nào? *Âm cao gấp đôi tần số, vì điểm giữa thành nút nên chỉ còn các hoạ âm chẵn.*
+
+**Trong mạch RLC:** Dây đàn chỉ rung mạnh ở tần số riêng của nó. Mạch RLC cũng vậy, chỉ khác là có một tần số riêng.
+
+**Game Đàn Bầu Bắt Sâu** (nhịp điệu, phản xạ)
+
+- Rê tay tới vạch chia trên dây rồi **bấm** để gảy. Chạm ở 1/3 dây thì dây rung thành 3 bụng sóng.
+- Sâu nằm ở bụng sóng bị hất văng, nằm ở nút thì không sao. Hất nhiều con một lần được nhân điểm.
+- Bọ rùa là bạn: chừa cho nó nằm đúng nút. Để sâu gặm đứt dây là thua.
+- Kiến thức nằm ở đâu: Đổi số bụng sóng để hất sâu văng khỏi dây, còn bọ rùa thì phải nằm đúng nút mới an toàn.
+- Lấy ý tưởng từ: *Trò đập chuột ở khu vui chơi* (nhìn đâu đánh đó, càng lúc càng nhanh); *Rhythm Heaven (Nintendo)* (nhịp nhạc đi cùng thao tác).
+- Điểm khác biệt: Một thao tác tác động lên cả sợi dây cùng lúc. Chọn số bụng là chọn chỗ nào bị hất và chỗ nào an toàn.
+- Hợp với: khéo tay. Người thích phản xạ, giáo viên dạy sóng dừng cần minh hoạ sống động.
+
+### Vật lí 11, Bài 15: Thực hành đo tốc độ truyền âm
+
+*trang 58–59. Game: [Thợ Săn Sấm](https://cuhpvn.github.io/game-vat-ly/san-sam.html)*
+
+**Mục tiêu cần đạt**
+
+- Trình bày được cách đo tốc độ truyền âm trong không khí nhờ hiện tượng sóng dừng.
+- Tính được tốc độ âm từ tần số và khoảng cách giữa hai vị trí âm to nhất.
+- Vận dụng được s = v·t để ước lượng khoảng cách từ thời gian âm truyền.
+
+**Nội dung**
+
+- Đặt loa ở miệng ống có pít-tông. Kéo pít-tông, tới vị trí có sóng dừng thì âm nghe to hẳn.
+- Hai vị trí liên tiếp nghe to nhất cách nhau nửa bước sóng: d = l₂ − l₁ = λ/2.
+- Vậy v = λf = 2df. Ở điều kiện thường v khoảng 340 m/s.
+- Ánh sáng gần như tới ngay, còn tiếng sấm đi chậm hơn nhiều. Đếm giây từ lúc thấy chớp tới lúc nghe sấm: cứ 3 giây là khoảng 1 km.
+
+**Công thức**
+
+- `v = 2·d·f`: d = l₂ − l₁
+- `s = v·t`: v ≈ 340 m/s trong không khí
+
+**Thí nghiệm: Đo tốc độ âm bằng ống cộng hưởng.** Dụng cụ: Ống thuỷ tinh có pít-tông, loa nhỏ, máy phát tần số (hoặc ứng dụng điện thoại), thước.
+
+1. Đặt loa phát f khoảng 500 Hz sát miệng ống.
+2. Kéo pít-tông từ miệng ống ra xa, đánh dấu l₁ khi âm to nhất lần đầu.
+3. Kéo tiếp tới lần to nhất thứ hai, ghi l₂. Lặp lại ba lần.
+4. Tính d, v = 2df và sai số.
+
+**Tự kiểm tra**
+
+- Với f = 500 Hz, đo được l₁ = 16 cm, l₂ = 50 cm. Tính v. *d = 0,34 m nên v = 2 × 0,34 × 500 = 340 m/s.*
+- Thấy chớp, 6 giây sau nghe sấm. Sét cách bao xa? *Khoảng 340 × 6 ≈ 2 km.*
+
+**Trong mạch RLC:** Dò vị trí âm to nhất là dò cộng hưởng bằng tai. Thí nghiệm 4 của Bài 4 làm y như vậy với dòng điện.
+
+**Game Thợ Săn Sấm** (đếm giây, đoán khoảng cách)
+
+- Chớp loé lên cho biết hướng dông. Đếm giây tới khi nghe (và thấy chữ) ẦM.
+- **Bấm** vào dải sáng, ở vòng đúng bằng số giây vừa đếm: âm đi 340 m mỗi giây, mỗi vòng là một giây.
+- Đoán sai thì dông tiến gần chòi hơn. Sau vài cơn là phải tự đếm, có khi hai ba cơn cùng lúc.
+- Kiến thức nằm ở đâu: Thấy chớp rồi đếm tới lúc nghe sấm để đoán sét ở vòng nào. Đoán sai thì dông tiến lại gần chòi.
+- Lấy ý tưởng từ: *GeoGuessr* (đoán vị trí, càng sát càng nhiều điểm); *Bắn tàu (Battleship)* (đánh dấu lên bản đồ chưa biết).
+- Điểm khác biệt: Manh mối là khoảng im lặng giữa chớp và sấm. Đây là game mà tai và khả năng đếm quan trọng hơn mắt.
+- Hợp với: chơi nhanh. Chơi theo nhóm, cả lớp cùng đếm giây.
+
 ## Điện trường, tụ điện, nguồn điện
 
 Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
+
+### Vật lí 11, Bài 16: Lực tương tác giữa hai điện tích
+
+*trang 61–64. Game: [Gôn Cu-lông](https://cuhpvn.github.io/game-vat-ly/gon-culong.html)*
+
+**Mục tiêu cần đạt**
+
+- Phát biểu và viết được định luật Coulomb cho hai điện tích điểm trong chân không.
+- Mô tả được lực hút, đẩy giữa các điện tích cùng dấu, trái dấu.
+- Dự đoán được lực thay đổi thế nào khi đổi khoảng cách hoặc độ lớn điện tích.
+
+**Nội dung**
+
+- Hai điện tích cùng dấu đẩy nhau, trái dấu hút nhau. Lực nằm trên đường nối hai điện tích.
+- Lực tỉ lệ thuận với tích độ lớn hai điện tích, tỉ lệ nghịch với bình phương khoảng cách.
+- Khoảng cách giảm một nửa thì lực mạnh gấp 4.
+- Nhiều điện tích cùng tác dụng thì cộng các lực theo quy tắc vectơ.
+
+**Công thức**
+
+- `F = k·|q₁q₂| / r²`: k = 9·10⁹ N·m²/C², q (C), r (m)
+
+**Thí nghiệm: Hai quả bóng bay ghét nhau.** Dụng cụ: Hai bóng bay nhỏ, chỉ, vải len, thước đo góc.
+
+1. Treo hai bóng cạnh nhau bằng chỉ dài như nhau.
+2. Cọ cả hai bằng len rồi buông ra, quan sát chúng tách nhau.
+3. Đo góc lệch của dây khi cọ ít và khi cọ nhiều.
+4. Nhận xét quan hệ giữa điện tích với lực đẩy.
+
+**Tự kiểm tra**
+
+- Hai điện tích cách nhau r hút nhau lực F. Đưa ra xa 3r thì lực còn bao nhiêu? *F/9.*
+- Hai quả cầu nhỏ đẩy nhau. Kết luận gì về dấu điện tích? *Chúng cùng dấu, cùng dương hoặc cùng âm.*
+
+**Trong mạch RLC:** Lực này giữ điện tích trái dấu bám trên hai bản tụ, và đẩy chúng chạy khi tụ phóng điện.
+
+**Game Gôn Cu-lông** (giải đố bằng cú đánh)
+
+- **Kéo ngược** từ quả bóng rồi thả tay để đánh. Kéo càng dài đánh càng mạnh.
+- Bóng đỏ (+) bị cọc đỏ đẩy, cọc xanh hút. Chạm cọc thì bóng nhiễm điện cùng dấu với cọc và bật ra.
+- Lúc bóng đang lăn, **bấm** một lần để đổi dấu điện tích. Hết gậy là hết ván, vào lỗ được thêm gậy.
+- Kiến thức nằm ở đâu: Bóng mang điện dương: cột dương đẩy, cột âm hút. Đi càng sát cột thì đường bóng càng cong. Chạm cột thì bóng nhiễm điện cùng dấu và bật ra.
+- Lấy ý tưởng từ: *Angry Birds Space (Rovio)* (đường bay cong quanh vật hút); *Desert Golfing (Justin Smith)* (một cú kéo, một lỗ, chơi mãi).
+- Điểm khác biệt: Có cả vật hút lẫn vật đẩy, và bạn đổi được dấu điện tích của bóng giữa đường bay một lần mỗi cú đánh.
+- Hợp với: giải đố. Người thích giải đố bằng cú đánh, mỗi lỗ dưới 30 giây.
+
+### Vật lí 11, Bài 17 và 18: Điện trường, điện trường đều
+
+*trang 65–75. Game: [Xưởng Lọc Bụi](https://cuhpvn.github.io/game-vat-ly/loc-bui.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được khái niệm điện trường, cường độ điện trường E = F/q.
+- Mô tả được điện trường đều giữa hai bản phẳng và tính được E = U/d.
+- Mô tả được quỹ đạo của điện tích bay vuông góc với đường sức trong điện trường đều.
+- Giải thích được nguyên tắc của ống phóng tia điện tử và máy lọc bụi tĩnh điện.
+
+**Nội dung**
+
+- Quanh điện tích có điện trường. Điện trường tác dụng lực lên điện tích khác đặt trong nó.
+- Giữa hai bản phẳng song song tích điện trái dấu là điện trường đều: các đường sức song song, cách đều.
+- Hạt mang điện bay vào vuông góc với đường sức thì đi theo đường parabol, giống vật ném ngang.
+- Hạt dương lệch về bản âm, hạt âm lệch về bản dương. Đảo cực hai bản thì cả hai đổi hướng.
+
+**Công thức**
+
+- `E = U/d`: U: hiệu điện thế giữa hai bản (V), d: khoảng cách hai bản (m), E (V/m)
+- `F = q·E`: lực điện, cùng chiều E nếu q > 0
+
+**Thí nghiệm: Tia nước biết né.** Dụng cụ: Vòi nước chảy nhỏ và đều, thước nhựa hoặc lược, vải len.
+
+1. Mở vòi cho tia nước mảnh, đều.
+2. Cọ thước vào len rồi đưa lại gần tia nước, không chạm.
+3. Quan sát tia nước cong về phía thước.
+4. So sánh độ cong khi cọ ít, cọ nhiều, khi để gần và để xa.
+
+**Tự kiểm tra**
+
+- Hai bản cách nhau 2 cm, hiệu điện thế 100 V. Tính E. *E = 100 / 0,02 = 5000 V/m.*
+- Electron bay vào giữa hai bản, bản trên dương. Nó lệch về đâu? *Lệch lên trên, về phía bản dương.*
+
+**Trong mạch RLC:** Dao động kí trong Bài 4 lái tia electron bằng hai cặp bản như vậy. Khoảng giữa hai bản tụ C cũng là điện trường đều.
+
+**Game Xưởng Lọc Bụi** (phản xạ, phân loại)
+
+- **Rê ngang** (hoặc **A** **D**) để đổi điện áp giữa hai bản kim loại.
+- Hạt đỏ và hạt xanh luôn bị kéo về hai phía ngược nhau. Đưa mỗi hạt vào thùng cùng màu.
+- Hạt to nặng nên lệch ít. Đừng để hạt dính vào bản cực. Khói đầy thì phải đóng xưởng.
+- Kiến thức nằm ở đâu: Hạt bụi rơi giữa hai bản. Bạn đổi điện áp để lái hạt dương, hạt âm vào đúng thùng.
+- Lấy ý tưởng từ: *Egg, dòng Game & Watch (Nintendo)* (hứng đồ rơi bốn phía, nhanh dần); *Color Switch* (màu quyết định đúng sai).
+- Điểm khác biệt: Một cần gạt điều khiển mọi hạt cùng lúc, nhưng hạt dương và hạt âm lệch ngược nhau. Phải tìm nhịp để cả hai cùng vào đúng thùng.
+- Hợp với: khéo tay. Người thích phản xạ ngắn, học sinh lớp 11 học điện trường đều.
 
 ### Vật lí 11, Bài 21: Tụ điện
 
@@ -701,6 +1035,52 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Lấy ý tưởng từ: *Tiao Yi Tiao, tức Jump Jump (Tencent)* (giữ lâu nhảy xa, đáp giữa được thưởng).
 - Điểm khác biệt: Lực nhảy tăng theo đường cong nạp tụ chứ không tăng đều, mỗi mái nhà là một tụ khác, và tham quá thì nổ.
 - Hợp với: chơi nhanh. Người chơi điện thoại, ván một phút.
+
+### Vật lí 11, Bài 21: Tụ điện, phần ghép tụ thành bộ
+
+*trang 86–87. Game: [Thả Tụ](https://cuhpvn.github.io/game-vat-ly/tha-tu.html)*
+
+**Mục tiêu cần đạt**
+
+- Phân biệt được cách ghép tụ nối tiếp và ghép tụ song song.
+- Tính được điện dung của bộ tụ trong trường hợp đơn giản.
+- Chọn được cách ghép để có điện dung lớn hơn hoặc chịu được hiệu điện thế cao hơn.
+
+**Nội dung**
+
+- Ghép song song: các tụ chung hai đầu nên cùng hiệu điện thế, điện tích cộng lại, điện dung cộng lại. Bộ tụ tích điện tốt hơn từng tụ.
+- Ghép nối tiếp: các tụ mang cùng điện tích, hiệu điện thế chia cho từng tụ. Điện dung của bộ nhỏ hơn tụ nhỏ nhất.
+- Hai tụ bằng nhau: song song thì gấp đôi, nối tiếp thì còn một nửa.
+- Ngược với điện trở: điện trở nối tiếp mới cộng, tụ điện song song mới cộng.
+
+**Công thức**
+
+- `Song song: C = C₁ + C₂`: cùng U, Q = Q₁ + Q₂
+- `Nối tiếp: 1/C = 1/C₁ + 1/C₂`: cùng Q, U = U₁ + U₂
+
+**Thí nghiệm: Hai tụ nối thế nào thì đèn sáng lâu hơn?.** Dụng cụ: Hai tụ hoá 1000 µF, pin 9 V, đèn LED kèm điện trở 1 kΩ, dây cắm, đồng hồ bấm giây.
+
+1. Nạp một tụ bằng pin (đúng cực), rồi cho phóng qua LED, bấm giờ tới lúc tắt.
+2. Ghép hai tụ song song, nạp rồi phóng, bấm giờ lại.
+3. Ghép hai tụ nối tiếp, làm tương tự.
+4. So sánh ba thời gian: song song lâu nhất, nối tiếp nhanh nhất.
+
+**Tự kiểm tra**
+
+- Ba tụ 2 µF, 3 µF, 4 µF ghép song song được bao nhiêu? *C = 2 + 3 + 4 = 9 µF.*
+- Có hai tụ 10 µF, muốn được 5 µF thì ghép thế nào? *Ghép nối tiếp: 1/C = 1/10 + 1/10 nên C = 5 µF.*
+
+**Trong mạch RLC:** Đổi điện dung C là đổi tần số riêng của mạch RLC. Ghép thêm tụ song song thì C tăng, tần số riêng giảm.
+
+**Game Thả Tụ** (thả và ghép, thư giãn)
+
+- Rê chuột rồi **bấm** để thả tụ. Hai tụ cùng điện dung chạm nhau thì ghép lại: 4 + 4 = 8 µF.
+- Ghép nhiều thì nạp đầy ô phóng điện. Bấm **E**, **chuột phải** hoặc nút Phóng để tụ to nhất nổ, dọn chỗ quanh nó.
+- Kẹp nối tiếp chạm tụ nào thì điện dung tụ đó còn một nửa. Tràn qua vạch là thua.
+- Kiến thức nằm ở đâu: Hai tụ giống nhau chạm nhau là ghép song song nên số trên tụ cộng lại. Kẹp nối tiếp làm tụ còn một nửa.
+- Lấy ý tưởng từ: *Suika Game, tức trò ghép dưa hấu (Aladdin X)* (thả đồ tròn, hai cái giống nhau chạm nhau thì gộp).
+- Điểm khác biệt: Gộp là phép ghép tụ song song: 1 + 1 = 2, 2 + 2 = 4 µF. Bấm phóng điện để tụ to nhất nổ, dọn chỗ quanh nó.
+- Hợp với: giải đố. Người thích game ghép, chơi thư giãn, mọi tuổi.
 
 ## Mạch dao động RLC
 

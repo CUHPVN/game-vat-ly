@@ -774,4 +774,155 @@ export const BOTS = {
       return best;
     },
   },
+  'chai-hat': {
+    think(s) {
+      const b = s.cur;
+      if (!b || s.playing >= 0 || s.slide > 0 || (s.cue > 0 && !s.pouring)) return {};
+      return { btnDown: s.fill < b.goal - 1.5 };
+    },
+    choose: () => 0,
+  },
+  'vuon-du': {
+    think(s) {
+      if (s.on) {
+        const a = Math.atan2(-s.vy, s.vx);
+        const v = Math.hypot(s.vx, s.vy);
+        return { btnDown: !(s.vx > 0 && a > 0.6 && v > 335) };
+      }
+      return { btnDown: Boolean(s.aim) && s.vy > -90 };
+    },
+    choose: () => 0,
+  },
+  'ech-song': {
+    think(s, t, m) {
+      if (m.till > t) return { btnDown: true };
+      if (s.air || s.hold > 0) return {};
+      const u = (i, at) => { const z = s.zone(i); return z.A ? Math.sin(2 * Math.PI * (z.f * (at - z.t0) - (i - z.from) / z.n)) : 0.35; };
+      const good = (i, d) => !s.pad(i).gone && Math.min(u(i, s.t + d), u(i, s.t + d + 0.35)) > -0.36;
+      const press = (d) => { m.till = t + d; return { btnDown: true }; };
+      const long = s.rock(s.at) ? 3 : s.here.n;
+      const to = s.at + long;
+      // Đáp xuống lá đang chìm cũng được, miễn lá kế nổi lên kịp để nhảy tiếp
+      const farOk = !s.pad(to).gone && u(s.at, s.t + 0.22) > -0.6 && (good(to, 0.61) || (!s.pad(to + 1).gone && u(to + 1, s.t + 0.85) > -0.3));
+      if (good(s.at + 1, 0.22)) {
+        // Đừng nhảy vào chỗ cụt: sau lá kế mà mất lá thì nhảy xa luôn từ đây
+        if (s.pad(s.at + 2).gone && farOk && !s.rock(s.at)) return press(0.2);
+        return press(0.01);
+      }
+      if (farOk) return press(0.2);
+      if (!s.pad(s.at + 1).gone && u(s.at, s.t + 0.15) < -0.42 && u(s.at + 1, s.t + 0.25) > u(s.at, s.t + 0.25)) return press(0.01);
+      return {};
+    },
+    choose: () => 0,
+  },
+  'doan-electron': {
+    think(s) {
+      if (s.ending) return {};
+      const r = 10 * Math.sqrt(s.n);
+      const g = s.gates.filter((q) => !q.used && q.x > s.x).sort((a, b) => a.x - b.x).slice(0, 2);
+      const best = g.length ? g.reduce((a, b) => (s.apply(s.n, b) > s.apply(s.n, a) ? b : a)) : null;
+      let y = s.y;
+      let top = 1e9;
+      for (let q = 110; q <= 444; q += 14) {
+        let c = Math.abs(q - s.y) * 0.02;
+        for (const o of [...s.ions, ...s.foes.filter((f) => f.alive > 0).map((f) => ({ x: f.x, y: f.y, r: 20 + Math.sqrt(f.alive) * 7 }))]) {
+          const d = o.x - s.x;
+          if (d < -60 || d > 340) continue;
+          c += Math.max(0, r + o.r + 8 - Math.abs(q - o.y)) * 0.5;
+        }
+        if (best && best.x - s.x < 300) c += Math.max(0, best.y0 + 30 - q, q - best.y1 + 30) * (best.x - s.x < 170 ? 3 : 0.4);
+        if (c < top) { top = c; y = q; }
+      }
+      return { x: 480, y };
+    },
+    choose: (s) => (s.level < 6 ? 0 : 1),
+  },
+  'bep-dien': {
+    think(s, t, m) {
+      const W = [0, 500, 1000, 2000];
+      const X = [150, 360, 570, 780];
+      const tap = (x, y) => ({ x, y, btnDown: (m.k = !m.k) });
+      if (s.dark > 0) return {};
+      const ripe = s.pots.findIndex((q) => q.dish && q.e >= q.dish.E);
+      if (ripe >= 0) return tap(X[ripe], 290);
+      let sum = 0;
+      const want = s.pots.map((q) => {
+        if (!q.dish) return 0;
+        let k = 3;
+        while (k > 0 && (W[k] > q.dish.max || sum + W[k] > s.limit)) k -= 1;
+        sum += W[k];
+        return k;
+      });
+      const less = s.pots.findIndex((q, i) => q.p > W[want[i]]);
+      if (less >= 0) return tap(X[less] - 69 + want[less] * 46, 430);
+      const more = s.pots.findIndex((q, i) => q.p < W[want[i]]);
+      if (more >= 0) return tap(X[more] - 69 + want[more] * 46, 430);
+      const free = s.pots.findIndex((q) => !q.dish);
+      if (free >= 0 && s.orders.length) return tap(X[free], 290);
+      return {};
+    },
+    choose: (s) => (s.hearts < 4 ? 2 : s.limit < 5000 ? 0 : 1),
+  },
+  'danh-lua': {
+    think(s) {
+      const lead = -Math.log(1 - 0.84 / s.Imax) * s.tau * s.rps;
+      return { btnDown: s.ph > s.aim - lead && s.ph < s.aim };
+    },
+    choose: (s) => (s.tau > 0.12 ? 1 : s.win < 0.06 ? 2 : 0),
+  },
+  'co-nam-cham': {
+    think(s, t, m) {
+      if (s.stage !== 'ban') { m.plan = null; return {}; }
+      const X = (x) => 24 + (x + 0.5) * 68;
+      const Y = (y) => 66 + (y + 0.5) * 68;
+      const tap = (x, y) => ({ x: X(x), y: Y(y), btnDown: (m.k = !m.k) });
+      if (!m.plan) {
+        const p = s.think();
+        if (!p) return { altDown: (m.a = !m.a) };
+        m.plan = [p.car, p.x, p.y, p.bot];
+        m.tries = 0;
+      }
+      const [i, x, y, id] = m.plan;
+      const car = s.board.cars[i];
+      const bot = s.board.bots.find((q) => q.id === id);
+      if (car.shot || ((id < 0 || !bot) && car.x === x && car.y === y)) { m.plan = null; return {}; }
+      // Bấm trượt thì bỏ kế hoạch cũ, nghĩ lại
+      if (++m.tries > 14) { m.plan = null; return {}; }
+      if (s.sel !== i) return tap(car.x, car.y);
+      if (car.x !== x || car.y !== y) return tap(x, y);
+      return tap(bot.x, bot.y);
+    },
+    choose: (s) => (s.lives < 4 ? 2 : s.force < 2 ? 0 : s.walk < 5 ? 1 : 2),
+  },
+  'phu-song': {
+    think(s, t, m) {
+      if (m.hold) { const h = m.hold; m.hold = null; return { ...h, btnDown: false }; }
+      if (m.wait > t) return {};
+      m.wait = t + 0.25;
+      const count = (list) => {
+        const load = list.map(() => 0);
+        let n = 0;
+        for (const h of s.homes) { const r = s.signal(h.x, h.y, list); if (r.sig === 'tot') { load[r.by] += 1; if (load[r.by] <= s.cap) n += 1; } }
+        return n;
+      };
+      const press = (x, y) => { m.hold = { x, y }; return { x, y, btnDown: true }; };
+      const now = s.towers.map((q) => ({ ...q, boot: 0 }));
+      const base = count(now);
+      if (base === s.homes.length) return {};
+      let best = null;
+      now.forEach((q, i) => { for (let k = 0; k < s.channels; k++) { if (k === q.ch) continue; const n = count(now.map((o, j) => (j === i ? { ...o, ch: k } : o))); if (n > base && (!best || n > best.n)) best = { n, i }; } });
+      if (best) { const q = s.towers[best.i]; return press(q.x, q.y - 14); }
+      if (s.stock > 0) {
+        for (const h of s.homes) for (let a = 0; a < 8; a++) for (const r of [38, 78]) {
+          const x = h.x + Math.cos(a * 0.785) * r;
+          const y = h.y + Math.sin(a * 0.785) * r;
+          if (!s.canPlace(x, y) || s.towers.some((q) => Math.hypot(q.x - x, q.y - 14 - y) < 31)) continue;
+          for (let ch = 0; ch < s.channels; ch++) { const n = count([...now, { x, y, ch, boot: 0, load: 0 }]); if (n > base && (!best || n > best.n)) best = { n, x, y }; }
+        }
+        if (best) return press(best.x, best.y);
+      }
+      return {};
+    },
+    choose: (s) => (s.channels < 3 ? 1 : s.cap < 9 ? 2 : s.channels < 4 ? 1 : s.week % 3 ? 0 : 2),
+  },
 };

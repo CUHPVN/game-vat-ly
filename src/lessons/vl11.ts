@@ -389,4 +389,100 @@ export const VL11: Record<string, Lesson> = {
     rlc: 'Bài thực hành mạch RLC luôn bắt đầu bằng việc chọn đúng con R. Đọc nhầm một vòng là lệch mười lần, đồ thị tắt dần sẽ khác hẳn.',
     inGame: 'Sơn đúng ba vòng cho khách, và đọc ngược từ màu ra số. Nhãn bong dần nên cuối cùng phải nhớ thật.',
   },
+  'vuon-du': {
+    goals: [
+      'Mô tả được sự chuyển hoá qua lại giữa động năng và thế năng khi con lắc dao động.',
+      'Chỉ ra được vị trí có động năng lớn nhất và vị trí có thế năng lớn nhất.',
+      'Dùng được T = 2π√(l/g) để so sánh con lắc dài và ngắn.',
+    ],
+    content: [
+      'Con lắc đơn là vật nhỏ treo trên sợi dây dài l. Lệch góc nhỏ thì nó dao động điều hoà.',
+      'Ở biên, vật dừng lại một thoáng: động năng bằng 0, thế năng lớn nhất.',
+      'Ở vị trí thấp nhất, thế năng nhỏ nhất, động năng và vận tốc lớn nhất.',
+      'Bỏ qua ma sát thì tổng động năng và thế năng không đổi. Chu kì không phụ thuộc khối lượng.',
+    ],
+    formulas: [['T = 2π√(l/g)', 'chu kì con lắc đơn, góc nhỏ'], ['W = Wđ + Wt', 'cơ năng (J)'], ['v = √(2g·Δh)', 'vận tốc sau khi hạ thấp Δh']],
+    lab: {
+      name: 'Đo g bằng sợi dây', tools: 'Sợi chỉ, đai ốc, thước dây, đồng hồ bấm giây.',
+      steps: ['Treo đai ốc bằng dây dài 25 cm, kéo lệch khoảng 10° rồi thả.', 'Đo thời gian 10 dao động, chia 10 được T.', 'Làm lại với dây 50 cm và 100 cm.', 'Tính g = 4π²l/T² cho từng lần rồi lấy trung bình.'],
+    },
+    check: [
+      ['Dây dài gấp 4 thì chu kì đổi thế nào?', 'Tăng gấp 2, vì T tỉ lệ với √l.'],
+      ['Buông ở đúng đáy đường đu thì bay theo hướng nào?', 'Bay ngang, vì vận tốc luôn vuông góc với sợi dây.'],
+    ],
+    rlc: 'Động năng và thế năng đổi chỗ cho nhau giống hệt năng lượng từ trong cuộn dây và năng lượng điện trong tụ của mạch LC.',
+    inGame: 'Mỗi cú đu là một con lắc. Vượn đạp thêm một chút nên không bị tắt dần. Số T trên cành tính theo chiều dài dây lúc đó, đúng nhất khi góc lệch nhỏ.',
+  },
+  'ech-song': {
+    goals: [
+      'Nêu được biên độ, bước sóng, chu kì, tần số và tốc độ truyền sóng.',
+      'Dùng được công thức v = λ·f.',
+      'Nhận ra hai điểm dao động cùng pha, ngược pha trên phương truyền sóng.',
+    ],
+    content: [
+      'Sóng truyền dao động đi, còn các phần tử môi trường chỉ dao động quanh chỗ của mình.',
+      'Bước sóng λ là quãng đường sóng truyền trong một chu kì, cũng là khoảng cách giữa hai ngọn sóng liền nhau.',
+      'Hai điểm cách nhau λ dao động cùng pha. Cách nhau nửa λ thì ngược pha.',
+      'Tốc độ truyền sóng là tốc độ của ngọn sóng, khác với tốc độ nhấp nhô của chiếc lá.',
+    ],
+    formulas: [['v = λ·f = λ/T', 'tốc độ truyền sóng (m/s)'], ['u = A·cos(2πft − 2πx/λ)', 'li độ của điểm cách nguồn đoạn x']],
+    lab: {
+      name: 'Sóng trên khay nước', tools: 'Khay nhựa trong, nước, đèn điện thoại, thước, vài mẩu xốp nhỏ, điện thoại quay chậm.',
+      steps: ['Đổ nước cao 2 cm, thả vài mẩu xốp, chiếu đèn từ trên xuống.', 'Gõ đều tay vào một đầu khay, đếm số lần gõ trong 10 giây để có f.', 'Quay chậm, đo khoảng cách giữa hai vệt sáng liền nhau để có λ.', 'Tính v = λ·f. Quan sát mẩu xốp: nó có trôi theo sóng không?'],
+    },
+    check: [
+      ['Sóng có λ = 6 lá, f = 0,5 Hz thì ngọn sóng đi mấy lá mỗi giây?', 'v = 6 × 0,5 = 3 lá mỗi giây.'],
+      ['Đang đứng trên lá ở ngọn sóng, lá cách nửa bước sóng đang ở đâu?', 'Ở đáy sóng, vì hai lá ngược pha.'],
+    ],
+    rlc: 'Dòng và áp trong mạch xoay chiều cũng là hai đường sin. Học cách đọc cùng pha, lệch pha ở đây rồi thì đọc được đồ thị của mạch RLC.',
+    inGame: 'Độ cao từng lá tính đúng theo u = A·cos(2πft − 2πx/λ). Cú nhảy xa dài đúng λ, nên lá đích luôn cùng pha với lá đang đứng.',
+  },
+  'doan-electron': {
+    goals: [
+      'Nêu được cường độ dòng điện là điện lượng chuyển qua tiết diện dây trong một đơn vị thời gian.',
+      'Dùng được I = Δq/Δt và I = n·e·S·v.',
+      'Phân biệt được chiều dòng điện quy ước với chiều chạy của electron.',
+    ],
+    content: [
+      'Trong kim loại, hạt mang điện tự do là electron. Có điện trường thì chúng trôi có hướng, tạo thành dòng điện.',
+      'Dòng 1 A nghĩa là mỗi giây có 1 C đi qua, tức khoảng 6,2 tỉ tỉ electron.',
+      'Cùng một dòng điện, chỗ dây hẹp thì electron trôi nhanh hơn chỗ dây rộng.',
+      'Electron trôi rất chậm, cỡ dưới một milimét mỗi giây. Đèn sáng ngay vì điện trường lan đi gần bằng tốc độ ánh sáng.',
+    ],
+    formulas: [['I = Δq/Δt', 'cường độ dòng điện (A)'], ['I = n·e·S·v', 'n là mật độ electron, S là tiết diện dây']],
+    lab: {
+      name: 'Dòng nước, dòng điện', tools: 'Chai nhựa có vòi, ống hút to và nhỏ, đồng hồ, cốc đong; pin, đèn, ampe kế.',
+      steps: ['Cho nước chảy qua ống to rồi ống nhỏ, đo lượng nước trong 10 giây.', 'So sánh tốc độ tia nước ở hai ống.', 'Mắc pin, đèn, ampe kế. Đo I trước đèn và sau đèn.', 'Kết luận: dòng điện có bị đèn "ăn mất" không?'],
+    },
+    check: [
+      ['Dòng 0,5 A chạy trong 10 giây thì có bao nhiêu culông đi qua?', 'q = I·t = 5 C.'],
+      ['Dây có tiết diện giảm một nửa, dòng giữ nguyên thì tốc độ trôi của electron đổi ra sao?', 'Tăng gấp đôi.'],
+    ],
+    rlc: 'Trong mạch RLC, i chính là tốc độ điện tích rời khỏi tụ: i = Δq/Δt. Hiểu dòng điện là đoàn hạt đang chạy thì dễ hình dung tụ phóng và nạp.',
+    inGame: 'Số hạt nhân với tốc độ cho ra I hiện ở góc trái. Các cổng cộng và nhân là luật chơi, không phải hiện tượng thật.',
+  },
+  'bep-dien': {
+    goals: [
+      'Tính được điện năng tiêu thụ A = U·I·t và công suất điện P = U·I.',
+      'Đổi được giữa jun, Wh và kWh.',
+      'Giải thích được vì sao dùng nhiều thiết bị cùng lúc thì aptomat nhảy.',
+    ],
+    content: [
+      'Công suất cho biết thiết bị dùng điện nhanh hay chậm. Điện năng là công suất nhân thời gian.',
+      'Nấu công suất lớn trong thời gian ngắn và nấu công suất nhỏ trong thời gian dài có thể tốn điện như nhau.',
+      'Ở lưới 220 V, bếp 2000 W kéo dòng khoảng 9 A. Bật nhiều bếp thì các dòng cộng lại.',
+      'Aptomat ngắt mạch khi dòng vượt định mức, để dây không nóng tới mức cháy.',
+    ],
+    formulas: [['P = U·I', 'công suất điện (W)'], ['A = P·t', 'điện năng (J hoặc Wh)'], ['1 kWh = 3 600 000 J', 'một số điện']],
+    lab: {
+      name: 'Đo điện của ấm siêu tốc', tools: 'Ấm siêu tốc, ổ cắm đo công suất, đồng hồ, cốc đong, nhiệt kế. Có người lớn đi cùng.',
+      steps: ['Đong 1 lít nước, đo nhiệt độ ban đầu.', 'Cắm ấm qua ổ đo, ghi công suất và thời gian tới lúc sôi.', 'Tính A = P·t rồi so với số Wh trên ổ đo.', 'Tính nhiệt lượng nước nhận Q = m·c·Δt. Hiệu suất của ấm là bao nhiêu phần trăm?'],
+    },
+    check: [
+      ['Bếp 500 W cần bao lâu để dùng hết 150 Wh?', '150 : 500 = 0,3 giờ, tức 18 phút.'],
+      ['Aptomat 16 A ở lưới 220 V chịu được tổng công suất khoảng bao nhiêu?', 'P = 220 × 16 = 3520 W.'],
+    ],
+    rlc: 'Bếp là điện trở R: chỗ duy nhất trong mạch RLC làm mất điện năng. L và C chỉ cất năng lượng rồi trả lại.',
+    inGame: 'Một giây chơi tính là một phút nấu. Đồng hồ trên nồi cộng P·t từng chút một, còn aptomat cộng công suất của cả bốn bếp.',
+  },
 };

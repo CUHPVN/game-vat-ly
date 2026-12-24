@@ -17,7 +17,7 @@ it('đo', () => {
     }
     for (const k of SKILLS) for (const seed of [1, 2, 3]) {
       const f = humanPlay(make(slug, C, seed), slug, k, 200, seed);
-      out.push(`${k.name} ${seed}: ${f.secs.toFixed(0)}s điểm ${f.score} điểm đầu ${f.firstScore.toFixed(1)}s đau đầu ${f.firstHurt.toFixed(1)}s lặng ${f.quiet.toFixed(0)}s ${JSON.stringify(f.hurts)}`);
+      out.push(`${k.name} ${seed}: ${f.secs.toFixed(0)}s điểm ${f.score} điểm đầu ${f.firstScore.toFixed(1)}s đau đầu ${f.firstHurt.toFixed(1)}s lặng ${f.quiet.toFixed(0)}s ${JSON.stringify(f.hurts)} ${JSON.stringify(f.sim.debug())}`);
     }
     const idle = run(make(slug, C, 1), () => ({}), () => 0, 300);
     out.push(`bỏ mặc: ${idle.phase} ${idle.t.toFixed(0)}s điểm ${idle.score}`);

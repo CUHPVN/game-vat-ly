@@ -219,4 +219,44 @@ export const PROFILES: Record<string, Profile> = {
     fit: 'Người chơi PC thích roguelike ván ngắn năm phút.',
     only: 'Ba vũ khí là ba linh kiện thật. Ghép L với C thì mạch tự dao động, chu kì đổi theo √(LC): lên cấp thì sóng mạnh hơn nhưng thưa hơn.',
   },
+  'chai-hat': {
+    seg: 'nhanh', from: [['Perfect Slices và các game "canh vừa đủ" trên điện thoại', 'giữ rồi nhả đúng lúc, xong ngay trong vài giây'], ['Rhythm Heaven (Nintendo)', 'mỗi thao tác đúng góp một nốt vào bài hát']],
+    fit: 'Học sinh lớp 7, trẻ em chơi cùng bố mẹ, lớp học có loa.',
+    only: 'Bạn chơi bằng tai: tiếng rót nước cao dần báo sắp tới vạch. Chai rót lệch thì lúc hát lại nghe lệch thật, nên lỗi của mình thành trò cười.',
+  },
+  'co-nam-cham': {
+    seg: 'chien', from: [['Into the Breach (Subset Games)', 'địch báo trước nước đánh, mình xô đẩy chứ không cần tiêu diệt'], ['Cờ vua đánh thế', 'mỗi lượt ít nước nhưng phải tính kĩ']],
+    fit: 'Người chơi PC thích chiến thuật theo lượt, không cần nhanh tay.',
+    only: 'Hai xe khác cực nên cùng một robot, xe này đẩy thì xe kia hút. Không có vũ khí nào khác ngoài lực từ, và mũi tên cho thấy trước kết quả.',
+  },
+  'vuon-du': {
+    seg: 'nhanh', from: [['Stickman Hook (Madbox)', 'giữ để bám, nhả để bay, chơi được bằng một ngón'], ['Tiny Wings (Andreas Illiger)', 'canh đúng lúc đổi độ cao lấy tốc độ']],
+    fit: 'Người chơi điện thoại mọi tuổi, học sinh lớp 11 học về con lắc.',
+    only: 'Sợi dây là con lắc thật: dây dài thì đu chậm, dây ngắn thì đu nhanh, và số đo T hiện ngay trên cành. Buông đẹp là buông lúc động năng còn nhiều nhất.',
+  },
+  'ech-song': {
+    seg: 'nhanh', from: [['Crossy Road (Hipster Whale)', 'bấm để nhảy một ô, đứng lâu thì bị chim bắt'], ['Frogger (Konami)', 'ếch qua sông trên vật nổi, sai nhịp là ướt']],
+    fit: 'Người chơi web và điện thoại, học sinh lớp 11 hay nhầm bước sóng với chu kì.',
+    only: 'Cả bàn chơi là một đường sin đang chạy. Cú nhảy xa dài đúng một bước sóng, nên hiểu chữ "cùng pha" là có ngay một đường thoát an toàn.',
+  },
+  'doan-electron': {
+    seg: 'nhanh', from: [['Count Masters (Freeplay)', 'đoàn quân chạy qua cổng cộng và nhân'], ['Mob Control (Voodoo)', 'nhìn đám đông phình to rồi tràn vào đích']],
+    fit: 'Người hay gặp loại game này trong quảng cáo, học sinh lớp 11 học cường độ dòng điện.',
+    only: 'Đám đông chính là dòng điện. Vào đoạn dây hẹp thì cả đoàn tự dàn mỏng và chạy nhanh lên, đúng như công thức I = n·e·S·v.',
+  },
+  'bep-dien': {
+    seg: 'quan', from: [['Overcooked (Ghost Town Games)', 'nhiều nồi cùng lúc, chậm tay là cháy bếp'], ['Cooking Fever (Nordcurrent)', 'phiếu gọi món, khách chờ có hạn, nâng cấp bếp']],
+    fit: 'Người thích game nấu ăn, gia đình muốn hiểu hoá đơn tiền điện.',
+    only: 'Món ăn chín theo đúng số Wh chứ không theo giờ cố định. Bạn tự đổi giữa nấu nhanh tốn công suất và nấu chậm mà an toàn, và cuối ngày biết mình dùng mấy số điện.',
+  },
+  'danh-lua': {
+    seg: 'tay', from: [['CSR Racing (NaturalMotion)', 'cả cuộc đua nằm ở lúc bấm đúng vạch'], ['OutRun (Sega)', 'chạy đua với đồng hồ, tới trạm được cộng giờ']],
+    fit: 'Người mê xe máy, học sinh lớp 12, học viên nghề sửa xe.',
+    only: 'Phải tính hai mốc trong một nhịp: lúc bắt đầu nạp và lúc nhả. Máy quay càng nhanh thì càng ít thời gian nạp, đúng nỗi khổ của bộ đánh lửa thật.',
+  },
+  'phu-song': {
+    seg: 'quan', from: [['Mini Metro (Dinosaur Polo Club)', 'thành phố mọc dần, mỗi tuần thêm một món'], ['Islanders (Coatsink)', 'đặt công trình, nhìn vòng ảnh hưởng để tính chỗ']],
+    fit: 'Người thích quy hoạch nhẹ nhàng, học sinh thắc mắc vì sao điện thoại mất sóng.',
+    only: 'Vừa là bài toán che kín bản đồ, vừa là bài toán tô màu: hai vùng chồng nhau phải khác kênh. Nhà mất sóng nói rõ lí do, do xa, do nhiễu hay do nghẽn.',
+  },
 };

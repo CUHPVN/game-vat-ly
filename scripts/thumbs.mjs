@@ -36,6 +36,14 @@ const MOMENTS = {
   'hai-quan': [50, "s.ray === 'x' && s.bag.x > -4 && !s.bag.out && s.bag.things.some((q) => (q.k === 'dao' || q.k === 'sung') && !q.got && Math.hypot(q.x - s.mx, q.y - s.my) < 48)"],
   'san-dien': [10, 's.spark && s.spark.t > 0.3 && s.spark.t < 0.5 && s.caps.length >= 3 && Math.max(...s.caps.map((c) => c.shown)) > 7'],
   'vuot-ai': [14, "s.gates.filter((g) => g.x > s.x - 60 && g.x < s.x + 700).length >= 2 && s.gates.some((g) => g.k === 'nt' && g.x > s.x + 60 && g.x < s.x + 420)"],
+  'chai-hat': [9, 's.pouring && s.fill > s.cur.goal * 0.72'],
+  'vuon-du': [6, 's.on && s.vx > 200 && s.x > s.on.x - 20 && s.x < s.on.x + 60 && s.fruits.some((f) => f.x > s.x && f.x < s.x + 420)'],
+  'ech-song': [4, 's.air > 1 && s.airT > 0.4 && s.airT < 0.6'],
+  'doan-electron': [14, 's.n > 26 && !s.ending && s.gates.some((g) => !g.used && g.x > s.x + 200 && g.x < s.x + 420)'],
+  'bep-dien': [95, 's.pots.filter((q) => q.dish && q.p).length >= 3 && s.orders.length >= 1 && s.pots.some((q) => q.dish && q.e / q.dish.E > 0.7)'],
+  'danh-lua': [24, 's.fire > 0.75 && s.fireOk && s.rivals.some((r) => r.d > s.dist + 6 && r.d < s.dist + 60)'],
+  'co-nam-cham': [1, "s.stage === 'ban' && s.board.bots.length >= 3"],
+  'phu-song': [70, 's.towers.length >= 5 && s.homes.length > 18 && s.homes.filter((h) => h.sig !== "tot").length <= 4'],
   'bay-nhieu': [95, 's.waves.length && s.waves[0].r > 110 && s.waves[0].r < 170 && s.mobs.filter((m) => Math.hypot(m.x - s.x, m.y - s.y) < 330).length >= 22'],
   'khu-pho': [4, "s.busy > 0.3 && s.busy < 0.6"],
   'dau-bai-ohm': [10, "s.exact && s.busy <= 0 && s.inZone('atk').length > 1 && s.fight === 3"],
@@ -48,6 +56,7 @@ const MOMENTS = {
 };
 // Bot quá nhanh nên bàn chơi hay trống: bày sẵn vài khách rồi mới chụp
 const STAGE = {
+  'co-nam-cham': 's.round = 5; s.load(); for (const q of [...s.board.bots, ...s.board.cars]) { q.px = q.x; q.py = q.y; }',
   'hai-quan': "do s.make(); while (!s.bag.things.some((q) => q.k === 'dao' || q.k === 'sung')); s.bag.x = 0; s.ray = 'x';",
   'tiem-vong-mau': 's.guests = []; s.paint = []; s.sent = null; for (let i = 0; i < 4; i++) s.spawn(); s.spawnT = 9;',
   'tram-bien-ap': `s.houses = [['nha', 127, 0.8], ['quan', 220, 0.6], ['den', 36, 0.9], ['xuong', 380, 0.5], ['xa', 110, 0.75]].map(([kind, need, w], slot) => ({ slot, kind, need, far: kind === 'xa', wait: 60 * w, max: 60, fill: 0, hot: 0, gone: 0, ok: false })); s.sel = 1; s.speed = 0.4; s.spawnT = 99`,

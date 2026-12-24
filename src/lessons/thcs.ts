@@ -286,4 +286,28 @@ export const THCS: Record<string, Lesson> = {
     rlc: 'Tác dụng nhiệt chính là vai trò của R: mỗi lần dòng điện chạy qua lại, một phần năng lượng thành nhiệt nên dao động tắt dần.',
     inGame: 'Mỗi máy là một tác dụng của dòng điện. Dòng trên luống tính bằng U : R nên phải cân giữa số pin và số máy.',
   },
+  'chai-hat': {
+    goals: [
+      'Nêu được âm phát ra từ vật dao động, và sóng âm truyền được trong chất rắn, lỏng, khí.',
+      'Nêu được tần số là số dao động trong một giây, đơn vị héc (Hz).',
+      'Giải thích được vì sao âm cao âm thấp: tần số càng lớn thì âm càng cao.',
+    ],
+    content: [
+      'Thổi ngang miệng chai, cột không khí trong chai dao động và phát ra âm.',
+      'Rót thêm nước thì cột khí ngắn lại, dao động nhanh hơn, tần số tăng và âm cao lên.',
+      'Âm to hay nhỏ do biên độ dao động, không phải do tần số. Thổi mạnh thì to hơn nhưng vẫn là nốt đó.',
+      'Trong game, tần số tỉ lệ nghịch với chiều dài cột khí. Chai thật còn phụ thuộc hình dạng cổ chai.',
+    ],
+    formulas: [['f = số dao động : số giây', 'tần số (Hz)']],
+    lab: {
+      name: 'Đàn chai nước', tools: 'Năm chai thuỷ tinh giống nhau, nước, bút dạ, điện thoại có phần mềm đo tần số âm.',
+      steps: ['Rót nước vào năm chai với năm mức khác nhau, đánh dấu mực nước.', 'Thổi ngang miệng từng chai, đo tần số và ghi vào bảng.', 'Đo chiều dài cột khí của từng chai.', 'So sánh: cột khí ngắn đi thì tần số tăng hay giảm? Chỉnh mực nước để chơi được Đồ, Rê, Mi.'],
+    },
+    check: [
+      ['Chai nhiều nước hay chai ít nước thổi nghe cao hơn?', 'Chai nhiều nước, vì cột khí ngắn hơn nên dao động nhanh hơn.'],
+      ['Gõ vào thành chai thì ngược lại, chai nhiều nước nghe trầm hơn. Vì sao?', 'Vì lúc này vật dao động là thành chai cùng với nước. Nhiều nước thì nặng hơn nên dao động chậm hơn.'],
+    ],
+    rlc: 'Cột khí có tần số riêng tuỳ chiều dài, mạch LC có tần số riêng tuỳ L và C. Rót nước vào chai giống như giảm C: tần số riêng tăng lên.',
+    inGame: 'Mực nước quyết định chiều dài cột khí, chiều dài cột khí quyết định nốt nhạc. Lúc hát lại, mỗi chai phát đúng tần số bạn đã rót.',
+  },
 };

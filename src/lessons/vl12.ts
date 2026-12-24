@@ -295,4 +295,76 @@ export const VL12: Record<string, Lesson> = {
     rlc: 'Đây là bảng phân vai của cả mạch RLC, gói gọn trong ba vũ khí.',
     inGame: 'R là vùng nóng, C là tia phóng, L là vòng dây quay. Có đủ L và C thì đồng hồ góc phải bắt đầu dao động và phát sóng.',
   },
+  'co-nam-cham': {
+    goals: [
+      'Nêu được từ trường là dạng vật chất tồn tại quanh nam châm và dòng điện, tác dụng lực từ lên vật có từ tính.',
+      'Phát biểu được: hai cực cùng tên đẩy nhau, khác tên hút nhau.',
+      'Vẽ được đường sức từ quanh nam châm thẳng và xác định chiều của nó.',
+    ],
+    content: [
+      'Quanh nam châm và quanh dây dẫn có dòng điện đều có từ trường.',
+      'Đường sức từ là đường cong kín. Bên ngoài nam châm, nó đi ra từ cực Bắc và đi vào cực Nam.',
+      'Chỗ đường sức dày thì từ trường mạnh, chỗ thưa thì yếu.',
+      'Đổi chiều dòng điện trong nam châm điện thì hai cực đổi chỗ cho nhau, lực hút thành lực đẩy.',
+    ],
+    lab: {
+      name: 'Vẽ từ phổ', tools: 'Hai nam châm thẳng, mạt sắt, tấm bìa cứng, kim la bàn nhỏ.',
+      steps: ['Đặt bìa lên một nam châm, rắc mạt sắt rồi gõ nhẹ.', 'Vẽ lại các đường mạt sắt, dùng la bàn để đánh dấu chiều.', 'Làm lại với hai cực khác tên đặt gần nhau, rồi hai cực cùng tên.', 'So sánh hai hình: chỗ nào đường sức nối liền, chỗ nào rẽ ra?'],
+    },
+    check: [
+      ['Bẻ đôi một nam châm thẳng thì được một cực Bắc và một cực Nam rời nhau phải không?', 'Không. Mỗi nửa lại là một nam châm đủ hai cực.'],
+      ['Xe cực N bắn vào robot cực S đứng bên phải thì robot đi về đâu?', 'Sang trái, về phía xe, vì khác cực thì hút.'],
+    ],
+    rlc: 'Từ trường là nơi cuộn dây L cất năng lượng. Trong mạch LC, từ trường của cuộn dây dâng lên rồi rút đi trong mỗi chu kì.',
+    inGame: 'Cùng cực thì xô robot ra xa xe, khác cực thì kéo lại gần. Game chia thành từng ô cho dễ tính, còn lực từ thật yếu dần rất nhanh theo khoảng cách.',
+  },
+  'danh-lua': {
+    goals: [
+      'Nêu được: từ thông qua mạch biến thiên thì trong mạch xuất hiện suất điện động cảm ứng.',
+      'Giải thích được hiện tượng tự cảm khi đóng và ngắt mạch có cuộn dây.',
+      'Vận dụng định luật Faraday để hiểu vì sao ngắt mạch càng nhanh thì điện áp càng lớn.',
+    ],
+    content: [
+      'Suất điện động cảm ứng có độ lớn bằng tốc độ biến thiên của từ thông.',
+      'Đóng mạch có cuộn dây, từ thông của chính cuộn dây tăng nên sinh ra suất điện động chống lại, vì vậy dòng lên từ từ.',
+      'Ngắt mạch, dòng và từ thông về 0 trong thoáng chốc, nên suất điện động rất lớn.',
+      'Bộ đánh lửa xe máy có thêm cuộn thứ cấp nhiều vòng để nâng điện áp lên hàng chục nghìn vôn.',
+      'Hiện tượng tự cảm là phần mở rộng, sách giáo khoa Vật lí 12 mới chỉ nói về cảm ứng điện từ nói chung.',
+    ],
+    formulas: [['|e| = |ΔΦ/Δt|', 'suất điện động cảm ứng (V), nhân N nếu có N vòng'], ['|e| = L·|Δi/Δt|', 'suất điện động tự cảm (V)'], ['i = (U/R)·(1 − e^(−t·R/L))', 'dòng tăng dần sau khi đóng mạch']],
+    lab: {
+      name: 'Đèn loé khi ngắt điện', tools: 'Cuộn dây nhiều vòng có lõi sắt, pin 6 V, công tắc, bóng đèn neon nhỏ hoặc hai LED mắc ngược chiều có điện trở bảo vệ.',
+      steps: ['Mắc đèn song song với cuộn dây, nối vào pin qua công tắc.', 'Đóng công tắc, chờ vài giây.', 'Ngắt công tắc và quan sát đèn loé sáng.', 'Rút lõi sắt ra rồi làm lại, so sánh độ sáng. Không chạm tay vào hai đầu cuộn dây lúc ngắt mạch.'],
+    },
+    check: [
+      ['Cuộn dây có L = 10 mH, dòng 5 A bị ngắt trong 0,1 ms thì điện áp tự cảm là bao nhiêu?', 'e = 0,01 × 5 / 0,0001 = 500 V.'],
+      ['Vì sao động cơ quay càng nhanh thì tia lửa càng dễ yếu?', 'Vì mỗi vòng ngắn hơn nên dòng chưa kịp lên đủ lớn đã phải ngắt.'],
+    ],
+    rlc: 'Đây chính là nhân vật L của mạch RLC. L chống lại mọi thay đổi của dòng điện, nên khi ghép với C thì dòng cứ trôi quá đà và sinh ra dao động.',
+    inGame: 'Đường cong trên bảng tối là i(t) với hằng số L/R. Chọn món "Cuộn dây nhanh" là giảm L, đường cong dựng đứng hơn.',
+  },
+  'phu-song': {
+    goals: [
+      'Nêu được sóng điện từ là điện từ trường lan truyền trong không gian, truyền được cả trong chân không.',
+      'Nêu được sóng điện từ mang năng lượng, càng xa nguồn càng yếu.',
+      'Giải thích được vì sao các đài gần nhau phải phát ở tần số khác nhau.',
+    ],
+    content: [
+      'Điện trường biến thiên sinh ra từ trường, từ trường biến thiên lại sinh ra điện trường. Cứ thế lan đi thành sóng.',
+      'Trong chân không, sóng điện từ đi với tốc độ khoảng 300 000 km/s.',
+      'Năng lượng toả ra mọi phía nên cường độ giảm nhanh theo khoảng cách. Vì vậy mỗi trạm chỉ phủ một vùng.',
+      'Hai trạm cùng tần số chồng lên nhau thì máy thu không tách được, nghe rè. Mạng di động chia vùng thành ô và dùng lại tần số ở những ô xa nhau.',
+    ],
+    formulas: [['λ = c/f', 'bước sóng (m), c = 3·10⁸ m/s'], ['f₀ = 1/(2π√(LC))', 'tần số mà máy thu chọn được']],
+    lab: {
+      name: 'Bản đồ sóng trong nhà', tools: 'Điện thoại có phần mềm đo mức sóng wifi (dBm), sơ đồ nhà, bút màu, một tấm giấy bạc.',
+      steps: ['Vẽ sơ đồ nhà, đánh dấu chỗ đặt bộ phát wifi.', 'Đo mức sóng ở ít nhất 10 vị trí rồi tô màu.', 'Bọc điện thoại bằng giấy bạc, đo lại.', 'Trả lời: khoảng cách, tường và kim loại, thứ nào làm yếu sóng nhiều nhất?'],
+    },
+    check: [
+      ['Đài phát ở 100 MHz thì bước sóng là bao nhiêu?', 'λ = 3·10⁸ / 10⁸ = 3 m.'],
+      ['Ba trạm đôi một chồng lên nhau thì cần ít nhất mấy tần số?', 'Ba tần số.'],
+    ],
+    rlc: 'Trạm phát dùng mạch LC để tạo dao động đúng tần số, máy thu dùng mạch LC để cộng hưởng với tần số đó. Đổi kênh là chỉnh C.',
+    inGame: 'Vòng tròn là nơi sóng còn đủ mạnh. Mỗi nhà bắt trạm gần nhất, có thêm trạm cùng kênh phủ tới là bị nhiễu. Sóng thật không tắt đột ngột ở mép như vậy.',
+  },
 };

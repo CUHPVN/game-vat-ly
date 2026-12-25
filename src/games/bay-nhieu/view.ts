@@ -1,5 +1,5 @@
 import { TAU, View } from '../../shell/view';
-import { type BayNhieuSim, type Mob } from './sim';
+import { type BayNhieuSim, type Mob, RING } from './sim';
 
 const INK = '#2B1A3D';
 
@@ -24,14 +24,56 @@ export class BayNhieuView extends View<BayNhieuSim> {
     for (const g of s.gems) { const r = g.n > 3 ? 9 : 6; this.poly([g.x, g.y - r * 1.3, g.x + r, g.y, g.x, g.y + r * 1.3, g.x - r, g.y], g.n > 3 ? '#FFD84D' : '#A8F4FF'); this.line([g.x, g.y - r * 1.3, g.x + r, g.y, g.x, g.y + r * 1.3, g.x - r, g.y], INK, 2.5, true); }
     if (s.aura) { this.disc(s.x, s.y, s.aura, 'rgba(255,120,60,.25)'); this.disc(s.x, s.y, s.aura - 4 + Math.sin(this.time * 9) * 4, 'rgba(0,0,0,0)', 'rgba(255,170,80,.75)', 4); }
     for (const w of s.waves) { c.globalAlpha = Math.max(0, 1 - w.r / w.to); this.disc(w.x, w.y, w.r, 'rgba(0,0,0,0)', '#fff', 13); this.disc(w.x, w.y, w.r, 'rgba(0,0,0,0)', '#FFD84D', 7); c.globalAlpha = 1; }
+    if (s.drop) this.capacitor(s.drop.x, s.drop.y, s.drop.left);
     for (const m of [...s.mobs].sort((a, b) => a.y - b.y)) if (Math.abs(m.x - s.x) < 560 && Math.abs(m.y - s.y) < 370) this.mob(m);
     for (let i = 0; i < s.orbits; i++) this.coil(s.orbit(i));
     this.hero();
     for (const b of s.bolts) this.bolt(b.pts, b.life);
+    this.scene();
     c.restore();
     this.bar(14, 522, 932, 10, s.xp / s.need, '#A8F4FF', 'rgba(43,26,61,.7)');
     if (s.osc) this.meter();
     if (s.t < 6) this.text('Rê chuột để chạy, vũ khí tự đánh. Nhặt hạt sáng để lên cấp', 480, 492, 21, '#fff', 'center', 800, INK);
+  }
+
+  /** Báo trước cảnh sắp tới, và mũi tên chỉ về thứ đáng chạy tới khi nó ở ngoài màn hình. */
+  private scene(): void {
+    const s = this.sim;
+    const c = this.c;
+    const on = Math.sin(this.time * 16) > -0.2;
+    if (s.cue?.kind === 'tuong') {
+      const ux = Math.cos(s.cue.a); const uy = Math.sin(s.cue.a); const flat = Math.abs(ux) < 0.5;
+      const x = s.x + ux * 440; const y = s.y + uy * (uy > 0 ? 190 : 200);
+      c.globalAlpha = on ? 0.42 : 0.2;
+      if (flat) this.box(s.x - 480, y - 34, 960, 68, 0, '#FF4B3E'); else this.box(x - 40, s.y - 285, 80, 540, 0, '#FF4B3E');
+      c.globalAlpha = 1;
+      for (const o of [-170, 0, 170]) { const px = x - uy * o; const py = y + ux * o; const p = [px - ux * 24, py - uy * 24, px + ux * 12 - uy * 24, py + uy * 12 + ux * 24, px + ux * 12 + uy * 24, py + uy * 12 - ux * 24]; this.poly(p, on ? '#FF4B3E' : '#fff'); this.line(p, INK, 4, true); }
+    }
+    if (s.cue?.kind === 'vay') {
+      c.save(); c.translate(s.x, s.y); c.scale(1, 0.75); c.beginPath(); c.arc(0, 0, RING, s.cue.a + Math.PI * 0.2, s.cue.a + Math.PI * 1.8); c.restore();
+      c.setLineDash([26, 18]); c.strokeStyle = on ? '#FF4B3E' : '#fff'; c.lineWidth = 9; c.stroke(); c.setLineDash([]);
+      this.arrow(s.x + Math.cos(s.cue.a) * 130, s.y + Math.sin(s.cue.a) * 100, s.cue.a, '#8FE36B');
+    }
+    if (s.drop) this.guide(s.drop.x, s.drop.y, '#9BE8FF');
+    for (const m of s.mobs) if (m.k === 'vang') this.guide(m.x, m.y, '#FFD84D');
+  }
+  private guide(x: number, y: number, col: string): void {
+    const s = this.sim; const dx = x - s.x; const dy = y - s.y;
+    if (Math.abs(dx) < 440 && dy > -210 && dy < 220) return;
+    const k = Math.min(430 / (Math.abs(dx) || 1), (dy < 0 ? 200 : 205) / (Math.abs(dy) || 1));
+    this.arrow(s.x + dx * k, s.y + dy * k, Math.atan2(dy, dx), col);
+  }
+  private arrow(x: number, y: number, a: number, col: string): void {
+    const k = 1 + Math.sin(this.time * 10) * 0.12; const ux = Math.cos(a) * 20 * k; const uy = Math.sin(a) * 20 * k;
+    const p = [x + ux, y + uy, x - ux * 0.8 - uy, y - uy * 0.8 + ux, x - ux * 0.3, y - uy * 0.3, x - ux * 0.8 + uy, y - uy * 0.8 - ux];
+    this.poly(p, col); this.line(p, INK, 4, true);
+  }
+  private capacitor(x: number, y: number, left: number): void {
+    if (left < 3 && Math.floor(this.time * 9) % 2) return;
+    const b = Math.sin(this.time * 6) * 3;
+    this.disc(x, y, 34 + b, 'rgba(155,232,255,.35)', '#fff', 3);
+    this.box(x - 13, y - 20 + b, 26, 34, 5, '#3FA7E8', INK, 4); this.box(x + 4, y - 18 + b, 6, 30, 2, '#C8F6FF');
+    this.line([x - 6, y + 14 + b, x - 6, y + 24 + b], INK, 4); this.line([x + 6, y + 14 + b, x + 6, y + 24 + b], INK, 4);
   }
 
   private hero(): void {
@@ -69,7 +111,7 @@ export class BayNhieuView extends View<BayNhieuSim> {
   private mob(m: Mob): void {
     // Con nhiễu là một cục răng cưa: càng nhanh răng càng nhọn
     const n = m.k === 'nhanh' ? 7 : m.k === 'nho' ? 9 : m.k === 'to' ? 11 : 15;
-    const col = m.flash > 0 ? '#fff' : { nho: '#B56BE0', nhanh: '#FF6F91', to: '#5A6FE0', trum: '#E8412E' }[m.k];
+    const col = m.flash > 0 ? '#fff' : { nho: '#B56BE0', nhanh: '#FF6F91', to: '#5A6FE0', trum: '#E8412E', vang: '#FFD23A' }[m.k];
     const p: number[] = [];
     for (let i = 0; i < n * 2; i++) { const a = (i * TAU) / (n * 2) + m.ph * 0.14; const r = m.r * (i % 2 ? 0.78 : 1.18 + Math.sin(m.ph + i * 1.7) * 0.1); p.push(m.x + Math.cos(a) * r, m.y + Math.sin(a) * r); }
     this.disc(m.x, m.y + m.r * 0.9, m.r * 0.8, 'rgba(20,40,34,.25)');

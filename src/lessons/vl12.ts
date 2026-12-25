@@ -197,7 +197,7 @@ export const VL12: Record<string, Lesson> = {
       ['Tăng R thì tần số cộng hưởng của mạch nối tiếp có đổi không?', 'Không đổi, chỉ có đỉnh thấp và tù đi.'],
     ],
     rlc: 'Đích đến của cả chuỗi bài: R, L, C ráp lại và tự chọn ra tần số của mình.',
-    inGame: 'Phát đúng tần số riêng thì pha lê rung mạnh dần tới vỡ. Bẫy LC song song chặn đúng tần số sóng địch.',
+    inGame: 'Phát đúng tần số riêng thì pha lê rung mạnh dần tới vỡ. Bẫy LC song song chặn đúng tần số sóng địch. Pha lê vàng có tần số riêng trôi dần, giống mạch có tụ xoay đang bị vặn. Tháp phát ra mọi hướng là phần thưởng của trò chơi.',
   },
   'giu-nhip': {
     goals: [
@@ -221,7 +221,7 @@ export const VL12: Record<string, Lesson> = {
       ['Cả thành phố đột ngột bật điều hoà, tần số lưới tăng hay giảm?', 'Giảm, cho tới khi các nhà máy phát thêm.'],
     ],
     rlc: 'Máy phát là nguồn cưỡng bức cho mạch RLC. Tần số lệch khỏi 50 Hz thì cảm kháng, dung kháng và điểm cộng hưởng của thiết bị đều lệch theo.',
-    inGame: 'Kim tần số lên khi phát thừa, xuống khi phát thiếu, đúng như rôto thật. Đường dự báo giúp bạn đẩy nhà máy chậm đi trước.',
+    inGame: 'Kim tần số lên khi phát thừa, xuống khi phát thiếu, đúng như rôto thật. Đường dự báo giúp bạn đẩy nhà máy chậm đi trước. Lưới điện thật cũng phải bù ngay khi một nhà máy hỏng. Nốt vàng, nước thưởng và việc cần gạt tự bám đường tải là thêm vào cho dễ chơi.',
   },
   'vuot-ai': {
     goals: [
@@ -293,7 +293,7 @@ export const VL12: Record<string, Lesson> = {
       ['Mạch thật chỉ có L và C, sao dao động vẫn tắt?', 'Vì dây dẫn và cuộn dây luôn có điện trở, năng lượng thành nhiệt dần.'],
     ],
     rlc: 'Đây là bảng phân vai của cả mạch RLC, gói gọn trong ba vũ khí.',
-    inGame: 'R là vùng nóng, C là tia phóng, L là vòng dây quay. Có đủ L và C thì đồng hồ góc phải bắt đầu dao động và phát sóng.',
+    inGame: 'R là vùng nóng, C là tia phóng, L là vòng dây quay. Có đủ L và C thì đồng hồ góc phải bắt đầu dao động và phát sóng. Tụ sét, nhiễu vàng, tường nhiễu và vòng vây là luật chơi, không phải hiện tượng thật.',
   },
   'co-nam-cham': {
     goals: [

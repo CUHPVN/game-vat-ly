@@ -673,17 +673,19 @@ export const BOTS = {
       const top = [500, 300, 200];
       const y = (i, v) => 486 - (Math.max(0, Math.min(top[i], v)) / top[i]) * 156;
       const soon = (s.net(s.t + 5) + s.net(s.t + 8) + s.net(s.t + 2)) / 3;
-      const coal = Math.max(0, Math.min(500, soon - (s.lake > 45 ? 95 : 35)));
+      const coal = Math.max(0, Math.min(s.cap(0), soon - (s.lake > 45 ? 95 : 35)));
       const rest = s.net(s.t + 0.25) - s.out[0];
-      const gas = s.lake < 25 ? rest * 0.75 : rest > 270 ? rest - 230 : 0;
+      const gas = s.lake < 25 ? rest * 0.75 : rest > Math.min(270, s.cap(1)) ? rest - Math.min(230, s.cap(1) - 10) : 0;
       const want = [coal, rest - s.out[2], gas];
       const err = [Math.abs(s.want[0] - coal) / 30, Math.abs(s.want[1] - want[1]) / 9, Math.abs(s.want[2] - gas) / 30];
       m.wait = (m.wait ?? 0) - 1;
       if (m.i === undefined || (m.wait <= 0 && err[m.i] < 1)) {
         const i = err.indexOf(Math.max(...err));
-        if (i !== m.i) { m.i = i; m.wait = 20; return { x: [112, 305, 498][i], y: y(i, want[i]), btnDown: false }; }
+        if (i !== m.i) { m.i = i; m.wait = 40; m.reach = 16; }
       }
-      return { x: [112, 305, 498][m.i], y: y(m.i, want[m.i]), btnDown: true };
+      // Rê tới cần mới rồi mới bấm
+      m.reach = (m.reach ?? 0) - 1;
+      return { x: [112, 305, 498][m.i], y: y(m.i, want[m.i]), btnDown: m.reach <= 0 };
     },
     choose: (s) => (s.hearts < 4 ? 2 : 0),
   },
@@ -762,6 +764,9 @@ export const BOTS = {
       let best = null;
       for (const g of s.gems) { const d = Math.hypot(g.x - s.x, g.y - s.y); if (!best || d / g.n < best.d) best = { d: d / g.n, g }; }
       if (best) { const d = Math.hypot(best.g.x - s.x, best.g.y - s.y) || 1; fx += ((best.g.x - s.x) / d) * 0.8; fy += ((best.g.y - s.y) / d) * 0.8; }
+      const prize = s.drop ?? s.mobs.find((q) => q.k === 'vang');
+      if (prize) { const d = Math.hypot(prize.x - s.x, prize.y - s.y) || 1; fx += ((prize.x - s.x) / d) * 1.1; fy += ((prize.y - s.y) / d) * 1.1; }
+      if (s.cue?.kind === 'vay') { fx += Math.cos(s.cue.a) * 3; fy += Math.sin(s.cue.a) * 3; }
       // Lách ngang khi bị dồn thẳng mặt
       const l = Math.hypot(fx, fy) || 1;
       return { x: 480 + (fx / l) * 140, y: 285 + (fy / l) * 140 };

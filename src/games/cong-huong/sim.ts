@@ -9,8 +9,9 @@ export const RING1 = 206;
 const F0 = 200;
 const F1 = 850;
 export const BANDS = [0.08, 0.29, 0.5, 0.71, 0.92];
-export type CrysKind = 'thuong' | 'cao-su' | 'phat-song' | 'trum';
-export interface Crystal { id: number; kind: CrysKind; band: number; u: number; x: number; y: number; v: number; r: number; hp: number; vib: number; q: number; shot: number; resp: number; dead: boolean }
+/** vang: pha lê vàng bay vòng quanh, tần số riêng trôi dần, phá được thì tháp phát ra mọi hướng một lúc. */
+export type CrysKind = 'thuong' | 'cao-su' | 'phat-song' | 'trum' | 'vang';
+export interface Crystal { id: number; kind: CrysKind; band: number; u: number; x: number; y: number; v: number; r: number; hp: number; vib: number; q: number; shot: number; resp: number; dead: boolean; a: number; life: number }
 export interface Wave { x: number; y: number; vx: number; vy: number; u: number; band: number; done: boolean }
 
 export const toHz = (u: number): number => F0 + (F1 - F0) * u;
@@ -31,6 +32,8 @@ export class CongHuongSim extends Sim {
   /** Tầm phủ sóng của ăng-ten. */
   range = 300;
   autotune = 0;
+  /** Còn phát ra mọi hướng được bao lâu. */
+  omni = 0;
   target: Crystal | null = null;
   kills = 0;
   blocked = 0;
@@ -53,7 +56,7 @@ export class CongHuongSim extends Sim {
     this.chain = 105;
     this.cone = 0.24;
     this.range = 300;
-    this.autotune = 0;
+    this.autotune = this.omni = 0;
     this.u = 0.5;
     this.angle = 0;
     this.nextId = 1;
@@ -71,8 +74,8 @@ export class CongHuongSim extends Sim {
     this.waveT = 0;
     const w = this.wave;
     this.queue = [];
-    // Kẻ phát sóng tăng dần từng con, để đợt 3 chỉ là buổi tập dùng bẫy
-    let shooters = Math.max(0, w - 2);
+    // Kẻ phát sóng tăng dần từng con, để đợt 2 chỉ là buổi tập dùng bẫy
+    let shooters = Math.max(w === 2 ? 1 : 0, w - 2);
     const groups = 4 + w;
     const nBands = Math.min(5, 2 + Math.floor((w + 1) / 2));
     const pool = [0, 4, 2, 1, 3].slice(0, nBands);
@@ -84,17 +87,19 @@ export class CongHuongSim extends Sim {
       const at = 0.6 + g * Math.max(1.5, 2.9 - w * 0.11);
       for (let i = 0; i < n; i++) {
         const r = this.rng.next();
-        const kind: CrysKind = shooters > 0 && r < 0.2 ? 'phat-song' : w >= 4 && r < 0.36 ? 'cao-su' : 'thuong';
+        const kind: CrysKind = shooters > 0 && r < (w === 2 ? 0.5 : 0.2) ? 'phat-song' : w >= 4 && r < 0.36 ? 'cao-su' : 'thuong';
         if (kind === 'phat-song') shooters -= 1;
         this.queue.push({ at: at + i * 0.16, kind, band, a: a + this.rng.range(-0.26, 0.26) });
       }
     }
     if (w % 5 === 0) this.queue.push({ at: 4, kind: 'trum', band: 2, a: this.rng.range(0, 6) });
+    // Mỗi đợt có một viên vàng bay ngang, khi đợt đã vào guồng
+    this.queue.push({ at: w === 1 ? 5.5 : this.rng.range(4, 8), kind: 'vang', band: pool[this.rng.int(0, pool.length)], a: this.rng.range(0, Math.PI * 2) });
     this.queue.sort((p, q) => p.at - q.at);
     this.hud('wave', w);
     this.syncHp();
     this.fx('float', TX, 150, { text: w % 5 === 0 ? 'Trùm pha lê!' : `Đợt ${w}`, tone: 'info', size: 44 });
-    if (w === 3) this.fx('float', TX, 420, { text: 'Có kẻ phát sóng: giữ chuột để bật bẫy LC', tone: 'info', size: 24 });
+    if (w === 2) this.fx('float', TX, 420, { text: 'Có kẻ phát sóng: giữ chuột để bật bẫy LC', tone: 'info', size: 24 });
   }
 
   private syncHp(): void {
@@ -104,6 +109,10 @@ export class CongHuongSim extends Sim {
   protected step(dt: number, input: Input): void {
     this.aim(dt, input);
     this.waveT += dt;
+    this.omni = Math.max(0, this.omni - dt);
+    // Sân đã sạch thì cụm kế tiếp tới luôn, khỏi đứng chờ
+    const next = this.queue[0];
+    if (next && next.at - this.waveT > 0.4 && !this.crystals.some((c) => !c.dead && c.kind !== 'vang')) this.waveT = next.at - 0.4;
     while (this.queue.length && this.queue[0].at <= this.waveT) this.spawn();
     this.resonate(dt);
     this.pop();
@@ -132,7 +141,7 @@ export class CongHuongSim extends Sim {
   }
 
   /** Sóng địch chậm ở mấy đợt đầu để kịp tập bẫy. */
-  get packetV(): number { return Math.min(115, 62 + this.wave * 6); }
+  get packetV(): number { return Math.min(125, 46 + this.wave * 8); }
   /** Gói sóng gần tháp nhất: lớp vẽ làm sáng vòng tần số cần chỉnh tới. */
   get threat(): Wave | null {
     let best: Wave | null = null;
@@ -144,17 +153,19 @@ export class CongHuongSim extends Sim {
     const s = this.queue.shift();
     if (!s) return;
     const boss = s.kind === 'trum';
+    const gold = s.kind === 'vang';
+    if (gold) { this.fx('float', TX, 120, { text: 'Pha lê vàng! Tần số của nó cứ trôi, dò theo nó', tone: 'gold', size: 24 }); this.sfx('coin', 0.7); }
     const w = this.wave;
     // Cụm đầu tiên xuất hiện gần hơn, để vào ván là có việc ngay
     const dist = this.wave === 1 && this.waveT < 2 ? 400 : 520;
     this.crystals.push({
       id: this.nextId++, kind: s.kind, band: s.band, u: BANDS[s.band],
       x: TX + Math.cos(s.a) * dist * 1.05, y: TY + Math.sin(s.a) * dist * 0.72,
-      v: (boss ? 9 : s.kind === 'cao-su' ? 25 : 33) * (0.66 + w * 0.06),
+      v: (boss ? 9 : s.kind === 'cao-su' ? 25 : 33) * (0.5 + w * 0.085),
       // f₀ thấp thì to và nặng, f₀ cao thì nhỏ
-      r: boss ? 46 : 25 - BANDS[s.band] * 9,
-      hp: (boss ? 4 : s.kind === 'cao-su' ? 1.5 : 1) * (1 + w * 0.07 + w * w * 0.004),
-      vib: 0, q: s.kind === 'cao-su' ? 2.2 : boss ? 5 : this.q, shot: this.rng.range(1.2, 2.6), resp: 0, dead: false,
+      r: boss ? 46 : gold ? 19 : 25 - BANDS[s.band] * 9,
+      hp: (boss ? 4 : s.kind === 'cao-su' ? 1.5 : gold ? 0.9 : 1) * (1 + w * 0.07 + w * w * 0.004),
+      vib: 0, q: s.kind === 'cao-su' ? 2.2 : boss || gold ? 5 : this.q, shot: this.rng.range(1.2, 2.6), resp: 0, dead: false, a: s.a, life: gold ? 13 : 0,
     });
   }
 
@@ -168,7 +179,7 @@ export class CongHuongSim extends Sim {
       const da = Math.abs(Math.atan2(Math.sin(a - this.angle), Math.cos(a - this.angle)));
       const d = Math.hypot(c.x - TX, c.y - TY);
       const seen = d < this.range + c.r;
-      const inCone = seen && da < this.cone + c.r / Math.max(60, d);
+      const inCone = seen && (this.omni > 0 || da < this.cone + c.r / Math.max(60, d));
       if (inCone && !this.shield) {
         let u = this.u;
         if (this.autotune) u += clamp(c.u - u, -0.035 * this.autotune, 0.035 * this.autotune);
@@ -200,10 +211,11 @@ export class CongHuongSim extends Sim {
       this.combo += 1;
       this.comboT = 0.8;
       this.bestCombo = Math.max(this.bestCombo, this.combo);
-      const pts = (c.kind === 'trum' ? 500 : 10) * this.combo;
+      const pts = (c.kind === 'trum' ? 500 : c.kind === 'vang' ? 100 : 10) * this.combo;
       this.addScore(pts);
       this.fx(`vo${c.band}`, c.x, c.y, { n: c.kind === 'trum' ? 60 : 16, size: this.chain, text: this.combo > 1 ? `x${this.combo}  +${pts}` : `+${pts}`, tone: 'gold' });
       this.sfx(this.combo > 3 ? 'perfect' : 'clank', 0.8 + c.u * 0.7 + Math.min(0.6, this.combo * 0.04));
+      if (c.kind === 'vang') { this.omni = 5; this.fx('float', TX, TY - 96, { text: 'Phát ra mọi hướng!', tone: 'gold', size: 32 }); this.fx('ring', TX, TY, { tone: 'gold', n: this.range }); this.sfx('power', 1.2); }
       if (c.kind === 'trum' || this.combo === 5) this.hitStop(c.kind === 'trum' ? 9 : 4);
       if (this.combo >= 5) this.fx('shake', 0, 0, { n: Math.min(12, this.combo) });
       for (const o of this.crystals) {
@@ -219,10 +231,21 @@ export class CongHuongSim extends Sim {
   private moveCrystals(dt: number): void {
     for (const c of this.crystals) {
       if (c.dead) continue;
+      if (c.kind === 'vang') {
+        // Bay vòng quanh tháp, tần số riêng trôi lên trôi xuống; sân chỉ còn mình nó thì bay đi sớm
+        if (!this.queue.length && c.life > 5 && this.crystals.every((q) => q.dead || q === c)) c.life = 5;
+        c.life -= dt; c.a += 0.42 * dt;
+        c.u = clamp(BANDS[c.band] + Math.sin(this.t * 0.8 + c.id) * 0.16, 0.02, 0.98);
+        const far = 1 + Math.max(0, 1.4 - c.life) * 1.2 + Math.max(0, c.life - 12) * 0.9;
+        c.x = TX + Math.cos(c.a) * 262 * far; c.y = TY + Math.sin(c.a) * 196 * far;
+        if (c.life <= 0) c.dead = true;
+        continue;
+      }
       const dx = TX - c.x;
       const dy = TY - c.y;
       const d = Math.hypot(dx, dy) || 1;
-      const stop = c.kind === 'phat-song' && d < 250 ? 0.18 : 1;
+      // Ngoài tầm sóng thì lao vào nhanh, tới nơi mới chậm lại
+      const stop = c.kind === 'phat-song' && d < 250 ? 0.18 : d > this.range + 10 ? 3 : 1;
       c.x += (dx / d) * c.v * stop * dt;
       c.y += (dy / d) * c.v * stop * dt;
       if (c.kind === 'trum') c.u = clamp(0.5 + Math.sin(this.t * 0.55) * 0.42, 0, 1);
@@ -253,7 +276,7 @@ export class CongHuongSim extends Sim {
       if (d > 48) continue;
       w.done = true;
       // LC song song cộng hưởng: trở kháng cực lớn, dòng đúng tần số đó không qua được.
-      const pass = 1 - CongHuongSim.response(this.u, w.u, 4.2);
+      const pass = 1 - CongHuongSim.response(this.u, w.u, Math.min(4.2, 2.6 + this.wave * 0.25));
       if (this.shield && pass < 0.45) {
         this.blocked += 1;
         this.addScore(25);
@@ -263,7 +286,7 @@ export class CongHuongSim extends Sim {
         this.hitStop(3);
         // Chặn đúng thì sóng dội ngược lại, làm rung mọi pha lê cùng tần số trong tầm
         for (const c of this.crystals) {
-          if (c.dead || c.kind === 'trum' || Math.abs(c.u - w.u) > 0.04 || Math.hypot(c.x - TX, c.y - TY) > this.range * 1.2) continue;
+          if (c.dead || c.kind === 'trum' || c.kind === 'vang' || Math.abs(c.u - w.u) > 0.04 || Math.hypot(c.x - TX, c.y - TY) > this.range * 1.2) continue;
           c.vib += c.hp * 0.75;
           if (c.vib >= c.hp) this.kill(c, 0.12);
         }

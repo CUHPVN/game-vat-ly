@@ -94,10 +94,11 @@ export class CongHuongView extends View<CongHuongSim> {
     const s = this.sim;
     const c = this.c;
     const color = mix(s.u);
-    c.globalAlpha = 0.13;
+    const cone = s.omni > 0 ? Math.PI : s.cone;
+    c.globalAlpha = s.omni > 0 && (s.omni > 1.2 || Math.sin(this.time * 20) > 0) ? 0.24 : 0.13;
     c.beginPath();
     c.moveTo(TX, TY);
-    c.arc(TX, TY, s.range, s.angle - s.cone, s.angle + s.cone);
+    c.arc(TX, TY, s.range, s.angle - cone, s.angle + cone);
     c.closePath();
     c.fillStyle = color;
     c.fill();
@@ -109,7 +110,7 @@ export class CongHuongView extends View<CongHuongSim> {
     for (let d = (this.time * 260) % gap; d < s.range; d += gap) {
       if (d < 40) continue;
       c.beginPath();
-      c.arc(TX, TY, d, s.angle - s.cone, s.angle + s.cone);
+      c.arc(TX, TY, d, s.angle - cone, s.angle + cone);
       c.stroke();
     }
     c.globalAlpha = 1;
@@ -122,7 +123,12 @@ export class CongHuongView extends View<CongHuongSim> {
     const w = this.time * (22 + k.u * 30) + k.id;
     const x = k.x + Math.sin(w) * amp;
     const y = k.y + Math.cos(w * 1.3) * amp * 0.5;
-    const color = k.kind === 'trum' ? mix(k.u) : COLORS[k.band];
+    const gold = k.kind === 'vang';
+    const color = k.kind === 'trum' || gold ? mix(k.u) : COLORS[k.band];
+    if (gold) {
+      this.disc(x, y, k.r + 11 + Math.sin(this.time * 7) * 2, '#FFD255', INK, 3);
+      for (let i = 0; i < 6; i++) { const a = this.time * 2 + (i / 6) * TAU; this.line([x + Math.cos(a) * (k.r + 16), y + Math.sin(a) * (k.r + 16), x + Math.cos(a) * (k.r + 23), y + Math.sin(a) * (k.r + 23)], '#E0A21E', 4); }
+    }
     const n = k.kind === 'trum' ? 10 : SIDES[k.band];
     const pts: number[] = [];
     for (let i = 0; i < n; i++) {
@@ -208,7 +214,7 @@ export class CongHuongView extends View<CongHuongSim> {
     if (t) {
       const pts: number[] = [];
       for (let i = 0; i <= 44; i++) pts.push(px(i / 44), y + h - 18 - CongHuongSim.response(i / 44, t.u, t.q) * (h - 44));
-      this.line(pts, t.kind === 'trum' ? mix(t.u) : COLORS[t.band], 4);
+      this.line(pts, t.kind === 'trum' || t.kind === 'vang' ? mix(t.u) : COLORS[t.band], 4);
       this.disc(px(s.u), y + h - 18 - CongHuongSim.response(s.u, t.u, t.q) * (h - 44), 7, '#fff', INK, 3);
       this.text(t.resp > 0.9 ? 'Cộng hưởng!' : `Dòng điện ${Math.round(t.resp * 100)}%`, x + w / 2, y + 14, 16, t.resp > 0.9 ? '#1E8A5B' : INK, 'center', 800);
     } else this.text(s.shield ? 'Bẫy LC đang bật' : 'Chưa có gì trong chùm sóng', x + w / 2, y + 46, 17, INK, 'center', 700);

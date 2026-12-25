@@ -3134,9 +3134,9 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài 
 **Game Giữ Nhịp 50** (quản lí thời gian thực)
 
 - **Kéo ba cần gạt** (hoặc phím mũi tên) để tăng giảm công suất từng nhà máy.
-- Phát thừa thì rôto quay nhanh, tần số vượt 50. Phát thiếu thì rôto ì lại. Giữ kim trong vùng xanh.
-- Đường trắng là lượng điện sắp cần. Nhiệt điện chậm nên đẩy trước, thuỷ điện nhanh nhưng hồ có hạn.
-- Kiến thức nằm ở đâu: Kim tần số lên khi phát thừa, xuống khi phát thiếu, đúng như rôto thật. Đường dự báo giúp bạn đẩy nhà máy chậm đi trước.
+- Đường trắng là lượng điện sắp cần. Phát thừa thì rôto quay nhanh, phát thiếu thì ì lại. Phát vừa khớp thì bắt được <b>nốt vàng</b>, tám nốt liền thì hồ thêm nước.
+- Nhiệt điện chậm nên đẩy trước, thuỷ điện nhanh nhưng hồ có hạn. Nhà máy nào hỏng thì hai nhà máy kia phải gánh.
+- Kiến thức nằm ở đâu: Kim tần số lên khi phát thừa, xuống khi phát thiếu, đúng như rôto thật. Đường dự báo giúp bạn đẩy nhà máy chậm đi trước. Lưới điện thật cũng phải bù ngay khi một nhà máy hỏng. Nốt vàng, nước thưởng và việc cần gạt tự bám đường tải là thêm vào cho dễ chơi.
 - Lấy ý tưởng từ: *Mini Metro (Dinosaur Polo Club)* (giữ hệ thống sống sót khi nhu cầu cứ tăng); *FTL (Subset Games)* (chia công suất giữa các bộ phận trong lúc căng).
 - Điểm khác biệt: Thứ phải giữ là nhịp quay của rôto. Có đường dự báo để đoán trước, và nghe được lưới điện lên giọng hay xuống giọng.
 - Hợp với: xoay xở. Người thích mô phỏng, học sinh lớp 12, ai tò mò vì sao lưới điện phải đúng 50 Hz.
@@ -3512,10 +3512,10 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 
 **Game Tháp Cộng Hưởng** (bắn phá, nổ dây chuyền)
 
-- Hướng chuột để ngắm. **Khoảng cách chuột** tới tháp là tần số: đặt con trỏ lên vòng cùng màu với pha lê.
-- Đứng im đúng màu để pha lê rung mạnh dần rồi vỡ. Những viên cùng màu ở gần sẽ nổ theo.
-- **Giữ chuột** hoặc **Space** để bật bẫy LC, chặn sóng đang bay tới: đưa con trỏ tới vòng nhấp nháy, chặn đúng thì sóng dội ngược lại.
-- Kiến thức nằm ở đâu: Phát đúng tần số riêng thì pha lê rung mạnh dần tới vỡ. Bẫy LC song song chặn đúng tần số sóng địch.
+- Hướng chuột để ngắm. **Khoảng cách chuột** tới tháp là tần số: đặt lên vòng cùng màu với pha lê thì nó rung tới vỡ, viên cùng màu ở gần nổ theo.
+- **Giữ chuột** hoặc **Space** để bật bẫy LC chặn sóng đang bay tới, nhớ đưa con trỏ tới vòng nhấp nháy.
+- Pha lê vàng có tần số trôi dần. Phá được nó thì tháp phát ra mọi hướng trong 5 giây.
+- Kiến thức nằm ở đâu: Phát đúng tần số riêng thì pha lê rung mạnh dần tới vỡ. Bẫy LC song song chặn đúng tần số sóng địch. Pha lê vàng có tần số riêng trôi dần, giống mạch có tụ xoay đang bị vặn. Tháp phát ra mọi hướng là phần thưởng của trò chơi.
 - Lấy ý tưởng từ: *Vampire Survivors (poncle)* (quái tràn tới, chọn nâng cấp sau mỗi đợt); *Peggle (PopCap)* (khoảnh khắc nổ dây chuyền đã mắt).
 - Điểm khác biệt: Vũ khí là tần số. Quái không mất máu vì bị bắn mà tự rung tới vỡ khi bạn phát đúng tần số riêng của nó, rồi kéo cả bầy vỡ theo.
 - Hợp với: chiến thuật. Người chơi PC thích sinh tồn, xây lối chơi.
@@ -3652,10 +3652,10 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 
 **Game Bầy Nhiễu** (sinh tồn, tự lắp vũ khí)
 
-- **Rê chuột** hoặc dùng phím mũi tên để chạy. Vũ khí tự đánh.
-- Nhặt hạt sáng để lên cấp, mỗi cấp chọn một trong ba món: R đốt quanh người, C phóng tia, L quay vòng.
-- Có cả L lẫn C thì mạch tự dao động, cứ mỗi chu kì lại toả một vòng sóng. Trụ đủ 5 phút là thắng.
-- Kiến thức nằm ở đâu: R là vùng nóng, C là tia phóng, L là vòng dây quay. Có đủ L và C thì đồng hồ góc phải bắt đầu dao động và phát sóng.
+- **Rê chuột** hoặc dùng phím mũi tên để chạy, vũ khí tự đánh. Nhặt hạt sáng để lên cấp.
+- Mỗi cấp chọn một món: R đốt quanh người, C phóng tia, L quay vòng. Có cả L lẫn C thì mạch dao động, mỗi chu kì toả một vòng sóng.
+- Để ý cảnh báo: nhặt tụ sét, đuổi nhiễu vàng, né tường nhiễu, chạy ra kẽ hở khi sắp bị vây. Trụ đủ 5 phút là thắng.
+- Kiến thức nằm ở đâu: R là vùng nóng, C là tia phóng, L là vòng dây quay. Có đủ L và C thì đồng hồ góc phải bắt đầu dao động và phát sóng. Tụ sét, nhiễu vàng, tường nhiễu và vòng vây là luật chơi, không phải hiện tượng thật.
 - Lấy ý tưởng từ: *Vampire Survivors (poncle)* (chỉ điều khiển chạy, vũ khí tự đánh, lên cấp chọn một trong ba); *Brotato (Blobfish)* (ván ngắn, dựng bộ đồ khác nhau mỗi lần).
 - Điểm khác biệt: Ba vũ khí là ba linh kiện thật. Ghép L với C thì mạch tự dao động, chu kì đổi theo √(LC): lên cấp thì sóng mạnh hơn nhưng thưa hơn.
 - Hợp với: chiến thuật. Người chơi PC thích roguelike ván ngắn năm phút.

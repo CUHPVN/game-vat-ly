@@ -40,6 +40,14 @@ export class GiuNhipView extends View<GiuNhipSim> {
       if (b > x0 + 118) this.text(e.name, clamp((a + b) / 2, x0 + 230, x0 + w - 110), y0 + 22, 16, '#fff', 'center', 800, INK);
     }
     this.line(pts, '#fff', 4);
+    // Nốt cần bắt: khớp thì sáng vàng rồi nổ tan, hụt thì xám
+    for (const n of s.notes) {
+      const age = s.t - n.at; const x = X(n.at); const y = Y(s.net(n.at));
+      if (n.got === 1) { if (age < 0.5) { c.globalAlpha = 1 - age * 2; this.disc(x, y, 11 + age * 50, 'rgba(0,0,0,0)', n.big ? '#FFD84D' : '#8FF0B0', 5); c.globalAlpha = 1; } continue; }
+      const near = n.got === 0 && n.at - s.t < 1.2;
+      this.disc(x, y, near ? 12 + Math.sin(this.time * 18) * 1.5 : 10, n.got === 2 ? '#7C86A8' : '#FFD84D', INK, 3);
+      this.text('♪', x, y + 1, 14, INK, 'center', 800);
+    }
     // Cột nguồn phát hiện tại
     let q = 0;
     s.out.forEach((p, i) => {
@@ -69,6 +77,12 @@ export class GiuNhipView extends View<GiuNhipSim> {
       const y = (v: number): number => LY1 - (v / p.max) * (LY1 - LY0);
       this.box(x - 7, y(s.out[i]), 14, LY1 - y(s.out[i]), 5, COL[i], INK, 3);
       this.line([x - 22, y(s.out[i]), x + 22, y(s.out[i])], COL[i], 5);
+      if (s.fault?.i === i) {
+        // Phần công suất không dùng được trong lúc sửa
+        const top = y(s.cap(i));
+        this.box(x - 12, LY0, 24, top - LY0, 5, Math.sin(this.time * 14) > 0 ? '#E8503A' : '#B3341E', INK, 3);
+      }
+      if (on && s.stuck) this.box(x - 39, y(s.want[i]) - 19, 78, 38, 13, '#8FF0B0', INK, 3);
       this.box(x - 32, y(s.want[i]) - 12, 64, 24, 9, COL[i], INK, 4);
       this.text(String(Math.round(s.want[i])), x, y(s.want[i]) + 1, 17, i === 2 ? INK : '#fff', 'center', 800);
       if (p.k === 'nuoc') {
@@ -76,7 +90,10 @@ export class GiuNhipView extends View<GiuNhipSim> {
         const h = (s.lake / 100) * (LY1 - LY0);
         this.box(x + 40, LY1 - h, 16, h, 5, s.lake < 20 ? '#E8503A' : '#3E9ED6', INK, 2.5);
       }
-      this.text(p.note, x, 513, 14, '#5B5648', 'center', 700);
+      if (s.fault?.i === i) {
+        for (let k = 0; k < 4; k++) { const a = (this.time * 0.9 + k / 4) % 1; this.disc(x - 46 + Math.sin(k * 5 + this.time * 2) * 8, 372 - a * 52, 7 + a * 9, `rgba(70,66,80,${0.55 * (1 - a)})`); }
+        this.text(`Đang sửa, còn ${Math.ceil(s.fault.left)} s`, x, 513, 15, '#B3341E', 'center', 800);
+      } else this.text(p.note, x, 513, 14, '#5B5648', 'center', 700);
     });
   }
 
@@ -122,6 +139,6 @@ export class GiuNhipView extends View<GiuNhipSim> {
     if (s.warn > 0.2) {
       this.bar(640, 474, 268, 14, s.warn / 6, '#E8503A', '#fff');
       this.text(s.f > 50 ? 'Phát thừa, giảm bớt!' : 'Phát thiếu, tăng lên!', x, 508, 21, '#B3341E', 'center', 800);
-    } else this.text(s.day === 1 && s.t < 16 ? 'Kéo ba cần gạt cho cột màu chạm đường trắng' : off < 0.18 ? 'Quay đều tăm tắp' : 'Trong vùng xanh', x, 496, s.day === 1 && s.t < 16 ? 15 : 19, INK, 'center', 800);
+    } else if (s.day === 1 && s.t < 16) { this.text('Kéo cần gạt cho cột màu chạm', x, 486, 18, INK, 'center', 800); this.text('đường trắng, bắt lấy nốt vàng', x, 509, 18, INK, 'center', 800); } else this.text(off < 0.18 ? 'Quay đều tăm tắp' : 'Trong vùng xanh', x, 496, 19, INK, 'center', 800);
   }
 }

@@ -16,6 +16,7 @@ const CLICK = new Set(['khu-pho', 'dau-bai-ohm', 'benh-vien-dien', 'dem-tiec', '
 
 export interface Feel { secs: number; score: number; firstScore: number; firstHurt: number; modals: number; quiet: number; hurts: Record<string, number>; sim: Sim }
 
+/** quiet là khoảng dài nhất không có điểm, không có chữ báo và không dính đòn. Chỉ đếm chữ thì game ghi điểm lặng lẽ sẽ bị chê oan. */
 /** Chơi một ván bằng tay người và đo nhịp: lúc nào có điểm, lúc nào dính đòn, khoảng lặng dài nhất. */
 export function humanPlay(sim: Sim, slug: string, k: Skill, seconds: number, seed = 1): Feel {
   const bot = BOTS[slug];
@@ -27,6 +28,7 @@ export function humanPlay(sim: Sim, slug: string, k: Skill, seconds: number, see
   const rnd = (): number => { n = (n * 16807) % 2147483647; return n / 2147483647 - 0.5; };
   const out: Feel = { secs: 0, score: 0, firstScore: -1, firstHurt: -1, modals: 0, quiet: 0, hurts: {}, sim };
   let lastEvent = 0;
+  let lastScore = 0;
   let goal: Hands | null = null;
   let press = 0;
   let rest = 0;
@@ -94,6 +96,7 @@ export function humanPlay(sim: Sim, slug: string, k: Skill, seconds: number, see
     alt = a;
     sim.update(DT, input);
     if (out.firstScore < 0 && sim.score > 0) out.firstScore = sim.t;
+    if (sim.score > lastScore) { out.quiet = Math.max(out.quiet, sim.t - lastEvent); lastEvent = sim.t; lastScore = sim.score; }
   }
   out.quiet = Math.max(out.quiet, sim.t - lastEvent);
   out.secs = sim.t;

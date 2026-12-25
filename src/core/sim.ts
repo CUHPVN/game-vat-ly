@@ -18,6 +18,8 @@ export abstract class Sim {
   score = 0;
   best: number;
   newBest = false;
+  /** Đang ở chế độ chơi dài: không đụng tới kỉ lục và huy chương của chế độ cơ bản. */
+  extended = false;
   private frozen = 0;
   private readonly hudCache = new Map<string, string>();
   private onChoose: ((index: number) => void) | null = null;
@@ -57,6 +59,13 @@ export abstract class Sim {
     this.init();
     this.hud('score', '0');
     this.sfx('start');
+  }
+
+  /** Rời ván đang chơi, về lại menu. */
+  toMenu(): void {
+    this.setChoice(null);
+    this.tone(0, 0);
+    this.setPhase('menu');
   }
 
   togglePause(): void {
@@ -111,7 +120,7 @@ export abstract class Sim {
 
   protected end(title: string, lines: string[], win = false): void {
     if (this.phase === 'over') return;
-    if (this.score > this.best) {
+    if (this.score > this.best && !this.extended) {
       this.best = this.score;
       this.newBest = true;
       this.storage.setNumber(this.key('best'), this.best);

@@ -1,5 +1,5 @@
 import { Sim } from '../../core/sim';
-import { clamp, type Input } from '../../core/types';
+import { clamp, type Input, vn } from '../../core/types';
 
 /** Khung đồ thị: trục đứng là quãng đường, trục ngang là thời gian tính từ lúc này. */
 export const G = { x0: 214, x1: 944, y0: 88, y1: 463, sec: 18 };
@@ -18,8 +18,18 @@ export const SAFE = HALF - 1;
 /** Chỗ cắt nhau được lệch khỏi giữa ga chừng này mà hai đoàn tàu vẫn qua mặt nhau trọn trong đoạn đó. */
 export const TOL = SAFE - LEN / 2;
 /** Mỗi ga có ba đường: chính giữa là 0, hai bên là -1 và 1. lane ghi tàu nào đang đi đường nào. */
-export interface Station { y: number; name: string; lane: Map<number, number> }
-export interface Train { id: number; dir: 1 | -1; v: number; t0: number; wait: number[]; kind: number; warn: number }
+export interface Station { y: number; name: string; lane: Map<number, number>; closed?: boolean }
+/** least: phải đỗ ít nhất từng này ở mỗi ga. lock: tàu tốc hành, không ai được bắt chờ. due: phải về ga cuối trước lúc này. */
+export interface Train { id: number; dir: 1 | -1; v: number; t0: number; wait: number[]; kind: number; warn: number; lock?: boolean; least?: number[]; due?: number }
+/** Một màn sa bàn. st: vị trí các ga, tính theo sáu đoạn. closed: ga đang sửa, chỉ còn một đường. */
+export interface Board {
+  st: readonly number[];
+  closed?: readonly number[];
+  trains: readonly { k: number; dir: 1 | -1; at: number; lock?: boolean; stop?: readonly [number, number]; due?: number }[];
+  par: number;
+  /** Một cách xếp tốt nhất: thời gian chờ của từng tàu ở từng ga. Dùng để gợi ý. */
+  sol?: readonly (readonly number[])[];
+}
 export interface Node { y: number; at: number; go: number }
 export const KIND = [{ name: 'tàu chợ', v: 36 }, { name: 'tàu khách', v: 47 }, { name: 'tàu nhanh', v: 66 }];
 
@@ -42,6 +52,14 @@ export class ChayTauSim extends Sim {
   cx = 480;
   cy = 270;
   wreck: { y: number; life: number; cars: { q: Train; y: number }[] } | null = null;
+  /** Chế độ sa bàn: giờ đứng yên trong lúc xếp lịch, bấm chạy thì tàu mới lăn bánh. */
+  board: Board | null = null;
+  plan = false;
+  tries = 0;
+  /** Đang xem lại cú đâm trước khi quay về bàn xếp lịch. */
+  private redo = 0;
+  private late = '';
+  private kept: Train[] = [];
   private nextT = 0;
   private ids = 0;
   private lastDir = 1;
@@ -59,6 +77,7 @@ export class ChayTauSim extends Sim {
     this.cx = 480; this.cy = 270;
     this.names = [...NAMES];
     this.stations = [0, 2, 3, 5, 6].map((f) => ({ y: G.y0 + (f / 6) * (G.y1 - G.y0), name: this.names.splice(this.rng.int(0, this.names.length), 1)[0], lane: new Map<number, number>() }));
+    if (this.board) { this.lay(this.board); return; }
     this.nextT = 1;
     this.lastDir = 1;
     while (this.nextT < G.sec) this.schedule();
@@ -66,6 +85,88 @@ export class ChayTauSim extends Sim {
     this.hud('arrived', 0);
     this.hud('streak', 0);
     this.check();
+  }
+
+  /** Bày một màn sa bàn. */
+  private lay(b: Board): void {
+    this.stations = b.st.map((f, i) => ({ y: G.y0 + (f / 6) * (G.y1 - G.y0), name: NAMES[(i * 3 + b.st.length) % NAMES.length], lane: new Map<number, number>(), closed: b.closed?.includes(i) }));
+    this.nextT = Infinity;
+    this.trains = b.trains.map((q) => {
+      this.ids += 1;
+      // stop ghi theo thứ tự ga từ trên xuống, wait ghi theo thứ tự tàu đi qua
+      const least = b.st.map((_, i) => (q.stop && q.stop[0] === (q.dir > 0 ? i : b.st.length - 1 - i) ? q.stop[1] : 0));
+      return { id: this.ids, dir: q.dir, v: KIND[q.k].v, t0: q.at, wait: [...least], kind: q.k, warn: 0, lock: q.lock, least, due: q.due };
+    });
+    this.plan = true;
+    this.tries = 0;
+    this.redo = 0;
+    this.late = '';
+    this.check();
+    this.tell();
+  }
+  /** Chạy hụt vài lần thì mách một chỗ chờ trong lời giải mà người chơi chưa dùng. */
+  get hint(): string {
+    const sol = this.board?.sol;
+    if (!sol || this.tries < 3) return '';
+    for (let j = 0; j < this.trains.length; j++) {
+      const q = this.trains[j];
+      const k = q.wait.findIndex((w, i) => (sol[j]?.[i] ?? 0) - w > 0.6);
+      if (k < 0) continue;
+      const st = this.stations[q.dir > 0 ? k : this.stations.length - 1 - k];
+      return `Gợi ý: cho ${KIND[q.kind].name} xuất phát ${q.dir > 0 ? 'từ trên' : 'từ dưới'} lúc phút ${vn(q.t0, 0)} chờ ở ${st.name}`;
+    }
+    return '';
+  }
+  /** Tổng số phút bắt tàu chờ thêm, không tính phần đỗ bắt buộc. */
+  get cost(): number { return [...this.trains, ...this.leaving].reduce((a, q) => a + q.wait.reduce((x, y) => x + y, 0) - (q.least ?? []).reduce((x, y) => x + y, 0), 0); }
+  private tell(): void {
+    this.hud('wait', `${vn(this.cost, 1)} phút`);
+    this.hud('par', `≤ ${vn((this.board?.par ?? 0) + 0.5, 1)}`);
+    this.hud('tries', this.tries);
+  }
+  /** Quay lại bàn xếp lịch, giữ nguyên lịch vừa xếp. */
+  private replan(): void {
+    this.trains = this.kept;
+    this.leaving = [];
+    this.wreck = null;
+    for (const s of this.stations) s.lane.clear();
+    this.t = 0;
+    this.redo = 0;
+    this.late = '';
+    this.plan = true;
+    this.check();
+    this.tell();
+  }
+  /** Một nhịp của chế độ sa bàn. Trả về true nếu phần còn lại của nhịp không cần chạy. */
+  private boardStep(dt: number, input: Input): boolean {
+    if (this.plan) {
+      this.t = 0;
+      this.hands(input);
+      this.tell();
+      if ((input.altPressed || input.keys.includes('Enter')) && !this.hold) {
+        this.plan = false;
+        this.tries += 1;
+        this.kept = this.trains.map((q) => ({ ...q, wait: [...q.wait] }));
+        this.sfx('whoosh', 0.8);
+        this.fx('float', 575, 270, { text: 'Tàu chạy!', tone: 'good', size: 34 });
+        this.tell();
+      }
+      return true;
+    }
+    if (this.redo > 0) {
+      this.redo -= dt;
+      this.t -= dt;
+      if (this.redo <= 0) this.replan();
+      return true;
+    }
+    this.t += dt * 1.7;
+    return false;
+  }
+  private boardDone(): void {
+    if (this.late) { this.redo = 1.5; this.fx('float', 480, 270, { text: this.late, tone: 'bad', size: 30 }); this.sfx('error'); return; }
+    const cost = this.cost;
+    this.setScore(Math.max(10, Math.round(1000 - cost * 20)));
+    this.end('Thông tuyến!', [`Tổng thời gian chờ ${vn(cost, 1)} phút, mốc ba sao là ${vn((this.board?.par ?? 0) + 0.5, 1)}`, `${this.tries} lần cho tàu chạy thử`], true);
   }
 
   private get gap(): number { return Math.max(3.1, 6.6 - this.level * 0.42); }
@@ -134,11 +235,22 @@ export class ChayTauSim extends Sim {
   }
 
   /** Giữa đoàn tàu đang ở đâu, kể cả đoạn chui ra và chui vào hầm ở hai đầu tuyến. */
-  where(q: Train): number | null {
-    const n = this.nodes(q);
+  where(q: Train, t = this.t, n = this.nodes(q)): number | null {
     const last = n[n.length - 1];
-    if (this.t < n[0].at) { const d = (n[0].at - this.t) * q.v; return d > 60 ? null : n[0].y - q.dir * d; }
-    return this.t > last.at ? last.y + q.dir * (this.t - last.at) * q.v : ChayTauSim.place(n, this.t);
+    if (t < n[0].at) { const d = (n[0].at - t) * q.v; return d > 60 ? null : n[0].y - q.dir * d; }
+    return t > last.at ? last.y + q.dir * (t - last.at) * q.v : ChayTauSim.place(n, t);
+  }
+  /** Từ giờ tới lúc tàu q rời ga, đoàn o có lúc nào nằm ngang đoàn q không? Có thì hai tàu không đi chung một đường được. */
+  private beside(q: Train, o: Train, st: Station): boolean {
+    const a = this.nodes(q);
+    const b = this.nodes(o);
+    for (let t = this.t; t < this.t + 20; t += 0.1) {
+      const y = this.where(q, t, a);
+      if (y === null || (y - st.y) * q.dir > HALF + LEN) return false;
+      const z = this.where(o, t, b);
+      if (z !== null && Math.abs(y - z) < LEN + 2) return true;
+    }
+    return false;
   }
   live(): { q: Train; y: number }[] {
     const out: { q: Train; y: number }[] = [];
@@ -156,9 +268,10 @@ export class ChayTauSim extends Sim {
         if (st.lane.has(p.q.id)) continue;
         const i = p.q.dir > 0 ? k : this.stations.length - 1 - k;
         const side = p.q.dir;
+        if (st.closed) { st.lane.set(p.q.id, 0); continue; }
         const wish = p.q.wait[i] > 0.05 ? [side, -side, 0] : [0, side, -side];
-        // Hết đường trống thì chọn đường có tàu ở xa mình nhất
-        const room = (l: number): number => Math.min(...inside.filter((o) => o !== p && st.lane.get(o.q.id) === l).map((o) => Math.abs(o.y - p.y)), 999);
+        // Ưu tiên đường trống, rồi tới đường có tàu sắp đi khỏi. Hết cách thì chọn đường có tàu ở xa mình nhất
+        const room = (l: number): number => { const on = inside.filter((o) => o !== p && st.lane.get(o.q.id) === l); return !on.length ? 999 : on.some((o) => this.beside(p.q, o.q, st)) ? Math.min(...on.map((o) => Math.abs(o.y - p.y))) / 100 : 500; };
         st.lane.set(p.q.id, wish.reduce((best, l) => (room(l) > room(best) ? l : best)));
       }
     });
@@ -171,6 +284,8 @@ export class ChayTauSim extends Sim {
     const m = (a + b) / 2;
     const k = this.near(m);
     const y = this.stations[k].y;
+    // Ga đang sửa thì chỉ có một đường, không tránh nhau được
+    if (this.stations[k].closed) return true;
     return (k > 0 && m - w < y - SAFE - slack - 1e-6) || (k < this.stations.length - 1 && m + w > y + SAFE + slack + 1e-6);
   }
 
@@ -189,7 +304,7 @@ export class ChayTauSim extends Sim {
       const d2 = (ChayTauSim.place(p, marks[i + 1]) ?? 0) - (ChayTauSim.place(q, marks[i + 1]) ?? 0);
       [-LEN, 0, LEN].map((d) => (d - d1) / (d2 - d1)).filter((u) => u > 0 && u < 1).sort((x, y) => x - y).forEach((u) => add(t + u * (marks[i + 1] - t)));
     });
-    const over = (c: { a: number; b: number }): boolean => Math.abs(c.a - c.b) < LEN - 1e-6;
+    const over = (c: { a: number; b: number }): boolean => Math.abs(c.a - c.b) < LEN + 1e-6;
     let hit = cuts.findIndex((c, i) => this.bump(c.a, c.b)
       // Bám đuôi nhau từ ga này sang ga khác
       || (i > 0 && over(c) && over(cuts[i - 1]) && this.near((c.a + c.b) / 2) !== this.near((cuts[i - 1].a + cuts[i - 1].b) / 2)));
@@ -216,7 +331,11 @@ export class ChayTauSim extends Sim {
       return with4.length >= 3 ? [{ t: Math.max(this.t, p.in), y: p.y, a: p.id, b: with4[0].id }] : [];
     });
   }
-  private check(): void { this.clash = [...this.crossings(this.trains.map((q) => this.nodes(q)), this.t, this.trains.map((q) => q.id)), ...this.crowded()].sort((p, q) => p.t - q.t); }
+  /** Tàu về ga cuối sau giờ hẹn. */
+  private overdue(): { t: number; y: number; a: number; b: number }[] {
+    return this.trains.flatMap((q) => { const n = this.nodes(q); const e = n[n.length - 1]; return q.due !== undefined && e.at > q.due + 0.05 ? [{ t: e.at, y: e.y, a: q.id, b: q.id }] : []; });
+  }
+  private check(): void { this.clash = [...this.crossings(this.trains.map((q) => this.nodes(q)), this.t, this.trains.map((q) => q.id)), ...this.crowded(), ...this.overdue()].sort((p, q) => p.t - q.t); }
 
   xOf(t: number): number { return G.x0 + (t - this.t) * PPS; }
 
@@ -226,14 +345,16 @@ export class ChayTauSim extends Sim {
       this.cy = clamp(this.cy + input.moveY * 380 * dt, 60, 500);
     }
     if (this.wreck) { this.wreck.life -= dt; if (this.wreck.life <= 0) this.wreck = null; }
+    if (this.board && this.boardStep(dt, input)) return;
     while (this.nextT < this.t + G.sec) this.schedule();
-    this.hands(input);
+    if (!this.board) this.hands(input);
     if (this.tick % 5 === 0) this.check();
     this.crash();
     if (this.phase !== 'playing') return;
     this.arrive();
     this.leaving = this.leaving.filter((q) => { const y = this.where(q); return y !== null && y > G.y0 - 60 && y < G.y1 + 60; });
     this.points();
+    if (this.board && !this.trains.length && !this.leaving.length && !this.redo) { this.leaving = this.kept; this.boardDone(); if (this.phase === 'playing') this.leaving = []; }
   }
 
   /** Ga tiếp theo mà tàu còn kịp chờ, nhìn từ một điểm trên đồ thị. */
@@ -242,6 +363,7 @@ export class ChayTauSim extends Sim {
     let top: { id: number; k: number } | null = null;
     let best = 30;
     for (const q of this.trains) {
+      if (q.lock) continue;
       const n = this.nodes(q);
       // Đo khoảng cách tới từng đoạn của đường, kể cả đoạn nằm ngang
       for (let i = 0; i < n.length - 1; i++) {
@@ -266,7 +388,7 @@ export class ChayTauSim extends Sim {
       if (!q || !input.btnDown) { this.hold = null; if (q) this.sfx('land', 1.2); return; }
       const n = this.nodes(q);
       if (n[h.k].go < this.t) { this.hold = null; return; }
-      const w = this.cling(q, h.k, Math.min(14, Math.max(0, h.w0 + (this.cx - h.x0) / PPS, this.t - n[h.k].at)), Math.max(0, this.t - n[h.k].at));
+      const w = this.cling(q, h.k, Math.min(14, Math.max(q.least?.[h.k] ?? 0, h.w0 + (this.cx - h.x0) / PPS, this.t - n[h.k].at)), Math.max(q.least?.[h.k] ?? 0, this.t - n[h.k].at));
       if (Math.floor(w * 2) !== Math.floor(q.wait[h.k] * 2)) this.sfx('tick', 0.8 + Math.min(1, w * 0.08));
       q.wait[h.k] = w;
       this.check();
@@ -307,8 +429,8 @@ export class ChayTauSim extends Sim {
       const y = (a.y + b.y) / 2;
       this.trains = this.trains.filter((q) => q !== a.q && q !== b.q);
       if (this.hold && (this.hold.id === a.q.id || this.hold.id === b.q.id)) this.hold = null;
+      if (this.board) this.redo = 1.5; else this.hearts -= 1;
       this.wreck = { y, life: 1.6, cars: [{ q: a.q, y: a.y }, { q: b.q, y: b.y }] };
-      this.hearts -= 1;
       this.streak = 0;
       this.hud('hearts', '♥'.repeat(Math.max(0, this.hearts)));
       this.hud('streak', 0);
@@ -329,6 +451,13 @@ export class ChayTauSim extends Sim {
       if (last.at > this.t) continue;
       this.trains.splice(this.trains.indexOf(q), 1);
       this.leaving.push(q);
+      if (this.board) {
+        const over = q.due !== undefined && last.at > q.due + 0.05;
+        if (over) this.late = `Trễ ${vn(last.at - (q.due ?? 0), 1)} phút!`;
+        this.fx('float', 190, last.y + (q.dir > 0 ? -26 : 34), { text: over ? 'Trễ hẹn!' : 'Về tới!', tone: over ? 'bad' : 'good', size: 22 });
+        this.sfx(over ? 'error' : 'coin', 1);
+        continue;
+      }
       const late = q.wait.reduce((a, b) => a + b, 0);
       this.arrived += 1;
       this.streak = late < 4 ? this.streak + 1 : 0;

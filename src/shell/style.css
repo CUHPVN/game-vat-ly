@@ -102,3 +102,57 @@ kbd {
   #s-menu .head, #s-menu .foot { grid-column: 1; }
   .learn { font-size: 14px; padding: 8px 12px; }
 }
+/* Chế độ chơi dài */
+.alt.long { display: grid; gap: 0; padding: 9px; }
+.alt.long b { font-weight: 800; font-size: 18px; }
+.alt.long span { font-weight: 500; font-size: 14px; opacity: .85; }
+.camp { position: absolute; inset: 0; background: var(--panel); color: var(--ink); display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+.camp header { display: flex; align-items: center; gap: 14px; padding: 12px 18px; }
+.camp header > div { flex: 1; min-width: 0; }
+.camp header h2 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 800; }
+.camp header p { margin: 0; font-size: 15px; opacity: .85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.camp header .go, .camp header .alt { width: auto; margin: 0; padding: 8px 18px; font-size: 17px; }
+.purse { font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.camp nav { display: flex; gap: 4px; padding: 0 18px; border-bottom: 2px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.camp nav button { border: 0; background: none; color: inherit; cursor: pointer; padding: 6px 14px 8px; margin-bottom: -2px; border-bottom: 4px solid transparent; font: 700 16px/1.3 "Baloo 2 Variable", "Segoe UI", sans-serif; }
+.camp nav button[aria-selected="true"] { border-color: var(--accent); }
+.kbody { flex: 1; overflow: auto; padding: 14px 18px 28px; -webkit-overflow-scrolling: touch; }
+.kbody > * { max-width: 1080px; margin-left: auto; margin-right: auto; }
+.kbody h3 { font-size: 19px; line-height: 1.2; margin-top: 20px; margin-bottom: 8px; font-weight: 800; }
+.kbody h3 span { font-weight: 600; font-size: 15px; opacity: .75; }
+.pitch { margin-top: 0; margin-bottom: 0; max-width: 70ch !important; margin-left: 0 !important; }
+.lvls { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.trips, .ups { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.lvl, .up {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 1px; cursor: pointer; min-height: 44px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent); color: inherit; border: 2px solid transparent; border-radius: 14px; padding: 9px 12px;
+  font: 500 14.5px/1.3 "Baloo 2 Variable", "Segoe UI", sans-serif;
+}
+.lvl:hover:not(:disabled), .up:hover:not(:disabled) { border-color: var(--accent); }
+.lvl:disabled, .up.lock { opacity: .5; cursor: default; }
+.lvl.next { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.lvl b { font-size: 22px; line-height: 1; font-weight: 800; }
+.lvl strong { font-weight: 700; }
+.trips .lvl strong { font-size: 18px; font-weight: 800; }
+.lvl em, .up em { font-style: normal; font-weight: 700; margin-top: auto; padding-top: 3px; }
+.st { color: #d99100; font-size: 17px; line-height: 1.2; letter-spacing: 1px; margin-top: auto; }
+.st i { color: color-mix(in srgb, var(--ink) 22%, transparent); font-style: normal; }
+.final .st { font-size: 46px; }
+.up .ico { font-size: 19px; font-weight: 800; color: var(--accent-ink); background: var(--accent); border-radius: 9px; padding: 1px 9px; margin-bottom: 3px; }
+.up b { font-size: 17px; font-weight: 800; line-height: 1.2; }
+.up b i { font-style: normal; font-weight: 600; opacity: .7; font-size: 14px; }
+.up:disabled { cursor: default; }
+.up:disabled:not(.full) { opacity: .62; }
+.up.full { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.log { padding-left: 20px; }
+.kbody .alt { width: auto; display: inline-block; padding: 8px 18px; }
+@media (max-width: 720px), (max-height: 460px) {
+  .camp header { gap: 8px; padding: 8px 12px; flex-wrap: wrap; }
+  .camp header h2 { font-size: 19px; }
+  .camp header .go, .camp header .alt { font-size: 15px; padding: 7px 12px; }
+  .camp nav { padding: 0 8px; overflow-x: auto; }
+  .camp nav button { white-space: nowrap; font-size: 15px; padding: 5px 10px 7px; }
+  .kbody { padding: 10px 12px 24px; }
+  .lvls { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); }
+  .trips, .ups { grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); }
+}

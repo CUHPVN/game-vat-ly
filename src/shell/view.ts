@@ -37,7 +37,8 @@ export abstract class View<S extends Sim> {
   /** Game con ghi đè để thêm hiệu ứng riêng, rồi gọi lại super cho phần chung. */
   protected onFx(e: Fx): void {
     const color = this.tones[e.tone ?? 'good'];
-    if (e.text) this.float(e.x, e.y, e.text, color, e.size ?? 26);
+    // Với 'boom' thì size là bán kính vòng nổ, không phải cỡ chữ
+    if (e.text) this.float(e.x, e.y, e.text, color, e.kind === 'boom' ? 34 : e.size ?? 26);
     if (e.kind === 'burst') this.burst(e.x, e.y, color, e.n ?? 14);
     else if (e.kind === 'ring') this.ring(e.x, e.y, e.n ?? 60, color);
     else if (e.kind === 'shake') this.shake(e.n ?? 8);

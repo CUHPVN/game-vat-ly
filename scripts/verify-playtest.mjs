@@ -56,6 +56,30 @@ await Promise.all([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(async () => {
   }
 }));
 
+/** Chế độ dài: vào bản đồ, chơi màn đầu, bỏ dở, mở lại trang vẫn còn tiến trình, và ván thường không bị ảnh hưởng. */
+async function long(slug) {
+  const g = await openGame(browser, slug);
+  const p = g.page;
+  await p.click('#b-camp');
+  check(await p.locator('.camp').isVisible().catch(() => false) || await p.locator('#s-camp').isVisible(), `${slug}: không mở được chế độ dài`);
+  await p.locator('[data-s]:not([disabled])').first().click();
+  for (let i = 0; i < 20; i++) await p.evaluate(() => { const s = window.gameSim; if (s.choice) s.choose(Math.max(0, s.choice.options.findIndex((o) => !o.disabled))); window.advanceTime(250); });
+  check(await p.evaluate(() => window.gameSim.extended), `${slug}: màn dài không chạy`);
+  check(await p.evaluate(() => [...document.querySelectorAll('#hud-chips b')].every((b) => b.textContent !== '–')), `${slug}: thanh chỉ số còn dấu gạch`);
+  await p.screenshot({ path: resolve(shots, `${slug}-dai.png`) });
+  await p.evaluate(() => { window.gameSim.toMenu(); const c = window.campaign; c.settle(true); c.save.stars[c.stages[0].id] = 2; c.store(); });
+  const key = `rlc_${slug}_ext`;
+  check(await p.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}').runs >= 1, key), `${slug}: tiến trình không được lưu`);
+  check((await p.evaluate((s) => localStorage.getItem(`rlc_${s}_best`), slug)) === null, `${slug}: chế độ dài ghi đè kỉ lục ván thường`);
+  await p.setViewportSize({ width: 390, height: 800 });
+  await p.click('#b-camp');
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug}: bản đồ tràn ngang trên điện thoại`);
+  check(g.errors.length === 0, `${slug} (chế độ dài): ${g.errors.join(' | ')}`);
+  await g.close();
+}
+const longs = ['chay-tau', 'day-chuyen', 'dau-bai-ohm', 'bay-nhieu', 'giu-nhip', 'gon-culong', 'san-dien', 'xep-mach'];
+await Promise.all(longs.map(long));
+
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const hub = await ctx.newPage();
 await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/index.html')).href);
@@ -94,6 +118,17 @@ await hub.click('.pick button[data-f=""]');
 await hub.screenshot({ path: resolve(shots, 'thi-truong-nho.png') });
 await hub.setViewportSize({ width: 1280, height: 900 });
 await hub.screenshot({ path: resolve(shots, 'thi-truong.png') });
+// Trang chế độ dài: đủ game, nguồn nào cũng có liên kết, không tràn trên điện thoại. Bộ lọc "Chơi dài" ở trang chọn game đúng số
+await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/mo-rong.html')).href);
+check((await hub.locator('table').first().locator('tbody tr').count()) === longs.length, 'Trang chế độ dài thiếu game');
+check((await hub.locator('.facts section').count()) === (await hub.locator('.facts .src a[href^="https://"]').count()), 'Trang chế độ dài có số liệu thiếu nguồn');
+await hub.screenshot({ path: resolve(shots, 'mo-rong.png'), fullPage: true });
+await hub.setViewportSize({ width: 390, height: 800 });
+check(await hub.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Trang chế độ dài bị tràn ngang trên điện thoại');
+await hub.setViewportSize({ width: 1280, height: 900 });
+await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/index.html')).href);
+await hub.click('.segs button[data-f="dai"]');
+check((await hub.locator('a.game:visible').count()) === longs.length, 'Bộ lọc Chơi dài không đúng số game');
 await browser.close();
 if (fails.length) {
   console.error(`\nHỎNG ${fails.length} mục:\n- ${fails.join('\n- ')}`);

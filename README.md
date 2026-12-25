@@ -10,7 +10,9 @@ Nhiều game web nhỏ, mỗi game đi kèm một bài vật lí liên quan đ�
 
 **Ý tưởng từng game, nhóm người chơi, số liệu thị trường:** https://cuhpvn.github.io/game-vat-ly/thi-truong.html
 
-**Bản chữ:** [bài học và game](docs/bai-hoc-va-game.md), [thị trường và ý tưởng](docs/nghien-cuu-thi-truong.md)
+**Chế độ dài (giải đố, roguelike, roguelite, idle, mô phỏng) và cách giữ người chơi:** https://cuhpvn.github.io/game-vat-ly/mo-rong.html
+
+**Bản chữ:** [bài học và game](docs/bai-hoc-va-game.md), [thị trường và ý tưởng](docs/nghien-cuu-thi-truong.md), [chế độ dài](docs/che-do-dai.md)
 
 ## Sửa code
 
@@ -33,6 +35,10 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Ý tưởng lấy từ game nào, khác biệt gì | `src/games/profiles.ts`, rồi `npm run docs` |
 | Số liệu thị trường, nguồn, nhận định | `src/market/data.ts`, rồi `npm run docs` |
 | Mốc huy chương đồng, bạc, vàng | `sh scripts/lab-all.sh` đo lại rồi ghi `src/games/medals.ts` |
+| Chế độ dài: màn, nâng cấp, sao | `src/games/<tên>/campaign.ts`, khung chung ở `src/core/campaign.ts` và `src/shell/campaign.ts` |
+| Giá nâng cấp và màn do máy kiểm | `npx vitest run --config tools/vitest.levels.ts --root . tools/<tên>.lab.ts` |
+| Đo một chế độ dài kéo bao lâu | `GAME=giu-nhip HOURS=4 SKILL=0 npx vitest run --config vitest.career.ts tests/career.lab.ts` |
+| Phân tích từng hướng, nguồn | `src/longmode/`, rồi `npm run docs` |
 | Ba game hôm nay, chuỗi ngày | `src/games/progress.ts` |
 | Ảnh ở trang chọn game | `node scripts/thumbs.mjs`, rồi build lại |
 

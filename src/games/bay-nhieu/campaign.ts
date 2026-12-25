@@ -6,10 +6,10 @@ import type { BayNhieuSim, Trip } from './sim';
 interface Board { id: string; name: string; note: string; secs: number; coin: number; hp: number; dmg: number; rate: number; twist: Partial<Trip> }
 export const BOARDS: Board[] = [
   { id: 'a', name: 'Bo mạch đồng', note: 'Rộng và lành. Chỗ tập lắp mạch', secs: 180, coin: 1, hp: 0.9, dmg: 0.85, rate: 1, twist: {} },
-  { id: 'b', name: 'Bo tủ lạnh', note: 'Sàn đóng băng, đổi hướng là trượt. Có nhiễu bắn đạn', secs: 210, coin: 1.7, hp: 0.95, dmg: 0.86, rate: 1, twist: { ice: 1, shooters: 0.09 } },
-  { id: 'c', name: 'Bo lò vi sóng', note: 'Ô đỏ sắp nổ, dụ bầy nhiễu vào đó. Có nhiễu tự nổ', secs: 240, coin: 2.8, hp: 1.15, dmg: 0.95, rate: 1.04, twist: { heat: 1, bombs: 0.12 } },
-  { id: 'd', name: 'Bo quạt gió', note: 'Gió đổi hướng từ từ, đẩy bạn đi', secs: 270, coin: 4.4, hp: 1.22, dmg: 1, rate: 1.05, twist: { wind: 52, shooters: 0.08, bombs: 0.06 } },
-  { id: 'e', name: 'Bo mẹ', note: 'Vừa trơn vừa nóng. Hết giờ thì Nhiễu Trắng ra mặt', secs: 270, coin: 7, hp: 1.3, dmg: 1, rate: 1.06, twist: { ice: 0.6, heat: 1, shooters: 0.07, bombs: 0.07, final: true } },
+  { id: 'b', name: 'Bo tủ lạnh', note: 'Sàn đóng băng, đổi hướng là trượt. Có nhiễu bắn đạn', secs: 210, coin: 1.8, hp: 0.88, dmg: 0.72, rate: 0.95, twist: { ice: 0.85, shooters: 0.07 } },
+  { id: 'c', name: 'Bo lò vi sóng', note: 'Ô đỏ sắp nổ, dụ bầy nhiễu vào đó. Có nhiễu tự nổ', secs: 240, coin: 2.9, hp: 1.04, dmg: 0.84, rate: 1, twist: { heat: 1, bombs: 0.12 } },
+  { id: 'd', name: 'Bo quạt gió', note: 'Gió đổi hướng từ từ, đẩy bạn đi', secs: 270, coin: 4.4, hp: 1.14, dmg: 0.9, rate: 1.03, twist: { wind: 52, shooters: 0.08, bombs: 0.06 } },
+  { id: 'e', name: 'Bo mẹ', note: 'Vừa trơn vừa nóng. Hết giờ thì Nhiễu Trắng ra mặt', secs: 270, coin: 7, hp: 1.24, dmg: 0.94, rate: 1.05, twist: { ice: 0.6, heat: 1, shooters: 0.07, bombs: 0.07, final: true } },
 ];
 const HARD = [
   { name: 'Thường', hp: 1, dmg: 1, rate: 1, coin: 1 },

@@ -6,7 +6,7 @@ import { runnerImport } from 'vite';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const load = async (p) => (await runnerImport(resolve(root, p), { root, configFile: false, logLevel: 'error' })).module;
-const [{ GAME_LIST, GAMES }, { LESSONS }, { PROFILES, SEGMENTS }, { STAGES }, { BETS, FACTS, LIMITS, SEG_NOTES }] = await Promise.all(['src/games/registry.ts', 'src/lessons/index.ts', 'src/games/profiles.ts', 'src/hub/stages.ts', 'src/market/data.ts'].map(load));
+const [{ GAME_LIST, GAMES }, { LESSONS }, { PROFILES, SEGMENTS }, { STAGES }, { BETS, FACTS, LIMITS, SEG_NOTES }, { DOUBTS, GUIDES, LONG, REFS, RULES, SHORT }, { DIRECTIONS }] = await Promise.all(['src/games/registry.ts', 'src/lessons/index.ts', 'src/games/profiles.ts', 'src/hub/stages.ts', 'src/market/data.ts', 'src/longmode/data.ts', 'src/core/campaign.ts'].map(load));
 const plain = (s) => s.replace(/<kbd>(.*?)<\/kbd>/g, '**$1**').replaceAll('|', '\\|');
 const site = 'https://cuhpvn.github.io/game-vat-ly';
 const out = [
@@ -52,4 +52,18 @@ const mk = [
   '', '## Chỗ còn chưa chắc', '', ...LIMITS.map((x) => `- ${x}`),
 ];
 writeFileSync(resolve(root, 'docs/nghien-cuu-thi-truong.md'), `${mk.join('\n')}\n`);
+const t = (s) => GAMES[s].title;
+const lm = [
+  '# Chế độ dài và cách giữ người chơi', '',
+  `Sinh tự động bằng \`npm run docs\` từ \`src/longmode/\`. Bản đọc trên web: ${site}/mo-rong.html`, '',
+  '| Game | Chế độ | Hướng | Có gì | Thời lượng | Nhìn về Steam |', '|---|---|---|---|---|---|',
+  ...Object.entries(LONG).map(([s, l]) => `| [${t(s)}](${site}/${s}.html) | ${l.title} | ${DIRECTIONS[l.dir]} | ${l.size} | ${l.hours} (${l.sim ? 'giả lập' : 'ước lượng'}) | ${l.steam} |`),
+  ...Object.entries(GUIDES).flatMap(([d, g]) => ['', `## ${DIRECTIONS[d]}`, '', `- Người chơi muốn: ${g.want}`, `- Bỏ vì: ${g.quit}`, `- Vòng ngắn: ${g.loop[0]}`, `- Vòng vừa: ${g.loop[1]}`, `- Vòng dài: ${g.loop[2]}`, `- Không làm: ${g.avoid}`, '',
+    '| Cách giữ chân | Vì sao | Nằm ở đâu trong game |', '|---|---|---|', ...g.tactics.map((x) => `| ${x.do} | ${x.why} | ${x.where} |`), '', '**Game khác hợp hướng này**', '', ...g.next.map(([s, w]) => `- ${t(s)}: ${w}.`)]),
+  '', '## Game nên giữ ngắn', '', ...SHORT.map((q) => `- ${q.why} ${q.slugs.map(t).join(', ')}.`),
+  '', '## Điều không làm', '', ...RULES.map(([a, b]) => `- **${a}.** ${b}`),
+  '', '## Nguồn', ...REFS.flatMap((f) => ['', `### ${f.group}`, '', ...f.rows.map((r) => `- ${r.what} **Rút ra:** ${r.so} Nguồn: [${r.src}](${r.url})`)]),
+  '', '## Chỗ còn chưa chắc', '', ...DOUBTS.map((x) => `- ${x}`),
+];
+writeFileSync(resolve(root, 'docs/che-do-dai.md'), `${lm.join('\n')}\n`);
 console.log(ordered.length, 'bài');

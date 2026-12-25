@@ -719,4 +719,149 @@ export const THCS: Record<string, Lesson> = {
     rlc: 'Dò nét ảnh giống dò đài: xoay từ từ, qua đúng chỗ thì rõ nhất, lệch hai bên đều mờ đi. Đường cong độ nét trong game có dạng gần giống đường cộng hưởng của mạch RLC.',
     inGame: 'Vị trí phim tính đúng công thức thấu kính với tiêu cự 50 mm, khoảng cách từ 1,1 tới 10 m. Độ nhoè tỉ lệ với độ lệch của phim. Thú dữ bỏ chạy vì đèn chớp là luật chơi, đừng thử ngoài đời.',
   },
+  'ca-noc': {
+    goals: [
+      'Thực hiện được thí nghiệm chứng tỏ vật chịu lực cản khi chuyển động trong nước.',
+      'Nêu được lực cản phụ thuộc diện tích mặt cản.',
+      'Giải thích được vì sao cá, tàu thuyền có dáng thon.',
+    ],
+    content: [
+      'Vật chuyển động trong nước chịu một lực cản, ngược với chiều chuyển động.',
+      'Mặt cản càng lớn thì lực cản càng mạnh.',
+      'Không khí cũng cản, nhưng yếu hơn nước nhiều. Vận động viên đua xe đạp cúi gập người để giảm mặt cản.',
+      'Cá mập, cá kiếm, cá ngừ có thân thon nên bơi nhanh mà đỡ tốn sức.',
+    ],
+    lab: {
+      name: 'Kéo tấm cản trong nước', tools: 'Chậu nước dài hoặc bồn rửa, nắp hộp nhựa phẳng, dây, lực kế hoặc dây chun kèm thước.',
+      steps: ['Buộc dây vào nắp hộp, dựng đứng nắp để mặt phẳng hướng về phía kéo.', 'Kéo đều trong không khí, đọc số chỉ lực kế hoặc độ dãn dây chun.', 'Kéo với cùng tốc độ trong nước, đọc lại.', 'Xoay nắp nằm ngang theo hướng kéo rồi làm lần nữa. Lần nào nặng tay nhất?'],
+    },
+    check: [
+      ['Lội dưới nước ngang ngực khó hơn đi trên bờ. Vì sao?', 'Nước cản mạnh hơn không khí, mà mặt cản lúc này là gần nửa thân người.'],
+      ['Muốn dừng nhanh khi đang bơi thì làm gì?', 'Dựng người và xoè tay ra, mặt cản lớn lên nên lực cản mạnh hơn.'],
+    ],
+    rlc: 'Trong mạch RLC, điện trở R đóng vai lực cản. Lắc con lắc dưới nước thì nó tắt rất nhanh, giống mạch có R lớn. Trong không khí thì lắc lâu hơn, giống mạch có R nhỏ.',
+    inGame: 'Game cho lực cản tỉ lệ với diện tích và với bình phương tốc độ. Phần diện tích có trong sách, phần bình phương là kiến thức mở rộng. Phồng lên thì mặt cản gấp sáu lần, con số này được chọn cho dễ thấy.',
+  },
+  'lan-xanh': {
+    goals: [
+      'Nêu được ý nghĩa vật lí của tốc độ.',
+      'Tính được tốc độ từ quãng đường và thời gian.',
+      'Kể và đổi được các đơn vị tốc độ thường dùng.',
+    ],
+    content: [
+      'Tốc độ cho biết vật chuyển động nhanh hay chậm, bằng quãng đường đi được trong một đơn vị thời gian.',
+      'Biết hai đại lượng thì tính được đại lượng thứ ba.',
+      'Đơn vị thường dùng là m/s và km/h. 1 m/s = 3,6 km/h.',
+      'Một số tốc độ: đi bộ 1,5 m/s, xe đạp 4 m/s, xe máy điện 7 m/s, ô tô 14 m/s, máy bay 200 m/s.',
+      'Trên cả quãng đường, tốc độ tính được là tốc độ trung bình.',
+    ],
+    formulas: [['v = s / t', 'tốc độ'], ['s = v·t,   t = s / v', 'quãng đường và thời gian']],
+    lab: {
+      name: 'Đo tốc độ đi bộ của bạn', tools: 'Thước dây, phấn, đồng hồ bấm giây.',
+      steps: ['Kẻ hai vạch cách nhau 10 m trên sân.', 'Đi bộ bình thường qua hai vạch, nhờ bạn bấm giờ. Làm ba lần rồi lấy trung bình.', 'Tính tốc độ ra m/s rồi đổi sang km/h.', 'Đoán thời gian đi từ nhà tới trường, rồi đi thật để kiểm tra.'],
+    },
+    check: [
+      ['Đèn còn 8 giây nữa mới xanh, bạn cách ngã tư 120 m. Nên đi bao nhiêu?', '120 : 8 = 15 m/s, tức 54 km/h. Đi nhanh hơn thì tới nơi đèn vẫn đỏ. Ở phố giới hạn 50 km/h thì đi chậm hơn một chút, lúc tới đèn đã xanh rồi.'],
+      ['Đi 5 km hết 30 phút. Tốc độ bằng bao nhiêu?', '10 km/h, khoảng 2,8 m/s.'],
+    ],
+    rlc: 'Đèn xanh lặp lại theo chu kì, muốn qua trót lọt thì phải tới đúng pha. Đẩy một mạch dao động cũng vậy: đẩy đúng nhịp thì biên độ lớn dần, lệch nhịp thì mất công.',
+    inGame: 'Khoảng tốc độ xanh trên thước được tính bằng v = s/t từ quãng đường còn lại và giờ bật đèn. Tốc độ các xe lấy theo bảng 8.2 trong sách. Xe trong game đi được tới 28 m/s, ra đường thật thì phải theo biển báo và giữ khoảng cách.',
+  },
+  'voi-guoc': {
+    goals: [
+      'Nêu được áp suất sinh ra khi có áp lực tác dụng lên một diện tích bề mặt.',
+      'Tính được áp suất, kể được các đơn vị áp suất.',
+      'Nêu được cách tăng, giảm áp suất trong đời sống.',
+    ],
+    content: [
+      'Áp lực là lực ép vuông góc với mặt bị ép.',
+      'Áp suất bằng áp lực chia cho diện tích mặt bị ép.',
+      'Đơn vị là paxcan: 1 Pa = 1 N/m². Còn dùng bar, atm, mmHg.',
+      'Muốn tăng áp suất thì ép mạnh hơn hoặc thu nhỏ mặt bị ép: mũi đinh, lưỡi dao, ống hút đầu nhọn.',
+      'Muốn giảm áp suất thì trải rộng mặt bị ép: bản xích xe tăng, móng nhà, ván trượt tuyết.',
+    ],
+    formulas: [['p = F / S', 'F tính bằng N, S tính bằng m², p tính bằng Pa']],
+    lab: {
+      name: 'Viên gạch trên bột', tools: 'Khay bột mì hoặc cát mịn, hộp chữ nhật nặng như hộp sữa đầy, thước.',
+      steps: ['San phẳng mặt bột. Đặt hộp nằm xuống, đo vết lún.', 'San lại, dựng đứng cũng chiếc hộp đó, đo vết lún.', 'Chồng thêm một hộp nữa rồi đo.', 'Trong ba lần, lần nào áp lực đổi, lần nào diện tích đổi?'],
+    },
+    check: [
+      ['Xe tăng nặng 350 000 N, xích chạm đất 1,5 m². Áp suất bằng bao nhiêu?', 'Khoảng 233 000 Pa.'],
+      ['Ô tô nặng 25 000 N, bánh chạm đất 250 cm². Áp suất lớn hơn hay nhỏ hơn xe tăng?', '25 000 : 0,025 = 1 000 000 Pa, gấp hơn bốn lần xe tăng. Vì vậy xe tăng đi được trên đất mềm.'],
+    ],
+    rlc: 'Tụ điện cũng có chuyện diện tích: bản tụ càng rộng thì chứa được càng nhiều điện tích ở cùng một hiệu điện thế, tức là điện dung C càng lớn.',
+    inGame: 'Áp suất tính đúng bằng lực chia diện tích: guốc 0,01 m², ván 1 m². Lực ép lúc rơi được cho tăng theo tốc độ, đây là ước chừng. Ngưỡng vỡ của gỗ, gạch, bê tông là số chọn cho dễ chơi.',
+  },
+  'vo-dap': {
+    goals: [
+      'Nêu được chất lỏng gây áp suất lên thành bình và mọi vật trong lòng nó.',
+      'Nêu được áp suất tác dụng vào chất lỏng được truyền nguyên vẹn theo mọi hướng.',
+      'Lấy được ví dụ về áp suất khí quyển và ứng dụng của nó.',
+    ],
+    content: [
+      'Chất lỏng gây áp suất theo mọi phương. Càng sâu, áp suất càng lớn.',
+      'Áp suất tác dụng lên chất lỏng trong bình kín được truyền nguyên vẹn đi mọi hướng. Máy nén thuỷ lực dùng điều này để biến lực nhỏ thành lực lớn.',
+      'Không khí cũng có trọng lượng nên ép lên mọi vật, gọi là áp suất khí quyển.',
+      'Giác mút dính tường, bình xịt, tiếng động trong tai khi lên cao đều do áp suất không khí.',
+    ],
+    formulas: [['p = d·h', 'd là trọng lượng riêng chất lỏng, h là độ sâu (phần mở rộng)']],
+    lab: {
+      name: 'Chai nước ba lỗ', tools: 'Chai nhựa 1,5 lít, đinh, băng dính, chậu.',
+      steps: ['Dùi ba lỗ thẳng hàng ở ba độ cao khác nhau, dán băng dính kín lại.', 'Đổ đầy nước, đặt chai trên mép chậu rồi bóc băng dính cùng lúc.', 'So sánh ba tia nước: lỗ nào phun mạnh nhất?', 'Vặn chặt nắp chai lại. Vì sao nước chảy yếu dần rồi gần như ngừng?'],
+    },
+    check: [
+      ['Vì sao đập thuỷ điện có chân dày hơn mặt?', 'Càng xuống sâu áp suất nước càng lớn nên chân đập phải chịu lực mạnh hơn.'],
+      ['Nước có d = 10 000 N/m³. Ở độ sâu 20 m áp suất do nước gây ra bằng bao nhiêu?', '10 000 × 20 = 200 000 Pa, gần gấp đôi áp suất khí quyển.'],
+    ],
+    rlc: 'Hồ nước giống một chiếc tụ điện: mực nước là hiệu điện thế, dòng nước là dòng điện, lỗ thủng là điện trở. Nước càng cao thì chảy càng mạnh, vơi đi thì chảy yếu dần, giống tụ phóng điện.',
+    inGame: 'Áp suất ở mỗi lỗ tính đúng p = d·h, 10 điểm ảnh là 1 mét. Lượng nước phun tỉ lệ với căn bậc hai của độ sâu, đúng định luật Torricelli ở bậc học cao hơn. Sức giữ của cái nút và lũ chuột là luật chơi.',
+  },
+  'chim-chum': {
+    goals: [
+      'Lấy được ví dụ về dẫn nhiệt, đối lưu, bức xạ nhiệt.',
+      'Kể được vật dẫn nhiệt tốt, vật cách nhiệt tốt và công dụng.',
+      'Vận dụng để giải thích cách giữ ấm, làm mát trong đời sống.',
+    ],
+    content: [
+      'Nhiệt tự truyền từ chỗ nóng sang chỗ lạnh.',
+      'Dẫn nhiệt: các hạt va chạm và truyền động năng cho nhau, vật tiếp xúc nhau thì có. Kim loại dẫn tốt, len và không khí dẫn kém.',
+      'Đối lưu: dòng chất lỏng hoặc chất khí mang nhiệt đi, như gió thổi mát hoặc nước sôi cuộn lên.',
+      'Bức xạ nhiệt: truyền bằng tia nhiệt, đi được cả trong chân không. Mặt sẫm, xù xì thì hấp thụ mạnh.',
+      'Phích nước chặn cả ba cách bằng lớp chân không và mặt tráng bạc.',
+    ],
+    lab: {
+      name: 'Đàn cốc chụm lại', tools: 'Bảy cốc giấy giống nhau, nước ấm khoảng 50 °C, nhiệt kế, quạt nhỏ.',
+      steps: ['Rót nước ấm bằng nhau vào bảy cốc. Xếp sáu cốc chụm quanh một cốc ở giữa.', 'Đo nhiệt độ cốc giữa và một cốc ngoài rìa, ghi lại.', 'Bật quạt thổi nhẹ từ một phía trong 10 phút.', 'Đo lại cốc giữa, cốc đón gió, cốc khuất gió. Cốc nào nguội nhất?'],
+    },
+    check: [
+      ['Vì sao mặc nhiều áo mỏng ấm hơn một áo dày?', 'Giữa các lớp áo có không khí, mà không khí dẫn nhiệt rất kém.'],
+      ['Chạm tay vào thìa thép và thìa gỗ trong cùng một phòng, vì sao thìa thép lạnh hơn?', 'Hai thìa cùng nhiệt độ, nhưng thép dẫn nhiệt từ tay đi nhanh hơn nhiều.'],
+    ],
+    rlc: 'Nhiệt đi từ chỗ nóng sang chỗ lạnh giống dòng điện đi từ điện thế cao xuống điện thế thấp. Cốc nước nguội dần theo đường cong giống hệt đường tụ điện phóng qua điện trở.',
+    inGame: 'Nhiệt truyền giữa hai con tỉ lệ với độ chênh nhiệt độ, gió lấy nhiệt tỉ lệ với độ chênh so với không khí. Thân nhiệt đổi nhanh hơn ngoài đời hàng trăm lần cho vừa một ván chơi. Bức xạ nhiệt không được tính.',
+  },
+  'truy-na': {
+    goals: [
+      'Mô tả được cấu tạo và cách sử dụng kính lúp.',
+      'Tính được số bội giác từ tiêu cự.',
+      'Vẽ được sơ đồ tỉ lệ để giải bài tập về thấu kính hội tụ.',
+    ],
+    content: [
+      'Kính lúp là thấu kính hội tụ có tiêu cự ngắn, cỡ vài centimet.',
+      'Đặt vật trong khoảng từ quang tâm O tới tiêu điểm F thì thấy ảnh ảo, cùng chiều, to hơn vật.',
+      'Cách dùng: đặt kính sát vật rồi từ từ dịch ra xa cho tới khi nhìn rõ.',
+      'Số ghi trên vành kính như 2×, 5×, 10× là số bội giác. Số càng lớn thì tiêu cự càng ngắn.',
+    ],
+    formulas: [['G = 25 / f', 'f tính bằng cm, 25 cm là khoảng nhìn rõ ngắn nhất']],
+    lab: {
+      name: 'Đo tiêu cự kính lúp', tools: 'Kính lúp, thước, giấy trắng, trang báo.',
+      steps: ['Hứng ảnh cửa sổ ở xa lên giấy, đo khoảng cách từ kính tới giấy. Đó gần đúng là tiêu cự f.', 'Tính 25 : f rồi so với số ghi trên vành kính.', 'Đặt kính sát trang báo rồi nâng dần lên. Chữ thay đổi thế nào?', 'Nâng quá tiêu cự thì chữ ra sao? Đừng dùng kính lúp nhìn Mặt Trời.'],
+    },
+    check: [
+      ['Kính lúp có f = 5 cm. Số bội giác bằng bao nhiêu?', 'G = 25 : 5 = 5, ghi là 5×.'],
+      ['Vật đặt cách kính lúp 8 cm, tiêu cự 5 cm. Có thấy ảnh ảo phóng to không?', 'Không. Vật ở ngoài tiêu cự nên cho ảnh thật, ngược chiều.'],
+    ],
+    rlc: 'Nâng kính tới đúng chỗ thì hình rõ nhất, quá tay thì hỏng. Xoay núm dò đài cũng vậy: tới đúng tần số cộng hưởng của mạch LC thì tiếng rõ nhất.',
+    inGame: 'Độ phóng đại trong kính đúng bằng số ghi trên vành, tiêu cự tính theo 25 : G. Kính tự nâng dần khi tay rê chậm, bỏ qua ảnh bị méo và mờ ở mép. Kính thật có số bội giác càng lớn thì mặt kính thường càng nhỏ.',
+  },
 };

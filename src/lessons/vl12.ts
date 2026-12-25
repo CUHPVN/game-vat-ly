@@ -416,4 +416,30 @@ export const VL12: Record<string, Lesson> = {
     rlc: 'Đây là một ứng dụng trực tiếp của mạch dao động LC: đo tần số để biết L thay đổi ra sao.',
     inGame: 'Chiều lệch của tần số theo loại kim loại là đúng thật. Máy thật còn phải lọc nhiễu của đất và nước mặn. Độ lệch trong game được phóng đại để nghe cho rõ.',
   },
+  'day-chuyen': {
+    goals: [
+      'Nêu được phản ứng hạt nhân bảo toàn số khối và điện tích.',
+      'Mô tả được phản ứng phân hạch và phản ứng dây chuyền.',
+      'Nêu được ý nghĩa của hệ số k và vai trò của việc điều khiển phản ứng.',
+    ],
+    content: [
+      'Trong phản ứng hạt nhân, tổng số khối và tổng điện tích trước và sau bằng nhau.',
+      'Phân hạch: hạt nhân nặng như U-235 hấp thụ neutron chậm rồi vỡ thành hai hạt nhân nhẹ hơn, kèm theo vài neutron và khoảng 200 MeV.',
+      'Neutron sinh ra lại làm vỡ hạt nhân khác, tạo thành phản ứng dây chuyền.',
+      'k là số neutron trung bình còn lại sau mỗi phân hạch gây được phân hạch mới. k < 1 thì tắt dần, k ≥ 1 thì tự duy trì.',
+      'Lượng chất phân hạch ít quá thì neutron bay hết ra ngoài. Khối lượng vừa đủ để k = 1 gọi là khối lượng tới hạn.',
+      'Lò phản ứng dùng các thanh hấp thụ neutron để giữ k = 1.',
+    ],
+    formulas: [['E = m·c²', 'liên hệ giữa khối lượng và năng lượng'], ['n + ²³⁵U → ⁹⁵Y + ¹³⁸I + 3n', 'một kiểu phân hạch của U-235']],
+    lab: {
+      name: 'Dây chuyền domino', tools: 'Khoảng 40 quân domino, thước, điện thoại quay chậm.',
+      steps: ['Xếp một hàng 10 quân, mỗi quân chỉ đổ trúng một quân. Đó là k = 1.', 'Xếp hình cây, mỗi quân đổ trúng hai quân. Đó là k = 2.', 'Quay phim, so sánh số quân đổ sau mỗi giây.', 'Rút bớt vài quân ở giữa cây. Việc đó giống thanh điều khiển ở chỗ nào?'],
+    },
+    check: [
+      ['k = 2, thế hệ đầu có 1 phân hạch. Thế hệ thứ 11 có bao nhiêu phân hạch?', '2¹⁰ = 1024.'],
+      ['Trong n + ²³⁵U → ⁹⁵Y + ¹³⁸I + 3n, số khối có được bảo toàn không?', 'Có: 1 + 235 = 236 và 95 + 138 + 3 = 236.'],
+    ],
+    rlc: 'Sách dùng đúng từ của bài dao động: k < 1 thì tắt dần, k ≥ 1 thì tự duy trì. Mạch RLC cũng vậy, bù đủ năng lượng thì dao động duy trì, bù thiếu thì tắt dần.',
+    inGame: 'Mỗi hạt vỡ bắn ra hai hoặc ba neutron, gần với số trung bình khoảng 2,5 của U-235 ngoài đời. Hệ số k được đếm thật trong lúc nổ. Lò thật không dùng tay để gom hạt nhân lại: người ta sắp sẵn thanh nhiên liệu rồi điều chỉnh bằng thanh hấp thụ, và luôn giữ k = 1 chứ không để nổ.',
+  },
 };

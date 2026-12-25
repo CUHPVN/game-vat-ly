@@ -1,6 +1,6 @@
 # Bài học và game
 
-72 bài, mỗi bài một game. Tệp này sinh tự động bằng `npm run docs`, đừng sửa tay. Bản đọc trên web: https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
+80 bài, mỗi bài một game. Tệp này sinh tự động bằng `npm run docs`, đừng sửa tay. Bản đọc trên web: https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
 
 Nguồn bài: SGK Kết nối tri thức KHTN 7–9, Vật lí 11–12, Chuyên đề Vật lí 12 và tài liệu *Bài 4. Khảo sát mạch dao động điện từ*. Nội dung được viết lại ngắn gọn, không chép nguyên văn.
 
@@ -10,80 +10,88 @@ Nguyên tắc chung: vật lí là **luật chơi**, không phải câu hỏi. K
 |---|---|---|---|---|
 | 1 | KHTN 6, Bài 42: Biến dạng của lò xo (trang 151–153) | [Cần Câu Lò Xo](https://cuhpvn.github.io/game-vat-ly/cau-ca.html) | Ridiculous Fishing (Vlambeer); Sega Bass Fishing (Sega) | Khéo tay |
 | 2 | KHTN 6, Bài 44: Lực ma sát (trang 157–159) | [Bi Đá Băng](https://cuhpvn.github.io/game-vat-ly/bi-bang.html) | Mario & Sonic tại Thế vận hội mùa đông (Sega); 8 Ball Pool (Miniclip) | Chiến thuật |
-| 3 | KHTN 6, Bài 48 và 49: Sự chuyển hoá năng lượng, năng lượng hao phí (trang 168–172) | [Xưởng Đổi Năng Lượng](https://cuhpvn.github.io/game-vat-ly/doi-nang-luong.html) | Overcooked (Ghost Town Games); Flow Free (Big Duck Games) | Xoay xở |
-| 4 | KHTN 7, Bài 2: Nguyên tử (trang 14–18) | [Trung Hoà](https://cuhpvn.github.io/game-vat-ly/trung-hoa.html) | Two Dots (Playdots); Best Fiends (Seriously) | Giải đố |
-| 5 | KHTN 7, Bài 10: Đồ thị quãng đường – thời gian (trang 53–55) | [Chạy Tàu Đường Đơn](https://cuhpvn.github.io/game-vat-ly/chay-tau.html) | Mini Metro (Dinosaur Polo Club); Conduct THIS! (Northplay) | Giải đố |
-| 6 | KHTN 7, Bài 12: Sóng âm. Bài 13: Độ to và độ cao của âm (trang 60–67) | [Dàn Chai Hát](https://cuhpvn.github.io/game-vat-ly/chai-hat.html) | Perfect Slices và các game "canh vừa đủ" trên điện thoại; Rhythm Heaven (Nintendo) | Chơi nhanh |
-| 7 | KHTN 7, Bài 14: Phản xạ âm, chống ô nhiễm tiếng ồn (trang 68–71) | [Dơi Dẫn Đường](https://cuhpvn.github.io/game-vat-ly/doi-dan-duong.html) | Dark Echo (RAC7 Games); Flappy Bird (dotGears) | Khéo tay |
-| 8 | KHTN 7, Bài 15: Năng lượng ánh sáng. Tia sáng, vùng tối (trang 72–76) | [Mèo Núp Bóng](https://cuhpvn.github.io/game-vat-ly/nup-bong.html) | Metal Gear (Konami); Robbery Bob (Level Eight) | Khéo tay |
-| 9 | KHTN 7, Bài 16: Sự phản xạ ánh sáng (trang 78–81) | [Gương Trừ Ma](https://cuhpvn.github.io/game-vat-ly/guong-ma.html) | Luigi's Mansion (Nintendo); The Legend of Zelda: Ocarina of Time (Nintendo) | Chơi nhanh |
-| 10 | KHTN 7, Bài 17: Ảnh của vật qua gương phẳng (trang 82–85) | [Thế Giới Trong Gương](https://cuhpvn.github.io/game-vat-ly/guong-doi.html) | Pac-Man (Namco); Nhà gương ở hội chợ | Khéo tay |
-| 11 | KHTN 7, Bài 18 và 19: Nam châm, từ trường (trang 86–95) | [Đảo Cực](https://cuhpvn.github.io/game-vat-ly/dao-cuc.html) | Flappy Bird (dotGears); Ikaruga (Treasure) | Chơi nhanh |
-| 12 | KHTN 7, Bài 20: Chế tạo nam châm điện đơn giản (trang 96–98) | [Cẩu Từ](https://cuhpvn.github.io/game-vat-ly/cau-tu.html) | Máy gắp thú ở khu vui chơi; World of Goo (2D Boy) | Khéo tay |
-| 13 | KHTN 8, Bài 17: Lực đẩy Archimedes (trang 73–75) | [Tàu Ngầm Ham Ngọc](https://cuhpvn.github.io/game-vat-ly/tau-ngam.html) | Motherload (XGen Studios); Subnautica (Unknown Worlds) | Xoay xở |
-| 14 | KHTN 8, Bài 18 và 19: Moment lực, đòn bẩy (trang 76–83) | [Xiếc Bập Bênh](https://cuhpvn.github.io/game-vat-ly/bap-benh.html) | Tricky Towers (WeirdBeard); Trò bập bênh ở sân trường | Giải đố |
-| 15 | KHTN 8, Bài 20: Hiện tượng nhiễm điện do cọ xát (trang 84–87) | [Cọ Là Dính](https://cuhpvn.github.io/game-vat-ly/co-la-dinh.html) | Katamari Damacy (Namco); Hole.io (Voodoo) | Chơi nhanh |
-| 16 | KHTN 8, Bài 21: Dòng điện, nguồn điện (trang 88–90) | [Xếp Mạch](https://cuhpvn.github.io/game-vat-ly/xep-mach.html) | Block Blast! (Hungry Studio); Tetris | Giải đố |
-| 17 | KHTN 8, Bài 22 và 25: Mạch điện đơn giản, thực hành đo I và U (trang 91–94 và 102–104) | [Khu Phố Mất Điện](https://cuhpvn.github.io/game-vat-ly/khu-pho.html) | Pipe Mania (The Assembly Line); Overcooked (Ghost Town Games) | Giải đố |
-| 18 | KHTN 8, Bài 23: Tác dụng của dòng điện (trang 95–98) | [Vườn Điện](https://cuhpvn.github.io/game-vat-ly/vuon-dien.html) | Plants vs. Zombies (PopCap); Kingdom Rush (Ironhide) | Chiến thuật |
-| 19 | KHTN 8, Bài 24: Cường độ dòng điện và hiệu điện thế (trang 99–101) | [Bệnh Viện Đồ Điện](https://cuhpvn.github.io/game-vat-ly/benh-vien-dien.html) | Dò mìn (Minesweeper); Keep Talking and Nobody Explodes (Steel Crate Games) | Giải đố |
-| 20 | KHTN 9, Bài 2 và 3: Động năng, thế năng, cơ năng (trang 15–20) | [Thợ Đường Ray](https://cuhpvn.github.io/game-vat-ly/tau-luon.html) | Line Rider (Boštjan Čadež); RollerCoaster Tycoon (Chris Sawyer) | Khéo tay |
-| 21 | KHTN 9, Bài 5: Khúc xạ ánh sáng (trang 25–29) | [Cá Bắn Bọ](https://cuhpvn.github.io/game-vat-ly/ca-ban.html) | Duck Hunt (Nintendo); Hungry Shark Evolution (Ubisoft) | Khéo tay |
-| 22 | KHTN 9, Bài 6: Phản xạ toàn phần (trang 30–33) | [Kéo Cáp Quang](https://cuhpvn.github.io/game-vat-ly/cap-quang.html) | Mini Motorways (Dinosaur Polo Club); Flight Control (Firemint) | Xoay xở |
-| 23 | KHTN 9, Bài 7: Lăng kính. Phần màu sắc của vật (trang 34–38) | [Chém Màu Dưới Đèn](https://cuhpvn.github.io/game-vat-ly/chem-mau.html) | Fruit Ninja (Halfbrick); Hue (Fiddlesticks Games) | Chơi nhanh |
-| 24 | KHTN 9, Bài 8: Thấu kính (trang 40–45) | [Thợ Săn Ảnh](https://cuhpvn.github.io/game-vat-ly/san-anh.html) | Pokémon Snap (HAL Laboratory); Fatal Frame (Tecmo) | Khéo tay |
-| 25 | KHTN 9, Bài 11: Điện trở, định luật Ohm (trang 53–59) | [Rắn Dây Đồng](https://cuhpvn.github.io/game-vat-ly/ran-dong.html) | Rắn săn mồi (Nokia); Slither.io (Lowtech Studios) | Chơi nhanh |
-| 26 | KHTN 9, Bài 11 và 12: Định luật Ohm, mạch nối tiếp và song song (trang 53–63) | [Đấu Bài Ôm](https://cuhpvn.github.io/game-vat-ly/dau-bai-ohm.html) | Slay the Spire (Mega Crit); Balatro (LocalThunk) | Chiến thuật |
-| 27 | KHTN 9, Bài 13: Năng lượng của dòng điện và công suất điện (trang 64–66) | [Đêm Tiệc Quá Tải](https://cuhpvn.github.io/game-vat-ly/dem-tiec.html) | Overcooked (Ghost Town Games); Diner Dash | Xoay xở |
-| 28 | KHTN 9, Bài 14: Cảm ứng điện từ, nguyên tắc tạo ra dòng điện xoay chiều (trang 67–71; nâng cao: Vật lí 12, Bài 17, trang 72) | [Hải Đăng Đêm Ma](https://cuhpvn.github.io/game-vat-ly/hai-dang.html) | Plants vs. Zombies (PopCap); Luigi's Mansion (Nintendo) | Khéo tay |
-| 29 | KHTN 9, Bài 15: Tác dụng của dòng điện xoay chiều (trang 72–74) | [Điện Báo Viên](https://cuhpvn.github.io/game-vat-ly/dien-bao.html) | ZType (PhobosLab); Duolingo | Khéo tay |
-| 30 | KHTN 9, Bài 17: Một số dạng năng lượng tái tạo (trang 80–86) | [Làng Sáng Đèn](https://cuhpvn.github.io/game-vat-ly/lang-sang.html) | Cookie Clicker (Orteil); AdVenture Capitalist (Hyper Hippo) | Xoay xở |
-| 31 | Vật lí 10, Bài 12: Chuyển động ném (trang 49–52) | [Thả Hàng Cứu Trợ](https://cuhpvn.github.io/game-vat-ly/tha-hang.html) | Paperboy (Atari Games); Canabalt (Adam Saltsman) | Chơi nhanh |
-| 32 | Vật lí 10, Bài 31 và 32: Động học của chuyển động tròn đều, lực hướng tâm (trang 120–126) | [Nhảy Quỹ Đạo](https://cuhpvn.github.io/game-vat-ly/quy-dao.html) | Super Mario Galaxy (Nintendo); Temple Run (Imangi Studios) | Chơi nhanh |
-| 33 | Vật lí 11, Bài 1 tới 3: Dao động điều hoà, vận tốc và gia tốc (trang 6–16) | [Tháp Bánh Dao Động](https://cuhpvn.github.io/game-vat-ly/thap-banh.html) | Stack (Ketchapp) | Chơi nhanh |
-| 34 | Vật lí 11, Bài 4: Bài tập về dao động điều hoà (trang 17–19) | [Thả Kẹo](https://cuhpvn.github.io/game-vat-ly/tha-keo.html) | Cut the Rope (ZeptoLab); Stack (Ketchapp) | Chơi nhanh |
-| 35 | Vật lí 11, Bài 5: Động năng, thế năng, sự chuyển hoá năng lượng trong dao động điều hoà (trang 20–23) | [Cánh Cụt Trượt Đồi](https://cuhpvn.github.io/game-vat-ly/canh-cut.html) | Tiny Wings (Andreas Illiger); Alto's Adventure (Snowman) | Chơi nhanh |
-| 36 | Vật lí 11, Bài 6: Dao động tắt dần, dao động cưỡng bức, cộng hưởng (trang 24–27) | [Đu Cất Cánh](https://cuhpvn.github.io/game-vat-ly/du-cat-canh.html) | Learn to Fly (Light Bringer Games); Trò đu tre hội làng | Chơi nhanh |
-| 37 | Vật lí 11, Bài 6: Dao động tắt dần. Tài liệu Bài 4: các chế độ tắt dần của mạch RLC (trang 24–27) | [Xe Chở Trứng](https://cuhpvn.github.io/game-vat-ly/xe-trung.html) | Hill Climb Racing (Fingersoft) | Khéo tay |
-| 38 | Vật lí 11, Bài 7: Bài tập về sự chuyển hoá năng lượng trong dao động điều hoà (trang 28–30) | [Vượn Đu Dây](https://cuhpvn.github.io/game-vat-ly/vuon-du.html) | Stickman Hook (Madbox); Tiny Wings (Andreas Illiger) | Chơi nhanh |
-| 39 | Vật lí 11, Bài 8: Mô tả sóng (trang 32–36) | [Ếch Cưỡi Sóng](https://cuhpvn.github.io/game-vat-ly/ech-song.html) | Crossy Road (Hipster Whale); Frogger (Konami) | Chơi nhanh |
-| 40 | Vật lí 11, Bài 9: Sóng ngang, sóng dọc, sự truyền năng lượng của sóng cơ (trang 37–40) | [Trạm Báo Động Đất](https://cuhpvn.github.io/game-vat-ly/dong-dat.html) | GeoGuessr; Missile Command (Atari) | Giải đố |
-| 41 | Vật lí 11, Bài 10: Thực hành đo tần số của sóng âm (trang 41–43) | [Lướt Sóng Âm](https://cuhpvn.github.io/game-vat-ly/luot-song.html) | Guitar Hero (Harmonix); Dao động kí trong phòng thí nghiệm | Khéo tay |
-| 42 | Vật lí 11, Bài 11: Sóng điện từ, thang sóng điện từ (trang 44–47) | [Hải Quan Tia](https://cuhpvn.github.io/game-vat-ly/hai-quan.html) | Papers, Please (Lucas Pope); Hidden Folks (Adriaan de Jongh) | Xoay xở |
-| 43 | Vật lí 11, Bài 12: Giao thoa sóng (trang 48–51) | [Vịt Qua Đầm](https://cuhpvn.github.io/game-vat-ly/vit-qua-dam.html) | Lemmings (DMA Design) | Giải đố |
-| 44 | Vật lí 11, Bài 13: Sóng dừng (trang 52–54) | [Đàn Bầu Bắt Sâu](https://cuhpvn.github.io/game-vat-ly/dan-bau.html) | Trò đập chuột ở khu vui chơi; Rhythm Heaven (Nintendo) | Khéo tay |
-| 45 | Vật lí 11, Bài 15: Thực hành đo tốc độ truyền âm (trang 58–59) | [Thợ Săn Sấm](https://cuhpvn.github.io/game-vat-ly/san-sam.html) | GeoGuessr; Bắn tàu (Battleship) | Chơi nhanh |
-| 46 | Vật lí 11, Bài 16: Lực tương tác giữa hai điện tích (trang 61–64) | [Gôn Cu-lông](https://cuhpvn.github.io/game-vat-ly/gon-culong.html) | Angry Birds Space (Rovio); Desert Golfing (Justin Smith) | Giải đố |
-| 47 | Vật lí 11, Bài 17 và 18: Điện trường, điện trường đều (trang 65–75) | [Xưởng Lọc Bụi](https://cuhpvn.github.io/game-vat-ly/loc-bui.html) | Egg, dòng Game & Watch (Nintendo); Color Switch | Khéo tay |
-| 48 | Vật lí 11, Bài 19: Thế năng điện (trang 76–78) | [Pinball Tích Điện](https://cuhpvn.github.io/game-vat-ly/bi-dien.html) | 3D Pinball: Space Cadet (Cinematronics); Ikaruga (Treasure) | Khéo tay |
-| 49 | Vật lí 11, Bài 20: Điện thế. Bài 21: Tụ điện, bảo toàn điện tích (trang 79–88) | [San Điện](https://cuhpvn.github.io/game-vat-ly/san-dien.html) | Các game Water Sort; Câu đố đong nước bằng hai bình | Giải đố |
-| 50 | Vật lí 11, Bài 21: Tụ điện (trang 83–88) | [Tí Tụ Vượt Bão](https://cuhpvn.github.io/game-vat-ly/nhay-tu.html) | Tiao Yi Tiao, tức Jump Jump (Tencent) | Chơi nhanh |
-| 51 | Vật lí 11, Bài 21: Tụ điện, phần ghép tụ thành bộ (trang 86–87) | [Thả Tụ](https://cuhpvn.github.io/game-vat-ly/tha-tu.html) | Suika Game, tức trò ghép dưa hấu (Aladdin X) | Giải đố |
-| 52 | Vật lí 11, Bài 22: Cường độ dòng điện (trang 91–94) | [Đoàn Electron](https://cuhpvn.github.io/game-vat-ly/doan-electron.html) | Count Masters (Freeplay); Mob Control (Voodoo) | Chơi nhanh |
-| 53 | Vật lí 11, Bài 23: Điện trở, định luật Ohm. Phần đọc trị số điện trở (trang 95–101) | [Tiệm Vòng Màu](https://cuhpvn.github.io/game-vat-ly/tiem-vong-mau.html) | Papa's Pizzeria (Flipline); Cook, Serve, Delicious! (Vertigo) | Xoay xở |
-| 54 | Vật lí 11, Bài 24: Nguồn điện, Bài 26: Đo suất điện động và điện trở trong (trang 102–105, 111–113) | [Đua Xe Pin](https://cuhpvn.github.io/game-vat-ly/dua-pin.html) | Đồ chơi đua xe đường ray (slot car); F-Zero (Nintendo) | Khéo tay |
-| 55 | Vật lí 11, Bài 25: Năng lượng và công suất điện (trang 106–110) | [Bếp Điện Bốn Nồi](https://cuhpvn.github.io/game-vat-ly/bep-dien.html) | Overcooked (Ghost Town Games); Cooking Fever (Nordcurrent) | Xoay xở |
-| 56 | Vật lí 12, Bài 14: Từ trường (trang 56–60) | [Cờ Nam Châm](https://cuhpvn.github.io/game-vat-ly/co-nam-cham.html) | Into the Breach (Subset Games); Cờ vua đánh thế | Chiến thuật |
-| 57 | Vật lí 12, Bài 15: Lực từ tác dụng lên dòng điện, cảm ứng từ (trang 61–65) | [Thuyền Máy Tay](https://cuhpvn.github.io/game-vat-ly/dong-co.html) | Track & Field (Konami); Rhythm Heaven (Nintendo) | Khéo tay |
-| 58 | Vật lí 12, Bài 16: Từ thông, hiện tượng cảm ứng điện từ (trang 66–71) | [Giếng Phanh Từ](https://cuhpvn.github.io/game-vat-ly/phanh-tu.html) | Lunar Lander (Atari); Downwell (Moppin) | Khéo tay |
-| 59 | Vật lí 12, Bài 16: Từ thông, hiện tượng cảm ứng điện từ. Phần mở rộng: tự cảm (trang 66–71) | [Đánh Lửa](https://cuhpvn.github.io/game-vat-ly/danh-lua.html) | CSR Racing (NaturalMotion); OutRun (Sega) | Khéo tay |
-| 60 | Vật lí 12, Bài 17: Máy phát điện xoay chiều (trang 72–77) | [Giữ Nhịp 50](https://cuhpvn.github.io/game-vat-ly/giu-nhip.html) | Mini Metro (Dinosaur Polo Club); FTL (Subset Games) | Xoay xở |
-| 61 | Vật lí 12, Bài 18: Ứng dụng hiện tượng cảm ứng điện từ, máy biến áp (trang 78–81) | [Trạm Biến Áp](https://cuhpvn.github.io/game-vat-ly/tram-bien-ap.html) | Mini Metro (Dinosaur Polo Club); Trò chỉnh nước cho khách ở tiệm trà sữa | Xoay xở |
-| 62 | Vật lí 12, Bài 19: Điện từ trường, sóng điện từ. Vật lí 11, Bài 11: Sóng điện từ (VL12 trang 82–85, VL11 trang 44–47) | [Điệp Viên Dò Sóng](https://cuhpvn.github.io/game-vat-ly/do-song.html) | Câu cá trong Stardew Valley (ConcernedApe) | Khéo tay |
-| 63 | Vật lí 12, Bài 19: Điện từ trường, mô hình sóng điện từ (trang 82–85) | [Phủ Sóng](https://cuhpvn.github.io/game-vat-ly/phu-song.html) | Mini Metro (Dinosaur Polo Club); Islanders (Coatsink) | Xoay xở |
-| 64 | Chuyên đề Vật lí 12, Bài 1: Dòng điện xoay chiều và chỉnh lưu (Chuyên đề học tập Vật lí 12) | [Lật Sóng](https://cuhpvn.github.io/game-vat-ly/lat-song.html) | Geometry Dash (RobTop Games); VVVVVV (Terry Cavanagh) | Chơi nhanh |
-| 65 | Tài liệu thực hành, Bài 4: Dao động điện từ trong mạch RLC (Bài 4, phần dao động tự do và tắt dần) | [Bóng Bàn LC](https://cuhpvn.github.io/game-vat-ly/bong-ban-lc.html) | Pong (Atari); Lethal League (Team Reptile) | Khéo tay |
-| 66 | Tài liệu Bài 4, thí nghiệm 1–3: Đo Rx, Cx, Lx bằng dao động kí (mục III.3) | [Siêu Trộm Lissajous](https://cuhpvn.github.io/game-vat-ly/trom-lissajous.html) | Phá khoá trong Skyrim (Bethesda); Trò "được ăn cả, ngã về không" | Giải đố |
-| 67 | Tài liệu Bài 4, thí nghiệm 4: Cộng hưởng RLC nối tiếp và LC song song (mục III.3; Chuyên đề Vật lí 12, Bài 2) | [Tháp Cộng Hưởng](https://cuhpvn.github.io/game-vat-ly/cong-huong.html) | Vampire Survivors (poncle); Peggle (PopCap) | Chiến thuật |
-| 68 | Chuyên đề Vật lí 12, Bài 1: Dòng xoay chiều qua cuộn dây và tụ điện. Tài liệu Bài 4: LC nối tiếp và song song (Tài liệu mục III, thí nghiệm 4) | [Tín Hiệu Vượt Ải](https://cuhpvn.github.io/game-vat-ly/vuot-ai.html) | Geometry Dash (RobTop), màn bay hình sóng; Jetpack Joyride (Halfbrick) | Chơi nhanh |
-| 69 | Chuyên đề Vật lí 12, Bài 1: Mạch RLC nối tiếp, giản đồ vectơ (Chuyên đề học tập Vật lí 12) | [Bài Véctơ](https://cuhpvn.github.io/game-vat-ly/bai-vecto.html) | Balatro (LocalThunk); Slay the Spire (Mega Crit) | Chiến thuật |
-| 70 | Tài liệu thực hành, Bài 4: Vai trò của R, L, C và chu kì dao động riêng (Bài 4, phần cơ sở lí thuyết) | [Bầy Nhiễu](https://cuhpvn.github.io/game-vat-ly/bay-nhieu.html) | Vampire Survivors (poncle); Brotato (Blobfish) | Chiến thuật |
-| 71 | Tài liệu thực hành, Bài 4: Dao động kí, đo dao động trong mạch RLC (ôn cả Bài 4) | [Thí Nghiệm 5 Giây](https://cuhpvn.github.io/game-vat-ly/nam-giay.html) | WarioWare (Nintendo); Dumb Ways to Die (Metro Trains Melbourne) | Chơi nhanh |
-| 72 | Tài liệu thực hành, Bài 4: Chu kì dao động riêng của mạch LC (Bài 4, phần cơ sở lí thuyết) | [Săn Kho Báu](https://cuhpvn.github.io/game-vat-ly/do-kim-loai.html) | SteamWorld Dig (Image & Form); Dave the Diver (Mintrocket) | Xoay xở |
+| 3 | KHTN 6, Bài 45: Lực cản của nước (trang 160–161) | [Cá Nóc Phồng To](https://cuhpvn.github.io/game-vat-ly/ca-noc.html) | Feeding Frenzy (Sprout Games); Cuphead (Studio MDHR) | Chơi nhanh |
+| 4 | KHTN 6, Bài 48 và 49: Sự chuyển hoá năng lượng, năng lượng hao phí (trang 168–172) | [Xưởng Đổi Năng Lượng](https://cuhpvn.github.io/game-vat-ly/doi-nang-luong.html) | Overcooked (Ghost Town Games); Flow Free (Big Duck Games) | Xoay xở |
+| 5 | KHTN 7, Bài 2: Nguyên tử (trang 14–18) | [Trung Hoà](https://cuhpvn.github.io/game-vat-ly/trung-hoa.html) | Two Dots (Playdots); Best Fiends (Seriously) | Giải đố |
+| 6 | KHTN 7, Bài 8: Tốc độ chuyển động (trang 45–48) | [Làn Sóng Xanh](https://cuhpvn.github.io/game-vat-ly/lan-xanh.html) | Traffic Rider (Soner Kara); Crazy Taxi (Hitmaker) | Chơi nhanh |
+| 7 | KHTN 7, Bài 10: Đồ thị quãng đường – thời gian (trang 53–55) | [Chạy Tàu Đường Đơn](https://cuhpvn.github.io/game-vat-ly/chay-tau.html) | Mini Metro (Dinosaur Polo Club); Conduct THIS! (Northplay) | Giải đố |
+| 8 | KHTN 7, Bài 12: Sóng âm. Bài 13: Độ to và độ cao của âm (trang 60–67) | [Dàn Chai Hát](https://cuhpvn.github.io/game-vat-ly/chai-hat.html) | Perfect Slices và các game "canh vừa đủ" trên điện thoại; Rhythm Heaven (Nintendo) | Chơi nhanh |
+| 9 | KHTN 7, Bài 14: Phản xạ âm, chống ô nhiễm tiếng ồn (trang 68–71) | [Dơi Dẫn Đường](https://cuhpvn.github.io/game-vat-ly/doi-dan-duong.html) | Dark Echo (RAC7 Games); Flappy Bird (dotGears) | Khéo tay |
+| 10 | KHTN 7, Bài 15: Năng lượng ánh sáng. Tia sáng, vùng tối (trang 72–76) | [Mèo Núp Bóng](https://cuhpvn.github.io/game-vat-ly/nup-bong.html) | Metal Gear (Konami); Robbery Bob (Level Eight) | Khéo tay |
+| 11 | KHTN 7, Bài 16: Sự phản xạ ánh sáng (trang 78–81) | [Gương Trừ Ma](https://cuhpvn.github.io/game-vat-ly/guong-ma.html) | Luigi's Mansion (Nintendo); The Legend of Zelda: Ocarina of Time (Nintendo) | Chơi nhanh |
+| 12 | KHTN 7, Bài 17: Ảnh của vật qua gương phẳng (trang 82–85) | [Thế Giới Trong Gương](https://cuhpvn.github.io/game-vat-ly/guong-doi.html) | Pac-Man (Namco); Nhà gương ở hội chợ | Khéo tay |
+| 13 | KHTN 7, Bài 18 và 19: Nam châm, từ trường (trang 86–95) | [Đảo Cực](https://cuhpvn.github.io/game-vat-ly/dao-cuc.html) | Flappy Bird (dotGears); Ikaruga (Treasure) | Chơi nhanh |
+| 14 | KHTN 7, Bài 20: Chế tạo nam châm điện đơn giản (trang 96–98) | [Cẩu Từ](https://cuhpvn.github.io/game-vat-ly/cau-tu.html) | Máy gắp thú ở khu vui chơi; World of Goo (2D Boy) | Khéo tay |
+| 15 | KHTN 8, Bài 15: Áp suất trên một bề mặt (trang 64–66) | [Voi Đi Guốc](https://cuhpvn.github.io/game-vat-ly/voi-guoc.html) | Helix Jump (H8games); Downwell (Moppin) | Chơi nhanh |
+| 16 | KHTN 8, Bài 16: Áp suất chất lỏng. Áp suất khí quyển (trang 67–72) | [Giữ Đập Đêm Mưa](https://cuhpvn.github.io/game-vat-ly/vo-dap.html) | Đập chuột ở khu trò chơi; FTL (Subset Games) | Xoay xở |
+| 17 | KHTN 8, Bài 17: Lực đẩy Archimedes (trang 73–75) | [Tàu Ngầm Ham Ngọc](https://cuhpvn.github.io/game-vat-ly/tau-ngam.html) | Motherload (XGen Studios); Subnautica (Unknown Worlds) | Xoay xở |
+| 18 | KHTN 8, Bài 18 và 19: Moment lực, đòn bẩy (trang 76–83) | [Xiếc Bập Bênh](https://cuhpvn.github.io/game-vat-ly/bap-benh.html) | Tricky Towers (WeirdBeard); Trò bập bênh ở sân trường | Giải đố |
+| 19 | KHTN 8, Bài 20: Hiện tượng nhiễm điện do cọ xát (trang 84–87) | [Cọ Là Dính](https://cuhpvn.github.io/game-vat-ly/co-la-dinh.html) | Katamari Damacy (Namco); Hole.io (Voodoo) | Chơi nhanh |
+| 20 | KHTN 8, Bài 21: Dòng điện, nguồn điện (trang 88–90) | [Xếp Mạch](https://cuhpvn.github.io/game-vat-ly/xep-mach.html) | Block Blast! (Hungry Studio); Tetris | Giải đố |
+| 21 | KHTN 8, Bài 22 và 25: Mạch điện đơn giản, thực hành đo I và U (trang 91–94 và 102–104) | [Khu Phố Mất Điện](https://cuhpvn.github.io/game-vat-ly/khu-pho.html) | Pipe Mania (The Assembly Line); Overcooked (Ghost Town Games) | Giải đố |
+| 22 | KHTN 8, Bài 23: Tác dụng của dòng điện (trang 95–98) | [Vườn Điện](https://cuhpvn.github.io/game-vat-ly/vuon-dien.html) | Plants vs. Zombies (PopCap); Kingdom Rush (Ironhide) | Chiến thuật |
+| 23 | KHTN 8, Bài 24: Cường độ dòng điện và hiệu điện thế (trang 99–101) | [Bệnh Viện Đồ Điện](https://cuhpvn.github.io/game-vat-ly/benh-vien-dien.html) | Dò mìn (Minesweeper); Keep Talking and Nobody Explodes (Steel Crate Games) | Giải đố |
+| 24 | KHTN 8, Bài 28: Sự truyền nhiệt (trang 112–117) | [Cánh Cụt Chụm Lại](https://cuhpvn.github.io/game-vat-ly/chim-chum.html) | Bejeweled (PopCap); Phim tài liệu Hành trình của chim cánh cụt | Giải đố |
+| 25 | KHTN 9, Bài 2 và 3: Động năng, thế năng, cơ năng (trang 15–20) | [Thợ Đường Ray](https://cuhpvn.github.io/game-vat-ly/tau-luon.html) | Line Rider (Boštjan Čadež); RollerCoaster Tycoon (Chris Sawyer) | Khéo tay |
+| 26 | KHTN 9, Bài 5: Khúc xạ ánh sáng (trang 25–29) | [Cá Bắn Bọ](https://cuhpvn.github.io/game-vat-ly/ca-ban.html) | Duck Hunt (Nintendo); Hungry Shark Evolution (Ubisoft) | Khéo tay |
+| 27 | KHTN 9, Bài 6: Phản xạ toàn phần (trang 30–33) | [Kéo Cáp Quang](https://cuhpvn.github.io/game-vat-ly/cap-quang.html) | Mini Motorways (Dinosaur Polo Club); Flight Control (Firemint) | Xoay xở |
+| 28 | KHTN 9, Bài 7: Lăng kính. Phần màu sắc của vật (trang 34–38) | [Chém Màu Dưới Đèn](https://cuhpvn.github.io/game-vat-ly/chem-mau.html) | Fruit Ninja (Halfbrick); Hue (Fiddlesticks Games) | Chơi nhanh |
+| 29 | KHTN 9, Bài 8: Thấu kính (trang 40–45) | [Thợ Săn Ảnh](https://cuhpvn.github.io/game-vat-ly/san-anh.html) | Pokémon Snap (HAL Laboratory); Fatal Frame (Tecmo) | Khéo tay |
+| 30 | KHTN 9, Bài 10: Kính lúp. Bài tập thấu kính (trang 50–52) | [Truy Nã Tí Hon](https://cuhpvn.github.io/game-vat-ly/truy-na.html) | Hidden Folks (Adriaan de Jongh và Sylvain Tegroeg); Wally ở đâu? (Martin Handford) | Giải đố |
+| 31 | KHTN 9, Bài 11: Điện trở, định luật Ohm (trang 53–59) | [Rắn Dây Đồng](https://cuhpvn.github.io/game-vat-ly/ran-dong.html) | Rắn săn mồi (Nokia); Slither.io (Lowtech Studios) | Chơi nhanh |
+| 32 | KHTN 9, Bài 11 và 12: Định luật Ohm, mạch nối tiếp và song song (trang 53–63) | [Đấu Bài Ôm](https://cuhpvn.github.io/game-vat-ly/dau-bai-ohm.html) | Slay the Spire (Mega Crit); Balatro (LocalThunk) | Chiến thuật |
+| 33 | KHTN 9, Bài 13: Năng lượng của dòng điện và công suất điện (trang 64–66) | [Đêm Tiệc Quá Tải](https://cuhpvn.github.io/game-vat-ly/dem-tiec.html) | Overcooked (Ghost Town Games); Diner Dash | Xoay xở |
+| 34 | KHTN 9, Bài 14: Cảm ứng điện từ, nguyên tắc tạo ra dòng điện xoay chiều (trang 67–71; nâng cao: Vật lí 12, Bài 17, trang 72) | [Hải Đăng Đêm Ma](https://cuhpvn.github.io/game-vat-ly/hai-dang.html) | Plants vs. Zombies (PopCap); Luigi's Mansion (Nintendo) | Khéo tay |
+| 35 | KHTN 9, Bài 15: Tác dụng của dòng điện xoay chiều (trang 72–74) | [Điện Báo Viên](https://cuhpvn.github.io/game-vat-ly/dien-bao.html) | ZType (PhobosLab); Duolingo | Khéo tay |
+| 36 | KHTN 9, Bài 17: Một số dạng năng lượng tái tạo (trang 80–86) | [Làng Sáng Đèn](https://cuhpvn.github.io/game-vat-ly/lang-sang.html) | Cookie Clicker (Orteil); AdVenture Capitalist (Hyper Hippo) | Xoay xở |
+| 37 | Vật lí 10, Bài 12: Chuyển động ném (trang 49–52) | [Thả Hàng Cứu Trợ](https://cuhpvn.github.io/game-vat-ly/tha-hang.html) | Paperboy (Atari Games); Canabalt (Adam Saltsman) | Chơi nhanh |
+| 38 | Vật lí 10, Bài 28 và 29: Động lượng, định luật bảo toàn động lượng (trang 110–115) | [Súng Giật Ngoài Vũ Trụ](https://cuhpvn.github.io/game-vat-ly/sung-giat.html) | Asteroids (Atari); Luftrausers (Vlambeer) | Chơi nhanh |
+| 39 | Vật lí 10, Bài 31 và 32: Động học của chuyển động tròn đều, lực hướng tâm (trang 120–126) | [Nhảy Quỹ Đạo](https://cuhpvn.github.io/game-vat-ly/quy-dao.html) | Super Mario Galaxy (Nintendo); Temple Run (Imangi Studios) | Chơi nhanh |
+| 40 | Vật lí 11, Bài 1 tới 3: Dao động điều hoà, vận tốc và gia tốc (trang 6–16) | [Tháp Bánh Dao Động](https://cuhpvn.github.io/game-vat-ly/thap-banh.html) | Stack (Ketchapp) | Chơi nhanh |
+| 41 | Vật lí 11, Bài 4: Bài tập về dao động điều hoà (trang 17–19) | [Thả Kẹo](https://cuhpvn.github.io/game-vat-ly/tha-keo.html) | Cut the Rope (ZeptoLab); Stack (Ketchapp) | Chơi nhanh |
+| 42 | Vật lí 11, Bài 5: Động năng, thế năng, sự chuyển hoá năng lượng trong dao động điều hoà (trang 20–23) | [Cánh Cụt Trượt Đồi](https://cuhpvn.github.io/game-vat-ly/canh-cut.html) | Tiny Wings (Andreas Illiger); Alto's Adventure (Snowman) | Chơi nhanh |
+| 43 | Vật lí 11, Bài 6: Dao động tắt dần, dao động cưỡng bức, cộng hưởng (trang 24–27) | [Đu Cất Cánh](https://cuhpvn.github.io/game-vat-ly/du-cat-canh.html) | Learn to Fly (Light Bringer Games); Trò đu tre hội làng | Chơi nhanh |
+| 44 | Vật lí 11, Bài 6: Dao động tắt dần. Tài liệu Bài 4: các chế độ tắt dần của mạch RLC (trang 24–27) | [Xe Chở Trứng](https://cuhpvn.github.io/game-vat-ly/xe-trung.html) | Hill Climb Racing (Fingersoft) | Khéo tay |
+| 45 | Vật lí 11, Bài 7: Bài tập về sự chuyển hoá năng lượng trong dao động điều hoà (trang 28–30) | [Vượn Đu Dây](https://cuhpvn.github.io/game-vat-ly/vuon-du.html) | Stickman Hook (Madbox); Tiny Wings (Andreas Illiger) | Chơi nhanh |
+| 46 | Vật lí 11, Bài 8: Mô tả sóng (trang 32–36) | [Ếch Cưỡi Sóng](https://cuhpvn.github.io/game-vat-ly/ech-song.html) | Crossy Road (Hipster Whale); Frogger (Konami) | Chơi nhanh |
+| 47 | Vật lí 11, Bài 9: Sóng ngang, sóng dọc, sự truyền năng lượng của sóng cơ (trang 37–40) | [Trạm Báo Động Đất](https://cuhpvn.github.io/game-vat-ly/dong-dat.html) | GeoGuessr; Missile Command (Atari) | Giải đố |
+| 48 | Vật lí 11, Bài 10: Thực hành đo tần số của sóng âm (trang 41–43) | [Lướt Sóng Âm](https://cuhpvn.github.io/game-vat-ly/luot-song.html) | Guitar Hero (Harmonix); Dao động kí trong phòng thí nghiệm | Khéo tay |
+| 49 | Vật lí 11, Bài 11: Sóng điện từ, thang sóng điện từ (trang 44–47) | [Hải Quan Tia](https://cuhpvn.github.io/game-vat-ly/hai-quan.html) | Papers, Please (Lucas Pope); Hidden Folks (Adriaan de Jongh) | Xoay xở |
+| 50 | Vật lí 11, Bài 12: Giao thoa sóng (trang 48–51) | [Vịt Qua Đầm](https://cuhpvn.github.io/game-vat-ly/vit-qua-dam.html) | Lemmings (DMA Design) | Giải đố |
+| 51 | Vật lí 11, Bài 13: Sóng dừng (trang 52–54) | [Đàn Bầu Bắt Sâu](https://cuhpvn.github.io/game-vat-ly/dan-bau.html) | Trò đập chuột ở khu vui chơi; Rhythm Heaven (Nintendo) | Khéo tay |
+| 52 | Vật lí 11, Bài 15: Thực hành đo tốc độ truyền âm (trang 58–59) | [Thợ Săn Sấm](https://cuhpvn.github.io/game-vat-ly/san-sam.html) | GeoGuessr; Bắn tàu (Battleship) | Chơi nhanh |
+| 53 | Vật lí 11, Bài 16: Lực tương tác giữa hai điện tích (trang 61–64) | [Gôn Cu-lông](https://cuhpvn.github.io/game-vat-ly/gon-culong.html) | Angry Birds Space (Rovio); Desert Golfing (Justin Smith) | Giải đố |
+| 54 | Vật lí 11, Bài 17 và 18: Điện trường, điện trường đều (trang 65–75) | [Xưởng Lọc Bụi](https://cuhpvn.github.io/game-vat-ly/loc-bui.html) | Egg, dòng Game & Watch (Nintendo); Color Switch | Khéo tay |
+| 55 | Vật lí 11, Bài 19: Thế năng điện (trang 76–78) | [Pinball Tích Điện](https://cuhpvn.github.io/game-vat-ly/bi-dien.html) | 3D Pinball: Space Cadet (Cinematronics); Ikaruga (Treasure) | Khéo tay |
+| 56 | Vật lí 11, Bài 20: Điện thế. Bài 21: Tụ điện, bảo toàn điện tích (trang 79–88) | [San Điện](https://cuhpvn.github.io/game-vat-ly/san-dien.html) | Các game Water Sort; Câu đố đong nước bằng hai bình | Giải đố |
+| 57 | Vật lí 11, Bài 21: Tụ điện (trang 83–88) | [Tí Tụ Vượt Bão](https://cuhpvn.github.io/game-vat-ly/nhay-tu.html) | Tiao Yi Tiao, tức Jump Jump (Tencent) | Chơi nhanh |
+| 58 | Vật lí 11, Bài 21: Tụ điện, phần ghép tụ thành bộ (trang 86–87) | [Thả Tụ](https://cuhpvn.github.io/game-vat-ly/tha-tu.html) | Suika Game, tức trò ghép dưa hấu (Aladdin X) | Giải đố |
+| 59 | Vật lí 11, Bài 22: Cường độ dòng điện (trang 91–94) | [Đoàn Electron](https://cuhpvn.github.io/game-vat-ly/doan-electron.html) | Count Masters (Freeplay); Mob Control (Voodoo) | Chơi nhanh |
+| 60 | Vật lí 11, Bài 23: Điện trở, định luật Ohm. Phần đọc trị số điện trở (trang 95–101) | [Tiệm Vòng Màu](https://cuhpvn.github.io/game-vat-ly/tiem-vong-mau.html) | Papa's Pizzeria (Flipline); Cook, Serve, Delicious! (Vertigo) | Xoay xở |
+| 61 | Vật lí 11, Bài 24: Nguồn điện, Bài 26: Đo suất điện động và điện trở trong (trang 102–105, 111–113) | [Đua Xe Pin](https://cuhpvn.github.io/game-vat-ly/dua-pin.html) | Đồ chơi đua xe đường ray (slot car); F-Zero (Nintendo) | Khéo tay |
+| 62 | Vật lí 11, Bài 25: Năng lượng và công suất điện (trang 106–110) | [Bếp Điện Bốn Nồi](https://cuhpvn.github.io/game-vat-ly/bep-dien.html) | Overcooked (Ghost Town Games); Cooking Fever (Nordcurrent) | Xoay xở |
+| 63 | Vật lí 12, Bài 14: Từ trường (trang 56–60) | [Cờ Nam Châm](https://cuhpvn.github.io/game-vat-ly/co-nam-cham.html) | Into the Breach (Subset Games); Cờ vua đánh thế | Chiến thuật |
+| 64 | Vật lí 12, Bài 15: Lực từ tác dụng lên dòng điện, cảm ứng từ (trang 61–65) | [Thuyền Máy Tay](https://cuhpvn.github.io/game-vat-ly/dong-co.html) | Track & Field (Konami); Rhythm Heaven (Nintendo) | Khéo tay |
+| 65 | Vật lí 12, Bài 16: Từ thông, hiện tượng cảm ứng điện từ (trang 66–71) | [Giếng Phanh Từ](https://cuhpvn.github.io/game-vat-ly/phanh-tu.html) | Lunar Lander (Atari); Downwell (Moppin) | Khéo tay |
+| 66 | Vật lí 12, Bài 16: Từ thông, hiện tượng cảm ứng điện từ. Phần mở rộng: tự cảm (trang 66–71) | [Đánh Lửa](https://cuhpvn.github.io/game-vat-ly/danh-lua.html) | CSR Racing (NaturalMotion); OutRun (Sega) | Khéo tay |
+| 67 | Vật lí 12, Bài 17: Máy phát điện xoay chiều (trang 72–77) | [Giữ Nhịp 50](https://cuhpvn.github.io/game-vat-ly/giu-nhip.html) | Mini Metro (Dinosaur Polo Club); FTL (Subset Games) | Xoay xở |
+| 68 | Vật lí 12, Bài 18: Ứng dụng hiện tượng cảm ứng điện từ, máy biến áp (trang 78–81) | [Trạm Biến Áp](https://cuhpvn.github.io/game-vat-ly/tram-bien-ap.html) | Mini Metro (Dinosaur Polo Club); Trò chỉnh nước cho khách ở tiệm trà sữa | Xoay xở |
+| 69 | Vật lí 12, Bài 19: Điện từ trường, sóng điện từ. Vật lí 11, Bài 11: Sóng điện từ (VL12 trang 82–85, VL11 trang 44–47) | [Điệp Viên Dò Sóng](https://cuhpvn.github.io/game-vat-ly/do-song.html) | Câu cá trong Stardew Valley (ConcernedApe) | Khéo tay |
+| 70 | Vật lí 12, Bài 19: Điện từ trường, mô hình sóng điện từ (trang 82–85) | [Phủ Sóng](https://cuhpvn.github.io/game-vat-ly/phu-song.html) | Mini Metro (Dinosaur Polo Club); Islanders (Coatsink) | Xoay xở |
+| 71 | Vật lí 12, Bài 22: Phản ứng hạt nhân và năng lượng liên kết (trang 96–103) | [Nổ Dây Chuyền](https://cuhpvn.github.io/game-vat-ly/day-chuyen.html) | Boomshine (Danny Miller); Every Extend (Kanta Matsuhisa) | Giải đố |
+| 72 | Chuyên đề Vật lí 12, Bài 1: Dòng điện xoay chiều và chỉnh lưu (Chuyên đề học tập Vật lí 12) | [Lật Sóng](https://cuhpvn.github.io/game-vat-ly/lat-song.html) | Geometry Dash (RobTop Games); VVVVVV (Terry Cavanagh) | Chơi nhanh |
+| 73 | Tài liệu thực hành, Bài 4: Dao động điện từ trong mạch RLC (Bài 4, phần dao động tự do và tắt dần) | [Bóng Bàn LC](https://cuhpvn.github.io/game-vat-ly/bong-ban-lc.html) | Pong (Atari); Lethal League (Team Reptile) | Khéo tay |
+| 74 | Tài liệu Bài 4, thí nghiệm 1–3: Đo Rx, Cx, Lx bằng dao động kí (mục III.3) | [Siêu Trộm Lissajous](https://cuhpvn.github.io/game-vat-ly/trom-lissajous.html) | Phá khoá trong Skyrim (Bethesda); Trò "được ăn cả, ngã về không" | Giải đố |
+| 75 | Tài liệu Bài 4, thí nghiệm 4: Cộng hưởng RLC nối tiếp và LC song song (mục III.3; Chuyên đề Vật lí 12, Bài 2) | [Tháp Cộng Hưởng](https://cuhpvn.github.io/game-vat-ly/cong-huong.html) | Vampire Survivors (poncle); Peggle (PopCap) | Chiến thuật |
+| 76 | Chuyên đề Vật lí 12, Bài 1: Dòng xoay chiều qua cuộn dây và tụ điện. Tài liệu Bài 4: LC nối tiếp và song song (Tài liệu mục III, thí nghiệm 4) | [Tín Hiệu Vượt Ải](https://cuhpvn.github.io/game-vat-ly/vuot-ai.html) | Geometry Dash (RobTop), màn bay hình sóng; Jetpack Joyride (Halfbrick) | Chơi nhanh |
+| 77 | Chuyên đề Vật lí 12, Bài 1: Mạch RLC nối tiếp, giản đồ vectơ (Chuyên đề học tập Vật lí 12) | [Bài Véctơ](https://cuhpvn.github.io/game-vat-ly/bai-vecto.html) | Balatro (LocalThunk); Slay the Spire (Mega Crit) | Chiến thuật |
+| 78 | Tài liệu thực hành, Bài 4: Vai trò của R, L, C và chu kì dao động riêng (Bài 4, phần cơ sở lí thuyết) | [Bầy Nhiễu](https://cuhpvn.github.io/game-vat-ly/bay-nhieu.html) | Vampire Survivors (poncle); Brotato (Blobfish) | Chiến thuật |
+| 79 | Tài liệu thực hành, Bài 4: Dao động kí, đo dao động trong mạch RLC (ôn cả Bài 4) | [Thí Nghiệm 5 Giây](https://cuhpvn.github.io/game-vat-ly/nam-giay.html) | WarioWare (Nintendo); Dumb Ways to Die (Metro Trains Melbourne) | Chơi nhanh |
+| 80 | Tài liệu thực hành, Bài 4: Chu kì dao động riêng của mạch LC (Bài 4, phần cơ sở lí thuyết) | [Săn Kho Báu](https://cuhpvn.github.io/game-vat-ly/do-kim-loai.html) | SteamWorld Dig (Image & Form); Dave the Diver (Mintrocket) | Xoay xở |
 
 ## Lực, sóng và nam châm
 
-Lớp 6 và 7. Lò xo, ma sát, năng lượng, rồi tới âm, ánh sáng và nam châm điện.
+Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh sáng và nam châm điện.
 
 ### KHTN 6, Bài 42: Biến dạng của lò xo
 
@@ -176,6 +184,47 @@ Lớp 6 và 7. Lò xo, ma sát, năng lượng, rồi tới âm, ánh sáng và 
 - Điểm khác biệt: Bạn điều khiển ma sát chứ không điều khiển viên bi. Băng nhám và băng bóng đổi chỗ mỗi ván, và máy cũng phải tính theo đúng mặt băng đó.
 - Hợp với: chiến thuật. Người thích đấu trí từng lượt, chơi thong thả, từ lớp 6 trở lên.
 
+### KHTN 6, Bài 45: Lực cản của nước
+
+*trang 160–161. Game: [Cá Nóc Phồng To](https://cuhpvn.github.io/game-vat-ly/ca-noc.html)*
+
+**Mục tiêu cần đạt**
+
+- Thực hiện được thí nghiệm chứng tỏ vật chịu lực cản khi chuyển động trong nước.
+- Nêu được lực cản phụ thuộc diện tích mặt cản.
+- Giải thích được vì sao cá, tàu thuyền có dáng thon.
+
+**Nội dung**
+
+- Vật chuyển động trong nước chịu một lực cản, ngược với chiều chuyển động.
+- Mặt cản càng lớn thì lực cản càng mạnh.
+- Không khí cũng cản, nhưng yếu hơn nước nhiều. Vận động viên đua xe đạp cúi gập người để giảm mặt cản.
+- Cá mập, cá kiếm, cá ngừ có thân thon nên bơi nhanh mà đỡ tốn sức.
+
+**Thí nghiệm: Kéo tấm cản trong nước.** Dụng cụ: Chậu nước dài hoặc bồn rửa, nắp hộp nhựa phẳng, dây, lực kế hoặc dây chun kèm thước.
+
+1. Buộc dây vào nắp hộp, dựng đứng nắp để mặt phẳng hướng về phía kéo.
+2. Kéo đều trong không khí, đọc số chỉ lực kế hoặc độ dãn dây chun.
+3. Kéo với cùng tốc độ trong nước, đọc lại.
+4. Xoay nắp nằm ngang theo hướng kéo rồi làm lần nữa. Lần nào nặng tay nhất?
+
+**Tự kiểm tra**
+
+- Lội dưới nước ngang ngực khó hơn đi trên bờ. Vì sao? *Nước cản mạnh hơn không khí, mà mặt cản lúc này là gần nửa thân người.*
+- Muốn dừng nhanh khi đang bơi thì làm gì? *Dựng người và xoè tay ra, mặt cản lớn lên nên lực cản mạnh hơn.*
+
+**Trong mạch RLC:** Trong mạch RLC, điện trở R đóng vai lực cản. Lắc con lắc dưới nước thì nó tắt rất nhanh, giống mạch có R lớn. Trong không khí thì lắc lâu hơn, giống mạch có R nhỏ.
+
+**Game Cá Nóc Phồng To** (bơi, ăn tép, phồng gai đúng lúc)
+
+- **Rê chuột** để bơi, thon người thì mới ăn được tép.
+- **Giữ** chuột để phồng to và xù gai. Kẻ săn mồi lao vào là bị đâm, phồng sát nút thì gấp đôi điểm.
+- Gặp lưới thì phải thon lại mới chui lọt. Vòng quanh mình là hơi, hết hơi thì xẹp.
+- Kiến thức nằm ở đâu: Game cho lực cản tỉ lệ với diện tích và với bình phương tốc độ. Phần diện tích có trong sách, phần bình phương là kiến thức mở rộng. Phồng lên thì mặt cản gấp sáu lần, con số này được chọn cho dễ thấy.
+- Lấy ý tưởng từ: *Feeding Frenzy (Sprout Games)* (bơi khắp nơi ăn con nhỏ, né con to); *Cuphead (Studio MDHR)* (đỡ đòn sát nút thì được thưởng).
+- Điểm khác biệt: Hai dáng người là hai bộ lực cản khác nhau thật sự. Phồng lên là phanh gấp, là áo giáp, mà cũng là lúc dễ mắc lưới nhất.
+- Hợp với: chơi nhanh. Trẻ em và người thích phản xạ nhanh, chơi bằng một ngón tay cũng được.
+
 ### KHTN 6, Bài 48 và 49: Sự chuyển hoá năng lượng, năng lượng hao phí
 
 *trang 168–172. Game: [Xưởng Đổi Năng Lượng](https://cuhpvn.github.io/game-vat-ly/doi-nang-luong.html)*
@@ -266,6 +315,53 @@ Lớp 6 và 7. Lò xo, ma sát, năng lượng, rồi tới âm, ánh sáng và 
 - Lấy ý tưởng từ: *Two Dots (Playdots)* (kéo ngón tay nối các chấm, có số lượt mỗi bàn); *Best Fiends (Seriously)* (chuỗi càng dài thưởng càng lớn).
 - Điểm khác biệt: Không ghép cùng màu mà ghép cho tổng bằng 0. Một hạt −3 lẻ loi thành cơ hội gom ba hạt cộng để kéo chuỗi dài.
 - Hợp với: giải đố. Người chơi ghép hình trên điện thoại, học sinh mới làm quen số âm.
+
+### KHTN 7, Bài 8: Tốc độ chuyển động
+
+*trang 45–48. Game: [Làn Sóng Xanh](https://cuhpvn.github.io/game-vat-ly/lan-xanh.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được ý nghĩa vật lí của tốc độ.
+- Tính được tốc độ từ quãng đường và thời gian.
+- Kể và đổi được các đơn vị tốc độ thường dùng.
+
+**Nội dung**
+
+- Tốc độ cho biết vật chuyển động nhanh hay chậm, bằng quãng đường đi được trong một đơn vị thời gian.
+- Biết hai đại lượng thì tính được đại lượng thứ ba.
+- Đơn vị thường dùng là m/s và km/h. 1 m/s = 3,6 km/h.
+- Một số tốc độ: đi bộ 1,5 m/s, xe đạp 4 m/s, xe máy điện 7 m/s, ô tô 14 m/s, máy bay 200 m/s.
+- Trên cả quãng đường, tốc độ tính được là tốc độ trung bình.
+
+**Công thức**
+
+- `v = s / t`: tốc độ
+- `s = v·t,   t = s / v`: quãng đường và thời gian
+
+**Thí nghiệm: Đo tốc độ đi bộ của bạn.** Dụng cụ: Thước dây, phấn, đồng hồ bấm giây.
+
+1. Kẻ hai vạch cách nhau 10 m trên sân.
+2. Đi bộ bình thường qua hai vạch, nhờ bạn bấm giờ. Làm ba lần rồi lấy trung bình.
+3. Tính tốc độ ra m/s rồi đổi sang km/h.
+4. Đoán thời gian đi từ nhà tới trường, rồi đi thật để kiểm tra.
+
+**Tự kiểm tra**
+
+- Đèn còn 8 giây nữa mới xanh, bạn cách ngã tư 120 m. Nên đi bao nhiêu? *120 : 8 = 15 m/s, tức 54 km/h. Đi nhanh hơn thì tới nơi đèn vẫn đỏ. Ở phố giới hạn 50 km/h thì đi chậm hơn một chút, lúc tới đèn đã xanh rồi.*
+- Đi 5 km hết 30 phút. Tốc độ bằng bao nhiêu? *10 km/h, khoảng 2,8 m/s.*
+
+**Trong mạch RLC:** Đèn xanh lặp lại theo chu kì, muốn qua trót lọt thì phải tới đúng pha. Đẩy một mạch dao động cũng vậy: đẩy đúng nhịp thì biên độ lớn dần, lệch nhịp thì mất công.
+
+**Game Làn Sóng Xanh** (lái xe, canh tốc độ)
+
+- **Rê lên xuống** để đi nhanh hay chậm, **rê ngang** để đổi làn.
+- Vạch xanh trên thước là khoảng tốc độ tới ngã tư đúng lúc đèn xanh. Giữ kim trong đó.
+- Vượt xe chậm, nhặt hộp cơm để thêm giờ. Hết giờ hoặc hết mạng thì nghỉ.
+- Kiến thức nằm ở đâu: Khoảng tốc độ xanh trên thước được tính bằng v = s/t từ quãng đường còn lại và giờ bật đèn. Tốc độ các xe lấy theo bảng 8.2 trong sách. Xe trong game đi được tới 28 m/s, ra đường thật thì phải theo biển báo và giữ khoảng cách.
+- Lấy ý tưởng từ: *Traffic Rider (Soner Kara)* (lách qua xe chậm ở khoảng cách sát sạt); *Crazy Taxi (Hitmaker)* (đồng hồ chạy lùi, tới nơi thì được cộng giờ).
+- Điểm khác biệt: Phóng hết ga không phải cách thắng. Đi đúng tốc độ thì đèn nào tới nơi cũng vừa xanh, cảm giác rất đã.
+- Hợp với: chơi nhanh. Người thích lái xe nhưng muốn dùng đầu, học sinh lớp 7.
 
 ### KHTN 7, Bài 10: Đồ thị quãng đường – thời gian
 
@@ -619,7 +715,98 @@ Lớp 6 và 7. Lò xo, ma sát, năng lượng, rồi tới âm, ánh sáng và 
 
 ## Cân bằng lực và mạch điện đầu tiên
 
-Lớp 8. Lực đẩy Archimedes, đòn bẩy, rồi tới điện tích, mạch kín, đo I và U.
+Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, rồi tới điện tích, mạch kín, đo I và U.
+
+### KHTN 8, Bài 15: Áp suất trên một bề mặt
+
+*trang 64–66. Game: [Voi Đi Guốc](https://cuhpvn.github.io/game-vat-ly/voi-guoc.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được áp suất sinh ra khi có áp lực tác dụng lên một diện tích bề mặt.
+- Tính được áp suất, kể được các đơn vị áp suất.
+- Nêu được cách tăng, giảm áp suất trong đời sống.
+
+**Nội dung**
+
+- Áp lực là lực ép vuông góc với mặt bị ép.
+- Áp suất bằng áp lực chia cho diện tích mặt bị ép.
+- Đơn vị là paxcan: 1 Pa = 1 N/m². Còn dùng bar, atm, mmHg.
+- Muốn tăng áp suất thì ép mạnh hơn hoặc thu nhỏ mặt bị ép: mũi đinh, lưỡi dao, ống hút đầu nhọn.
+- Muốn giảm áp suất thì trải rộng mặt bị ép: bản xích xe tăng, móng nhà, ván trượt tuyết.
+
+**Công thức**
+
+- `p = F / S`: F tính bằng N, S tính bằng m², p tính bằng Pa
+
+**Thí nghiệm: Viên gạch trên bột.** Dụng cụ: Khay bột mì hoặc cát mịn, hộp chữ nhật nặng như hộp sữa đầy, thước.
+
+1. San phẳng mặt bột. Đặt hộp nằm xuống, đo vết lún.
+2. San lại, dựng đứng cũng chiếc hộp đó, đo vết lún.
+3. Chồng thêm một hộp nữa rồi đo.
+4. Trong ba lần, lần nào áp lực đổi, lần nào diện tích đổi?
+
+**Tự kiểm tra**
+
+- Xe tăng nặng 350 000 N, xích chạm đất 1,5 m². Áp suất bằng bao nhiêu? *Khoảng 233 000 Pa.*
+- Ô tô nặng 25 000 N, bánh chạm đất 250 cm². Áp suất lớn hơn hay nhỏ hơn xe tăng? *25 000 : 0,025 = 1 000 000 Pa, gấp hơn bốn lần xe tăng. Vì vậy xe tăng đi được trên đất mềm.*
+
+**Trong mạch RLC:** Tụ điện cũng có chuyện diện tích: bản tụ càng rộng thì chứa được càng nhiều điện tích ở cùng một hiệu điện thế, tức là điện dung C càng lớn.
+
+**Game Voi Đi Guốc** (rơi tự do, đổi giày đúng tầng)
+
+- **Giữ** chuột là đi guốc nhọn, chọc thủng sàn cứng.
+- **Thả** ra là đi ván to, đáp êm lên gối bông. Đi guốc mà giẫm gối thì mất mạng.
+- **Rê ngang** để chọn ô. Trần gai đuổi theo sau lưng, đừng đứng lại lâu.
+- Kiến thức nằm ở đâu: Áp suất tính đúng bằng lực chia diện tích: guốc 0,01 m², ván 1 m². Lực ép lúc rơi được cho tăng theo tốc độ, đây là ước chừng. Ngưỡng vỡ của gỗ, gạch, bê tông là số chọn cho dễ chơi.
+- Lấy ý tưởng từ: *Helix Jump (H8games)* (rơi xuyên qua từng tầng, tầng nào né tầng nào); *Downwell (Moppin)* (rơi mãi xuống dưới, trên đầu là chuỗi điểm nhân).
+- Điểm khác biệt: Chỉ có một nút, và nút đó đổi diện tích bàn chân. Voi ăn càng nhiều thì đập bê tông càng khoẻ, nhưng gối bông cũng bắt đầu thủng.
+- Hợp với: chơi nhanh. Người thích game rơi nhanh, chơi từng ván một hai phút.
+
+### KHTN 8, Bài 16: Áp suất chất lỏng. Áp suất khí quyển
+
+*trang 67–72. Game: [Giữ Đập Đêm Mưa](https://cuhpvn.github.io/game-vat-ly/vo-dap.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được chất lỏng gây áp suất lên thành bình và mọi vật trong lòng nó.
+- Nêu được áp suất tác dụng vào chất lỏng được truyền nguyên vẹn theo mọi hướng.
+- Lấy được ví dụ về áp suất khí quyển và ứng dụng của nó.
+
+**Nội dung**
+
+- Chất lỏng gây áp suất theo mọi phương. Càng sâu, áp suất càng lớn.
+- Áp suất tác dụng lên chất lỏng trong bình kín được truyền nguyên vẹn đi mọi hướng. Máy nén thuỷ lực dùng điều này để biến lực nhỏ thành lực lớn.
+- Không khí cũng có trọng lượng nên ép lên mọi vật, gọi là áp suất khí quyển.
+- Giác mút dính tường, bình xịt, tiếng động trong tai khi lên cao đều do áp suất không khí.
+
+**Công thức**
+
+- `p = d·h`: d là trọng lượng riêng chất lỏng, h là độ sâu (phần mở rộng)
+
+**Thí nghiệm: Chai nước ba lỗ.** Dụng cụ: Chai nhựa 1,5 lít, đinh, băng dính, chậu.
+
+1. Dùi ba lỗ thẳng hàng ở ba độ cao khác nhau, dán băng dính kín lại.
+2. Đổ đầy nước, đặt chai trên mép chậu rồi bóc băng dính cùng lúc.
+3. So sánh ba tia nước: lỗ nào phun mạnh nhất?
+4. Vặn chặt nắp chai lại. Vì sao nước chảy yếu dần rồi gần như ngừng?
+
+**Tự kiểm tra**
+
+- Vì sao đập thuỷ điện có chân dày hơn mặt? *Càng xuống sâu áp suất nước càng lớn nên chân đập phải chịu lực mạnh hơn.*
+- Nước có d = 10 000 N/m³. Ở độ sâu 20 m áp suất do nước gây ra bằng bao nhiêu? *10 000 × 20 = 200 000 Pa, gần gấp đôi áp suất khí quyển.*
+
+**Trong mạch RLC:** Hồ nước giống một chiếc tụ điện: mực nước là hiệu điện thế, dòng nước là dòng điện, lỗ thủng là điện trở. Nước càng cao thì chảy càng mạnh, vơi đi thì chảy yếu dần, giống tụ phóng điện.
+
+**Game Giữ Đập Đêm Mưa** (chạy vá lỗ, giữ làng)
+
+- **Rê** hải ly tới lỗ thủng rồi **giữ** chuột cho tới khi đóng xong nút.
+- Mưa làm nước dâng, áp suất tăng thì nút cũ bật ra. Nút nào đỏ thì gia cố thêm.
+- Giữ phím **E** để mở cửa xả: hồ hạ xuống nhưng làng ngập thêm. Chuột đục đập thì gõ nó.
+- Kiến thức nằm ở đâu: Áp suất ở mỗi lỗ tính đúng p = d·h, 10 điểm ảnh là 1 mét. Lượng nước phun tỉ lệ với căn bậc hai của độ sâu, đúng định luật Torricelli ở bậc học cao hơn. Sức giữ của cái nút và lũ chuột là luật chơi.
+- Lấy ý tưởng từ: *Đập chuột ở khu trò chơi* (thấy chỗ nào nhô lên thì lao tới gõ); *FTL (Subset Games)* (chạy đi vá lỗ thủng, chỗ nào nguy thì vá trước).
+- Điểm khác biệt: Cả con đập nối với nhau qua mực nước. Mở cửa xả thì mọi lỗ đều phun yếu đi, đổi lại làng ngập thêm, và bạn phải tự chọn lúc nào đáng.
+- Hợp với: xoay xở. Người thích cảm giác xoay xở nhiều việc một lúc.
 
 ### KHTN 8, Bài 17: Lực đẩy Archimedes
 
@@ -920,6 +1107,48 @@ Lớp 8. Lực đẩy Archimedes, đòn bẩy, rồi tới điện tích, mạch
 - Điểm khác biệt: Manh mối là số đo vôn kế thật. Biết đo ở giữa là tìm ra chỗ đứt trong 2–3 lần, đúng cách thợ điện làm.
 - Hợp với: giải đố. Người thích suy luận. Hợp làm hoạt động khởi động đầu tiết học đo U và I.
 
+### KHTN 8, Bài 28: Sự truyền nhiệt
+
+*trang 112–117. Game: [Cánh Cụt Chụm Lại](https://cuhpvn.github.io/game-vat-ly/chim-chum.html)*
+
+**Mục tiêu cần đạt**
+
+- Lấy được ví dụ về dẫn nhiệt, đối lưu, bức xạ nhiệt.
+- Kể được vật dẫn nhiệt tốt, vật cách nhiệt tốt và công dụng.
+- Vận dụng để giải thích cách giữ ấm, làm mát trong đời sống.
+
+**Nội dung**
+
+- Nhiệt tự truyền từ chỗ nóng sang chỗ lạnh.
+- Dẫn nhiệt: các hạt va chạm và truyền động năng cho nhau, vật tiếp xúc nhau thì có. Kim loại dẫn tốt, len và không khí dẫn kém.
+- Đối lưu: dòng chất lỏng hoặc chất khí mang nhiệt đi, như gió thổi mát hoặc nước sôi cuộn lên.
+- Bức xạ nhiệt: truyền bằng tia nhiệt, đi được cả trong chân không. Mặt sẫm, xù xì thì hấp thụ mạnh.
+- Phích nước chặn cả ba cách bằng lớp chân không và mặt tráng bạc.
+
+**Thí nghiệm: Đàn cốc chụm lại.** Dụng cụ: Bảy cốc giấy giống nhau, nước ấm khoảng 50 °C, nhiệt kế, quạt nhỏ.
+
+1. Rót nước ấm bằng nhau vào bảy cốc. Xếp sáu cốc chụm quanh một cốc ở giữa.
+2. Đo nhiệt độ cốc giữa và một cốc ngoài rìa, ghi lại.
+3. Bật quạt thổi nhẹ từ một phía trong 10 phút.
+4. Đo lại cốc giữa, cốc đón gió, cốc khuất gió. Cốc nào nguội nhất?
+
+**Tự kiểm tra**
+
+- Vì sao mặc nhiều áo mỏng ấm hơn một áo dày? *Giữa các lớp áo có không khí, mà không khí dẫn nhiệt rất kém.*
+- Chạm tay vào thìa thép và thìa gỗ trong cùng một phòng, vì sao thìa thép lạnh hơn? *Hai thìa cùng nhiệt độ, nhưng thép dẫn nhiệt từ tay đi nhanh hơn nhiều.*
+
+**Trong mạch RLC:** Nhiệt đi từ chỗ nóng sang chỗ lạnh giống dòng điện đi từ điện thế cao xuống điện thế thấp. Cốc nước nguội dần theo đường cong giống hệt đường tụ điện phóng qua điện trở.
+
+**Game Cánh Cụt Chụm Lại** (đổi chỗ, giữ ấm cả đàn)
+
+- **Bấm** một con rồi **bấm** con khác, hai con đổi chỗ cho nhau.
+- Số trên bụng là thân nhiệt. Dưới 30 độ thì đông cứng, trên 42 độ thì bỏ đi.
+- Hai con lệch nhau càng nhiều độ thì càng nhiều điểm. Giữ con ấp trứng đủ ấm cho trứng nở.
+- Kiến thức nằm ở đâu: Nhiệt truyền giữa hai con tỉ lệ với độ chênh nhiệt độ, gió lấy nhiệt tỉ lệ với độ chênh so với không khí. Thân nhiệt đổi nhanh hơn ngoài đời hàng trăm lần cho vừa một ván chơi. Bức xạ nhiệt không được tính.
+- Lấy ý tưởng từ: *Bejeweled (PopCap)* (đổi chỗ hai món để ăn điểm); *Phim tài liệu Hành trình của chim cánh cụt* (cả đàn thay phiên nhau đứng vào giữa cho ấm).
+- Điểm khác biệt: Nhiệt độ của từng con được tính từ bạn đứng cạnh và hướng gió, không theo kịch bản. Gió đổi chiều là phải nghĩ lại cả đàn.
+- Hợp với: giải đố. Người thích đồ dễ thương, học sinh lớp 8, chơi cùng trẻ nhỏ được.
+
 ## Năng lượng, điện trở, cảm ứng
 
 Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm sinh ra dòng điện, điện xoay chiều và các nguồn điện sạch.
@@ -1153,6 +1382,51 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Lấy ý tưởng từ: *Pokémon Snap (HAL Laboratory)* (chụp thú hoang, chấm điểm từng tấm); *Fatal Frame (Tecmo)* (máy ảnh là vũ khí, để càng gần càng ăn đậm).
 - Điểm khác biệt: Phải tự lấy nét bằng tay theo công thức thấu kính. Thú càng gần thì chỗ ảnh rõ dời càng nhanh, đúng như khi chụp thật.
 - Hợp với: khéo tay. Người thích chụp ảnh, người thích cảm giác thót tim.
+
+### KHTN 9, Bài 10: Kính lúp. Bài tập thấu kính
+
+*trang 50–52. Game: [Truy Nã Tí Hon](https://cuhpvn.github.io/game-vat-ly/truy-na.html)*
+
+**Mục tiêu cần đạt**
+
+- Mô tả được cấu tạo và cách sử dụng kính lúp.
+- Tính được số bội giác từ tiêu cự.
+- Vẽ được sơ đồ tỉ lệ để giải bài tập về thấu kính hội tụ.
+
+**Nội dung**
+
+- Kính lúp là thấu kính hội tụ có tiêu cự ngắn, cỡ vài centimet.
+- Đặt vật trong khoảng từ quang tâm O tới tiêu điểm F thì thấy ảnh ảo, cùng chiều, to hơn vật.
+- Cách dùng: đặt kính sát vật rồi từ từ dịch ra xa cho tới khi nhìn rõ.
+- Số ghi trên vành kính như 2×, 5×, 10× là số bội giác. Số càng lớn thì tiêu cự càng ngắn.
+
+**Công thức**
+
+- `G = 25 / f`: f tính bằng cm, 25 cm là khoảng nhìn rõ ngắn nhất
+
+**Thí nghiệm: Đo tiêu cự kính lúp.** Dụng cụ: Kính lúp, thước, giấy trắng, trang báo.
+
+1. Hứng ảnh cửa sổ ở xa lên giấy, đo khoảng cách từ kính tới giấy. Đó gần đúng là tiêu cự f.
+2. Tính 25 : f rồi so với số ghi trên vành kính.
+3. Đặt kính sát trang báo rồi nâng dần lên. Chữ thay đổi thế nào?
+4. Nâng quá tiêu cự thì chữ ra sao? Đừng dùng kính lúp nhìn Mặt Trời.
+
+**Tự kiểm tra**
+
+- Kính lúp có f = 5 cm. Số bội giác bằng bao nhiêu? *G = 25 : 5 = 5, ghi là 5×.*
+- Vật đặt cách kính lúp 8 cm, tiêu cự 5 cm. Có thấy ảnh ảo phóng to không? *Không. Vật ở ngoài tiêu cự nên cho ảnh thật, ngược chiều.*
+
+**Trong mạch RLC:** Nâng kính tới đúng chỗ thì hình rõ nhất, quá tay thì hỏng. Xoay núm dò đài cũng vậy: tới đúng tần số cộng hưởng của mạch LC thì tiếng rõ nhất.
+
+**Game Truy Nã Tí Hon** (soi kính lúp, tìm nghi phạm)
+
+- **Rê** kính lúp trên giấy. Rê chậm lại thì hình mới phóng to.
+- Đối chiếu với tranh truy nã: con gì, màu gì, mũ, kính, ria mép. Đúng thì **bấm**.
+- Phím **E** đổi kính: 3× nhìn được vùng rộng, 6× nhìn được cái ria.
+- Kiến thức nằm ở đâu: Độ phóng đại trong kính đúng bằng số ghi trên vành, tiêu cự tính theo 25 : G. Kính tự nâng dần khi tay rê chậm, bỏ qua ảnh bị méo và mờ ở mép. Kính thật có số bội giác càng lớn thì mặt kính thường càng nhỏ.
+- Lấy ý tưởng từ: *Hidden Folks (Adriaan de Jongh và Sylvain Tegroeg)* (tìm một nhân vật tí xíu giữa đám đông); *Wally ở đâu? (Martin Handford)* (kẻ giống gần hết, chỉ khác một nét).
+- Điểm khác biệt: Hình trong kính được vẽ lại ở đúng tỉ lệ phóng đại, nên nét nhỏ như cái ria chỉ hiện ra khi kính đủ mạnh. Kính mạnh thì vùng nhìn lại hẹp.
+- Hợp với: giải đố. Người thích tìm đồ vật ẩn, chơi chung cả nhà được.
 
 ### KHTN 9, Bài 11: Điện trở, định luật Ohm
 
@@ -1424,7 +1698,7 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 
 ## Dao động và sóng
 
-Lớp 10 và 11. Ném ngang, chuyển động tròn, cộng hưởng, tắt dần, giao thoa: những thứ mạch RLC cũng làm y như vậy.
+Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng hưởng, tắt dần, giao thoa: những thứ mạch RLC cũng làm y như vậy.
 
 ### Vật lí 10, Bài 12: Chuyển động ném
 
@@ -1471,6 +1745,54 @@ Lớp 10 và 11. Ném ngang, chuyển động tròn, cộng hưởng, tắt dầ
 - Lấy ý tưởng từ: *Paperboy (Atari Games)* (vừa chạy vừa ném báo trúng cửa từng nhà); *Canabalt (Adam Saltsman)* (tự chạy tới trước, càng lúc càng nhanh).
 - Điểm khác biệt: Chọn độ cao là chọn mức cược: lên cao nhân ba điểm nhưng thùng rơi lâu hơn, phải thả sớm cả trăm mét.
 - Hợp với: chơi nhanh. Người có vài phút rảnh, học sinh lớp 10.
+
+### Vật lí 10, Bài 28 và 29: Động lượng, định luật bảo toàn động lượng
+
+*trang 110–115. Game: [Súng Giật Ngoài Vũ Trụ](https://cuhpvn.github.io/game-vat-ly/sung-giat.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được định nghĩa và ý nghĩa của động lượng.
+- Phát biểu được định luật bảo toàn động lượng cho hệ kín.
+- Giải thích được sự giật lùi của súng và chuyển động của tên lửa.
+
+**Nội dung**
+
+- Động lượng là tích của khối lượng và vận tốc, có hướng cùng hướng vận tốc.
+- Lực tác dụng trong một khoảng thời gian làm động lượng thay đổi. Phần thay đổi bằng xung lượng của lực.
+- Hệ kín là hệ không có ngoại lực, hoặc ngoại lực cân bằng nhau. Động lượng toàn phần của hệ kín không đổi.
+- Hai người đứng yên trên sân băng đẩy nhau thì lùi ra hai phía, người nhẹ hơn đi nhanh hơn.
+- Tên lửa phụt khí ra sau nên được đẩy về trước, không cần không khí để đạp vào.
+
+**Công thức**
+
+- `p = m·v`: động lượng, đơn vị kg·m/s
+- `F·Δt = Δp`: xung lượng của lực
+- `M·V = m·v`: độ lớn khi giật lùi từ trạng thái đứng yên
+
+**Thí nghiệm: Xe bóng bay.** Dụng cụ: Bóng bay, ống hút, băng dính, xe đồ chơi nhẹ, thước, đồng hồ.
+
+1. Gắn ống hút vào miệng bóng, dán bóng lên xe, ống hút chĩa ra sau.
+2. Thổi bóng, bịt ống hút rồi đặt xe xuống sàn phẳng.
+3. Thả tay, đo quãng đường xe đi được.
+4. Đặt thêm vài đồng xu lên xe rồi làm lại. Vì sao xe đi chậm hơn?
+
+**Tự kiểm tra**
+
+- Người 70 kg cầm quả tạ 5 kg, đứng yên trên sân băng rồi ném tạ đi với tốc độ 7 m/s. Người lùi nhanh bao nhiêu? *V = 5 × 7 : 70 = 0,5 m/s.*
+- Vật 2 kg chạy 3 m/s dính vào vật 1 kg đứng yên. Tốc độ sau đó bằng bao nhiêu? *6 : 3 = 2 m/s, vì động lượng 6 kg·m/s được giữ nguyên.*
+
+**Trong mạch RLC:** Cuộn cảm L trong mạch có quán tính giống khối lượng: dòng điện đang chạy thì không dừng ngay được. Tích L·i đóng vai trò giống động lượng m·v.
+
+**Game Súng Giật Ngoài Vũ Trụ** (bắn quái, đi bằng sức giật)
+
+- **Rê chuột** để ngắm, **bấm** để bắn. Mỗi phát đẩy bạn lùi về phía ngược lại.
+- **Giữ** rồi thả ra để bắn phát nặng: tốn hai viên, giật mạnh gấp ba.
+- Hạ quái để rơi pin, trôi tới nhặt pin thì được thêm đạn và điểm.
+- Kiến thức nằm ở đâu: Độ giật tính đúng V = m·v : M với người 70 kg. Đạn trong game nặng tới 8 kg để giật cho rõ, đạn thật chỉ vài gam nên phải bắn hàng nghìn viên mới được như vậy. Va vào vách trạm thì bật lại chậm hơn, và tốc độ của người bị chặn trên cho dễ điều khiển.
+- Lấy ý tưởng từ: *Asteroids (Atari)* (trôi theo quán tính giữa đám đá bay); *Luftrausers (Vlambeer)* (lái bằng đà, tắt máy vẫn trôi).
+- Điểm khác biệt: Không có nút di chuyển. Viên đạn vừa là vũ khí vừa là chân đi, nên mỗi phát bắn đều phải nghĩ cả hai chuyện.
+- Hợp với: chơi nhanh. Người chơi quen tay, thích bắn súng, học sinh lớp 10.
 
 ### Vật lí 10, Bài 31 và 32: Động học của chuyển động tròn đều, lực hướng tâm
 
@@ -2589,7 +2911,7 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 
 ## Từ trường và cảm ứng
 
-Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ.
+Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài về phản ứng dây chuyền.
 
 ### Vật lí 12, Bài 14: Từ trường
 
@@ -2958,6 +3280,54 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ.
 - Lấy ý tưởng từ: *Mini Metro (Dinosaur Polo Club)* (thành phố mọc dần, mỗi tuần thêm một món); *Islanders (Coatsink)* (đặt công trình, nhìn vòng ảnh hưởng để tính chỗ).
 - Điểm khác biệt: Vừa là bài toán che kín bản đồ, vừa là bài toán tô màu: hai vùng chồng nhau phải khác kênh. Nhà mất sóng nói rõ lí do, do xa, do nhiễu hay do nghẽn.
 - Hợp với: xoay xở. Người thích quy hoạch nhẹ nhàng, học sinh thắc mắc vì sao điện thoại mất sóng.
+
+### Vật lí 12, Bài 22: Phản ứng hạt nhân và năng lượng liên kết
+
+*trang 96–103. Game: [Nổ Dây Chuyền](https://cuhpvn.github.io/game-vat-ly/day-chuyen.html)*
+
+**Mục tiêu cần đạt**
+
+- Nêu được phản ứng hạt nhân bảo toàn số khối và điện tích.
+- Mô tả được phản ứng phân hạch và phản ứng dây chuyền.
+- Nêu được ý nghĩa của hệ số k và vai trò của việc điều khiển phản ứng.
+
+**Nội dung**
+
+- Trong phản ứng hạt nhân, tổng số khối và tổng điện tích trước và sau bằng nhau.
+- Phân hạch: hạt nhân nặng như U-235 hấp thụ neutron chậm rồi vỡ thành hai hạt nhân nhẹ hơn, kèm theo vài neutron và khoảng 200 MeV.
+- Neutron sinh ra lại làm vỡ hạt nhân khác, tạo thành phản ứng dây chuyền.
+- k là số neutron trung bình còn lại sau mỗi phân hạch gây được phân hạch mới. k < 1 thì tắt dần, k ≥ 1 thì tự duy trì.
+- Lượng chất phân hạch ít quá thì neutron bay hết ra ngoài. Khối lượng vừa đủ để k = 1 gọi là khối lượng tới hạn.
+- Lò phản ứng dùng các thanh hấp thụ neutron để giữ k = 1.
+
+**Công thức**
+
+- `E = m·c²`: liên hệ giữa khối lượng và năng lượng
+- `n + ²³⁵U → ⁹⁵Y + ¹³⁸I + 3n`: một kiểu phân hạch của U-235
+
+**Thí nghiệm: Dây chuyền domino.** Dụng cụ: Khoảng 40 quân domino, thước, điện thoại quay chậm.
+
+1. Xếp một hàng 10 quân, mỗi quân chỉ đổ trúng một quân. Đó là k = 1.
+2. Xếp hình cây, mỗi quân đổ trúng hai quân. Đó là k = 2.
+3. Quay phim, so sánh số quân đổ sau mỗi giây.
+4. Rút bớt vài quân ở giữa cây. Việc đó giống thanh điều khiển ở chỗ nào?
+
+**Tự kiểm tra**
+
+- k = 2, thế hệ đầu có 1 phân hạch. Thế hệ thứ 11 có bao nhiêu phân hạch? *2¹⁰ = 1024.*
+- Trong n + ²³⁵U → ⁹⁵Y + ¹³⁸I + 3n, số khối có được bảo toàn không? *Có: 1 + 235 = 236 và 95 + 138 + 3 = 236.*
+
+**Trong mạch RLC:** Sách dùng đúng từ của bài dao động: k < 1 thì tắt dần, k ≥ 1 thì tự duy trì. Mạch RLC cũng vậy, bù đủ năng lượng thì dao động duy trì, bù thiếu thì tắt dần.
+
+**Game Nổ Dây Chuyền** (gom lại, thả ra, ngồi xem)
+
+- **Rê** tới chỗ đông hạt nhân, **giữ** chuột để gom chúng lại.
+- **Thả** ra là bắn neutron mồi. Hạt nào trúng thì vỡ và bắn tiếp neutron mới.
+- Tách đủ số hạt thì qua lượt. Quả Cd nuốt neutron, đừng gom gần nó.
+- Kiến thức nằm ở đâu: Mỗi hạt vỡ bắn ra hai hoặc ba neutron, gần với số trung bình khoảng 2,5 của U-235 ngoài đời. Hệ số k được đếm thật trong lúc nổ. Lò thật không dùng tay để gom hạt nhân lại: người ta sắp sẵn thanh nhiên liệu rồi điều chỉnh bằng thanh hấp thụ, và luôn giữ k = 1 chứ không để nổ.
+- Lấy ý tưởng từ: *Boomshine (Danny Miller)* (bấm một lần rồi xem nổ lan ra); *Every Extend (Kanta Matsuhisa)* (chờ đúng lúc đông nhất mới kích nổ).
+- Điểm khác biệt: Bạn được gom hạt lại trước khi thả, nên thắng là nhờ tay chứ không nhờ may. Số k hiện ngay trong lúc nổ cho biết phản ứng đang lan hay đang tắt.
+- Hợp với: giải đố. Người thích xem phản ứng nổ dây chuyền, chơi một tay lúc rảnh.
 
 ## Mạch dao động RLC
 

@@ -379,4 +379,44 @@ export const PROFILES: Record<string, Profile> = {
     fit: 'Người có vài phút rảnh, học sinh lớp 10.',
     only: 'Chọn độ cao là chọn mức cược: lên cao nhân ba điểm nhưng thùng rơi lâu hơn, phải thả sớm cả trăm mét.',
   },
+  'ca-noc': {
+    seg: 'nhanh', from: [['Feeding Frenzy (Sprout Games)', 'bơi khắp nơi ăn con nhỏ, né con to'], ['Cuphead (Studio MDHR)', 'đỡ đòn sát nút thì được thưởng']],
+    fit: 'Trẻ em và người thích phản xạ nhanh, chơi bằng một ngón tay cũng được.',
+    only: 'Hai dáng người là hai bộ lực cản khác nhau thật sự. Phồng lên là phanh gấp, là áo giáp, mà cũng là lúc dễ mắc lưới nhất.',
+  },
+  'lan-xanh': {
+    seg: 'nhanh', from: [['Traffic Rider (Soner Kara)', 'lách qua xe chậm ở khoảng cách sát sạt'], ['Crazy Taxi (Hitmaker)', 'đồng hồ chạy lùi, tới nơi thì được cộng giờ']],
+    fit: 'Người thích lái xe nhưng muốn dùng đầu, học sinh lớp 7.',
+    only: 'Phóng hết ga không phải cách thắng. Đi đúng tốc độ thì đèn nào tới nơi cũng vừa xanh, cảm giác rất đã.',
+  },
+  'voi-guoc': {
+    seg: 'nhanh', from: [['Helix Jump (H8games)', 'rơi xuyên qua từng tầng, tầng nào né tầng nào'], ['Downwell (Moppin)', 'rơi mãi xuống dưới, trên đầu là chuỗi điểm nhân']],
+    fit: 'Người thích game rơi nhanh, chơi từng ván một hai phút.',
+    only: 'Chỉ có một nút, và nút đó đổi diện tích bàn chân. Voi ăn càng nhiều thì đập bê tông càng khoẻ, nhưng gối bông cũng bắt đầu thủng.',
+  },
+  'vo-dap': {
+    seg: 'quan', from: [['Đập chuột ở khu trò chơi', 'thấy chỗ nào nhô lên thì lao tới gõ'], ['FTL (Subset Games)', 'chạy đi vá lỗ thủng, chỗ nào nguy thì vá trước']],
+    fit: 'Người thích cảm giác xoay xở nhiều việc một lúc.',
+    only: 'Cả con đập nối với nhau qua mực nước. Mở cửa xả thì mọi lỗ đều phun yếu đi, đổi lại làng ngập thêm, và bạn phải tự chọn lúc nào đáng.',
+  },
+  'chim-chum': {
+    seg: 'do', from: [['Bejeweled (PopCap)', 'đổi chỗ hai món để ăn điểm'], ['Phim tài liệu Hành trình của chim cánh cụt', 'cả đàn thay phiên nhau đứng vào giữa cho ấm']],
+    fit: 'Người thích đồ dễ thương, học sinh lớp 8, chơi cùng trẻ nhỏ được.',
+    only: 'Nhiệt độ của từng con được tính từ bạn đứng cạnh và hướng gió, không theo kịch bản. Gió đổi chiều là phải nghĩ lại cả đàn.',
+  },
+  'truy-na': {
+    seg: 'do', from: [['Hidden Folks (Adriaan de Jongh và Sylvain Tegroeg)', 'tìm một nhân vật tí xíu giữa đám đông'], ['Wally ở đâu? (Martin Handford)', 'kẻ giống gần hết, chỉ khác một nét']],
+    fit: 'Người thích tìm đồ vật ẩn, chơi chung cả nhà được.',
+    only: 'Hình trong kính được vẽ lại ở đúng tỉ lệ phóng đại, nên nét nhỏ như cái ria chỉ hiện ra khi kính đủ mạnh. Kính mạnh thì vùng nhìn lại hẹp.',
+  },
+  'sung-giat': {
+    seg: 'nhanh', from: [['Asteroids (Atari)', 'trôi theo quán tính giữa đám đá bay'], ['Luftrausers (Vlambeer)', 'lái bằng đà, tắt máy vẫn trôi']],
+    fit: 'Người chơi quen tay, thích bắn súng, học sinh lớp 10.',
+    only: 'Không có nút di chuyển. Viên đạn vừa là vũ khí vừa là chân đi, nên mỗi phát bắn đều phải nghĩ cả hai chuyện.',
+  },
+  'day-chuyen': {
+    seg: 'do', from: [['Boomshine (Danny Miller)', 'bấm một lần rồi xem nổ lan ra'], ['Every Extend (Kanta Matsuhisa)', 'chờ đúng lúc đông nhất mới kích nổ']],
+    fit: 'Người thích xem phản ứng nổ dây chuyền, chơi một tay lúc rảnh.',
+    only: 'Bạn được gom hạt lại trước khi thả, nên thắng là nhờ tay chứ không nhờ may. Số k hiện ngay trong lúc nổ cho biết phản ứng đang lan hay đang tắt.',
+  },
 };

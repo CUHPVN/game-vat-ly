@@ -605,4 +605,29 @@ export const VL11: Record<string, Lesson> = {
     rlc: 'Trong ống tia của dao động kí, electron bay ngang qua giữa hai bản tụ rồi bị điện trường kéo lệch. Đường đi của nó cũng là nửa parabol, y như thùng hàng này, chỉ thay g bằng qE/m.',
     inGame: 'Thùng hàng rơi đúng công thức, bỏ qua lực cản không khí như sách. Độ cao và tốc độ được thu nhỏ để vừa màn hình. Bè và xuồng trôi là thêm vào cho khó.',
   },
+  'sung-giat': {
+    goals: [
+      'Nêu được định nghĩa và ý nghĩa của động lượng.',
+      'Phát biểu được định luật bảo toàn động lượng cho hệ kín.',
+      'Giải thích được sự giật lùi của súng và chuyển động của tên lửa.',
+    ],
+    content: [
+      'Động lượng là tích của khối lượng và vận tốc, có hướng cùng hướng vận tốc.',
+      'Lực tác dụng trong một khoảng thời gian làm động lượng thay đổi. Phần thay đổi bằng xung lượng của lực.',
+      'Hệ kín là hệ không có ngoại lực, hoặc ngoại lực cân bằng nhau. Động lượng toàn phần của hệ kín không đổi.',
+      'Hai người đứng yên trên sân băng đẩy nhau thì lùi ra hai phía, người nhẹ hơn đi nhanh hơn.',
+      'Tên lửa phụt khí ra sau nên được đẩy về trước, không cần không khí để đạp vào.',
+    ],
+    formulas: [['p = m·v', 'động lượng, đơn vị kg·m/s'], ['F·Δt = Δp', 'xung lượng của lực'], ['M·V = m·v', 'độ lớn khi giật lùi từ trạng thái đứng yên']],
+    lab: {
+      name: 'Xe bóng bay', tools: 'Bóng bay, ống hút, băng dính, xe đồ chơi nhẹ, thước, đồng hồ.',
+      steps: ['Gắn ống hút vào miệng bóng, dán bóng lên xe, ống hút chĩa ra sau.', 'Thổi bóng, bịt ống hút rồi đặt xe xuống sàn phẳng.', 'Thả tay, đo quãng đường xe đi được.', 'Đặt thêm vài đồng xu lên xe rồi làm lại. Vì sao xe đi chậm hơn?'],
+    },
+    check: [
+      ['Người 70 kg cầm quả tạ 5 kg, đứng yên trên sân băng rồi ném tạ đi với tốc độ 7 m/s. Người lùi nhanh bao nhiêu?', 'V = 5 × 7 : 70 = 0,5 m/s.'],
+      ['Vật 2 kg chạy 3 m/s dính vào vật 1 kg đứng yên. Tốc độ sau đó bằng bao nhiêu?', '6 : 3 = 2 m/s, vì động lượng 6 kg·m/s được giữ nguyên.'],
+    ],
+    rlc: 'Cuộn cảm L trong mạch có quán tính giống khối lượng: dòng điện đang chạy thì không dừng ngay được. Tích L·i đóng vai trò giống động lượng m·v.',
+    inGame: 'Độ giật tính đúng V = m·v : M với người 70 kg. Đạn trong game nặng tới 8 kg để giật cho rõ, đạn thật chỉ vài gam nên phải bắn hàng nghìn viên mới được như vậy. Va vào vách trạm thì bật lại chậm hơn, và tốc độ của người bị chặn trên cho dễ điều khiển.',
+  },
 };

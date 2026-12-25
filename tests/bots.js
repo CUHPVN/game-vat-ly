@@ -1407,4 +1407,159 @@ export const BOTS = {
     },
     choose: (s) => (s.hearts < 4 ? 2 : 1),
   },
+  'ca-noc': {
+    think(s) {
+      const near = s.shrimps.map((q) => [Math.hypot(q.x - s.x, q.y - s.y) - (q.big ? 120 : 0), q]).sort((a, b) => a[0] - b[0])[0]?.[1] ?? { x: 480, y: 290 };
+      let danger = false;
+      for (const f of s.foes) {
+        if (f.dead || f.stun > 0) continue;
+        const dx = s.x - f.x; const dy = s.y - f.y; const d = Math.hypot(dx, dy) || 1;
+        if (f.kind === 'map') { if (d < 150) danger = true; continue; }
+        if (f.wait > 0) continue;
+        const v = Math.hypot(f.vx, f.vy); const along = (dx * f.vx + dy * f.vy) / v; const off = Math.abs(dx * f.vy - dy * f.vx) / v;
+        if (along > -20 && off < 62 && (along - 45) / v < 0.42) danger = true;
+      }
+      for (const n of s.nets) { const g = (s.x - n.x) * Math.sign(n.v); if (!n.torn && g > -45 && g < 60) danger = false; }
+      const net = s.nets.find((n) => !n.torn && (s.x - n.x) * Math.sign(n.v) > -45);
+      const map = s.foes.find((f) => f.kind === 'map' && !f.dead && f.stun <= 0 && Math.hypot(f.x - s.x, f.y - s.y) < 190);
+      if (net && map) return { x: s.x + (s.x - map.x), y: s.y + (s.y - map.y), btnDown: danger };
+      return { x: near.x, y: near.y, btnDown: danger };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.airMax < 2.6 ? 1 : 0),
+  },
+  'lan-xanh': {
+    think(s) {
+      const w = s.windows(); let v = 14;
+      if (w.length) {
+        const best = w.filter(([a, b]) => b - a > 0.6 && a < 26).sort((a, b) => b[1] - a[1])[0] ?? w[0];
+        v = best[1] >= 27.9 ? Math.max((best[0] + best[1]) / 2, Math.min(26, best[0] + 4)) : (best[0] + best[1]) / 2;
+      }
+      const room = [-1, 0, 1].map((l) => {
+        let k = 60;
+        for (const c of s.cars) if ((Math.abs(c.lane - l) < 0.62 || c.goal === l) && c.s > s.s - 7 && c.s - s.s < k && c.v < v + 1) k = c.s - s.s;
+        const m = s.meals.some((q) => !q.got && q.lane === l && q.s > s.s + 2 && q.s - s.s < 34);
+        return Math.min(34, k) - Math.abs(l - s.lane) * 5 + (m && k > 30 ? 7 : 0);
+      });
+      const l = room.indexOf(Math.max(...room)) - 1;
+      const here = Math.min(99, ...s.cars.filter((c) => Math.abs(c.lane - s.lane) < 0.62 && c.s > s.s - 3).map((c) => c.s - s.s - (s.v - c.v) * 0.7));
+      if (here < 9) v = 6;
+      return { x: 480 + l * 92, y: 480 - ((v - 4) / 24) * 370 };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.wide < 1 ? 0 : 1),
+  },
+  'voi-guoc': {
+    think(s) {
+      const f = s.floors.find((q) => !q.done && q.y >= s.y - 1);
+      if (!f) return { x: s.x, y: 270 };
+      const nut = s.nuts.find((q) => !q.got && q.y > s.y - 60 && q.y < f.y);
+      const cost = (i) => {
+        const c = f.cells[i]; const x = 240 + i * 80 + 40;
+        const v = Math.min(s.vmax, Math.sqrt(s.v * s.v + 2 * 640 * Math.max(0, f.y - s.y)));
+        const need = { go: 1000, gach: 4000, betong: 8000 }[c.kind];
+        const ok = !need || (s.force(v) / 0.01) >= need;
+        return Math.abs(x - s.x) + (ok ? 0 : 900) - (nut && Math.abs(nut.x - x) < 40 ? 90 : 0) - (c.kind === 'betong' && ok ? 40 : 0);
+      };
+      let at = 0; for (let i = 1; i < 6; i++) if (cost(i) < cost(at)) at = i;
+      const here = f.cells[Math.max(0, Math.min(5, Math.floor((s.x - 240) / 80)))];
+      return { x: 240 + at * 80 + 40, y: 270, btnDown: here.kind !== 'goi' && here.kind !== 'ho' };
+    },
+    choose: (s) => (s.ski * 135 < (s.P + 2) * (1 + (s.vmax + 27) / 150) ? 1 : s.hearts < 6 ? 2 : 0),
+  },
+  'vo-dap': {
+    think(s, t, m) {
+      if (s.water < 170 && s.flood < 55) m.open = true;
+      if (s.water > 215 || s.flood > 75) m.open = false;
+      const jobs = [];
+      for (const q of s.moles) if (!q.hit) jobs.push([Math.hypot(q.x - s.x, q.y - s.y) * 0.5 - 200, q]);
+      for (const l of s.leaks) {
+        const d = Math.hypot(l.x - s.x, l.y - s.y); const p = s.press(l.y);
+        if (l.state === 'ro' && p > 0) jobs.push([d - s.jet(l) * 60, l]);
+        else if (l.state === 'nut' && p > 0) jobs.push([d + 60, l]);
+        else if (l.state === 'bit' && p > l.hold * 0.86 && l.hold < p + s.grip * 0.7) jobs.push([d + 20, l]);
+      }
+      jobs.sort((a, b) => a[0] - b[0]);
+      const q = jobs[0]?.[1];
+      if (!q) return { x: 480, y: 330, altDown: m.open };
+      return { x: q.x, y: q.y, btnDown: Math.hypot(q.x - s.x, q.y - s.y) < 30, altDown: m.open };
+    },
+    choose: (s) => (s.work < 1.6 ? 0 : s.pump < 2 ? 2 : 1),
+  },
+  'chim-chum': {
+    think(s, t) {
+      const press = Math.floor(t * 8) % 2 === 0;
+      const at = (i) => ({ x: s.cells[i].x, y: s.cells[i].y, btnDown: press });
+      const all = s.cells.map((c, i) => [c.bird?.T, i]).filter(([T]) => T !== undefined);
+      if (all.length < 2) return {};
+      const net = (i) => { const r = s.rate(i); return r.body + r.touch + r.wind; };
+      if (s.pick >= 0) {
+        const P = s.cells[s.pick].bird.T; const mine = net(s.pick);
+        const best = all.filter(([, i]) => i !== s.pick).map(([T, i]) => [Math.abs(T - P) + (P < 37 ? net(i) - mine : mine - net(i)) * 2.5 * ((P < 37) === (T > P) ? 1 : -1), i]).sort((a, b) => b[0] - a[0])[0];
+        return at(best[1]);
+      }
+      const risk = all.map(([T, i]) => { const k = net(i); return [k < 0 ? (T - 30) / -k : k > 0 ? (42 - T) / k : 99, i]; }).sort((a, b) => a[0] - b[0]);
+      return risk[0][0] < 9 ? at(risk[0][1]) : {};
+    },
+    choose: (s) => (s.hearts < 4 ? 2 : 0),
+  },
+  'truy-na': {
+    think(s, t, m) {
+      const key = `${s.got}/${s.max}/${s.hearts}/${s.bugs.length}`;
+      if (m.key !== key) { m.key = key; m.seen = new Map(); m.goal = null; }
+      const dt = Math.min(0.1, t - (m.t ?? t)); m.t = t;
+      if (s.lift > 0.7) for (const b of s.bugs) if (Math.hypot(b.x - s.x, b.y - s.y) < s.field * 0.8) m.seen.set(b.id, (m.seen.get(b.id) ?? 0) + dt);
+      const known = (b) => (m.seen.get(b.id) ?? 0) > 0.5;
+      const w = s.bugs.find((b) => b.wanted && known(b) && !b.caught);
+      if (w) return { x: w.x, y: w.y, btnDown: s.aimed() === w && Math.hypot(w.x - s.x, w.y - s.y) < 9 && Math.floor(t * 6) % 2 === 0 };
+      if (!m.goal || known(m.goal)) {
+        const zone = (b) => (s.hinting && Math.hypot(b.x - s.hint.x, b.y - s.hint.y) > s.hint.r ? 900 : 0);
+        m.goal = s.bugs.filter((b) => !known(b)).sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) + zone(a) - Math.hypot(b.x - s.x, b.y - s.y) - zone(b))[0];
+      }
+      return m.goal ? { x: m.goal.x, y: m.goal.y } : { x: 560, y: 290 };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.lens < 115 ? 0 : 1),
+  },
+  'sung-giat': {
+    think(s, t, m) {
+      const beat = Math.floor(t * 7) % 2 === 0;
+      const cell = [...s.cells].sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) - Math.hypot(b.x - s.x, b.y - s.y))[0];
+      const speed = Math.hypot(s.vx, s.vy);
+      let best = null; let score = -1e9;
+      for (const f of s.foes) {
+        const d = Math.hypot(f.x - s.x, f.y - s.y); const k = d / 640;
+        const x = f.x + (f.vx - s.vx) * k; const y = f.y + (f.vy - s.vy) * k;
+        const ux = (x - s.x) / (d || 1); const uy = (y - s.y) / (d || 1);
+        let g = -d * 0.012 + (d < 170 ? 4 : 0);
+        if (cell) { const cd = Math.hypot(cell.x - s.x, cell.y - s.y) || 1; g -= ((cell.x - s.x) * ux + (cell.y - s.y) * uy) / cd * 1.6; }
+        g += (s.vx * ux + s.vy * uy) / 90 * (speed > 160 ? 1.4 : 0.3);
+        if (g > score) { score = g; best = { x, y, d }; }
+      }
+      if (best && (best.d < 230 || s.ammo > 2)) return { x: best.x, y: best.y, btnDown: beat };
+      if (cell) {
+        const dx = cell.x - s.x; const dy = cell.y - s.y; const d = Math.hypot(dx, dy) || 1;
+        const ex = (dx / d) * 120 - s.vx; const ey = (dy / d) * 120 - s.vy;
+        if (Math.hypot(ex, ey) > 60 && s.ammo > 1) return { x: s.x - ex * 3, y: s.y - ey * 3, btnDown: beat };
+      }
+      return { x: s.x + s.vx * 2 + 1, y: s.y + s.vy * 2, btnDown: speed > 190 && s.ammo > 3 && beat };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.spread < 3 ? 0 : 1),
+  },
+  'day-chuyen': {
+    think(s, t, m) {
+      if (s.mode === 'no') { m.p = null; m.grab = false; return { x: s.x, y: s.y, btnDown: s.trap > 0 }; }
+      const live = s.cores.filter((c) => !c.dead);
+      if (!m.p) {
+        let best = -1e9;
+        for (let x = 140; x <= 820; x += 40) for (let y = 130; y <= 400; y += 30) {
+          let k = 0;
+          for (const c of live) { const d = Math.hypot(c.x - x, c.y - y); if (d < s.reach) k += 1.2 - d / s.reach; }
+          for (const r of s.rods) { const d = Math.hypot(r.x - x, r.y - y); if (d < s.reach) k -= 2 * (1.2 - d / s.reach); }
+          if (k > best) { best = k; m.p = { x, y }; }
+        }
+      }
+      if (Math.hypot(s.x - m.p.x, s.y - m.p.y) < 30) m.grab = true;
+      if (s.trap <= 0.45) m.grab = false;
+      return { x: m.p.x, y: m.p.y, btnDown: !!m.grab };
+    },
+    choose: (s) => (s.hearts < 3 ? 2 : s.slow < 1.3 ? 0 : 1),
+  },
 };

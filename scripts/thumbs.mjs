@@ -77,9 +77,19 @@ const MOMENTS = {
   'chem-mau': [30, 's.halves.length >= 2 && s.fruits.length >= 3 && s.trail.length > 4'],
   'san-anh': [40, "s.subjects.filter((q) => !q.gone).length >= 3 && s.aimed() && s.aimed().kind !== \'chim\' && s.sharp(s.aimed()) > 0.5 && s.aimed().d < 3.6 && s.album.length >= 4"],
   'tha-hang': [22, 's.packs.length >= 1 && s.packs[0].y > 330 && s.sites.some((q) => !q.done && Math.abs(q.x - s.packs[0].x) < 150)'],
+  'ca-noc': [25, "s.puff && s.shrimps.length >= 4 && s.foes.some((f) => !f.dead && Math.hypot(f.x - s.x, f.y - s.y) < 170) && s.x > 260 && s.x < 700 && s.y > 160 && s.y < 420"],
+  'lan-xanh': [30, 's.windows().length > 0 && s.lights.some((l) => l.at - s.s > 14 && l.at - s.s < 36) && s.cars.filter((c) => c.s - s.s > 3 && c.s - s.s < 40).length >= 2'],
+  'voi-guoc': [20, "s.heel && s.v > 250 && s.deep > 24 && s.nuts.some((q) => !q.got && Math.abs(q.y - s.y) < 260)"],
+  'vo-dap': [0, 's.busy'],
+  'chim-chum': [5, 's.pick >= 0 && s.cells.filter((c) => c.bird).length >= 18 && s.cells.filter((c) => c.bird && c.bird.egg >= 0).length >= 1 && s.cells.some((c) => c.bird && c.bird.T < 34) && s.cells.some((c) => c.bird && c.bird.T > 37)'],
+  'truy-na': [30, 's.lift > 0.95 && s.x > 380 && s.x < 760 && s.y > 200 && s.y < 400 && s.bugs.filter((b) => Math.hypot(b.x - s.x, b.y - s.y) < s.field * 0.8).length >= 2 && s.bugs.length > 16'],
+  'sung-giat': [0, 's.shots.length >= 1 && s.kick > 0.02 && s.kick < 0.12'],
+  'day-chuyen': [22, "s.mode === 'no' && s.neutrons.length >= 5 && s.split >= 6 && s.cores.some((c) => c.dead && c.t < 0.12)"],
 };
 // Bot quá nhanh nên bàn chơi hay trống: bày sẵn vài khách rồi mới chụp
 const STAGE = {
+  'sung-giat': "s.x = 430; s.y = 320; s.vx = -60; s.vy = 40; s.safe = 0; s.foes = [['nhay', 640, 210, 20, 1], ['da', 760, 380, 38, 3], ['phun', 210, 170, 22, 2], ['nhay', 180, 420, 20, 1], ['da', 560, 130, 24, 1]].map(([kind, x, y, r, hp]) => ({ kind, x, y, vx: -20, vy: 10, m: 20, r, hp, max: hp, ph: x, wait: 2, dead: false })); s.cells = [[330, 440], [690, 290]].map(([x, y]) => ({ x, y, vx: 6, vy: 4, left: 9 }))",
+  'vo-dap': "s.water = 176; s.flood = 34; s.leaks = [[210, 250, 'ro'], [330, 390, 'ro'], [610, 330, 'ro'], [760, 270, 'nut'], [420, 230, 'bit'], [700, 400, 'bit'], [140, 370, 'bit']].map(([x, y, state]) => ({ x, y, size: 1.3, state, t: 1, fix: 0, hold: s.press(y) + 50 })); s.moles = [{ x: 520, y: 220, t: 1, hit: false }]; s.x = 560; s.y = 350",
   'dien-bao': "s.ships = [['SOS', 700, 0], ['R', 480, 1], ['NAM', 620, 2], ['K', 800, 3]].map(([word, x, lane]) => ({ word, at: 0, x, lane, v: 12, col: lane, away: 0 })); s.lock = null; s.code = '';",
   'co-nam-cham': 's.round = 5; s.load(); for (const q of [...s.board.bots, ...s.board.cars]) { q.px = q.x; q.py = q.y; }',
   'hai-quan': "do s.make(); while (!s.bag.things.some((q) => q.k === 'dao' || q.k === 'sung')); s.bag.x = 0; s.ray = 'x';",

@@ -3,7 +3,7 @@ import { ANIMALS, GROUP, isNick, type Nick, TRAITS } from './names';
 import type { BoardReply, Sent } from './types';
 
 /** Địa chỉ máy chủ. Để trống thì trang không gửi gì, không hỏi gì, và không hiện bảng xếp hạng. */
-const SERVER = '';
+const SERVER = 'https://rlc-so-lieu.rlc-so-lieu.workers.dev';
 /** Máy chủ chỉ nhận từ trang thật, nên bản tải về máy coi như không có máy chủ. */
 const SITE = 'cuhpvn.github.io';
 /** Khi thử trên máy có thể trỏ sang máy chủ đang chạy cùng máy. Địa chỉ khác thì bỏ qua. */

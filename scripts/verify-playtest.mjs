@@ -70,6 +70,7 @@ async function long(slug) {
   await p.evaluate(() => { window.gameSim.toMenu(); const c = window.campaign; c.settle(true); c.save.stars[c.stages[0].id] = 2; c.store(); });
   const key = `rlc_${slug}_ext`;
   check(await p.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}').runs >= 1, key), `${slug}: tiến trình không được lưu`);
+  check(await p.evaluate(() => Object.values({ ...localStorage }).every((v) => !/[<\\]/.test(v))), `${slug}: dữ liệu lưu có kí tự lạ, tệp lưu sẽ không mở lại được`);
   check((await p.evaluate((s) => localStorage.getItem(`rlc_${s}_best`), slug)) === null, `${slug}: chế độ dài ghi đè kỉ lục ván thường`);
   await p.setViewportSize({ width: 390, height: 800 });
   await p.click('#b-camp');
@@ -78,7 +79,69 @@ async function long(slug) {
   await g.close();
 }
 const longs = ['chay-tau', 'day-chuyen', 'dau-bai-ohm', 'bay-nhieu', 'giu-nhip', 'gon-culong', 'san-dien', 'xep-mach'];
-await Promise.all(longs.map(long));
+// Lịch sử và gợi ý: dùng một trình duyệt như người thật, chơi rồi đóng giữa chừng, xem lịch sử, lưu ra tệp, mở ở máy khác
+async function history() {
+  const url = (f) => pathToFileURL(resolve(root, 'choi-ngay', f)).href;
+  const me = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const p = await me.newPage();
+  const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  const book = () => p.evaluate(() => JSON.parse(localStorage.getItem('rlc_history') ?? '{"plays":[],"by":{}}'));
+  await p.goto(url('index.html'));
+  check((await p.locator('.you a[href$=".html"] img').count()) === 4 && (await p.locator('.you h2').innerText()) === 'Nên thử trước', 'Người mới không thấy bốn game nên thử');
+  await p.goto(url('lich-su.html'));
+  check(await p.locator('.empty').isVisible(), 'Lịch sử trống không có lời nhắn');
+  // Chơi hết một ván, chấm Hay, rồi theo gợi ý
+  await p.goto(`${url('san-dien.html')}?test=1&seed=42`);
+  await p.click('#b-start');
+  await p.evaluate(() => { window.advanceTime(9000); window.gameSim.end('Xong', ['thử'], true); });
+  check(await p.locator('#s-over').isVisible() && (await p.locator('#o-tip').innerText()).startsWith('Thử '), 'Hết ván không có gợi ý');
+  await p.click('.vote [data-v="1"]');
+  check((await p.locator('.vote [aria-pressed="true"]').innerText()) === 'Hay', 'Chấm game không ăn');
+  await p.screenshot({ path: resolve(shots, 'het-van.png') });
+  await p.click('#o-tip');
+  check(await p.locator('#b-start').isVisible() && !p.url().includes('san-dien'), 'Gợi ý sau ván không mở được game khác');
+  // Bỏ dở bằng cách bấm về danh sách giữa ván
+  await p.goto(`${url('cau-ca.html')}?test=1&seed=42`);
+  await p.click('#b-start');
+  await p.evaluate(() => window.advanceTime(8000));
+  await p.keyboard.press('Escape');
+  await p.click('#s-pause a.alt');
+  const b = await book();
+  check(b.plays.length === 2 && b.by['cau-ca']?.n === 1 && b.plays[1].e === 0 && b.plays[1].s === 8, `Bỏ dở giữa ván không được ghi đúng: ${JSON.stringify(b.plays)}`);
+  check(b.by['san-dien']?.v === 1, 'Điểm chấm không được lưu');
+  check((await p.locator('.you h2').innerText()) === 'Hợp với bạn' && (await p.locator('.you').innerText()).includes('San Điện'), 'Trang chủ không gợi ý theo game đã chấm Hay');
+  await p.screenshot({ path: resolve(shots, 'goi-y.png') });
+  // Trang lịch sử
+  await p.goto(url('lich-su.html'));
+  check((await p.locator('.day li').count()) === 2 && (await p.locator('tbody tr').count()) === 2, 'Trang lịch sử thiếu dòng');
+  const [down] = await Promise.all([p.waitForEvent('download'), p.click('#save')]);
+  const saved = resolve(shots, 'luu.json');
+  await down.saveAs(saved);
+  await p.click('[data-g="cau-ca"][data-v="-1"]');
+  check((await book()).by['cau-ca'].v === -1, 'Chấm ở trang lịch sử không ăn');
+  await p.click('#wipe'); await p.click('#wipe');
+  check((await book()).plays.length === 0 && (await p.locator('.day li').count()) === 0, 'Xoá lịch sử không chạy');
+  await me.close();
+  // Máy khác, màn hình điện thoại
+  const other = await browser.newContext({ viewport: { width: 390, height: 800 } });
+  const q = await other.newPage();
+  await q.goto(url('lich-su.html'));
+  await q.setInputFiles('#load', { name: 'la.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"khac"}') });
+  check((await q.locator('#ask').innerText()).includes('không phải'), 'Tệp lạ không bị từ chối');
+  await q.setInputFiles('#load', saved);
+  await q.click('#yes');
+  check((await q.locator('.day li').count()) === 2, 'Mở tệp đã lưu ở máy khác không ra lịch sử');
+  check(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Trang lịch sử tràn ngang trên điện thoại');
+  check(await q.locator('.vote button').first().evaluate((el) => el.getBoundingClientRect().right <= innerWidth), 'Nút chấm game nằm ngoài màn hình điện thoại');
+  await q.screenshot({ path: resolve(shots, 'lich-su-nho.png'), fullPage: true });
+  await q.goto(url('index.html'));
+  check(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Trang chủ tràn ngang trên điện thoại');
+  await q.screenshot({ path: resolve(shots, 'goi-y-nho.png') });
+  check(errs.length === 0, `lịch sử: ${errs.join(' | ')}`);
+  await other.close();
+}
+await Promise.all([...longs.map(long), history()]);
 
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const hub = await ctx.newPage();

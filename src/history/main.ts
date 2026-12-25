@@ -1,0 +1,143 @@
+import './history.css';
+import { SafeStorage } from '../core/storage';
+import { ago, daysAgo, pack, type Play, readBook, span, unpack, vote, wipe } from '../games/history';
+import { PROFILES, SEGMENTS, type Segment } from '../games/profiles';
+import { dayOf, MEDAL_NAMES, medalAt } from '../games/progress';
+import { played, tasteOf } from '../games/recommend';
+import { GAME_LIST, GAMES } from '../games/registry';
+import { LONG } from '../longmode/long';
+
+const storage = new SafeStorage();
+const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
+const vn = (n: number): string => n.toLocaleString('vi-VN');
+const app = document.getElementById('app') as HTMLElement;
+let say = '';
+
+/** Gộp các lượt cùng game trong một ngày thành một dòng. */
+interface Line { g: string; long: boolean; n: number; s: number; p: number; st: number; l: string; cut: number }
+function lines(plays: Play[]): Line[] {
+  const m = new Map<string, Line>();
+  for (const p of [...plays].reverse()) {
+    if (!GAMES[p.g]) continue;
+    const k = `${p.g}${p.l ? '+' : ''}`;
+    const x = m.get(k) ?? { g: p.g, long: !!p.l, n: 0, s: 0, p: 0, st: 0, l: p.l ?? '', cut: 0 };
+    x.n += 1; x.s += p.s; x.p = Math.max(x.p, p.p); x.st += p.st ?? 0; x.cut += p.e ? 0 : 1;
+    m.set(k, x);
+  }
+  return [...m.values()];
+}
+const medal = (slug: string, score: number): string => { const m = medalAt(slug, score); return m ? `<i class="m${m - 1}">${MEDAL_NAMES[m - 1]}</i>` : ''; };
+const link = (x: { g: string; long?: boolean }): string => `<a href="./${x.g}.html${x.long ? '#dai' : ''}">${GAMES[x.g].title}</a>`;
+const line = (x: Line): string => {
+  const g = GAMES[x.g];
+  const what = x.long ? `${LONG[x.g]?.title ?? 'Chế độ dài'}, gần nhất: ${esc(x.l)}` : x.p ? `Cao nhất ${vn(x.p)} ${g.scoreUnit ?? 'điểm'} ${medal(x.g, x.p)}` : '';
+  return `<li style="--c:${g.theme.accent}"><b>${link(x)}</b><span>${what}</span><span class="n">${x.n} ván${x.cut ? `, bỏ dở ${x.cut}` : ''}</span><span class="n">${span(x.s)}</span></li>`;
+};
+
+function draw(): void {
+  const t = tasteOf(storage);
+  const { plays, by } = t.book;
+  const slugs = GAME_LIST.map((g) => g.slug).filter((s) => played(t, s) || by[s]?.v);
+  const secs = Object.values(by).reduce((a, s) => a + s.s, 0);
+  const runs = Object.values(by).reduce((a, s) => a + s.n, 0);
+  const medals = GAME_LIST.filter((g) => medalAt(g.slug, t.best[g.slug] ?? 0)).length;
+  const days = new Map<string, Play[]>();
+  for (const p of plays) { const d = dayOf(new Date(p.at)); days.set(d, [...(days.get(d) ?? []), p]); }
+  const segs = (Object.keys(SEGMENTS) as Segment[]).map((k) => ({ k, s: GAME_LIST.filter((g) => PROFILES[g.slug].seg === k).reduce((a, g) => a + (by[g.slug]?.s ?? 0), 0) })).sort((a, b) => b.s - a.s);
+  const top = Math.max(1, segs[0].s);
+  const order = [...slugs].sort((a, b) => (by[b]?.last ?? 0) - (by[a]?.last ?? 0));
+
+  app.innerHTML = `<header><a class="home" href="./index.html">Tất cả game</a><h1>Lịch sử chơi</h1>
+    <p>Mọi thứ ở đây nằm trong trình duyệt này, không gửi đi đâu.</p></header>
+    ${say ? `<p class="say" role="status">${esc(say)}</p>` : ''}
+    ${slugs.length ? `<dl class="sum"><div><dt>Đã chơi</dt><dd>${span(secs)}</dd></div><div><dt>Số ván</dt><dd>${vn(runs)}</dd></div><div><dt>Game đã thử</dt><dd>${slugs.length}/${GAME_LIST.length}</dd></div><div><dt>Game có huy chương</dt><dd>${medals}</dd></div></dl>`
+    : `<p class="empty">Chưa có ván nào. Chơi thử một game rồi quay lại đây.</p><p><a class="btn" href="./index.html">Chọn game</a></p>`}
+    ${secs ? `<h2>Bạn hay chơi kiểu nào</h2><ul class="bars">${segs.map((q) => `<li><b>${SEGMENTS[q.k].name}</b><span class="bar"><i style="width:${(q.s / top) * 100}%"></i></span><span>${q.s ? span(q.s) : 'chưa chơi'}</span></li>`).join('')}</ul>` : ''}
+    ${days.size ? `<h2>Theo ngày</h2>${[...days.keys()].sort().reverse().map((d, i) => {
+      const list = days.get(d) ?? [];
+      const n = daysAgo(list[0].at);
+      const name = n <= 0 ? 'Hôm nay' : n === 1 ? 'Hôm qua' : new Date(list[0].at).toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' });
+      return `<details ${i < 3 ? 'open' : ''}><summary>${name} <span>${list.length} ván, ${span(list.reduce((a, p) => a + p.s, 0))}</span></summary><ul class="day">${lines(list).map(line).join('')}</ul></details>`;
+    }).join('')}` : ''}
+    ${order.length ? `<h2>Từng game</h2><p>Bấm Hay hoặc Không hợp để trang chủ gợi ý đúng ý hơn. Game bấm Không hợp sẽ không được gợi ý nữa.</p>
+      <div class="scroll"><table><thead><tr><th>Game</th><th>Đã chơi</th><th>Kỉ lục</th><th>Lần cuối</th><th>Bạn thấy</th></tr></thead><tbody>${order.map((s) => {
+        const q = by[s]; const b = t.best[s] ?? 0;
+        return `<tr><td>${link({ g: s })}</td><td>${q?.n ? `${q.n} ván, ${span(q.s)}` : 'Trước khi có lịch sử'}</td><td>${b ? `${vn(b)} ${GAMES[s].scoreUnit ?? 'điểm'} ${medal(s, b)}` : ''}</td><td>${q?.last ? ago(q.last) : ''}</td>
+          <td class="vote"><button type="button" data-g="${s}" data-v="1" aria-pressed="${q?.v === 1}">Hay</button><button type="button" data-g="${s}" data-v="-1" aria-pressed="${q?.v === -1}">Không hợp</button></td></tr>`;
+      }).join('')}</tbody></table></div>` : ''}
+    <h2>Giữ lại tiến trình</h2>
+    <p>Đổi máy, đổi trình duyệt hay xoá dữ liệu trang là mất hết. Lưu ra tệp rồi mở lại ở máy mới thì kỉ lục, huy chương, các chế độ dài và lịch sử còn nguyên.</p>
+    <p class="acts"><button type="button" class="btn" id="save">Lưu ra tệp</button><label class="btn alt">Mở tệp đã lưu<input type="file" id="load" accept=".json,application/json" /></label>${slugs.length ? '<button type="button" class="btn alt" id="copy">Chép bản tóm tắt</button>' : ''}${plays.length || Object.keys(by).length ? '<button type="button" class="btn alt" id="wipe">Xoá lịch sử</button>' : ''}</p>
+    <div id="ask" hidden></div>`;
+  say = '';
+}
+
+/** Mọi khoá của trang này trong trình duyệt. */
+const all = (): Record<string, string> => {
+  const out: Record<string, string> = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k?.startsWith('rlc_')) out[k] = localStorage.getItem(k) ?? ''; } } catch { /* Trình duyệt chặn lưu trữ */ }
+  return out;
+};
+const summary = (): string => {
+  const t = tasteOf(storage);
+  const by = t.book.by;
+  const list = GAME_LIST.map((g) => g.slug).filter((s) => played(t, s)).sort((a, b) => (by[b]?.s ?? 0) - (by[a]?.s ?? 0));
+  const sum = Object.values(by);
+  return [`Phòng chơi RLC, ${new Date().toLocaleDateString('vi-VN')}`, `Tổng: ${span(sum.reduce((a, s) => a + s.s, 0))}, ${sum.reduce((a, s) => a + s.n, 0)} ván, ${list.length} game`,
+    ...list.map((s) => {
+      const q = by[s]; const b = t.best[s] ?? 0; const m = medalAt(s, b); const e = t.ext[s];
+      return `- ${GAMES[s].title}: ${[q?.n ? `${q.n} ván, ${span(q.s)}` : '', q?.q ? `bỏ sớm ${q.q} lần` : '', b ? `kỉ lục ${vn(b)}${m ? ` (${MEDAL_NAMES[m - 1].toLowerCase()})` : ''}` : '', e ? `${LONG[s].title} qua ${e.cleared} màn` : '', q?.v === 1 ? 'thấy hay' : q?.v === -1 ? 'không hợp' : ''].filter(Boolean).join(', ')}`;
+    })].join('\n');
+};
+
+let sure = false;
+app.addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest('button');
+  if (!b) return;
+  if (b.id !== 'wipe') sure = false;
+  if (b.dataset.g) {
+    const at = scrollY;
+    vote(storage, b.dataset.g, b.getAttribute('aria-pressed') === 'true' ? 0 : (Number(b.dataset.v) as 1 | -1));
+    const pick = `[data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`;
+    draw();
+    scrollTo(0, at);
+    app.querySelector<HTMLElement>(pick)?.focus({ preventScroll: true });
+  } else if (b.id === 'save') {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([pack(all())], { type: 'application/json' }));
+    a.download = `phong-choi-rlc-${dayOf(new Date())}.json`;
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } else if (b.id === 'copy') {
+    const text = summary();
+    navigator.clipboard?.writeText(text).then(() => { b.textContent = 'Đã chép'; }, () => show(text));
+    if (!navigator.clipboard) show(text);
+  } else if (b.id === 'wipe') {
+    if (!sure) { sure = true; b.textContent = 'Bấm lần nữa để xoá. Kỉ lục vẫn giữ'; return; }
+    sure = false; wipe(storage); say = 'Đã xoá lịch sử. Kỉ lục, huy chương và chế độ dài vẫn còn.'; draw(); scrollTo(0, 0);
+  } else if (b.id === 'yes') {
+    if (!file) return;
+    try {
+      for (const k of Object.keys(all())) localStorage.removeItem(k);
+      for (const [k, v] of Object.entries(file.data)) localStorage.setItem(k, v);
+      say = `Đã mở tệp lưu ngày ${file.at.toLocaleDateString('vi-VN')}.`;
+    } catch { say = 'Trình duyệt này đang chặn lưu trữ nên không mở được.'; }
+    file = null; draw(); scrollTo(0, 0);
+  } else if (b.id === 'no') { file = null; draw(); }
+});
+const box = (html: string): void => { const el = document.getElementById('ask'); if (!el) return; el.innerHTML = html; el.hidden = false; el.scrollIntoView({ block: 'nearest' }); };
+const show = (text: string): void => { box(`<p>Trình duyệt không cho chép tự động. Bôi đen rồi chép:</p><textarea readonly rows="8">${esc(text)}</textarea>`); document.querySelector('textarea')?.select(); };
+
+let file: ReturnType<typeof unpack> = null;
+app.addEventListener('change', async (e) => {
+  const input = e.target as HTMLInputElement;
+  const f = input.files?.[0];
+  if (input.id !== 'load' || !f) return;
+  file = f.size < 5_000_000 ? unpack(await f.text()) : null;
+  input.value = '';
+  if (!file) { box('<p>Tệp này không phải tệp lưu của Phòng chơi RLC, hoặc đã bị sửa.</p>'); return; }
+  const now = Object.values(readBook(storage).by).reduce((a, s) => a + s.n, 0);
+  box(`<p>Tệp lưu ngày ${file.at.toLocaleDateString('vi-VN')}, có ${file.plays} ván. Máy này đang có ${now} ván. Mở tệp sẽ <b>thay toàn bộ</b> tiến trình trên máy này.</p><p class="acts"><button type="button" class="btn" id="yes">Thay bằng tệp này</button><button type="button" class="btn alt" id="no">Thôi</button></p>`);
+});
+window.addEventListener('pageshow', (e) => { if (e.persisted) draw(); });
+draw();

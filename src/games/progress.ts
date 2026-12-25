@@ -9,7 +9,6 @@ export const MEDAL_NAMES = ['Đồng', 'Bạc', 'Vàng'] as const;
 export const medalsOf = (slug: string): readonly [number, number, number] => MEDALS[slug] ?? [100, 300, 1000];
 /** 0 là chưa có, 1 đồng, 2 bạc, 3 vàng. */
 export const medalAt = (slug: string, score: number): number => medalsOf(slug).filter((m) => score >= m).length;
-export const nextGame = (slug: string): GameMeta => GAME_LIST[(GAME_LIST.findIndex((g) => g.slug === slug) + 1) % GAME_LIST.length];
 
 /** Ngày theo giờ máy người chơi, dạng 2026-12-25. */
 export const dayOf = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

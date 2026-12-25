@@ -12,6 +12,8 @@ Nhiều game web nhỏ, mỗi game đi kèm một bài vật lí liên quan đ�
 
 **Chế độ dài (giải đố, roguelike, roguelite, idle, mô phỏng) và cách giữ người chơi:** https://cuhpvn.github.io/game-vat-ly/mo-rong.html
 
+**Lịch sử chơi, lưu tiến trình ra tệp:** https://cuhpvn.github.io/game-vat-ly/lich-su.html (mọi thứ nằm trong trình duyệt của người chơi)
+
 **Bản chữ:** [bài học và game](docs/bai-hoc-va-game.md), [thị trường và ý tưởng](docs/nghien-cuu-thi-truong.md), [chế độ dài](docs/che-do-dai.md)
 
 ## Sửa code
@@ -39,6 +41,8 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Giá nâng cấp và màn do máy kiểm | `npx vitest run --config tools/vitest.levels.ts --root . tools/<tên>.lab.ts` |
 | Đo một chế độ dài kéo bao lâu | `GAME=giu-nhip HOURS=4 SKILL=0 npx vitest run --config vitest.career.ts tests/career.lab.ts` |
 | Phân tích từng hướng, nguồn | `src/longmode/`, rồi `npm run docs` |
+| Lịch sử chơi, chấm Hay / Không hợp, lưu ra tệp | `src/games/history.ts`, trang ở `src/history/` |
+| Cách chọn game gợi ý, danh sách nên thử trước (`TOP`) | `src/games/recommend.ts`, lối chơi từng game ở `src/games/kind.ts` |
 | Ba game hôm nay, chuỗi ngày | `src/games/progress.ts` |
 | Ảnh ở trang chọn game | `node scripts/thumbs.mjs`, rồi build lại |
 

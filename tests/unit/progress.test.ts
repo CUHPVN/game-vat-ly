@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SafeStorage } from '../../src/core/storage';
 import { MEDALS } from '../../src/games/medals';
 import { PROFILES } from '../../src/games/profiles';
-import { daily, dayOf, medalAt, medalsOf, nextGame, saveDay, streak } from '../../src/games/progress';
+import { daily, dayOf, medalAt, medalsOf, saveDay, streak } from '../../src/games/progress';
 import { GAME_LIST } from '../../src/games/registry';
 
 describe('huy chương', () => {
@@ -54,15 +54,5 @@ describe('ba game hôm nay', () => {
     const d = new Date(2027, 2, 9);
     for (const g of daily(dayOf(d))) saveDay(st, g.slug, medalsOf(g.slug)[0] - 1, d);
     expect(streak(st, d)).toBe(0);
-  });
-});
-
-describe('thứ tự game', () => {
-  it('đi hết danh sách rồi quay lại đầu', () => {
-    let slug = GAME_LIST[0].slug;
-    const seen = new Set<string>();
-    for (let i = 0; i < GAME_LIST.length; i++) { seen.add(slug); slug = nextGame(slug).slug; }
-    expect(seen.size).toBe(GAME_LIST.length);
-    expect(slug).toBe(GAME_LIST[0].slug);
   });
 });

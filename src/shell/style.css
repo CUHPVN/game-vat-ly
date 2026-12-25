@@ -66,6 +66,12 @@ kbd {
 .medal.on.m2, #toast.m2 { background: #f3c02e; color: #2a1e00; }
 .goal { font-weight: 700; padding: 1px 0; }
 #o-medals { margin: 0 0 8px; }
+.more #o-tip { flex-grow: 2.2; }
+.more small { display: block; font-size: 13px; font-weight: 500; opacity: .85; }
+.vote { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 15px; }
+.vote button { border: 0; border-radius: 10px; padding: 5px 14px; min-height: 34px; cursor: pointer; color: inherit; background: color-mix(in srgb, var(--ink) 9%, transparent); font: 700 15px/1.3 "Baloo 2 Variable", "Segoe UI", sans-serif; }
+.vote button:hover { background: color-mix(in srgb, var(--ink) 18%, transparent); }
+.vote button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .more { display: flex; gap: 8px; }
 .more .alt { flex: 1 1 0; width: auto; display: grid; place-items: center; line-height: 1.2; }
 #toast { position: absolute; left: 50%; top: calc(56px + env(safe-area-inset-top)); transform: translateX(-50%); margin: 0; padding: 6px 22px; border-radius: 14px; font-weight: 800; font-size: 22px; pointer-events: none; animation: drop .28s ease-out; }
@@ -145,6 +151,7 @@ kbd {
 .up:disabled:not(.full) { opacity: .62; }
 .up.full { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
 .log { padding-left: 20px; }
+.kbody a { color: inherit; font-weight: 700; }
 .kbody .alt { width: auto; display: inline-block; padding: 8px 18px; }
 @media (max-width: 720px), (max-height: 460px) {
   .camp header { gap: 8px; padding: 8px 12px; flex-wrap: wrap; }

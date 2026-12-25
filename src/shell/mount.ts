@@ -5,7 +5,10 @@ import { GameLoop } from '../core/loop';
 import type { Sim } from '../core/sim';
 import { SafeStorage } from '../core/storage';
 import type { Choice, GameMeta, Phase } from '../core/types';
-import { MEDAL_NAMES, medalAt, medalsOf, nextGame, saveDay } from '../games/progress';
+import { MEDAL_NAMES, medalAt, medalsOf, saveDay } from '../games/progress';
+import { readBook, Recorder, vote } from '../games/history';
+import { nextUp } from '../games/recommend';
+import { GAMES } from '../games/registry';
 import { type Campaign, DIRECTIONS } from '../core/campaign';
 import { campaignScreen } from './campaign';
 import type { View } from './view';
@@ -39,6 +42,7 @@ export function mount<S extends Sim>(
   const sim = createSim(meta, storage, seed);
   sim.prime();
   const camp = createCampaign?.(sim, storage);
+  const log = new Recorder(storage, meta.slug);
   document.title = `${meta.title} – Phòng chơi RLC`;
 
   const app = document.getElementById('app');
@@ -81,12 +85,13 @@ export function mount<S extends Sim>(
       <p class="final"><b id="o-score"></b> <span id="o-unit">${esc(meta.scoreUnit ?? 'điểm')}</span></p>
       <p class="best" id="o-best"></p>
       <p class="medals" id="o-medals"></p>
-      <ul id="o-lines"></ul></div><div class="act">
+      <ul id="o-lines"></ul>
+      <p class="vote" role="group" aria-label="Bạn thấy game này thế nào"><span>Bạn thấy game này:</span><button type="button" data-v="1">Hay</button><button type="button" data-v="-1">Không hợp</button></p></div><div class="act">
       <p class="learn">${meta.learn}</p>
       <button class="go" id="b-next" type="button" hidden></button>
       <button class="go" id="b-restart" type="button">Chơi lại</button>
       <button class="alt" id="b-map" type="button" hidden>Về bản đồ</button>
-      <div class="more" id="o-more"><a class="alt" href="./bai-hoc.html#${meta.slug}">Xem bài học</a><a class="alt" href="./${nextGame(meta.slug).slug}.html">Tiếp: ${esc(nextGame(meta.slug).title)}</a><a class="alt" href="./index.html">Tất cả game</a></div></div>
+      <div class="more" id="o-more"><a class="alt" href="./bai-hoc.html#${meta.slug}">Bài học</a><a class="alt" id="o-tip" href="./index.html"></a><a class="alt" href="./index.html">Tất cả game</a></div></div>
     </section>
     ${camp ? '<section class="camp" id="s-camp" hidden></section>' : ''}
     <p id="toast" role="status" hidden></p>
@@ -99,6 +104,22 @@ export function mount<S extends Sim>(
   view.resize();
   const altBtn = document.getElementById('b-alt');
   const input = new InputManager(view.canvas, view.toWorld, () => sim.togglePause(), altBtn);
+
+  /** Gợi ý game kế tiếp, tính lại mỗi khi người chơi xong ván hoặc chấm game. */
+  const suggest = (): void => {
+    const tip = nextUp(storage, meta.slug);
+    const a = $<HTMLAnchorElement>('o-tip');
+    a.href = tip.href;
+    a.title = tip.why;
+    a.innerHTML = `<span>Thử ${esc(GAMES[tip.slug].title)}<small>${esc(tip.tag)}</small></span>`;
+    const v = readBook(storage).by[meta.slug]?.v ?? 0;
+    for (const b of app.querySelectorAll<HTMLButtonElement>('.vote button')) b.setAttribute('aria-pressed', String(Number(b.dataset.v) === v));
+  };
+  for (const b of app.querySelectorAll<HTMLButtonElement>('.vote button')) b.onclick = () => {
+    vote(storage, meta.slug, b.getAttribute('aria-pressed') === 'true' ? 0 : (Number(b.dataset.v) as 1 | -1));
+    audio.play('click');
+    suggest();
+  };
 
   const altLabel = (): string => (sim.extended ? camp?.altButton : meta.altButton) ?? '';
   const syncMute = (): void => {
@@ -139,7 +160,8 @@ export function mount<S extends Sim>(
     if (phase !== 'playing') input.releaseAll();
     if (phase === 'over' && screen && sim.extended) {
       $('toast').hidden = true;
-      screen.over();
+      log.close(sim.t, sim.score, true, screen.over());
+      suggest();
     } else if (phase === 'over') {
       $('o-title').textContent = sim.result.title;
       $('o-score').textContent = sim.score.toLocaleString('vi-VN');
@@ -148,6 +170,8 @@ export function mount<S extends Sim>(
       $('o-medals').innerHTML = medals(Math.max(sim.best, sim.score)) + (got < 3 ? `<span class="goal">Còn ${(marks[got] - sim.score).toLocaleString('vi-VN')} ${esc(meta.scoreUnit ?? 'điểm')} nữa là ${MEDAL_NAMES[got].toLowerCase()}</span>` : '');
       $('toast').hidden = true;
       saveDay(storage, meta.slug, sim.score);
+      log.close(sim.t, sim.score, true);
+      suggest();
       $('o-lines').innerHTML = sim.result.lines.map((l) => `<li>${esc(l)}</li>`).join('');
       $('b-restart').focus({ preventScroll: true });
     }
@@ -180,6 +204,8 @@ export function mount<S extends Sim>(
     if (!test) sim.seed = Date.now() % 1_000_000;
     input.releaseAll();
     had = medalAt(meta.slug, sim.best);
+    log.close(sim.t, sim.score);
+    log.open(sim.extended ? camp?.now?.name : '');
     if (sim.extended && camp?.now) camp.play(camp.now); else sim.start();
   };
   $('b-start').onclick = begin;
@@ -213,6 +239,8 @@ export function mount<S extends Sim>(
       if (!test) sim.seed = Date.now() % 1_000_000;
       input.releaseAll();
       sim.extended = true;
+      log.close(sim.t, sim.score);
+      log.open(st.name);
       dress();
       camp.play(st);
     },
@@ -220,7 +248,7 @@ export function mount<S extends Sim>(
   });
   if (screen) {
     $('b-camp').onclick = () => { audio.unlock(); screen.open(); };
-    $('b-quit').onclick = $('b-map').onclick = () => { camp?.settle(true); sim.toMenu(); screen.open(); };
+    $('b-quit').onclick = $('b-map').onclick = () => { log.close(sim.t, sim.score); camp?.settle(true); sim.toMenu(); screen.open(); };
     if (location.hash === '#dai') screen.open();
   }
 
@@ -230,7 +258,10 @@ export function mount<S extends Sim>(
     view.render(0);
   };
   window.addEventListener('resize', onResize);
+  // Đóng trang, đổi thẻ hay bấm về danh sách giữa ván: ghi phần đã chơi. Chơi tiếp thì lượt đó được ghi đè
+  window.addEventListener('pagehide', () => log.save(sim.t, sim.score));
   document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') log.save(sim.t, sim.score);
     if (document.visibilityState === 'hidden' && sim.phase === 'playing' && !test) sim.togglePause();
   });
   void document.fonts?.load('700 20px "Baloo 2 Variable"', 'Điện áp').then(() => view.render(0));

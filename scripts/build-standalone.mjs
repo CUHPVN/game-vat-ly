@@ -12,6 +12,7 @@ const pages = [
   { file: 'bai-hoc.html', entry: 'src/lessons/main.ts' },
   { file: 'thi-truong.html', entry: 'src/market/main.ts' },
   { file: 'mo-rong.html', entry: 'src/longmode/main.ts' },
+  { file: 'lich-su.html', entry: 'src/history/main.ts' },
   ...GAMES.map((g) => ({ file: `${g}.html`, entry: `src/games/${g}/main.ts` })),
 ];
 

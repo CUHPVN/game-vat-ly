@@ -1,17 +1,17 @@
 import type { AudioEngine } from '../core/audio';
 import { type Campaign, DIRECTIONS, type Stage, type Upgrade } from '../core/campaign';
 import type { Sim } from '../core/sim';
+import { span } from '../games/history';
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
 const num = (v: number): string => (v < 1e6 ? Math.floor(v).toLocaleString('vi-VN') : v < 1e9 ? `${(v / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 2 })} triệu` : `${(v / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 })} tỉ`);
-export const span = (secs: number): string => { const m = Math.floor(secs / 60); return m < 60 ? `${m} phút` : `${Math.floor(m / 60)} giờ ${m % 60} phút`; };
 /** Ngồi liền một mạch chừng này phút thì nhắc nghỉ mắt. */
 const REST = 45;
 
 interface Host { root: HTMLElement; audio: AudioEngine; play: (s: Stage) => void; close: () => void }
 
 /** Màn hình của chế độ chơi dài: bản đồ màn, cây nâng cấp, thành tích. */
-export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { open: () => void; over: () => void } {
+export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { open: () => void; /** Tính công và hiện kết quả, trả về số sao. */ over: () => number } {
   const { root, audio } = host;
   const $ = (id: string): HTMLElement => document.getElementById(id) as HTMLElement;
   let tab: 'map' | 'up' | 'log' = 'map';
@@ -48,7 +48,7 @@ export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { 
     const s = camp.save;
     return `<ul class="log"><li>Đã chơi <b>${span(s.secs)}</b>, <b>${s.runs}</b> ván</li><li>Qua <b>${camp.cleared}/${camp.stages.length}</b> màn, <b>${camp.allStars}/${camp.stages.length * 3}</b> sao</li>${camp.upgrades.length ? `<li>Kiếm được tổng cộng <b>${num(s.total)}</b> ${esc(camp.coin.name)}</li>` : ''}${camp.facts().map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
       <h3>Cách chơi</h3><ol class="how">${camp.how.map((h) => `<li>${h}</li>`).join('')}</ol>
-      <p>Tiến trình nằm trong trình duyệt này. Nghỉ bao lâu cũng không bị trừ gì.</p>
+      <p>Tiến trình nằm trong trình duyệt này. Nghỉ bao lâu cũng không bị trừ gì. Muốn mang sang máy khác thì vào <a href="./lich-su.html">Lịch sử chơi</a>, bấm Lưu ra tệp.</p>
       <button type="button" class="alt" id="k-reset">Xoá tiến trình và chơi lại từ đầu</button>`;
   };
   const draw = (): void => {
@@ -103,7 +103,7 @@ export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { 
       window.setTimeout(() => { el.hidden = true; }, 4200);
     }
   };
-  const over = (): void => {
+  const over = (): number => {
     const st = camp.now;
     const had = st ? camp.starsOf(st.id) : 0;
     const p = camp.settle();
@@ -125,6 +125,7 @@ export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { 
     if (ready) tab = 'up';
     $('b-map').textContent = ready ? `${camp.upgradesLabel} (${ready} món mua được)` : 'Về bản đồ';
     (more ? b : $('b-restart')).focus({ preventScroll: true });
+    return p.stars;
   };
   root.setAttribute('aria-label', `${camp.title}, ${DIRECTIONS[camp.dir]}`);
   return { open, over };

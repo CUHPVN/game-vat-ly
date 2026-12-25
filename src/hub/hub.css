@@ -8,7 +8,7 @@ section { margin-top: 38px; padding-left: 36px; position: relative; }
 /* Sợi dây đồng nối các chặng */
 section::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: -56px; width: 5px; background: #c4703a; border-radius: 3px; }
 section:last-child::before { bottom: 0; }
-.daily::before, .daily::after { content: none; }
+.daily::before, .daily::after, .you::before, .you::after { content: none; }
 section::after { content: ''; position: absolute; left: 0; top: 8px; width: 19px; height: 19px; border-radius: 50%; background: #ece6d8; border: 5px solid #c4703a; }
 h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 800; }
 section > p { margin: 0 0 14px; }
@@ -52,6 +52,12 @@ section > p { margin: 0 0 14px; }
 .three a:hover b { text-decoration: underline; }
 .three a:focus-visible { outline: 4px solid #6db1ff; outline-offset: 4px; border-radius: 12px; }
 .three span { font-size: 15px; }
+.you { margin-top: 30px; padding: 0; }
+.you p a { color: #9a4513; font-weight: 700; text-underline-offset: 3px; }
+.four { grid-template-columns: repeat(4, 1fr); }
+.four a { align-content: start; }
+.four img { border: 3px solid #24303a; }
+.four em { font-style: normal; font-weight: 800; font-size: 14px; color: #9a4513; }
 .three .ok span { color: #ffd25a; font-weight: 800; }
 /* Điện thoại: hai cột gọn, bớt lời để đỡ phải cuộn dài */
 @media (max-width: 600px) {
@@ -59,6 +65,8 @@ section > p { margin: 0 0 14px; }
   section { padding-left: 24px; }
   section::before { left: 5px; }
   section::after { width: 15px; height: 15px; border-width: 4px; }
+  .you { padding: 0; }
+  .four { grid-template-columns: 1fr 1fr; }
   .row { grid-template-columns: 1fr 1fr; gap: 10px; }
   .game { border-radius: 14px; }
   .body { padding: 8px 10px 10px; gap: 4px; }

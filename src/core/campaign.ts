@@ -56,7 +56,7 @@ export abstract class Campaign<S extends Sim = Sim> {
   abstract readonly pitch: string;
   abstract readonly how: readonly string[];
   readonly coin: { icon: string; name: string } = { icon: '★', name: 'sao' };
-  readonly playLabel: string = 'Chơi';
+  get playLabel(): string { return 'Chơi'; }
   readonly stagesLabel: string = 'Bản đồ';
   readonly upgradesLabel: string = 'Nâng cấp';
   readonly hud?: { key: string; label: string }[];
@@ -108,6 +108,8 @@ export abstract class Campaign<S extends Sim = Sim> {
   protected abstract disarm(): void;
   /** Câu nhắc mục tiêu gần nhất trên đầu màn hình. */
   goal(): string { return this.done ? 'Đã qua hết. Còn sao nào chưa lấy thì lấy nốt.' : `Tiếp theo: ${this.next().name}`; }
+  /** Vài dòng thành tích riêng của game này. */
+  facts(): string[] { return []; }
   /** Đồng tiền kiếm được trong lúc vắng mặt (chỉ game idle dùng). */
   away(_secs: number): number { return 0; }
 

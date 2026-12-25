@@ -221,7 +221,7 @@ export abstract class View<S extends Sim> {
     c.stroke();
   }
 
-  protected poly(pts: readonly number[], fill: string): void {
+  protected poly(pts: readonly number[], fill: string, stroke = '', w = 3): void {
     const c = this.c;
     c.beginPath();
     for (let i = 0; i < pts.length; i += 2) {
@@ -231,6 +231,7 @@ export abstract class View<S extends Sim> {
     c.closePath();
     c.fillStyle = fill;
     c.fill();
+    if (stroke) { this.c.strokeStyle = stroke; this.c.lineWidth = w; this.c.lineJoin = 'round'; this.c.stroke(); }
   }
 
   protected bar(x: number, y: number, w: number, h: number, frac: number, fill: string, back: string): void {

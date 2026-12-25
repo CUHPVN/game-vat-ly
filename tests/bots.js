@@ -3,6 +3,31 @@
 const W0 = 480;
 const angleTo = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
+/** Chọn đồ trong tháp Đấu Bài Ôm theo vài mẹo mà người chơi quen sẽ dùng. */
+const towerPick = (s) => {
+  const o = s.choice.options; const r = s.run; const f = r ? r.hp / r.maxHp : 1;
+  const like = { '2 Ω': 6, '3 Ω': 5, '4 Ω': 3, '1 Ω': r && r.fuse > 2 ? 6 : 2, '6 Ω': 1, '24 Ω': 5.5, '48 Ω': 7, VR: 8, TỤ: 4, CUỘN: 4, ĐIÔT: 3.5, PIN: 3, LED: 5, NTC: 4.5, '+8': r && r.deck.length > 17 ? 5.2 : 0.5 };
+  const drop = { CHÁY: 9, '12 Ω': 6, '6 Ω': 4, '4 Ω': 1, '↩': 0.5 };
+  const rate = (x) => {
+    const t = s.choice.title;
+    if (x.disabled) return -99;
+    if (/Gỡ lá nào|thợ già/.test(t)) return drop[x.icon] ?? 0;
+    if (/Chợ/.test(t)) return x.icon === '→' ? 1 : x.icon === '♥' ? (f < 0.6 ? 6 : 0) : x.icon === '✂' ? 2 : /\d/.test(x.price ?? '') && parseInt(x.price, 10) > 60 ? 7 : (like[x.icon] ?? 0) - 4;
+    if (/Trạm nghỉ/.test(t)) return x.icon === '♥' ? (f < 0.68 ? 9 : 0) : x.icon === '+1 A' ? 5 : 1;
+    if (/Trạm sạc/.test(t)) return x.icon === '♥' ? (f < 0.6 ? 9 : 0) : 5;
+    if (/Tủ điện/.test(t)) return x.icon === '→' ? 1 : f > 0.4 ? 5 : 0;
+    if (/Vòng quay/.test(t)) return x.icon === '→' ? 2 : 1;
+    if (/Cánh cửa/.test(t)) { const m = s.choice.sub.match(/Cắm (\d+) V, dòng chạy (\d+) A/); return parseFloat(x.title) === m[1] / m[2] ? 9 : 0; }
+    if (/Máy hàn/.test(t)) return x.icon === '12+12' ? 6 : x.icon === '4∥4' ? 5 : x.icon === '6∥6' ? 4 : 1;
+    if (/Cầu dao/.test(t)) return x.icon === '+2 A' ? 5 : 1;
+    if (/Bỏ chuyến/.test(t)) return x.icon === '↩' ? 9 : 0;
+    if (/linh kiện/i.test(t)) return x.icon === '₫' ? 1 : 5 + (x.title.length % 3) * 0.1;
+    if (/bộ bài nào/.test(t)) return 1;
+    return like[x.icon] ?? 1;
+  };
+  return o.reduce((a, x, i) => (rate(x) > rate(o[a]) ? i : a), 0);
+};
+
 export const BOTS = {
   'cau-tu': {
     think(s, t, m) {
@@ -53,6 +78,15 @@ export const BOTS = {
   },
   'dau-bai-ohm': {
     think(s, t, m) {
+      if (s.run && s.onMap) {
+        // Leo tháp: khoẻ thì tìm tinh anh, yếu thì tìm chỗ nghỉ
+        const r = s.run; const f = r.hp / r.maxHp;
+        const val = (k) => ({ elite: f > 0.7 ? 5 : f > 0.5 ? 1 : -6, rest: f < 0.6 ? 6 : 2, shop: r.gold > 70 ? 5 : 1, chest: 5, event: 3, fight: f > 0.45 ? 2.5 : 0, boss: 0 })[k];
+        const deep = (c, i, n) => { const q = r.map[c][i]; return val(q.kind) + (n && q.to.length ? 0.6 * Math.max(...q.to.map((k) => deep(c + 1, k, n - 1))) : 0); };
+        const best = s.ways.reduce((a, b) => (deep(r.col + 1, b, 3) > deep(r.col + 1, a, 3) ? b : a));
+        const n = r.map[r.col + 1][best];
+        return { x: 92 + (r.col + 1) * 111, y: n.kind === 'boss' ? 246 : 166 + n.row * 80, btnDown: Math.floor(t * 4) % 2 === 1 };
+      }
       if (s.busy > 0 || s.t < 0.6) { m.queue = null; m.next = t + 0.5; return {}; }
       if (t < (m.next ?? 0)) return {};
       m.next = t + 0.3;
@@ -65,7 +99,7 @@ export const BOTS = {
           let q = k;
           for (const c of s.cards) { c.zone = zones[q % 3]; q = Math.floor(q / 3); }
           if (s.blown) continue;
-          const v = s.damage >= s.enemy.hp ? 1000 : s.damage - s.incoming * (s.hp < 15 ? 2 : 1.1) - (s.incoming >= s.hp ? 500 : 0);
+          const v = s.damage >= s.enemy.hp ? 1000 : s.damage - s.incoming * (s.hp < 15 ? 2 : 1.1) - (s.incoming >= s.hp ? 500 : 0) + (s.run ? s.cards.reduce((q, c) => q + (c.zone !== 'atk' ? 0 : c.r === 101 ? (s.has('gom') ? 12 : 7) : c.r === 105 ? 2 : 0), 0) : 0);
           if (v > best) { best = v; mask = k; }
         }
         s.cards.forEach((c, i) => { c.zone = before[i]; });
@@ -77,7 +111,7 @@ export const BOTS = {
       const c = s.cards.find((k) => k.id === o.id);
       return o.z === 1 ? { x: c.x, y: c.y, btnDown: true } : { x: c.x, y: c.y, altDown: true };
     },
-    choose: () => 1,
+    choose: (s) => (s.run || s.plan ? towerPick(s) : 1),
   },
   'hai-dang': {
     think(s, _t, m) {
@@ -1550,6 +1584,8 @@ export const BOTS = {
   },
   'day-chuyen': {
     think(s, t, m) {
+      if (s.plant && m.grab && (s.trap <= 0.3 || s.scram > 0)) { m.grab = false; m.p = null; m.rest = t + 0.1; return { x: s.x, y: s.y, btnDown: false }; }
+      if (s.plant && !m.grab && (s.trap < Math.min(1.5, s.trapMax * 0.75) || s.heat > 0.72 || t < (m.rest ?? 0))) return { x: s.x, y: s.y, btnDown: false };
       if (s.mode === 'no') { m.p = null; m.grab = false; return { x: s.x, y: s.y, btnDown: s.trap > 0 }; }
       const live = s.cores.filter((c) => !c.dead);
       if (!m.p) {

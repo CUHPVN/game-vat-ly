@@ -3,8 +3,8 @@ import { type ChoiceOption, clamp, type Input, vn } from '../../core/types';
 
 export type Zone = 'hand' | 'atk' | 'def';
 /** r = 0 là biến trở: tự chỉnh cho vừa khít cầu chì. */
-export interface Card { id: number; r: number; zone: Zone; x: number; y: number }
-export interface Enemy { name: string; note: string; hp: number; max: number; volts: number[]; armor: number; gnaw: number; steal: boolean }
+export interface Card { id: number; r: number; zone: Zone; x: number; y: number; stuck?: boolean }
+export interface Enemy { name: string; note: string; hp: number; max: number; volts: number[]; armor: number; gnaw: number; steal: boolean; art?: string }
 export const U = 12;
 export const CW = 88;
 export const CH = 124;
@@ -44,8 +44,8 @@ export class OhmSim extends Sim {
   hurt = 0;
   exacts = 0;
   drag: { id: number; x: number; y: number; sx: number; sy: number } | null = null;
-  private stage = 0;
-  private nextId = 1;
+  protected stage = 0;
+  protected nextId = 1;
 
   protected init(): void {
     this.deck = [...START_DECK];
@@ -59,9 +59,20 @@ export class OhmSim extends Sim {
     this.beginFight();
   }
 
-  private beginFight(): void {
-    const e = ENEMIES[this.fight];
-    this.enemy = { ...e, max: e.hp };
+  /** Các chỗ nối để chế độ leo tháp đổi luật. Ở ván thường chúng giữ nguyên luật cũ. */
+  get u(): number { return U; }
+  get exMul(): number { return 1.5; }
+  protected foe(): Enemy { const e = ENEMIES[this.fight]; return { ...e, max: e.hp }; }
+  protected rollFuse(): number { return Math.max(4, this.rng.int(7, 11) + this.fuseBonus - this.enemy.gnaw); }
+  protected get draws(): number { return this.handSize - (this.enemy.steal ? 1 : 0); }
+  /** Lá vừa dùng xong thì vào chồng bỏ thành lá gì. */
+  protected spent(card: Card): number { return card.r; }
+  protected burnt(over: number): number { return over; }
+  protected onHit(_dmg: number): void { /* ván thường không có gì thêm */ }
+  protected onStruck(_dmg: number): void { /* ván thường không có gì thêm */ }
+
+  protected beginFight(): void {
+    this.enemy = this.foe();
     this.draw = this.shuffle([...this.deck]);
     this.discard = [];
     this.cards = [];
@@ -71,7 +82,7 @@ export class OhmSim extends Sim {
     this.newTurn();
   }
 
-  private shuffle(a: number[]): number[] {
+  protected shuffle(a: number[]): number[] {
     for (let i = a.length - 1; i > 0; i--) {
       const j = this.rng.int(0, i + 1);
       [a[i], a[j]] = [a[j], a[i]];
@@ -79,12 +90,12 @@ export class OhmSim extends Sim {
     return a;
   }
 
-  private newTurn(): void {
+  protected newTurn(): void {
     this.turn += 1;
-    for (const c of this.cards) this.discard.push(c.r);
+    for (const c of this.cards) this.discard.push(this.spent(c));
     this.cards = [];
-    this.fuse = Math.max(4, this.rng.int(7, 11) + this.fuseBonus - this.enemy.gnaw);
-    const n = this.handSize - (this.enemy.steal ? 1 : 0);
+    this.fuse = this.rollFuse();
+    const n = this.draws;
     for (let i = 0; i < n; i++) {
       if (this.draw.length === 0) this.draw = this.shuffle(this.discard.splice(0));
       const r = this.draw.pop();
@@ -95,7 +106,7 @@ export class OhmSim extends Sim {
     this.syncHud();
   }
 
-  private syncHud(): void {
+  protected syncHud(): void {
     this.hud('fuse', `${this.fuse} A`);
   }
 
@@ -117,7 +128,7 @@ export class OhmSim extends Sim {
   get exact(): boolean { return Math.abs(this.amps - this.fuse) < 0.01; }
   get damage(): number {
     if (this.blown || this.amps === 0) return 0;
-    return Math.max(0, Math.ceil(this.amps * (this.exact ? 1.5 : 1)) - this.enemy.armor);
+    return Math.max(0, Math.ceil(this.amps * (this.exact ? this.exMul : 1)) - this.enemy.armor);
   }
   /** Điện trở nối tiếp của khiên: R = R1 + R2 + … */
   get shield(): number {
@@ -129,7 +140,7 @@ export class OhmSim extends Sim {
   target(card: Card): { x: number; y: number; k: number } {
     const list = this.inZone(card.zone);
     const i = list.indexOf(card);
-    if (card.zone === 'hand') return { x: 480 + (i - (list.length - 1) / 2) * (CW + 8), y: 462, k: 1 };
+    if (card.zone === 'hand') return { x: 480 + (i - (list.length - 1) / 2) * (list.length > 6 ? 476 / (list.length - 1) : CW + 8), y: 462, k: 1 };
     const z = ZONES[card.zone];
     const gap = Math.min(84, (z.w - 90) / Math.max(1, list.length));
     return { x: z.x + z.w / 2 + (i - (list.length - 1) / 2) * gap, y: z.y + 82, k: 0.82 };
@@ -185,7 +196,7 @@ export class OhmSim extends Sim {
   }
 
   move(card: Card, zone: Zone): void {
-    if (card.zone === zone) return;
+    if (card.zone === zone || card.stuck) return;
     card.zone = zone;
     this.sfx(this.blown ? 'error' : this.exact ? 'good' : 'click', zone === 'def' ? 0.8 : 1);
   }
@@ -197,12 +208,12 @@ export class OhmSim extends Sim {
     this.drag = null;
   }
 
-  private resolve(): void {
+  protected resolve(): void {
     if (this.stage === 0) {
       this.stage = 1;
       if (this.amps === 0) return;
       if (this.blown) {
-        const over = Math.ceil(this.amps - this.fuse);
+        const over = this.burnt(Math.ceil(this.amps - this.fuse));
         this.hp -= over;
         this.fx('boom', 250, 300, { tone: 'bad', n: 26, size: 140 });
         this.fx('float', 250, 230, { text: `Nổ cầu chì! Tự mất ${over} máu`, tone: 'bad', size: 28 });
@@ -217,7 +228,7 @@ export class OhmSim extends Sim {
         this.exacts += 1;
         this.hitStop(6);
         this.addScore(25);
-        this.fx('float', 480, 200, { text: 'Vừa khít cầu chì! ×1,5', tone: 'gold', size: 32 });
+        this.fx('float', 480, 200, { text: `Vừa khít cầu chì! ×${vn(this.exMul, this.exMul % 1 ? 1 : 0)}`, tone: 'gold', size: 32 });
         this.fx('boom', 480, 130, { tone: 'gold', n: 34, size: 160 });
         this.sfx('perfect');
       } else {
@@ -227,6 +238,7 @@ export class OhmSim extends Sim {
       }
       this.fx('float', 560, 110, { text: `−${dmg}`, tone: 'bad', size: 44 });
       this.addScore(dmg * 5);
+      this.onHit(dmg);
       if (this.enemy.hp <= 0) {
         this.busy = 1;
         this.stage = 5;
@@ -244,17 +256,18 @@ export class OhmSim extends Sim {
       }
       this.sfx(dmg > 3 ? 'hit' : 'clank');
       this.checkLoss();
+      if (this.hp > 0) this.onStruck(dmg);
     } else if (this.stage === 2 && this.busy <= 0) this.newTurn();
     else if (this.stage === 5 && this.busy <= 0) this.winFight();
   }
 
-  private checkLoss(): void {
+  protected checkLoss(): void {
     if (this.hp > 0) return;
     this.hp = 0;
     this.end('Cháy bảng mạch!', [`Dừng ở trận ${this.fight + 1}: ${this.enemy.name}`, `${this.exacts} lần đóng mạch vừa khít`]);
   }
 
-  private winFight(): void {
+  protected winFight(): void {
     this.addScore(100 * (this.fight + 1) + this.hp * 2);
     this.fight += 1;
     if (this.fight >= ENEMIES.length) {

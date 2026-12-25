@@ -46,7 +46,7 @@ export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { 
   };
   const log = (): string => {
     const s = camp.save;
-    return `<ul class="log"><li>Đã chơi <b>${span(s.secs)}</b>, <b>${s.runs}</b> ván</li><li>Qua <b>${camp.cleared}/${camp.stages.length}</b> màn, <b>${camp.allStars}/${camp.stages.length * 3}</b> sao</li>${camp.upgrades.length ? `<li>Kiếm được tổng cộng <b>${num(s.total)}</b> ${esc(camp.coin.name)}</li>` : ''}</ul>
+    return `<ul class="log"><li>Đã chơi <b>${span(s.secs)}</b>, <b>${s.runs}</b> ván</li><li>Qua <b>${camp.cleared}/${camp.stages.length}</b> màn, <b>${camp.allStars}/${camp.stages.length * 3}</b> sao</li>${camp.upgrades.length ? `<li>Kiếm được tổng cộng <b>${num(s.total)}</b> ${esc(camp.coin.name)}</li>` : ''}${camp.facts().map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
       <h3>Cách chơi</h3><ol class="how">${camp.how.map((h) => `<li>${h}</li>`).join('')}</ol>
       <p>Tiến trình nằm trong trình duyệt này. Nghỉ bao lâu cũng không bị trừ gì.</p>
       <button type="button" class="alt" id="k-reset">Xoá tiến trình và chơi lại từ đầu</button>`;
@@ -120,6 +120,10 @@ export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { 
     b.textContent = `Tiếp: ${next.name}`;
     b.onclick = () => go(next.id);
     $('b-restart').className = more ? 'alt' : 'go';
+    // Mua được đồ thì mời vào xưởng luôn, khỏi phải tìm
+    const ready = camp.upgrades.filter((u) => camp.canBuy(u)).length;
+    if (ready) tab = 'up';
+    $('b-map').textContent = ready ? `${camp.upgradesLabel} (${ready} món mua được)` : 'Về bản đồ';
     (more ? b : $('b-restart')).focus({ preventScroll: true });
   };
   root.setAttribute('aria-label', `${camp.title}, ${DIRECTIONS[camp.dir]}`);

@@ -25,7 +25,7 @@ export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { 
     return [...m];
   };
   const map = (): string => {
-    const small = camp.stages.length > 14;
+    const small = camp.stages.length > 15;
     const next = camp.next();
     return groups(camp.stages).map(([g, list]) => {
       const got = list.reduce((a, s) => a + camp.starsOf(s.id), 0);

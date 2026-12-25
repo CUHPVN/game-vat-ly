@@ -704,12 +704,12 @@ export const BOTS = {
   },
   'giu-nhip': {
     think(s, t, m) {
-      const top = [500, 300, 200];
+      const top = s.tops ?? [500, 300, 200];
       const y = (i, v) => 486 - (Math.max(0, Math.min(top[i], v)) / top[i]) * 156;
       const soon = (s.net(s.t + 5) + s.net(s.t + 8) + s.net(s.t + 2)) / 3;
       const coal = Math.max(0, Math.min(s.cap(0), soon - (s.lake > 45 ? 95 : 35)));
       const rest = s.net(s.t + 0.25) - s.out[0];
-      const gas = s.lake < 25 ? rest * 0.75 : rest > Math.min(270, s.cap(1)) ? rest - Math.min(230, s.cap(1) - 10) : 0;
+      const gas = s.lake < 25 ? rest * 0.75 : rest > Math.min(top[1] * 0.9, s.cap(1)) ? rest - Math.min(top[1] * 0.77, s.cap(1) - 10) : 0;
       const want = [coal, rest - s.out[2], gas];
       const err = [Math.abs(s.want[0] - coal) / 30, Math.abs(s.want[1] - want[1]) / 9, Math.abs(s.want[2] - gas) / 30];
       m.wait = (m.wait ?? 0) - 1;
@@ -719,6 +719,8 @@ export const BOTS = {
       }
       // Rê tới cần mới rồi mới bấm
       m.reach = (m.reach ?? 0) - 1;
+      // Nắm nhầm cần thì buông ra nắm lại
+      if (m.reach < -50 && s.sel !== m.i) m.reach = 16;
       return { x: [112, 305, 498][m.i], y: y(m.i, want[m.i]), btnDown: m.reach <= 0 };
     },
     choose: (s) => (s.hearts < 4 ? 2 : 0),
@@ -800,13 +802,16 @@ export const BOTS = {
       if (best) { const d = Math.hypot(best.g.x - s.x, best.g.y - s.y) || 1; fx += ((best.g.x - s.x) / d) * 0.8; fy += ((best.g.y - s.y) / d) * 0.8; }
       const prize = s.drop ?? s.mobs.find((q) => q.k === 'vang');
       if (prize) { const d = Math.hypot(prize.x - s.x, prize.y - s.y) || 1; fx += ((prize.x - s.x) / d) * 1.1; fy += ((prize.y - s.y) / d) * 1.1; }
+      // Viễn chinh: tránh ô sắp nổ, lách đạn, không đứng gần con sắp nổ
+      for (const h of s.hot ?? []) { const dx = s.x - h.x; const dy = s.y - h.y; const d = Math.hypot(dx, dy) || 1; if (d < h.r + 40) { fx += (dx / d) * 3; fy += (dy / d) * 3; } }
+      for (const b of s.shots ?? []) { const dx = s.x - b.x; const dy = s.y - b.y; const d = Math.hypot(dx, dy) || 1; if (d < 130 && dx * b.vx + dy * b.vy > 0) { const side = dx * b.vy - dy * b.vx > 0 ? 1 : -1; fx += (b.vy / 150) * side * 1.6; fy += (-b.vx / 150) * side * 1.6; } }
       if (s.cue?.kind === 'vay') { fx += Math.cos(s.cue.a) * 3; fy += Math.sin(s.cue.a) * 3; }
       // Lách ngang khi bị dồn thẳng mặt
       const l = Math.hypot(fx, fy) || 1;
       return { x: 480 + (fx / l) * 140, y: 285 + (fy / l) * 140 };
     },
     choose(s) {
-      const order = ['Cuộn', 'Tụ', 'Pin', 'Điện trở', 'Điốt', 'Dây', 'Nam'];
+      const order = ['GHÉP', 'Chip', 'Cuộn', 'Tụ', 'Đèn', 'Pin', 'Điện trở', 'Điốt', 'Dây', 'Nam'];
       let best = 0;
       let rank = 99;
       s.choice.options.forEach((o, i) => { const r = order.findIndex((k) => o.title.startsWith(k)); if (r < rank) { rank = r; best = i; } });

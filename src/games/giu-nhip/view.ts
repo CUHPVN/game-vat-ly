@@ -1,14 +1,16 @@
 import { clamp, vn } from '../../core/types';
 import { TAU, View } from '../../shell/view';
-import { AHEAD, type GiuNhipSim, LX, LY0, LY1, PLANTS } from './sim';
+import { type GiuNhipSim, LX, LY0, LY1, PLANTS } from './sim';
 
 const INK = '#1C2440';
 const COL = ['#D9663C', '#3E9ED6', '#E9B23A'];
 
 export class GiuNhipView extends View<GiuNhipSim> {
   protected draw(c: CanvasRenderingContext2D): void {
-    c.fillStyle = '#E9E2D0';
+    const s = this.sim;
+    c.fillStyle = s.shift?.tint ?? '#E9E2D0';
     c.fillRect(-20, -20, 1000, 580);
+    if (s.shift) { const h = s.clock(); const dark = clamp(Math.abs(h - 12) - 5.5, 0, 1.5) / 1.5; c.fillStyle = `rgba(24,30,66,${dark * 0.5})`; c.fillRect(-20, -20, 1000, 580); }
     this.forecast();
     this.levers();
     this.rotor();
@@ -24,12 +26,27 @@ export class GiuNhipView extends View<GiuNhipSim> {
     c.beginPath();
     c.roundRect(x0 + 2, y0 + 2, w - 4, h - 4, 12);
     c.clip();
-    const X = (t: number): number => x0 + 112 + ((t - s.t) / AHEAD) * (w - 112);
-    const Y = (p: number): number => y0 + h - 14 - (clamp(p, 0, 900) / 760) * (h - 34);
-    for (let q = 0; q <= 700; q += 100) this.line([x0, Y(q), x0 + w, Y(q)], 'rgba(255,255,255,.08)', 2);
+    const X = (t: number): number => x0 + 112 + ((t - s.t) / s.ahead) * (w - 112);
+    const top = s.shift ? Math.max(760, s.shift.peak * 1.22) : 760;
+    const Y = (p: number): number => y0 + h - 14 - (clamp(p, 0, top * 1.18) / top) * (h - 34);
+    for (let q = 0; q <= top - 60; q += 100) this.line([x0, Y(q), x0 + w, Y(q)], 'rgba(255,255,255,.08)', 2);
     const pts: number[] = [];
-    for (let i = -20; i <= 100; i++) { const t = s.t + (i / 100) * AHEAD; pts.push(X(t), Y(s.net(Math.max(0, t)))); }
+    for (let i = -20; i <= 100; i++) { const t = s.t + (i / 100) * s.ahead; pts.push(X(t), Y(s.net(Math.max(0, t)))); }
     this.poly([...pts, x0 + w + 20, y0 + h, x0 - 20, y0 + h], '#46548A');
+    if (s.shift) {
+      // Vạch giờ trong ngày, giờ cao điểm tô vàng
+      const q = s.shift.hour;
+      for (let k = Math.floor(s.clock()); k <= Math.min(24, s.clock(s.t + s.ahead)); k++) {
+        const x = X(k * q);
+        if (k >= 17 && k < 20) this.box(x, y0 + h - 22, q * (w - 112) / s.ahead, 22, 0, 'rgba(255,216,77,.5)');
+        this.line([x, y0 + h - 22, x, y0 + h], 'rgba(255,255,255,.45)', 2);
+        if (k % (s.ahead / q > 5 ? 2 : 1) === 0 && x > x0 + 90) this.text(`${k}h`, x + 5, y0 + h - 11, 14, '#fff', 'left', 700, INK);
+      }
+      const free = s.sunAt(s.t) + s.windAt(s.t);
+      const kho = s.storeAt(s.t);
+      if (Math.abs(kho) > 5) this.text(kho > 0 ? `Kho pin đang nạp ${Math.round(kho)} MW` : `Kho pin đang xả ${Math.round(-kho)} MW`, x0 + w - 12, y0 + 62, 14, '#9BD8FF', 'right', 700, INK);
+      if (free > 8) this.text(`Nắng và gió đang gánh ${Math.round(free)} MW`, x0 + w - 12, y0 + 44, 14, '#8FF0B0', 'right', 700, INK);
+    }
     // Khung giờ có biến động
     for (const e of s.events) {
       const a = X(e.at);
@@ -37,7 +54,7 @@ export class GiuNhipView extends View<GiuNhipSim> {
       c.globalAlpha = 0.22;
       this.box(a, y0, b - a, h, 0, e.dem + e.sun * -1 > 0 ? '#FF7A50' : '#6FD3F2');
       c.globalAlpha = 1;
-      if (b > x0 + 118) this.text(e.name, clamp((a + b) / 2, x0 + 230, x0 + w - 110), y0 + 22, 16, '#fff', 'center', 800, INK);
+      if (b > x0 + 118 && a < x0 + w - 60) this.text(e.name, clamp((a + b) / 2, x0 + 230, x0 + w - 110), y0 + 22, 16, '#fff', 'center', 800, INK);
     }
     this.line(pts, '#fff', 4);
     // Nốt cần bắt: khớp thì sáng vàng rồi nổ tan, hụt thì xám
@@ -74,7 +91,7 @@ export class GiuNhipView extends View<GiuNhipSim> {
       this.box(x - 90, 286, 180, 244, 14, on ? '#FFFBEF' : '#DDD4BC', on ? COL[i] : INK, on ? 5 : 3);
       this.text(p.name, x, 306, 18, INK, 'center', 800);
       this.box(x - 7, LY0, 14, LY1 - LY0, 7, '#9A9280', INK, 3);
-      const y = (v: number): number => LY1 - (v / p.max) * (LY1 - LY0);
+      const y = (v: number): number => LY1 - (v / s.tops[i]) * (LY1 - LY0);
       this.box(x - 7, y(s.out[i]), 14, LY1 - y(s.out[i]), 5, COL[i], INK, 3);
       this.line([x - 22, y(s.out[i]), x + 22, y(s.out[i])], COL[i], 5);
       if (s.fault?.i === i) {
@@ -139,6 +156,6 @@ export class GiuNhipView extends View<GiuNhipSim> {
     if (s.warn > 0.2) {
       this.bar(640, 474, 268, 14, s.warn / 6, '#E8503A', '#fff');
       this.text(s.f > 50 ? 'Phát thừa, giảm bớt!' : 'Phát thiếu, tăng lên!', x, 508, 21, '#B3341E', 'center', 800);
-    } else if (s.day === 1 && s.t < 16) { this.text('Kéo cần gạt cho cột màu chạm', x, 486, 18, INK, 'center', 800); this.text('đường trắng, bắt lấy nốt vàng', x, 509, 18, INK, 'center', 800); } else this.text(off < 0.18 ? 'Quay đều tăm tắp' : 'Trong vùng xanh', x, 496, 19, INK, 'center', 800);
+    } else if (s.shift && s.t < 5) { this.text(s.shift.season, x, 496, 19, INK, 'center', 800); } else if (s.day === 1 && s.t < 16) { this.text('Kéo cần gạt cho cột màu chạm', x, 486, 18, INK, 'center', 800); this.text('đường trắng, bắt lấy nốt vàng', x, 509, 18, INK, 'center', 800); } else this.text(off < 0.18 ? 'Quay đều tăm tắp' : 'Trong vùng xanh', x, 496, 19, INK, 'center', 800);
   }
 }

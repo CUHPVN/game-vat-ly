@@ -80,6 +80,32 @@ async function long(slug) {
 }
 const longs = ['chay-tau', 'day-chuyen', 'dau-bai-ohm', 'bay-nhieu', 'giu-nhip', 'gon-culong', 'san-dien', 'xep-mach'];
 // Lịch sử và gợi ý: dùng một trình duyệt như người thật, chơi rồi đóng giữa chừng, xem lịch sử, lưu ra tệp, mở ở máy khác
+/** Nền tối: theo máy khi chưa chọn, nút đổi được, sang trang khác và vào game vẫn giữ. */
+async function night() {
+  const c = await browser.newContext({ viewport: { width: 390, height: 800 }, colorScheme: 'dark' });
+  const p = await c.newPage(); const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  const at = (f) => pathToFileURL(resolve(root, 'choi-ngay', f)).href;
+  const mau = () => p.evaluate(() => [document.documentElement.dataset.mau, getComputedStyle(document.body).backgroundColor].join(' '));
+  // Màu phải có trước khi phần chính của trang chạy, nếu không sẽ loé nền sáng
+  await p.addInitScript(() => { new MutationObserver((_, o) => { if (document.body) { window.som = document.documentElement.dataset.mau; o.disconnect(); } }).observe(document, { childList: true, subtree: true }); });
+  for (const f of ['index.html', 'bai-hoc.html', 'thi-truong.html', 'mo-rong.html', 'lich-su.html', 'xep-hang.html', 'so-lieu.html']) {
+    await p.goto(at(f));
+    check((await mau()) === 'toi rgb(20, 25, 30)' && (await p.evaluate(() => window.som)) === 'toi', `${f}: máy để nền tối mà trang không tối ngay: ${await mau()}`);
+    const hit = await p.evaluate(() => { const b = document.getElementById('nen').getBoundingClientRect(); return [...document.querySelectorAll('h1, .home')].some((e) => { const r = document.createRange(); r.selectNodeContents(e); const line = e.getBoundingClientRect(); return [...r.getClientRects()].some((q) => q.right > b.left && q.left < b.right && Math.min(q.bottom, line.bottom) > b.top && Math.max(q.top, line.top) < b.bottom); }); });
+    check(!hit, `${f}: nút đổi nền đè lên chữ`);
+  }
+  await p.goto(at('index.html'));
+  await p.click('#nen');
+  check((await mau()).startsWith('sang') && (await p.locator('#nen').innerText()) === 'Nền tối', 'Bấm nút không về nền sáng');
+  await p.goto(at('cau-ca.html'));
+  const day = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--panel'));
+  await p.goto(at('index.html')); await p.click('#nen'); await p.goto(at('cau-ca.html'));
+  const dark = await p.evaluate(() => [getComputedStyle(document.documentElement).getPropertyValue('--panel'), localStorage.getItem('rlc_giao-dien')]);
+  check(dark[0] !== day && dark[1] === null, `Game không theo nền đã chọn: ${day} ${dark}`);
+  check(errs.length === 0, `Nền tối có lỗi: ${errs.join(' | ')}`);
+  await c.close();
+}
 async function history() {
   const url = (f) => pathToFileURL(resolve(root, 'choi-ngay', f)).href;
   const me = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -141,7 +167,7 @@ async function history() {
   check(errs.length === 0, `lịch sử: ${errs.join(' | ')}`);
   await other.close();
 }
-await Promise.all([...longs.map(long), history()]);
+await Promise.all([...longs.map(long), history(), night()]);
 
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const hub = await ctx.newPage();

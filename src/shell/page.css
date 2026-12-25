@@ -1,0 +1,19 @@
+@import './font.css';
+/* Màu chung của các trang ngoài game. Bản tối đổi ở đây, các trang chỉ gọi tên biến. */
+:root {
+  color-scheme: light;
+  --nen: #ece6d8; --chu: #24303a; --giay: #fffdf7; --vien: #24303a;
+  --dam: #24303a; --dam-chu: #fffdf7; --chon: #24303a; --chon-chu: #fffdf7;
+  --lk: #9a4513; --gach: #cfc5ae; --nhat: #ece3cf; --ranh: #dcd3bf; --am: #f4e0cd;
+  --mo: #5d6770; --xanh: #2f8a57; --net: #2b7bd6; --dong: #c4703a; --dong-dam: #8f4a1e; --nhe: #b9a990;
+}
+:root[data-mau="toi"] {
+  color-scheme: dark;
+  --nen: #14191e; --chu: #ece5d6; --giay: #20272e; --vien: #56636f;
+  --dam: #34434f; --dam-chu: #fffdf7; --chon: #ece5d6; --chon-chu: #1b2229;
+  --lk: #f0a56c; --gach: #39444e; --nhat: #303a43; --ranh: #3f4b56; --am: #3a2b21;
+  --mo: #9ca6ae; --xanh: #5cc48a; --net: #6db1ff; --dong: #cf7b44; --dong-dam: #eda06a; --nhe: #6f7a83;
+}
+#nen { position: absolute; top: 14px; right: 16px; z-index: 5; border: 0; border-radius: 12px; padding: 6px 14px; min-height: 36px; cursor: pointer; background: var(--dam); color: var(--dam-chu); font: 700 15px/1.4 "Baloo 2 Variable", "Segoe UI", sans-serif; }
+#nen:hover { background: #a85a28; color: #fff; }
+#nen:focus-visible { outline: 4px solid var(--net); outline-offset: 2px; }

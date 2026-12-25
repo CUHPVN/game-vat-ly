@@ -1,7 +1,9 @@
 import './lessons.css';
+import { SafeStorage } from '../core/storage';
 import { GAME_LIST } from '../games/registry';
 import { PROFILES, SEGMENTS } from '../games/profiles';
 import { STAGES } from '../hub/stages';
+import { lookButton } from '../shell/look';
 import { LESSONS } from './index';
 
 const li = (xs: string[]): string => xs.map((x) => `<li>${x}</li>`).join('');
@@ -44,3 +46,4 @@ if (app) {
   // Nội dung vừa dựng xong nên phải tự cuộn tới bài được trỏ tới
   if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }
+lookButton(new SafeStorage());

@@ -1,4 +1,5 @@
 import './style.css';
+import { paper, watchLook } from './look';
 import { AudioEngine } from '../core/audio';
 import { InputManager } from '../core/input';
 import { GameLoop } from '../core/loop';
@@ -65,9 +66,9 @@ export function mount<S extends Sim>(
   const app = document.getElementById('app');
   if (!app) throw new Error('Thiếu #app');
   const t = meta.theme;
-  for (const [k, v] of Object.entries({ bg: t.bg, panel: t.panel, ink: t.ink, accent: t.accent, 'accent-ink': t.accentInk })) {
-    document.documentElement.style.setProperty(`--${k}`, v);
-  }
+  watchLook(storage, (look) => {
+    for (const [k, v] of Object.entries({ bg: t.bg, ...paper(t, look), accent: t.accent, 'accent-ink': t.accentInk })) document.documentElement.style.setProperty(`--${k}`, v);
+  });
   app.innerHTML = `
     <div id="stage"></div>
     <header id="hud" hidden>

@@ -8,6 +8,7 @@ import { GAME_LIST, GAMES } from '../games/registry';
 import { LONG } from '../longmode/long';
 import { nick } from '../net/names';
 import { agree, consent, drop, flush, forget, me, online, refuse } from '../net/net';
+import { lookButton } from '../shell/look';
 
 const storage = new SafeStorage();
 const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
@@ -165,3 +166,4 @@ app.addEventListener('change', async (e) => {
 window.addEventListener('pageshow', (e) => { if (e.persisted) draw(); });
 draw();
 if (location.hash === '#so-lieu') document.getElementById('so-lieu')?.scrollIntoView();
+lookButton(storage);

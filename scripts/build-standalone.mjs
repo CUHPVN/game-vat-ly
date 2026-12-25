@@ -7,6 +7,8 @@ import { GAMES } from './games.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = resolve(root, 'choi-ngay');
+/** Đặt nền tối hay sáng trước khi trang kịp vẽ, để không loé nền sáng. Cùng luật với src/shell/look.ts. */
+const EARLY = `<script>try{var v=localStorage.getItem('rlc_giao-dien')}catch(e){}document.documentElement.dataset.mau=v==='toi'||v==='sang'?v:matchMedia('(prefers-color-scheme: dark)').matches?'toi':'sang'</script>`;
 const pages = [
   { file: 'index.html', entry: 'src/hub/main.ts' },
   { file: 'bai-hoc.html', entry: 'src/lessons/main.ts' },
@@ -40,7 +42,7 @@ async function bundle({ file, entry }) {
   if (loose.length) throw new Error(`${file}: còn tệp rời ${loose.map((f) => f.fileName).join(', ')}`);
   const html = await readFile(resolve(root, file), 'utf8');
   const page = html
-    .replace('</head>', () => `  <style>${css}</style>\n  </head>`)
+    .replace('</head>', () => `  ${EARLY}\n  <style>${css}</style>\n  </head>`)
     .replace(/<script type="module" src="[^"]+"><\/script>/, () => `<script type="module">${js.replaceAll('</script', '<\\/script')}</script>`);
   await writeFile(resolve(out, file), page);
   return `${file} ${(Buffer.byteLength(page) / 1024).toFixed(0)} KB`;

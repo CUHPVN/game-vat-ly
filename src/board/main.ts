@@ -7,6 +7,7 @@ import { askBox } from '../net/ask';
 import { GROUP, nick } from '../net/names';
 import { board, consent, edit, flush, me, newGroup, newNick, online, post, Refused } from '../net/net';
 import type { BoardReply, GameBoard } from '../net/types';
+import { lookButton } from '../shell/look';
 
 const storage = new SafeStorage();
 const app = document.getElementById('app') as HTMLElement;
@@ -97,3 +98,4 @@ app.addEventListener('submit', async (e) => {
 window.addEventListener('pageshow', (e) => { if (e.persisted) void load(); });
 hash();
 void load();
+lookButton(storage);

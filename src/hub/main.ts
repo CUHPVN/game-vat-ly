@@ -11,6 +11,7 @@ import { LONG } from '../longmode/long';
 import { askBox } from '../net/ask';
 import { consent, flush, online } from '../net/net';
 import { STAGES } from './stages';
+import { lookButton } from '../shell/look';
 
 const thumbs = import.meta.glob<string>('./thumbs/*.webp', { eager: true, query: '?inline', import: 'default' });
 const storage = new SafeStorage();
@@ -105,3 +106,4 @@ if (app) {
 }
 // Bấm nút Quay lại từ một game: trình duyệt có thể đưa lại trang cũ, nên tải lại cho đúng số mới
 window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+lookButton(storage);

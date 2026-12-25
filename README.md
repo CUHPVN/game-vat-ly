@@ -45,6 +45,7 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Phân tích từng hướng, nguồn | `src/longmode/`, rồi `npm run docs` |
 | Lịch sử chơi, chấm Hay / Không hợp, lưu ra tệp | `src/games/history.ts`, trang ở `src/history/` |
 | Cách chọn game gợi ý, danh sách nên thử trước (`TOP`) | `src/games/recommend.ts`, lối chơi từng game ở `src/games/kind.ts` |
+| Nền tối và nền sáng: bộ màu, nút đổi, màu bảng chọn trong game | `src/shell/page.css`, `src/shell/look.ts` |
 | Gửi số liệu ẩn danh, câu hỏi xin phép, địa chỉ máy chủ | `src/net/` |
 | Bảng xếp hạng, trang xem số liệu | `src/board/`, `src/stats/` |
 | Máy chủ | `server/`, thử bằng `npm run verify:online` |

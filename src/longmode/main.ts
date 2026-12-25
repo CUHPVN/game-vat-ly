@@ -2,7 +2,9 @@ import '../lessons/lessons.css';
 import '../market/market.css';
 import './longmode.css';
 import { type Direction, DIRECTIONS } from '../core/campaign';
+import { SafeStorage } from '../core/storage';
 import { GAME_LIST, GAMES } from '../games/registry';
+import { lookButton } from '../shell/look';
 import { DOUBTS, GUIDES, LONG, REFS, RULES, SHORT } from './data';
 
 const link = (slug: string): string => `<a href="./${slug}.html">${GAMES[slug].title}</a>`;
@@ -37,3 +39,4 @@ if (app) {
       <article class="seg"><ul>${DOUBTS.map((x) => `<li>${x}</li>`).join('')}</ul><p>Tổng cộng ${GAME_LIST.length} game đã được xếp vào một trong các nhóm trên.</p></article></main>`;
   if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }
+lookButton(new SafeStorage());

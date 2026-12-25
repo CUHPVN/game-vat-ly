@@ -1,9 +1,9 @@
 #app > main { min-width: 0; }
 .scroll { overflow-x: auto; max-width: 100%; margin-bottom: 16px; }
-table { width: 100%; border-collapse: collapse; background: #fffdf7; border-radius: 14px; overflow: hidden; }
-th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 2px solid #ece3cf; }
-th { background: #24303a; color: #fffdf7; font-weight: 700; }
-td a { color: #9a4513; font-weight: 700; text-underline-offset: 3px; }
+table { width: 100%; border-collapse: collapse; background: var(--giay); border-radius: 14px; overflow: hidden; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 2px solid var(--nhat); }
+th { background: var(--dam); color: var(--dam-chu); font-weight: 700; }
+td a { color: var(--lk); font-weight: 700; text-underline-offset: 3px; }
 td i { font-style: normal; opacity: .75; }
 .seg ul { margin: 6px 0 0; padding-left: 22px; }
 .seg li { margin-bottom: 4px; }

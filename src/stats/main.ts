@@ -1,10 +1,12 @@
 import '../history/history.css';
 import './stats.css';
+import { SafeStorage } from '../core/storage';
 import { span } from '../games/history';
 import { GAMES } from '../games/registry';
 import { LONG } from '../longmode/long';
 import { online, post, Refused } from '../net/net';
 import type { GameStat, StatsReply } from '../net/types';
+import { lookButton } from '../shell/look';
 import { csv, ENOUGH, flags, love, rate } from './read';
 
 /** Không bắt đầu bằng rlc_ để khoá không lọt vào tệp lưu tiến trình. */
@@ -106,3 +108,4 @@ app.addEventListener('click', (e) => {
   }
 });
 void load();
+lookButton(new SafeStorage());

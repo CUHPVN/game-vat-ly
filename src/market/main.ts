@@ -1,8 +1,10 @@
 import '../lessons/lessons.css';
 import './market.css';
+import { SafeStorage } from '../core/storage';
 import { PROFILES, SEGMENTS, type Segment } from '../games/profiles';
 import { GAME_LIST, GAMES } from '../games/registry';
 import { STAGES } from '../hub/stages';
+import { lookButton } from '../shell/look';
 import { BETS, FACTS, LIMITS, SEG_NOTES } from './data';
 
 const SEGS = Object.keys(SEGMENTS) as Segment[];
@@ -39,3 +41,4 @@ if (app) {
   };
   if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }
+lookButton(new SafeStorage());

@@ -6,6 +6,8 @@ import { dayOf, MEDAL_NAMES, medalAt } from '../games/progress';
 import { played, tasteOf } from '../games/recommend';
 import { GAME_LIST, GAMES } from '../games/registry';
 import { LONG } from '../longmode/long';
+import { nick } from '../net/names';
+import { agree, consent, drop, flush, forget, me, online, refuse } from '../net/net';
 
 const storage = new SafeStorage();
 const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
@@ -34,6 +36,18 @@ const line = (x: Line): string => {
   return `<li style="--c:${g.theme.accent}"><b>${link(x)}</b><span>${what}</span><span class="n">${x.n} ván${x.cut ? `, bỏ dở ${x.cut}` : ''}</span><span class="n">${span(x.s)}</span></li>`;
 };
 
+/** Nói rõ gửi gì, giữ bao lâu, và cho bật tắt, xoá. */
+const privacy = (): string => {
+  const m = me(storage);
+  return `<h2 id="so-lieu">Số liệu gửi đi</h2><p>${m ? `Đang <b>bật</b>. Tên trên bảng xếp hạng của bạn là ${nick(m.n)}.` : 'Đang <b>tắt</b>. Không có gì được gửi đi.'} Bật hay tắt thì mọi game vẫn chơi như nhau.</p>
+    <ul class="plain"><li><b>Có gửi:</b> game và màn nào, lúc nào, chơi bao lâu, mấy điểm, chấm Hay hay Không hợp, biệt danh máy bốc cho, mã nhóm nếu có, và một mã ngẫu nhiên để biết các ván là của cùng một người.</li>
+    <li><b>Không gửi:</b> tên thật, email, trường lớp, vị trí, những ván chơi trước khi bật (trừ ván bạn vừa bấm đưa lên bảng).</li>
+    <li><b>Để làm gì:</b> biết game nào được thích, chỗ nào nhiều người bỏ, và xếp hạng ba game mỗi ngày. Không quảng cáo, không bán.</li>
+    <li><b>Giữ bao lâu:</b> lượt chơi 180 ngày, điểm xếp hạng 60 ngày, rồi tự xoá. Máy chủ đặt ở Cloudflare. Như mọi trang web, Cloudflare thấy địa chỉ mạng lúc nhận, nhưng địa chỉ đó không được ghi vào số liệu.</li>
+    <li>Còn nhỏ thì hỏi bố mẹ hoặc thầy cô trước khi bật nhé.</li></ul>
+    <p class="acts">${m ? '<button type="button" class="btn alt" id="off">Tắt gửi</button><button type="button" class="btn alt" id="forget">Tắt và xoá số liệu đã gửi</button>' : '<button type="button" class="btn alt" id="on">Bật gửi số liệu ẩn danh</button>'}</p>`;
+};
+
 function draw(): void {
   const t = tasteOf(storage);
   const { plays, by } = t.book;
@@ -48,7 +62,7 @@ function draw(): void {
   const order = [...slugs].sort((a, b) => (by[b]?.last ?? 0) - (by[a]?.last ?? 0));
 
   app.innerHTML = `<header><a class="home" href="./index.html">Tất cả game</a><h1>Lịch sử chơi</h1>
-    <p>Mọi thứ ở đây nằm trong trình duyệt này, không gửi đi đâu.</p></header>
+    <p>${consent(storage) === 'yes' ? 'Bản đầy đủ nằm trong trình duyệt này. Bạn đang cho gửi <a href="#so-lieu">số liệu ẩn danh</a>.' : 'Mọi thứ ở đây nằm trong trình duyệt này, không gửi đi đâu.'}</p></header>
     ${say ? `<p class="say" role="status">${esc(say)}</p>` : ''}
     ${slugs.length ? `<dl class="sum"><div><dt>Đã chơi</dt><dd>${span(secs)}</dd></div><div><dt>Số ván</dt><dd>${vn(runs)}</dd></div><div><dt>Game đã thử</dt><dd>${slugs.length}/${GAME_LIST.length}</dd></div><div><dt>Game có huy chương</dt><dd>${medals}</dd></div></dl>`
     : `<p class="empty">Chưa có ván nào. Chơi thử một game rồi quay lại đây.</p><p><a class="btn" href="./index.html">Chọn game</a></p>`}
@@ -68,7 +82,7 @@ function draw(): void {
     <h2>Giữ lại tiến trình</h2>
     <p>Đổi máy, đổi trình duyệt hay xoá dữ liệu trang là mất hết. Lưu ra tệp rồi mở lại ở máy mới thì kỉ lục, huy chương, các chế độ dài và lịch sử còn nguyên.</p>
     <p class="acts"><button type="button" class="btn" id="save">Lưu ra tệp</button><label class="btn alt">Mở tệp đã lưu<input type="file" id="load" accept=".json,application/json" /></label>${slugs.length ? '<button type="button" class="btn alt" id="copy">Chép bản tóm tắt</button>' : ''}${plays.length || Object.keys(by).length ? '<button type="button" class="btn alt" id="wipe">Xoá lịch sử</button>' : ''}</p>
-    <div id="ask" hidden></div>`;
+    <div id="ask" hidden></div>${online() ? privacy() : ''}`;
   say = '';
 }
 
@@ -97,7 +111,10 @@ app.addEventListener('click', (e) => {
   if (b.id !== 'wipe') sure = false;
   if (b.dataset.g) {
     const at = scrollY;
-    vote(storage, b.dataset.g, b.getAttribute('aria-pressed') === 'true' ? 0 : (Number(b.dataset.v) as 1 | -1));
+    const v = b.getAttribute('aria-pressed') === 'true' ? 0 : (Number(b.dataset.v) as 1 | -1);
+    vote(storage, b.dataset.g, v);
+    drop(storage, null, [b.dataset.g, v]);
+    void flush(storage);
     const pick = `[data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`;
     draw();
     scrollTo(0, at);
@@ -115,6 +132,12 @@ app.addEventListener('click', (e) => {
   } else if (b.id === 'wipe') {
     if (!sure) { sure = true; b.textContent = 'Bấm lần nữa để xoá. Kỉ lục vẫn giữ'; return; }
     sure = false; wipe(storage); say = 'Đã xoá lịch sử. Kỉ lục, huy chương và chế độ dài vẫn còn.'; draw(); scrollTo(0, 0);
+  } else if (b.id === 'on' || b.id === 'off') {
+    if (b.id === 'on') agree(storage); else refuse(storage);
+    draw(); document.getElementById('so-lieu')?.scrollIntoView();
+  } else if (b.id === 'forget') {
+    b.disabled = true; b.textContent = 'Đang xoá…';
+    forget(storage).then(() => { say = 'Đã xoá mọi số liệu của bạn trên máy chủ và tắt gửi.'; draw(); scrollTo(0, 0); }, () => { b.disabled = false; b.textContent = 'Chưa xoá được vì không nối được máy chủ. Bấm để thử lại'; });
   } else if (b.id === 'yes') {
     if (!file) return;
     try {
@@ -141,3 +164,4 @@ app.addEventListener('change', async (e) => {
 });
 window.addEventListener('pageshow', (e) => { if (e.persisted) draw(); });
 draw();
+if (location.hash === '#so-lieu') document.getElementById('so-lieu')?.scrollIntoView();

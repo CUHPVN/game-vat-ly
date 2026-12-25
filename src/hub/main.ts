@@ -8,6 +8,8 @@ import { readBook, span } from '../games/history';
 import { played, rank, tasteOf, type Tip, tips } from '../games/recommend';
 import { DIRECTIONS } from '../core/campaign';
 import { LONG } from '../longmode/long';
+import { askBox } from '../net/ask';
+import { consent, flush, online } from '../net/net';
 import { STAGES } from './stages';
 
 const thumbs = import.meta.glob<string>('./thumbs/*.webp', { eager: true, query: '?inline', import: 'default' });
@@ -47,10 +49,10 @@ const today = (): string => {
   const n = streak(storage);
   const left = games.filter((g) => !doneOn(storage, g.slug, day)).length;
   return `<section class="daily"><h2>Ba game hôm nay</h2>
-    <p>${left ? `Lấy huy chương đồng ở cả ba${n ? ` để giữ chuỗi ${n} ngày` : ''}. Mai lại có ba game khác.` : `Xong cả ba! Chuỗi hiện tại: ${n} ngày.`}</p>
+    <p>${left ? `Lấy huy chương đồng ở cả ba${n ? ` để giữ chuỗi ${n} ngày` : ''}. Mai lại có ba game khác.` : `Xong cả ba! Chuỗi hiện tại: ${n} ngày.`}${online() ? ' Ai cũng gặp đúng những ván này. <a href="./xep-hang.html">Bảng xếp hạng</a>' : ''}</p>
     <div class="three">${games.map((g) => {
       const ok = doneOn(storage, g.slug, day);
-      return `<a class="${ok ? 'ok' : ''}" href="./${g.slug}.html"><img src="${thumbs[`./thumbs/${g.slug}.webp`] ?? ''}" alt="" width="640" height="360" /><b>${g.title}</b><span>${ok ? 'Xong' : `Cần ${medalsOf(g.slug)[0].toLocaleString('vi-VN')} ${g.scoreUnit ?? 'điểm'}`}</span></a>`;
+      return `<a class="${ok ? 'ok' : ''}" href="./${g.slug}.html?tu=n#ngay"><img src="${thumbs[`./thumbs/${g.slug}.webp`] ?? ''}" alt="" width="640" height="360" /><b>${g.title}</b><span>${ok ? 'Xong' : `Cần ${medalsOf(g.slug)[0].toLocaleString('vi-VN')} ${g.scoreUnit ?? 'điểm'}`}</span></a>`;
     }).join('')}</div></section>`;
 };
 /** Đếm huy chương đã có trong cả bộ. */
@@ -75,6 +77,13 @@ if (app) {
     <p id="seg-note"></p>
     ${STAGES.map((s, i) => `<section><h2>${s.name}</h2><p>${s.note}</p>
       <div class="row">${GAME_LIST.filter((g) => g.stage === i + 1).map(card).join('')}</div></section>`).join('')}`;
+  // Chỉ hỏi người đã chơi thử, và chỉ hỏi một lần
+  if (online() && tried && !consent(storage)) {
+    const box = askBox(storage, 'Cho gửi số liệu ẩn danh để biết game nào cần sửa, và để bạn lên bảng xếp hạng nhé?', () => {});
+    box.classList.add('top');
+    app.querySelector('header')?.after(box);
+  }
+  void flush(storage);
   const buttons = [...app.querySelectorAll<HTMLButtonElement>('.segs button[data-f]')];
   // Bốc một trong sáu game hợp nhất của nhóm đang lọc
   const lucky = document.getElementById('lucky');

@@ -70,7 +70,8 @@ export function rank(t: Taste, near?: string): Rank[] {
   }).sort((a, b) => b.score - a.score);
 }
 
-const go = (slug: string): string => `./${slug}.html`;
+/** tu=g để biết ván này đến từ gợi ý. */
+const go = (slug: string): string => `./${slug}.html?tu=g`;
 const because = (t: Taste, r: Rank): Tip => {
   const g = r.by;
   if (!g) return { slug: r.slug, tag: SEGMENTS[segOf(r.slug)].name, why: GAMES[r.slug].tagline, href: go(r.slug) };

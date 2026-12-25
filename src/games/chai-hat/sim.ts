@@ -44,6 +44,7 @@ export class ChaiHatSim extends Sim {
     this.combo = 0;
     this.playing = -1;
     this.playT = 0;
+    this.shown = 1;
     this.hud('hearts', '♥♥♥♥');
     this.hud('combo', 'x1');
     this.load();

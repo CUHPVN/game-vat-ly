@@ -131,7 +131,7 @@ describe('gợi ý', () => {
   });
   it('đang chơi dở chế độ dài thì nhắc chơi tiếp đầu tiên', () => {
     const s = st(); s.setJson('rlc_giu-nhip_ext', { runs: 4, last: NOW - DAY, stars: { a: 2, b: 1 } });
-    expect(tips(s, { now: NOW })[0]).toMatchObject({ slug: 'giu-nhip', tag: 'Chơi tiếp', href: './giu-nhip.html#dai', why: expect.stringContaining('đã qua 2 màn, chơi lần cuối hôm qua') });
+    expect(tips(s, { now: NOW })[0]).toMatchObject({ slug: 'giu-nhip', tag: 'Chơi tiếp', href: './giu-nhip.html?tu=g#dai', why: expect.stringContaining('đã qua 2 màn, chơi lần cuối hôm qua') });
   });
   it('gần chạm huy chương thì nói đúng số còn thiếu', () => {
     const s = st(); const [d, b] = medalsOf('cau-ca'); s.setNumber('rlc_cau-ca_best', b - 1);

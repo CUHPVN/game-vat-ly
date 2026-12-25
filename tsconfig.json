@@ -14,6 +14,6 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "tests"],
+  "include": ["src", "tests", "server/src"],
   "exclude": ["templates", "dist", "node_modules"]
 }

@@ -19,6 +19,8 @@ playwright/.cache/
 coverage/
 
 # Environment & local secrets
+.dev.vars*
+.wrangler/
 .env
 .env.local
 .env.*.local

@@ -88,7 +88,7 @@ async function history() {
   p.on('pageerror', (e) => errs.push(e.message));
   const book = () => p.evaluate(() => JSON.parse(localStorage.getItem('rlc_history') ?? '{"plays":[],"by":{}}'));
   await p.goto(url('index.html'));
-  check((await p.locator('.you a[href$=".html"] img').count()) === 4 && (await p.locator('.you h2').innerText()) === 'Nên thử trước', 'Người mới không thấy bốn game nên thử');
+  check((await p.locator('.you a[href*=".html?tu=g"] img').count()) === 4 && (await p.locator('.you h2').innerText()) === 'Nên thử trước', 'Người mới không thấy bốn game nên thử');
   await p.goto(url('lich-su.html'));
   check(await p.locator('.empty').isVisible(), 'Lịch sử trống không có lời nhắn');
   // Chơi hết một ván, chấm Hay, rồi theo gợi ý
@@ -190,6 +190,8 @@ await hub.setViewportSize({ width: 390, height: 800 });
 check(await hub.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Trang chế độ dài bị tràn ngang trên điện thoại');
 await hub.setViewportSize({ width: 1280, height: 900 });
 await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/index.html')).href);
+// Bản chơi từ tệp không có máy chủ: không hỏi gửi số liệu, không chỉ sang bảng xếp hạng, nhưng vẫn có ván của ngày
+check((await hub.locator('.ask, a[href="./xep-hang.html"]').count()) === 0 && (await hub.locator('.daily a[href$="#ngay"]').count()) === 3, 'Bản chơi từ tệp hiện nhầm phần xếp hạng');
 await hub.click('.segs button[data-f="dai"]');
 check((await hub.locator('a.game:visible').count()) === longs.length, 'Bộ lọc Chơi dài không đúng số game');
 await browser.close();

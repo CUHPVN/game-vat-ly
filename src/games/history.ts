@@ -13,6 +13,8 @@ export interface Play {
   /** Tên màn, chỉ có ở chế độ dài. */
   l?: string;
   st?: number;
+  /** Ván của ngày nào, nếu chơi ván của ngày. */
+  d?: string;
 }
 /** Số cộng dồn của một game, không mất đi khi lượt chơi cũ bị dọn. */
 export interface Stat { n: number; s: number; /** Số lượt vừa vào đã bỏ. */ q: number; last: number; /** Người chơi tự chấm: hay hoặc không hợp. */ v?: 1 | -1 }
@@ -63,17 +65,20 @@ export const wipe = (storage: SafeStorage): void => storage.removeItem(KEY);
 /** Theo dõi lượt đang chơi của một game. Đóng trang giữa chừng vẫn giữ được phần đã chơi. */
 export class Recorder {
   private play: Play | null = null;
+  /** Gọi mỗi khi vừa ghi. left là trang sắp đóng. */
+  onWrite: (p: Play, left: boolean) => void = () => {};
   constructor(private readonly storage: SafeStorage, private readonly slug: string) {}
 
-  open(stage = '', now = Date.now()): void {
-    this.play = { g: this.slug, at: now, s: 0, p: 0, e: 0, ...(stage ? { l: stage } : {}) };
+  open(stage = '', now = Date.now(), day = ''): void {
+    this.play = { g: this.slug, at: now, s: 0, p: 0, e: 0, ...(stage ? { l: stage } : {}), ...(day ? { d: day } : {}) };
   }
-  save(secs: number, score: number): void {
+  save(secs: number, score: number, left = false): void {
     // Vừa bấm vào đã thoát thì không đáng ghi
     if (!this.play || (secs < 3 && !this.play.e)) return;
     this.play.s = Math.round(secs);
     this.play.p = score;
     write(this.storage, this.play);
+    this.onWrite({ ...this.play }, left);
   }
   close(secs: number, score: number, ended = false, stars = 0): void {
     if (!this.play) return;

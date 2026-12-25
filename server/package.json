@@ -1,0 +1,15 @@
+{
+  "name": "rlc-so-lieu",
+  "private": true,
+  "type": "module",
+  "description": "Máy chủ nhận số liệu ẩn danh và bảng xếp hạng cho Phòng chơi RLC (Cloudflare Workers + D1).",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "db:local": "wrangler d1 migrations apply rlc-so-lieu --local",
+    "db:remote": "wrangler d1 migrations apply rlc-so-lieu --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

@@ -33,8 +33,8 @@ export class CanhCutSim extends Sim {
     this.hills = [{ x0: -600, x1: 220, y0: 220, y1: 200 }];
     this.fish = [];
     this.gems = [];
-    this.grow(2400);
     this.x = 200;
+    this.grow(2400);
     this.y = this.ground(200);
     this.vx = 130;
     this.vy = 0;

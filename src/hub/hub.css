@@ -52,6 +52,8 @@ section > p { margin: 0 0 14px; }
 .three a:hover b { text-decoration: underline; }
 .three a:focus-visible { outline: 4px solid #6db1ff; outline-offset: 4px; border-radius: 12px; }
 .three span { font-size: 15px; }
+.ask.top { margin-top: 22px; font-size: 16px; }
+.daily p a { color: #ffd25a; font-weight: 700; }
 .you { margin-top: 30px; padding: 0; }
 .you p a { color: #9a4513; font-weight: 700; text-underline-offset: 3px; }
 .four { grid-template-columns: repeat(4, 1fr); }

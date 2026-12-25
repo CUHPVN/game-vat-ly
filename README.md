@@ -14,6 +14,8 @@ Nhiều game web nhỏ, mỗi game đi kèm một bài vật lí liên quan đ�
 
 **Lịch sử chơi, lưu tiến trình ra tệp:** https://cuhpvn.github.io/game-vat-ly/lich-su.html (mọi thứ nằm trong trình duyệt của người chơi)
 
+**Bảng xếp hạng ba game mỗi ngày:** https://cuhpvn.github.io/game-vat-ly/xep-hang.html. Phần máy chủ nhận số liệu ẩn danh nằm ở [server/](server/README.md)
+
 **Bản chữ:** [bài học và game](docs/bai-hoc-va-game.md), [thị trường và ý tưởng](docs/nghien-cuu-thi-truong.md), [chế độ dài](docs/che-do-dai.md)
 
 ## Sửa code
@@ -43,6 +45,9 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Phân tích từng hướng, nguồn | `src/longmode/`, rồi `npm run docs` |
 | Lịch sử chơi, chấm Hay / Không hợp, lưu ra tệp | `src/games/history.ts`, trang ở `src/history/` |
 | Cách chọn game gợi ý, danh sách nên thử trước (`TOP`) | `src/games/recommend.ts`, lối chơi từng game ở `src/games/kind.ts` |
+| Gửi số liệu ẩn danh, câu hỏi xin phép, địa chỉ máy chủ | `src/net/` |
+| Bảng xếp hạng, trang xem số liệu | `src/board/`, `src/stats/` |
+| Máy chủ | `server/`, thử bằng `npm run verify:online` |
 | Ba game hôm nay, chuỗi ngày | `src/games/progress.ts` |
 | Ảnh ở trang chọn game | `node scripts/thumbs.mjs`, rồi build lại |
 

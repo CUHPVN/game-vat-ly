@@ -5,8 +5,11 @@ import { GameLoop } from '../core/loop';
 import type { Sim } from '../core/sim';
 import { SafeStorage } from '../core/storage';
 import type { Choice, GameMeta, Phase } from '../core/types';
-import { MEDAL_NAMES, medalAt, medalsOf, saveDay } from '../games/progress';
-import { readBook, Recorder, vote } from '../games/history';
+import { daily, dailySeed, dayOf, MEDAL_NAMES, medalAt, medalsOf, saveDay } from '../games/progress';
+import { type Play, readBook, Recorder, vote } from '../games/history';
+import { askBox } from '../net/ask';
+import { nick } from '../net/names';
+import { board, consent, drop, flush, me, online } from '../net/net';
 import { nextUp } from '../games/recommend';
 import { GAMES } from '../games/registry';
 import { type Campaign, DIRECTIONS } from '../core/campaign';
@@ -43,6 +46,20 @@ export function mount<S extends Sim>(
   sim.prime();
   const camp = createCampaign?.(sim, storage);
   const log = new Recorder(storage, meta.slug);
+  // Vào game từ gợi ý hay từ ba game hôm nay, chỉ tính cho lượt đầu
+  const from = ({ g: 'g', n: 'n' } as const)[params.get('tu') ?? ''];
+  let first = 0;
+  let last: Play | null = null;
+  const report = (p: Play, left: boolean): void => {
+    first ||= p.at;
+    last = p;
+    drop(storage, { ...p, ...(from && p.at === first ? { src: from } : {}) });
+    void flush(storage, left);
+  };
+  log.onWrite = report;
+  /** Đang ở ván của ngày thì trả về ngày đó. */
+  const dayGame = (d = dayOf(new Date())): string => (daily(d).some((g) => g.slug === meta.slug) ? d : '');
+  const dayMode = (): string => (location.hash === '#ngay' ? dayGame() : '');
   document.title = `${meta.title} – Phòng chơi RLC`;
 
   const app = document.getElementById('app');
@@ -66,7 +83,7 @@ export function mount<S extends Sim>(
       <h1>${esc(meta.title)}</h1>
       <p class="tag">${esc(meta.tagline)}</p></div>
       <ol class="how">${meta.how.map((h) => `<li>${h}</li>`).join('')}</ol>
-      <div class="foot"><button class="go" id="b-start" type="button">Chơi</button>${camp ? `<button class="alt long" id="b-camp" type="button"><b>${esc(camp.title)}</b><span>${DIRECTIONS[camp.dir]}, chơi dài, có lưu tiến trình</span></button>` : ''}
+      <div class="foot"><p id="m-day" hidden></p><button class="go" id="b-start" type="button">Chơi</button>${camp ? `<button class="alt long" id="b-camp" type="button"><b>${esc(camp.title)}</b><span>${DIRECTIONS[camp.dir]}, chơi dài, có lưu tiến trình</span></button>` : ''}
       <p class="medals" id="m-medals"></p>
       <p class="src">Từ bài: <a href="./bai-hoc.html#${meta.slug}">${esc(meta.lesson)}</a> <span>(${esc(meta.lessonRef)})</span></p></div>
     </section>
@@ -84,6 +101,7 @@ export function mount<S extends Sim>(
       <div class="res"><h2 id="o-title"></h2>
       <p class="final"><b id="o-score"></b> <span id="o-unit">${esc(meta.scoreUnit ?? 'điểm')}</span></p>
       <p class="best" id="o-best"></p>
+      <div id="o-rank" role="status" hidden></div>
       <p class="medals" id="o-medals"></p>
       <ul id="o-lines"></ul>
       <p class="vote" role="group" aria-label="Bạn thấy game này thế nào"><span>Bạn thấy game này:</span><button type="button" data-v="1">Hay</button><button type="button" data-v="-1">Không hợp</button></p></div><div class="act">
@@ -116,9 +134,53 @@ export function mount<S extends Sim>(
     for (const b of app.querySelectorAll<HTMLButtonElement>('.vote button')) b.setAttribute('aria-pressed', String(Number(b.dataset.v) === v));
   };
   for (const b of app.querySelectorAll<HTMLButtonElement>('.vote button')) b.onclick = () => {
-    vote(storage, meta.slug, b.getAttribute('aria-pressed') === 'true' ? 0 : (Number(b.dataset.v) as 1 | -1));
+    const v = b.getAttribute('aria-pressed') === 'true' ? 0 : (Number(b.dataset.v) as 1 | -1);
+    vote(storage, meta.slug, v);
+    drop(storage, null, [meta.slug, v]);
+    void flush(storage);
     audio.play('click');
     suggest();
+  };
+
+  /** Dòng nói về ván của ngày ở menu, và chỗ đổi qua lại với ván thường. */
+  const dayLine = (): void => {
+    const el = $('m-day');
+    const on = dayMode();
+    el.hidden = !dayGame();
+    el.innerHTML = on
+      ? `<b>Ván của ngày.</b> Hôm nay ai cũng gặp đúng ván này${online() ? ', điểm cao nhất của bạn lên bảng xếp hạng' : ''}. <a href="#">Chơi ván thường</a>`
+      : `Game này có ván của ngày, ai cũng gặp như nhau. <a href="#ngay">Chơi ván của ngày</a>`;
+  };
+  $('m-day').addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a');
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, '', a.getAttribute('href') === '#ngay' ? '#ngay' : location.pathname + location.search);
+    dayLine();
+  });
+  dayLine();
+  /** Hạng của ván vừa xong. Chưa hỏi gửi số liệu thì hỏi ở đây, vì đây là lúc câu hỏi có nghĩa. */
+  let turn = 0;
+  const showRank = async (day: string): Promise<void> => {
+    const el = $('o-rank');
+    const mine = ++turn;
+    const said = consent(storage);
+    el.hidden = !day || !online() || said === 'no';
+    if (el.hidden) return;
+    if (!said) {
+      el.replaceChildren(askBox(storage, 'Đưa điểm này lên bảng xếp hạng nhé?', (yes) => { if (yes && last) report(last, false); void showRank(day); }));
+      return;
+    }
+    el.textContent = 'Đang xếp hạng…';
+    try {
+      const sent = await flush(storage);
+      const g = sent ? (await board(storage, day)).games.find((q) => q.g === meta.slug) : undefined;
+      if (mine !== turn) return;
+      const who = me(storage);
+      el.innerHTML = g?.me && who ? `Hạng <b>${g.me.rank}</b> trên ${g.count} người hôm nay, tên bạn là ${esc(nick(who.n))}. <a href="./xep-hang.html">Xem bảng</a>` : sent ? 'Ván này không lên bảng.' : 'Chưa nối được máy chủ. Điểm đã cất lại, lần sau tự gửi.';
+    } catch {
+      if (mine === turn) el.textContent = 'Chưa nối được máy chủ. Điểm đã cất lại, lần sau tự gửi.';
+    }
   };
 
   const altLabel = (): string => (sim.extended ? camp?.altButton : meta.altButton) ?? '';
@@ -162,6 +224,7 @@ export function mount<S extends Sim>(
       $('toast').hidden = true;
       log.close(sim.t, sim.score, true, screen.over());
       suggest();
+      void showRank('');
     } else if (phase === 'over') {
       $('o-title').textContent = sim.result.title;
       $('o-score').textContent = sim.score.toLocaleString('vi-VN');
@@ -172,6 +235,7 @@ export function mount<S extends Sim>(
       saveDay(storage, meta.slug, sim.score);
       log.close(sim.t, sim.score, true);
       suggest();
+      void showRank(last?.d ?? '');
       $('o-lines').innerHTML = sim.result.lines.map((l) => `<li>${esc(l)}</li>`).join('');
       $('b-restart').focus({ preventScroll: true });
     }
@@ -202,10 +266,12 @@ export function mount<S extends Sim>(
     audio.unlock();
     (document.activeElement as HTMLElement | null)?.blur();
     if (!test) sim.seed = Date.now() % 1_000_000;
+    const day = sim.extended ? '' : dayMode();
+    if (day) sim.seed = dailySeed(day, meta.slug);
     input.releaseAll();
     had = medalAt(meta.slug, sim.best);
     log.close(sim.t, sim.score);
-    log.open(sim.extended ? camp?.now?.name : '');
+    log.open(sim.extended ? camp?.now?.name : '', Date.now(), day);
     if (sim.extended && camp?.now) camp.play(camp.now); else sim.start();
   };
   $('b-start').onclick = begin;
@@ -259,9 +325,9 @@ export function mount<S extends Sim>(
   };
   window.addEventListener('resize', onResize);
   // Đóng trang, đổi thẻ hay bấm về danh sách giữa ván: ghi phần đã chơi. Chơi tiếp thì lượt đó được ghi đè
-  window.addEventListener('pagehide', () => log.save(sim.t, sim.score));
+  window.addEventListener('pagehide', () => log.save(sim.t, sim.score, true));
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') log.save(sim.t, sim.score);
+    if (document.visibilityState === 'hidden') log.save(sim.t, sim.score, true);
     if (document.visibilityState === 'hidden' && sim.phase === 'playing' && !test) sim.togglePause();
   });
   void document.fonts?.load('700 20px "Baloo 2 Variable"', 'Điện áp').then(() => view.render(0));

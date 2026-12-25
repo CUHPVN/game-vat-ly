@@ -66,6 +66,11 @@ kbd {
 .medal.on.m2, #toast.m2 { background: #f3c02e; color: #2a1e00; }
 .goal { font-weight: 700; padding: 1px 0; }
 #o-medals { margin: 0 0 8px; }
+#m-day { margin: 0 0 8px; padding: 8px 14px; border-radius: 12px; font-size: 15px; line-height: 1.35; background: color-mix(in srgb, var(--accent) 24%, transparent); }
+#m-day a, #o-rank a { color: inherit; font-weight: 700; }
+#o-rank { margin: 0 0 8px; }
+#o-rank .ask a { color: #ffd25a; }
+#o-rank b { font-weight: 800; }
 .more #o-tip { flex-grow: 2.2; }
 .more small { display: block; font-size: 13px; font-weight: 500; opacity: .85; }
 .vote { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 15px; }

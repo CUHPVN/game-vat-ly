@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rlc-so-lieu",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  // Không ghi nhật ký yêu cầu: nhật ký có địa chỉ mạng của người chơi
+  "observability": { "enabled": false },
+  "vars": { "ORIGINS": "https://cuhpvn.github.io" },
+  "d1_databases": [{ "binding": "DB", "database_name": "rlc-so-lieu", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  // Cả lớp chung một mạng vẫn chơi được, nhưng không ai gửi dồn dập được
+  "ratelimits": [{ "name": "RL", "namespace_id": "5001", "simple": { "limit": 400, "period": 60 } }],
+  "triggers": { "crons": ["20 19 * * *"] }
+}

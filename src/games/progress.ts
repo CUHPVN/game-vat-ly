@@ -24,6 +24,9 @@ export function daily(day: string): GameMeta[] {
   });
 }
 
+/** Mã ván của ngày: ai chơi cùng ngày cũng gặp cùng một ván mở đầu, nên so điểm được. */
+export const dailySeed = (day: string, slug: string): number => 1 + ([...`${day}/${slug}`].reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) >>> 0, 11) % 999_983);
+
 /** Ghi lại hôm nay đã đạt huy chương đồng ở game này. */
 export function saveDay(storage: SafeStorage, slug: string, score: number, now = new Date()): void {
   if (score >= medalsOf(slug)[0]) storage.setItem(`rlc_${slug}_day`, dayOf(now));

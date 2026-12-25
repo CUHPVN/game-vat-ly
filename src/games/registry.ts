@@ -528,7 +528,7 @@ const list: GameMeta[] = [
     slug: 'chay-tau', stage: 1, title: 'Chạy Tàu Đường Đơn', genre: 'Điều độ tàu trên đồ thị',
     tagline: 'Cả tuyến chỉ có một đường ray. Kéo đồ thị của từng tàu để chúng gặp nhau ở ga, đừng gặp giữa đường.',
     lesson: 'KHTN 7, Bài 10: Đồ thị quãng đường – thời gian', lessonRef: 'trang 53–55',
-    how: ['Mỗi đường trên giấy là hành trình sắp tới của một tàu. Dốc hơn là nhanh hơn, nằm ngang là đang đứng chờ.', 'Dấu <kbd>✕</kbd> đỏ là chỗ hai tàu sẽ đâm nhau. Cắt nhau trong dải xanh của ga thì không sao.', '<kbd>Kéo</kbd> một đường sang phải để tàu đó chờ thêm ở ga trước. Chờ ít thì điểm cao.'],
+    how: ['Mỗi đường trên giấy là hành trình sắp tới của một tàu. Dốc hơn là nhanh hơn, nằm ngang là đang đứng chờ.', 'Dấu <kbd>✕</kbd> đỏ là chỗ hai tàu sẽ đâm nhau. Cắt nhau trong dải xanh thì một tàu rẽ vào đường tránh của ga, mỗi ga chứa được ba tàu.', '<kbd>Kéo</kbd> một đường sang phải để tàu đó chờ thêm ở ga trước. Chờ ít thì điểm cao.'],
     learn: 'Trên đồ thị quãng đường – thời gian, đường thẳng dốc là đi đều, đường nằm ngang là đứng yên, hai đường cắt nhau là hai vật gặp nhau. Ngành đường sắt lập lịch tàu bằng đúng loại đồ thị này.',
     hud: [{ key: 'hearts', label: 'Mạng' }, { key: 'arrived', label: 'Đã về ga' }, { key: 'streak', label: 'Đúng giờ liền' }, { key: 'score', label: 'Điểm' }],
     scoreLabel: 'Điểm', theme: { bg: '#5E9A5B', panel: '#FFFBEF', ink: '#22303A', accent: '#E0532F', accentInk: '#FFFFFF' },

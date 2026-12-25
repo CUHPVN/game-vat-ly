@@ -401,9 +401,9 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 **Game Chạy Tàu Đường Đơn** (điều độ tàu trên đồ thị)
 
 - Mỗi đường trên giấy là hành trình sắp tới của một tàu. Dốc hơn là nhanh hơn, nằm ngang là đang đứng chờ.
-- Dấu **✕** đỏ là chỗ hai tàu sẽ đâm nhau. Cắt nhau trong dải xanh của ga thì không sao.
+- Dấu **✕** đỏ là chỗ hai tàu sẽ đâm nhau. Cắt nhau trong dải xanh thì một tàu rẽ vào đường tránh của ga, mỗi ga chứa được ba tàu.
 - **Kéo** một đường sang phải để tàu đó chờ thêm ở ga trước. Chờ ít thì điểm cao.
-- Kiến thức nằm ở đâu: Tàu chạy đều giữa hai ga nên các đoạn đều thẳng, đúng như sách. Thời gian khởi hành và dừng được bỏ qua. Một phút trong game là một giây thật.
+- Kiến thức nằm ở đâu: Tàu chạy đều giữa hai ga nên các đoạn đều thẳng, đúng như sách. Thời gian khởi hành và dừng được bỏ qua. Mỗi đường trên giấy là điểm giữa của đoàn tàu; tàu có chiều dài nên hai mũi tàu chạm nhau sớm hơn chỗ cắt một chút. Một phút trong game là một giây thật.
 - Lấy ý tưởng từ: *Mini Metro (Dinosaur Polo Club)* (bản đồ tối giản, tàu dày dần lên); *Conduct THIS! (Northplay)* (cho tàu dừng đúng lúc để khỏi đâm nhau).
 - Điểm khác biệt: Bạn không lái tàu mà sửa đồ thị quãng đường – thời gian. Nhìn thấy tai nạn trước cả chục giây, đúng cách người điều độ đường sắt làm việc.
 - Hợp với: giải đố. Người thích sắp xếp và lập kế hoạch, dân mê tàu hoả.

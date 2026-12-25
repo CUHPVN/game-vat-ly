@@ -476,7 +476,7 @@ export const THCS: Record<string, Lesson> = {
       ['Hai tàu chạy ngược chiều trên một đường ray, đồ thị cắt nhau ở giữa hai ga. Chuyện gì xảy ra?', 'Hai tàu đâm nhau. Phải cho một tàu chờ ở ga để chỗ cắt nhau rơi đúng vào ga.'],
     ],
     rlc: 'Dao động kí cũng vẽ một đồ thị theo thời gian, chỉ khác là trục đứng ghi điện áp. Đọc quen đồ thị này thì đọc được cả đồ thị dao động của mạch RLC.',
-    inGame: 'Tàu chạy đều giữa hai ga nên các đoạn đều thẳng, đúng như sách. Thời gian khởi hành và dừng được bỏ qua. Một phút trong game là một giây thật.',
+    inGame: 'Tàu chạy đều giữa hai ga nên các đoạn đều thẳng, đúng như sách. Thời gian khởi hành và dừng được bỏ qua. Mỗi đường trên giấy là điểm giữa của đoàn tàu; tàu có chiều dài nên hai mũi tàu chạm nhau sớm hơn chỗ cắt một chút. Một phút trong game là một giây thật.',
   },
   'guong-ma': {
     goals: [

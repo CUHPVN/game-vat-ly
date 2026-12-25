@@ -2,10 +2,23 @@ import { Sim } from '../../core/sim';
 import { clamp, type Input } from '../../core/types';
 
 /** Khung đồ thị: trục đứng là quãng đường, trục ngang là thời gian tính từ lúc này. */
-export const G = { x0: 214, x1: 944, y0: 98, y1: 452, sec: 18 };
+export const G = { x0: 214, x1: 944, y0: 88, y1: 463, sec: 18 };
 export const PPS = (G.x1 - G.x0) / G.sec;
 const NAMES = ['Bến Tre', 'Cầu Đá', 'Đồi Chè', 'Hồ Xanh', 'Lò Gạch', 'Mỏ Than', 'Núi Voi', 'Phố Cổ'];
-export interface Station { y: number; name: string }
+/** Đường ray: tim đường chính, khoảng cách giữa hai đường trong ga, nửa đoạn chạy song song, chiều dài một đoàn tàu. */
+export const RAIL = 148;
+export const LANE = 18;
+export const HALF = 18;
+export const LEN = 27;
+/** Mỗi đoàn ba toa, hai toa liền nhau cách nhau chừng này dọc theo ray. */
+export const CARS = 3;
+export const PITCH = LEN / CARS;
+/** Đoạn thật sự dùng để tránh nhau: chừa hai đầu một chút, vì toa đang quẹo ở chỗ ghi thì góc toa thò ra. */
+export const SAFE = HALF - 1;
+/** Chỗ cắt nhau được lệch khỏi giữa ga chừng này mà hai đoàn tàu vẫn qua mặt nhau trọn trong đoạn đó. */
+export const TOL = SAFE - LEN / 2;
+/** Mỗi ga có ba đường: chính giữa là 0, hai bên là -1 và 1. lane ghi tàu nào đang đi đường nào. */
+export interface Station { y: number; name: string; lane: Map<number, number> }
 export interface Train { id: number; dir: 1 | -1; v: number; t0: number; wait: number[]; kind: number; warn: number }
 export interface Node { y: number; at: number; go: number }
 export const KIND = [{ name: 'tàu chợ', v: 36 }, { name: 'tàu khách', v: 47 }, { name: 'tàu nhanh', v: 66 }];
@@ -14,17 +27,21 @@ export const KIND = [{ name: 'tàu chợ', v: 36 }, { name: 'tàu khách', v: 47
 export class ChayTauSim extends Sim {
   stations: Station[] = [];
   trains: Train[] = [];
-  /** Các chỗ hai đường sẽ cắt nhau ngoài ga. */
+  /** Tàu đã về ga cuối, đang chạy nốt vào hầm. */
+  leaving: Train[] = [];
+  /** Các chỗ hai tàu sẽ chạm nhau ngoài ga. */
   clash: { t: number; y: number; a: number; b: number }[] = [];
   hearts = 4;
   arrived = 0;
   level = 1;
   streak = 0;
   hold: { id: number; k: number; w0: number; x0: number } | null = null;
+  /** Đường đang kéo đã bám vào chỗ tránh được nhau. */
+  stuck = false;
   hover: { id: number; k: number } | null = null;
   cx = 480;
   cy = 270;
-  wreck: { y: number; life: number } | null = null;
+  wreck: { y: number; life: number; cars: { q: Train; y: number }[] } | null = null;
   private nextT = 0;
   private ids = 0;
   private lastDir = 1;
@@ -32,6 +49,8 @@ export class ChayTauSim extends Sim {
 
   protected init(): void {
     this.trains = [];
+    this.leaving = [];
+    this.stuck = false;
     this.clash = [];
     this.hearts = 4;
     this.arrived = this.streak = this.ids = 0;
@@ -39,7 +58,7 @@ export class ChayTauSim extends Sim {
     this.hold = this.hover = this.wreck = null;
     this.cx = 480; this.cy = 270;
     this.names = [...NAMES];
-    this.stations = [0, 0.3, 0.52, 0.76, 1].map((f) => ({ y: G.y0 + f * (G.y1 - G.y0), name: this.names.splice(this.rng.int(0, this.names.length), 1)[0] }));
+    this.stations = [0, 2, 3, 5, 6].map((f) => ({ y: G.y0 + (f / 6) * (G.y1 - G.y0), name: this.names.splice(this.rng.int(0, this.names.length), 1)[0], lane: new Map<number, number>() }));
     this.nextT = 1;
     this.lastDir = 1;
     while (this.nextT < G.sec) this.schedule();
@@ -81,27 +100,123 @@ export class ChayTauSim extends Sim {
     }
     return n[n.length - 1].y;
   }
-  atStation(y: number): boolean { return this.stations.some((s) => Math.abs(s.y - y) < 13); }
+  /** Ga gần điểm y nhất. */
+  near(y: number): number {
+    let k = 0;
+    for (let i = 1; i < this.stations.length; i++) if (Math.abs(this.stations[i].y - y) < Math.abs(this.stations[k].y - y)) k = i;
+    return k;
+  }
+  /** Từ giữa ga k tới chỗ ghi, nơi ba đường nhập làm một. Phía ngoài hai ga cuối thì cả ba đường chạy thẳng vào hầm. */
+  reach(k: number, side: number): number {
+    const o = this.stations[k + side];
+    return o ? Math.min(HALF + 26, Math.abs(o.y - this.stations[k].y) / 2 - 0.5) : Infinity;
+  }
+  /** Đường ray số lane của ga k nằm ở đâu khi tàu ở độ cao y. */
+  laneX(k: number, lane: number, y: number): number {
+    const d = y - this.stations[k].y;
+    const r = this.reach(k, d < 0 ? -1 : 1);
+    const u = r === Infinity ? 0 : clamp((Math.abs(d) - HALF) / (r - HALF), 0, 1);
+    return RAIL + lane * LANE * (1 - u * u * (3 - 2 * u));
+  }
+  /** Chỗ của một toa tàu trên ray. */
+  railX(id: number, y: number): number { const k = this.near(y); return this.laneX(k, this.stations[k].lane.get(id) ?? 0, y); }
 
-  /** Tìm mọi chỗ cắt nhau từ giờ tới hết khung đồ thị. */
+  /** Từng toa, tính từ đầu máy: nằm trên ray và xoay theo ray. Toa sau cách toa trước một khoảng đo dọc đường ray. */
+  cars(q: Train, mid: number): { x: number; y: number; a: number }[] {
+    const out: { x: number; y: number; a: number }[] = [];
+    let y = mid + q.dir * PITCH;
+    for (let i = 0; i < CARS; i++) {
+      const x = this.railX(q.id, y);
+      out.push({ x, y, a: Math.atan2(this.railX(q.id, y - 2) - this.railX(q.id, y + 2), 4) });
+      for (let run = 0, px = x; run < PITCH;) { y -= q.dir * 0.5; const nx = this.railX(q.id, y); run += Math.hypot(nx - px, 0.5); px = nx; }
+    }
+    return out;
+  }
+
+  /** Giữa đoàn tàu đang ở đâu, kể cả đoạn chui ra và chui vào hầm ở hai đầu tuyến. */
+  where(q: Train): number | null {
+    const n = this.nodes(q);
+    const last = n[n.length - 1];
+    if (this.t < n[0].at) { const d = (n[0].at - this.t) * q.v; return d > 60 ? null : n[0].y - q.dir * d; }
+    return this.t > last.at ? last.y + q.dir * (this.t - last.at) * q.v : ChayTauSim.place(n, this.t);
+  }
+  live(): { q: Train; y: number }[] {
+    const out: { q: Train; y: number }[] = [];
+    for (const q of [...this.leaving, ...this.trains]) { const y = this.where(q); if (y !== null) out.push({ q, y }); }
+    return out;
+  }
+
+  /** Bẻ ghi: tàu sắp vào ga thì nhận một đường còn trống và giữ tới khi toa cuối ra hẳn. */
+  private points(): void {
+    const all = this.live();
+    this.stations.forEach((st, k) => {
+      const inside = all.filter((p) => p.y + LEN / 2 > st.y - this.reach(k, -1) && p.y - LEN / 2 < st.y + this.reach(k, 1));
+      for (const id of [...st.lane.keys()]) if (!inside.some((p) => p.q.id === id)) st.lane.delete(id);
+      for (const p of inside) {
+        if (st.lane.has(p.q.id)) continue;
+        const i = p.q.dir > 0 ? k : this.stations.length - 1 - k;
+        const side = p.q.dir;
+        const wish = p.q.wait[i] > 0.05 ? [side, -side, 0] : [0, side, -side];
+        // Hết đường trống thì chọn đường có tàu ở xa mình nhất
+        const room = (l: number): number => Math.min(...inside.filter((o) => o !== p && st.lane.get(o.q.id) === l).map((o) => Math.abs(o.y - p.y)), 999);
+        st.lane.set(p.q.id, wish.reduce((best, l) => (room(l) > room(best) ? l : best)));
+      }
+    });
+  }
+
+  /** Hai đoàn tàu (tính theo điểm giữa) có phần nằm ngang nhau ở ngoài đoạn song song của ga không? */
+  bump(a: number, b: number, slack = 0): boolean {
+    const w = (LEN - slack - Math.abs(a - b)) / 2;
+    if (w < -1e-6) return false;
+    const m = (a + b) / 2;
+    const k = this.near(m);
+    const y = this.stations[k].y;
+    return (k > 0 && m - w < y - SAFE - slack - 1e-6) || (k < this.stations.length - 1 && m + w > y + SAFE + slack + 1e-6);
+  }
+
+  /** Lần chạm nhau đầu tiên của hai chuyến. Giữa hai mốc thì tàu đi đều, nên chỉ cần xét ở các mốc, lúc chạm mũi, lúc ngang nhau và lúc rời đuôi. */
+  meet(p: readonly Node[], q: readonly Node[], from: number): { t: number; y: number } | null {
+    const lo = Math.max(from, p[0].at, q[0].at);
+    const hi = Math.min(from + G.sec + 4, p[p.length - 1].at, q[q.length - 1].at);
+    if (lo >= hi) return null;
+    const marks = [lo, hi, ...[...p, ...q].flatMap((n) => [n.at, n.go]).filter((t) => t > lo && t < hi)].sort((x, y) => x - y);
+    const cuts: { t: number; a: number; b: number }[] = [];
+    const add = (t: number): void => { cuts.push({ t, a: ChayTauSim.place(p, t) ?? 0, b: ChayTauSim.place(q, t) ?? 0 }); };
+    marks.forEach((t, i) => {
+      add(t);
+      if (i + 1 >= marks.length || marks[i + 1] - t < 1e-6) return;
+      const d1 = cuts[cuts.length - 1].a - cuts[cuts.length - 1].b;
+      const d2 = (ChayTauSim.place(p, marks[i + 1]) ?? 0) - (ChayTauSim.place(q, marks[i + 1]) ?? 0);
+      [-LEN, 0, LEN].map((d) => (d - d1) / (d2 - d1)).filter((u) => u > 0 && u < 1).sort((x, y) => x - y).forEach((u) => add(t + u * (marks[i + 1] - t)));
+    });
+    const over = (c: { a: number; b: number }): boolean => Math.abs(c.a - c.b) < LEN - 1e-6;
+    let hit = cuts.findIndex((c, i) => this.bump(c.a, c.b)
+      // Bám đuôi nhau từ ga này sang ga khác
+      || (i > 0 && over(c) && over(cuts[i - 1]) && this.near((c.a + c.b) / 2) !== this.near((cuts[i - 1].a + cuts[i - 1].b) / 2)));
+    if (hit < 0) return null;
+    // Đánh dấu ngay chỗ hai đường trên giấy cắt nhau, nếu có
+    for (let i = hit; i < cuts.length && (i === hit || over(cuts[i])); i++) if (Math.abs(cuts[i].a - cuts[i].b) < 1e-6) { hit = i; break; }
+    return { t: cuts[hit].t, y: (cuts[hit].a + cuts[hit].b) / 2 };
+  }
+
+  /** Tìm mọi chỗ chạm nhau từ giờ tới hết khung đồ thị. */
   crossings(list: readonly Node[][], from: number, ids: readonly number[]): { t: number; y: number; a: number; b: number }[] {
     const out: { t: number; y: number; a: number; b: number }[] = [];
     for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
-      let prev: number | null = null;
-      const lo = Math.max(from, list[i][0].at, list[j][0].at);
-      const hi = Math.min(from + G.sec + 4, list[i][list[i].length - 1].at, list[j][list[j].length - 1].at);
-      for (let t = lo; t < hi; t += 0.1) {
-        const a = ChayTauSim.place(list[i], t);
-        const b = ChayTauSim.place(list[j], t);
-        if (a === null || b === null) { prev = null; continue; }
-        const d = a - b;
-        if (((prev !== null && prev * d < 0) || Math.abs(d) < 1.5) && !this.atStation((a + b) / 2)) { out.push({ t, y: (a + b) / 2, a: ids[i], b: ids[j] }); break; }
-        prev = d;
-      }
+      const m = this.meet(list[i], list[j], from);
+      if (m) out.push({ ...m, a: ids[i], b: ids[j] });
     }
     return out.sort((p, q) => p.t - q.t);
   }
-  private check(): void { this.clash = this.crossings(this.trains.map((q) => this.nodes(q)), this.t, this.trains.map((q) => q.id)); }
+  /** Ga chỉ có ba đường: tìm lúc tàu thứ tư chạy vào. */
+  crowded(): { t: number; y: number; a: number; b: number }[] {
+    const stay = this.trains.flatMap((q) => this.nodes(q).map((n) => ({ id: q.id, y: n.y, in: n.at - LEN / q.v, out: n.go + LEN / q.v })));
+    return stay.flatMap((p) => {
+      const with4 = p.out > this.t && p.in < this.t + G.sec ? stay.filter((o) => o.y === p.y && o !== p && o.in <= p.in && o.out > p.in) : [];
+      return with4.length >= 3 ? [{ t: Math.max(this.t, p.in), y: p.y, a: p.id, b: with4[0].id }] : [];
+    });
+  }
+  private check(): void { this.clash = [...this.crossings(this.trains.map((q) => this.nodes(q)), this.t, this.trains.map((q) => q.id)), ...this.crowded()].sort((p, q) => p.t - q.t); }
 
   xOf(t: number): number { return G.x0 + (t - this.t) * PPS; }
 
@@ -117,6 +232,8 @@ export class ChayTauSim extends Sim {
     this.crash();
     if (this.phase !== 'playing') return;
     this.arrive();
+    this.leaving = this.leaving.filter((q) => { const y = this.where(q); return y !== null && y > G.y0 - 60 && y < G.y1 + 60; });
+    this.points();
   }
 
   /** Ga tiếp theo mà tàu còn kịp chờ, nhìn từ một điểm trên đồ thị. */
@@ -149,9 +266,9 @@ export class ChayTauSim extends Sim {
       if (!q || !input.btnDown) { this.hold = null; if (q) this.sfx('land', 1.2); return; }
       const n = this.nodes(q);
       if (n[h.k].go < this.t) { this.hold = null; return; }
-      const w = Math.max(0, h.w0 + (this.cx - h.x0) / PPS, this.t - n[h.k].at);
+      const w = this.cling(q, h.k, Math.min(14, Math.max(0, h.w0 + (this.cx - h.x0) / PPS, this.t - n[h.k].at)), Math.max(0, this.t - n[h.k].at));
       if (Math.floor(w * 2) !== Math.floor(q.wait[h.k] * 2)) this.sfx('tick', 0.8 + Math.min(1, w * 0.08));
-      q.wait[h.k] = Math.min(w, 14);
+      q.wait[h.k] = w;
       this.check();
       return;
     }
@@ -163,21 +280,40 @@ export class ChayTauSim extends Sim {
     this.sfx('click');
   }
 
+  /** Kéo gần đúng thì đường tự bám vào chỗ tránh được nhau, khỏi phải canh từng điểm ảnh. */
+  private cling(q: Train, k: number, w: number, least: number): number {
+    const others = this.trains.filter((o) => o !== q).map((o) => this.nodes(o));
+    const first = (x: number): number => {
+      const wait = [...q.wait];
+      wait[k] = x;
+      const mine = this.nodes(q, wait);
+      return Math.min(...others.map((o) => this.meet(mine, o, this.t)?.t ?? Infinity));
+    };
+    const now = first(w);
+    this.stuck = false;
+    if (now === Infinity) return w;
+    for (let d = 0.08; d < 0.75; d += 0.08) for (const x of [w + d, w - d]) if (x >= least && x <= 14 && first(x) > now + 1.5) { this.stuck = true; return x; }
+    return w;
+  }
+
   private crash(): void {
     const at = this.trains.map((q) => ({ q, y: ChayTauSim.place(this.nodes(q), this.t) }));
     for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) {
       const a = at[i]; const b = at[j];
-      if (a.y === null || b.y === null || Math.abs(a.y - b.y) > 9 || this.atStation((a.y + b.y) / 2)) continue;
+      if (a.y === null || b.y === null) continue;
+      const lane = this.stations[this.near((a.y + b.y) / 2)].lane;
+      const same = Math.abs(a.y - b.y) < LEN - 0.6 && lane.has(a.q.id) && lane.get(a.q.id) === lane.get(b.q.id);
+      if (!same && !this.bump(a.y, b.y, 0.6)) continue;
       const y = (a.y + b.y) / 2;
       this.trains = this.trains.filter((q) => q !== a.q && q !== b.q);
       if (this.hold && (this.hold.id === a.q.id || this.hold.id === b.q.id)) this.hold = null;
-      this.wreck = { y, life: 1.4 };
+      this.wreck = { y, life: 1.6, cars: [{ q: a.q, y: a.y }, { q: b.q, y: b.y }] };
       this.hearts -= 1;
       this.streak = 0;
       this.hud('hearts', '♥'.repeat(Math.max(0, this.hearts)));
       this.hud('streak', 0);
-      this.fx('boom', 122, y, { tone: 'bad', n: 34, size: 100 });
-      this.fx('float', 220, y - 34, { text: a.q.dir === b.q.dir ? 'Tông đuôi!' : 'Đâm đầu vào nhau!', tone: 'bad', size: 30 });
+      this.fx('boom', RAIL, y, { tone: 'bad', n: 34, size: 100 });
+      this.fx('float', 220, y - 34, { text: same ? 'Ga hết đường trống!' : a.q.dir === b.q.dir ? 'Tông đuôi!' : 'Đâm đầu vào nhau!', tone: 'bad', size: 30 });
       this.sfx('boom');
       this.hitStop(6);
       this.check();
@@ -192,6 +328,7 @@ export class ChayTauSim extends Sim {
       const last = n[n.length - 1];
       if (last.at > this.t) continue;
       this.trains.splice(this.trains.indexOf(q), 1);
+      this.leaving.push(q);
       const late = q.wait.reduce((a, b) => a + b, 0);
       this.arrived += 1;
       this.streak = late < 4 ? this.streak + 1 : 0;
@@ -209,7 +346,7 @@ export class ChayTauSim extends Sim {
     this.level += 1;
     this.hold = null;
     this.ask(`Ca trực ${this.level}`, 'Tàu sẽ chạy dày hơn. Xin cấp trên một món', [
-      { icon: '🚉', title: 'Thêm ga tránh', desc: 'Xây một ga ở quãng dài nhất', disabled: this.stations.length >= 8 },
+      { icon: '🚉', title: 'Thêm ga tránh', desc: 'Xây một ga ở quãng dài nhất', disabled: this.stations.length >= 7 },
       { icon: '🗓️', title: 'Giãn lịch', desc: 'Bỏ bớt hai chuyến sắp tới' },
       { icon: '❤️', title: 'Thêm mạng', desc: 'Tối đa sáu mạng', disabled: this.hearts >= 6 },
     ], (i) => {
@@ -226,8 +363,9 @@ export class ChayTauSim extends Sim {
     for (let i = 1; i < this.stations.length; i++) if (this.stations[i].y - this.stations[i - 1].y > this.stations[k].y - this.stations[k - 1].y) k = i;
     const y = (this.stations[k].y + this.stations[k - 1].y) / 2;
     const n = this.stations.length;
-    this.stations.splice(k, 0, { y, name: this.names.pop() ?? 'Ga Mới' });
-    for (const q of this.trains) q.wait.splice(q.dir > 0 ? k : n - k, 0, 0);
+    this.stations.splice(k, 0, { y, name: this.names.pop() ?? 'Ga Mới', lane: new Map() });
+    for (const q of [...this.trains, ...this.leaving]) q.wait.splice(q.dir > 0 ? k : n - k, 0, 0);
+    this.points();
   }
 
   debug(): Record<string, unknown> {

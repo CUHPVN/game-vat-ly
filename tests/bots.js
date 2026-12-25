@@ -1187,7 +1187,7 @@ export const BOTS = {
       m.plan = top;
       return top ? { x: top.x, y: top.y } : {};
     },
-    choose: (s) => (s.hearts < 3 ? 2 : s.stations.length < 8 ? 0 : 1),
+    choose: (s) => (s.hearts < 3 ? 2 : s.stations.length < 7 ? 0 : 1),
   },
   'guong-ma': {
     think(s) {

@@ -15,7 +15,7 @@ export const MEDALS: Record<string, readonly [number, number, number]> = {
   'cau-ca': [1000, 2700, 4600],
   'cau-tu': [1700, 4600, 7800],
   'chai-hat': [340, 920, 5100],
-  'chay-tau': [840, 2200, 3700],
+  'chay-tau': [780, 2100, 3600],
   'chem-mau': [170, 450, 990],
   'chim-chum': [1700, 4400, 7500],
   'co-la-dinh': [7900, 21000, 36000],

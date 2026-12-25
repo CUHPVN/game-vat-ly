@@ -12,6 +12,20 @@ export interface Post { x: number; y: number; q: number }
 export interface Wall { x: number; y: number; w: number; h: number }
 export interface Shot { x: number; y: number; vx: number; vy: number; sign: number }
 const K = 5.2e6;
+/** Một cú đánh mẫu: góc, lực, dấu lúc đặt bóng, và giây thứ mấy thì đổi dấu (âm là không đổi). */
+export interface Stroke { a: number; v: number; sign: number; flip: number }
+/** Lỗ gôn thiết kế tay. Hình chữ nhật ghi [x, y, rộng, cao]. */
+export interface Hole {
+  ball: [number, number]; cup: [number, number];
+  posts?: [number, number, number][]; walls?: [number, number, number, number][]; coins: [number, number][];
+  sand?: [number, number, number, number][]; water?: [number, number, number, number][];
+  /** Cửa màu: chỉ bóng đúng dấu mới lọt qua. */
+  gates?: [number, number, number, number, number][];
+  /** Tấm chạm: [x, y, bán kính, dấu]. Dấu 0 là nối đất, bóng mất hết điện. */
+  pads?: [number, number, number, number][];
+  par: number; sol: Stroke[]; max?: number; no?: number;
+}
+const inside = (x: number, y: number, r: readonly number[]): boolean => x > r[0] && x < r[0] + r[2] && y > r[1] && y < r[1] + r[3];
 
 /** Đánh gôn bằng bóng tích điện, lực giữa bóng và cọc theo định luật Coulomb F = k|q₁q₂|/r². */
 export class GonSim extends Sim {
@@ -28,15 +42,41 @@ export class GonSim extends Sim {
   flipped = false;
   aim: { x: number; y: number } | null = null;
   sink = 0;
+  holeIn = false;
+  /** Lỗ thiết kế tay đang chơi (chế độ dài). null là sân ngẫu nhiên như thường. */
+  course: Hole | null = null;
+  gates: { x: number; y: number; w: number; h: number; s: number }[] = [];
+  got = 0;
+  /** Số lần thua lỗ này, đủ ba lần thì vẽ gợi ý cú đầu. */
+  tries = 0;
+  private from: Shot = { x: 0, y: 0, vx: 0, vy: 0, sign: 1 };
   private still = 0;
   private flyT = 0;
 
   protected init(): void {
     this.hole = 0;
     this.bank = 12;
-    this.sink = 0;
+    this.sink = this.got = 0;
+    this.holeIn = false;
     this.aim = null;
-    this.nextHole();
+    if (this.course) this.lay(this.course); else { this.gates = []; this.nextHole(); }
+  }
+
+  /** Bày lỗ thiết kế tay ra sân. */
+  private lay(h: Hole): void {
+    this.hole = h.no ?? 1;
+    this.used = this.got = 0;
+    this.moving = this.flipped = false;
+    this.ball = { x: h.ball[0], y: h.ball[1], vx: 0, vy: 0, sign: 1 };
+    this.from = { ...this.ball };
+    this.cup = { x: h.cup[0], y: h.cup[1] };
+    this.posts = (h.posts ?? []).map(([x, y, q]) => ({ x, y, q }));
+    this.walls = (h.walls ?? []).map(([x, y, w, hh]) => ({ x, y, w, h: hh }));
+    this.gates = (h.gates ?? []).map(([x, y, w, hh, s]) => ({ x, y, w, h: hh, s }));
+    this.coins = h.coins.map(([x, y]) => ({ x, y, got: false }));
+    this.par = h.par;
+    this.bank = h.max ?? h.par + 5;
+    this.report();
   }
 
   private nextHole(): void {
@@ -96,10 +136,10 @@ export class GonSim extends Sim {
   }
 
   /** Mấy lỗ đầu miệng rộng cho dễ quen tay. */
-  get cupR(): number { return Math.max(HOLE, 34 - this.hole * 2.4); }
+  get cupR(): number { if (this.course) return 24; return Math.max(HOLE, 34 - this.hole * 2.4); }
 
   /** Một nhịp vật lí của bóng. Trả về tên va chạm nếu có. */
-  move(s: Shot, dt: number): 'cup' | 'wall' | 'post' | '' {
+  move(s: Shot, dt: number): 'cup' | 'wall' | 'post' | 'water' | '' {
     let ax = 0;
     let ay = 0;
     let hit: '' | 'wall' | 'post' = '';
@@ -129,7 +169,13 @@ export class GonSim extends Sim {
     }
     const v = Math.hypot(s.vx, s.vy);
     // Ma sát cỏ đủ giữ bóng đứng yên khi lực điện yếu
-    const fr = 150;
+    let fr = 150;
+    const lay = this.course;
+    if (lay) {
+      if (lay.water?.some((r) => inside(s.x, s.y, r))) return 'water';
+      if (lay.sand?.some((r) => inside(s.x, s.y, r))) fr = 620;
+      for (const p of lay.pads ?? []) if (Math.hypot(s.x - p[0], s.y - p[1]) < p[2]) s.sign = p[3];
+    }
     const pull = Math.hypot(ax, ay);
     if (v < 9 && pull < fr) {
       s.vx = s.vy = 0;
@@ -145,7 +191,7 @@ export class GonSim extends Sim {
     s.y += s.vy * dt;
     if (s.x < FX0 + BR || s.x > FX1 - BR) { s.vx *= -0.75; s.x = clamp(s.x, FX0 + BR, FX1 - BR); hit = 'wall'; }
     if (s.y < FY0 + BR || s.y > FY1 - BR) { s.vy *= -0.75; s.y = clamp(s.y, FY0 + BR, FY1 - BR); hit = 'wall'; }
-    for (const b of this.walls) {
+    for (const b of this.gates.length ? [...this.walls, ...this.gates.filter((g) => g.s !== s.sign)] : this.walls) {
       const nx = clamp(s.x, b.x, b.x + b.w);
       const ny = clamp(s.y, b.y, b.y + b.h);
       const dx = s.x - nx;
@@ -170,6 +216,26 @@ export class GonSim extends Sim {
     for (let a = 0; a < 40; a++) for (let p = 1; p <= 5; p++) if (this.tryShot((a / 40) * Math.PI * 2, p * 130, 1)) n += 1;
     return n;
   }
+  /** Chạy thử trọn một cú, đúng từng nhịp như lúc chơi thật. */
+  trace(from: { x: number; y: number }, k: Stroke, path?: number[]): { x: number; y: number; sign: number; end: 'cup' | 'rest' | 'water'; coins: number[] } {
+    const s: Shot = { x: from.x, y: from.y, vx: Math.cos(k.a) * k.v, vy: Math.sin(k.a) * k.v, sign: k.sign };
+    const coins: number[] = [];
+    const at = k.flip < 0 ? -1 : Math.round(k.flip * 60);
+    let still = 0;
+    for (let i = 0; i < 420; i++) {
+      if (i === at) s.sign *= -1;
+      for (let j = 0; j < 2; j++) {
+        const h = this.move(s, 1 / 120);
+        if (h === 'cup') return { x: s.x, y: s.y, sign: s.sign, end: 'cup', coins };
+        if (h === 'water') return { x: from.x, y: from.y, sign: k.sign, end: 'water', coins };
+      }
+      if (path && i % 3 === 0) path.push(s.x, s.y);
+      this.coins.forEach((q, n) => { if (!coins.includes(n) && Math.hypot(q.x - s.x, q.y - s.y) < 26) coins.push(n); });
+      still = Math.hypot(s.vx, s.vy) < 14 ? still + 1 / 60 : 0;
+      if (still > 0.35) break;
+    }
+    return { x: s.x, y: s.y, sign: s.sign, end: 'rest', coins };
+  }
   tryShot(a: number, v: number, sign: number): boolean {
     const s: Shot = { x: this.ball.x, y: this.ball.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, sign };
     for (let i = 0; i < 150; i++) {
@@ -192,6 +258,7 @@ export class GonSim extends Sim {
     this.hud('hole', this.hole);
     this.hud('bank', this.bank);
     this.hud('par', `${this.used}/${this.par}`);
+    this.hud('got', `${this.got}/${this.coins.length}`);
   }
 
   private holed(): void {
@@ -207,16 +274,20 @@ export class GonSim extends Sim {
     this.fx('float', this.cup.x, this.cup.y + 40, { text: `+${back} gậy`, tone: 'good', size: 24 });
     this.fx('boom', this.cup.x, this.cup.y, { tone: 'gold', n: 30 });
     this.sfx(diff > 0 ? 'perfect' : 'win');
+    this.holeIn = true;
     this.report();
   }
 
   protected step(dt: number, input: Input): void {
     if (this.sink > 0) {
       this.sink -= dt;
-      if (this.sink <= 0) this.nextHole();
+      if (this.sink > 0) return;
+      if (!this.course) this.nextHole();
+      else this.end(this.used <= this.par ? 'Vào lỗ đúng chuẩn!' : 'Vào lỗ!', [`${this.used} gậy, chuẩn là ${this.par}`, `Nhặt ${this.got}/${this.coins.length} xu`], true);
       return;
     }
     if (!this.moving) {
+      if (this.bank <= 0 && this.course) { this.tries += 1; this.end('Hết gậy', ['Lỗ này vẫn mở, thử hướng khác xem'], false); return; }
       if (this.bank <= 0) {
         this.end('Hết gậy', [`Qua ${this.hole - 1} lỗ`, 'Mẹo: bay sát cọc hút để bẻ cong đường bóng, đổi dấu để được đẩy ra'], this.hole > 9);
         return;
@@ -229,6 +300,7 @@ export class GonSim extends Sim {
       const p = this.power(this.aim.x, this.aim.y);
       this.aim = null;
       if (p.v < 40) return;
+      this.from = { ...this.ball };
       this.ball.vx = p.vx;
       this.ball.vy = p.vy;
       this.moving = true;
@@ -252,11 +324,21 @@ export class GonSim extends Sim {
         this.holed();
         return;
       }
+      if (h === 'water') {
+        this.fx('burst', this.ball.x, this.ball.y, { tone: 'info', n: 22 });
+        this.fx('float', this.ball.x, this.ball.y - 26, { text: 'Tõm! Đánh lại từ chỗ cũ', tone: 'bad', size: 24 });
+        this.sfx('land', 0.6);
+        this.ball = { ...this.from, vx: 0, vy: 0 };
+        this.moving = false;
+        return;
+      }
       if (h === 'post') { this.fx('float', this.ball.x, this.ball.y - 26, { text: 'Nhiễm điện, bật ra!', tone: 'info', size: 20 }); this.sfx('zap', 1.2); this.fx('burst', this.ball.x, this.ball.y, { tone: 'info', n: 8 }); }
       else if (h === 'wall') this.sfx('land', 1.4);
     }
     for (const q of this.coins) if (!q.got && Math.hypot(q.x - this.ball.x, q.y - this.ball.y) < 26) {
       q.got = true;
+      this.got += 1;
+      this.hud('got', `${this.got}/${this.coins.length}`);
       this.addScore(25);
       this.fx('float', q.x, q.y - 16, { text: '+25', tone: 'gold', size: 22 });
       this.sfx('coin');
@@ -270,6 +352,7 @@ export class GonSim extends Sim {
   }
 
   private flip(): void {
+    if (!this.ball.sign) { this.fx('float', this.ball.x, this.ball.y - 26, { text: 'Bóng đang không có điện', tone: 'info', size: 20 }); this.sfx('error'); return; }
     this.ball.sign *= -1;
     this.fx('ring', this.ball.x, this.ball.y, { tone: this.ball.sign > 0 ? 'bad' : 'info', n: 50 });
     this.sfx('zap', this.ball.sign > 0 ? 1.5 : 1);

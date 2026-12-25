@@ -4,6 +4,8 @@ import type { Input } from '../../core/types';
 export const UMAX = 12;
 export interface Cap { C: number; U: number; shown: number; x: number; w: number }
 export interface Move { a: number; b: number; flip: boolean }
+/** Màn thiết kế tay. fix: ổ pin hoặc đất, mức không bao giờ đổi. wires: chỉ những cặp này nối được. */
+export interface Puzzle { C: number[]; U: number[]; goals: [number, number][]; fix?: number[]; wires?: [number, number][]; flip?: boolean; par: number; path: Move[] }
 export interface Level { C: number[]; U: number[]; goal: number; want: number; par: number; path: Move[]; flip: boolean }
 export const BASE = 402;
 export const TOP = 118;
@@ -13,7 +15,8 @@ export const FLIP = { x: 230, y: 503 };
 export const HINT = { x: 882, y: 503 };
 
 /** Nối hai tụ: điện tích gom lại rồi chia đều theo điện dung. Nối ngược cực thì điện tích trừ nhau. */
-export const join = (C: readonly number[], U: readonly number[], m: Move): number[] => {
+export const join = (C: readonly number[], U: readonly number[], m: Move, fix: readonly number[] = []): number[] => {
+  if (fix.includes(m.a) || fix.includes(m.b)) { const [s, d] = fix.includes(m.a) ? [m.a, m.b] : [m.b, m.a]; return U.map((v, i) => (i === d ? U[s] : v)); }
   const q = Math.abs(C[m.a] * U[m.a] + (m.flip ? -1 : 1) * C[m.b] * U[m.b]);
   const u = q / (C[m.a] + C[m.b]);
   return U.map((v, i) => (i === m.a || i === m.b ? u : v));
@@ -32,6 +35,12 @@ export class SanDienSim extends Sim {
   cursor = 0;
   /** Đang chơi bằng bàn phím thì vẽ mũi tên chỉ tụ. */
   kb = false;
+  /** Màn thiết kế tay đang chơi (chế độ dài). null là câu đố ngẫu nhiên như thường. */
+  puzzle: Puzzle | null = null;
+  solved = false;
+  /** Số lần bày lại màn này vì hết lượt. */
+  again = 0;
+  asked = 0;
   spark: { a: number; b: number; t: number; heat: number; flip: boolean } | null = null;
   win = 0;
   tip: Move | null = null;
@@ -41,12 +50,21 @@ export class SanDienSim extends Sim {
     this.n = 0;
     this.hearts = 5;
     this.hints = 3;
+    this.solved = false;
+    this.again = this.asked = 0;
     this.hud('hearts', '♥♥♥♥♥');
+    const p = this.puzzle;
+    if (p) { this.n = 9; this.lv = { C: p.C, U: p.U, goal: p.goals[0][0], want: p.goals[0][1], par: p.par, path: p.path, flip: !!p.flip }; this.hud('par', p.par); this.load(); return; }
     this.next();
   }
 
+  /** Các vạch đích, thường chỉ có một. */
+  get goals(): [number, number][] { return this.puzzle ? this.puzzle.goals : [[this.lv.goal, this.lv.want]]; }
+  get fix(): number[] { return this.puzzle?.fix ?? []; }
+  linked(a: number, b: number): boolean { const w = this.puzzle?.wires; return !(this.fix.includes(a) && this.fix.includes(b)) && (!w || w.some(([p, q]) => (p === a && q === b) || (p === b && q === a))); }
+
   /** Dò theo chiều rộng: mọi trạng thái tới được và số lần nối ít nhất. */
-  private explore(C: number[], U0: number[], depth: number, flip: boolean): { U: number[]; d: number; path: Move[] }[] {
+  explore(C: number[], U0: number[], depth: number, flip: boolean): { U: number[]; d: number; path: Move[] }[] {
     const key = (u: number[]): string => u.map((v) => v.toFixed(3)).join();
     const seen = new Set([key(U0)]);
     const all: { U: number[]; d: number; path: Move[] }[] = [{ U: U0, d: 0, path: [] }];
@@ -54,8 +72,9 @@ export class SanDienSim extends Sim {
       const s = all[i];
       if (s.d >= depth) continue;
       for (let a = 0; a < C.length; a++) for (let b = a + 1; b < C.length; b++) for (const f of flip ? [false, true] : [false]) {
+        if (!this.linked(a, b) || (f && this.fix.length && (this.fix.includes(a) || this.fix.includes(b)))) continue;
         if (f && s.U[a] * s.U[b] === 0) continue;
-        const U = join(C, s.U, { a, b, flip: f });
+        const U = join(C, s.U, { a, b, flip: f }, this.fix);
         const k = key(U);
         if (seen.has(k)) continue;
         seen.add(k);
@@ -112,16 +131,18 @@ export class SanDienSim extends Sim {
     this.hud('moves', `${this.left}`);
   }
 
-  get left(): number { return this.lv.par + (this.n < 4 ? 1 : 2) - this.used; }
+  get left(): number { if (this.puzzle) return this.lv.par + 3 - this.used; return this.lv.par + (this.n < 4 ? 1 : 2) - this.used; }
 
   private connect(a: number, b: number): void {
     const C = this.caps.map((c) => c.C);
     const U = this.caps.map((c) => c.U);
     const en = (u: number[]): number => u.reduce((q, v, i) => q + 0.5 * C[i] * v * v, 0);
-    const V = join(C, U, { a, b, flip: this.flip });
+    if (!this.linked(a, b)) { this.fx('float', (this.caps[a].x + this.caps[b].x) / 2, 90, { text: 'Không có dây giữa hai tụ này', tone: 'info', size: 20 }); this.sfx('error'); return; }
+    if (this.fix.includes(a) || this.fix.includes(b)) this.flip = false;
+    const V = join(C, U, { a, b, flip: this.flip }, this.fix);
     if (Math.abs(U[a] - U[b]) < 1e-6 && !this.flip) { this.fx('float', (this.caps[a].x + this.caps[b].x) / 2, 90, { text: 'Bằng nhau rồi, điện không chạy', tone: 'info', size: 20 }); this.sfx('error'); return; }
     this.history.push({ U, used: this.used });
-    this.spark = { a, b, t: 0, heat: en(U) - en(V), flip: this.flip };
+    this.spark = { a, b, t: 0, heat: this.fix.length ? 0 : en(U) - en(V), flip: this.flip };
     this.caps.forEach((c, i) => { c.U = V[i]; });
     this.used += 1;
     this.tip = null;
@@ -133,7 +154,16 @@ export class SanDienSim extends Sim {
 
   private check(): void {
     const g = this.caps[this.lv.goal];
-    if (Math.abs(g.U - this.lv.want) < 0.02) {
+    if (this.puzzle && this.goals.every(([i, u]) => Math.abs(this.caps[i].U - u) < 0.02)) {
+      this.win = 1.1;
+      this.solved = true;
+      this.addScore(100);
+      for (const [i, u] of this.goals) this.fx('burst', this.caps[i].x, level(u), { tone: 'gold', n: 30 });
+      this.fx('float', 480, 200, { text: this.used <= this.lv.par ? 'Gọn nhất có thể!' : 'Đúng vạch!', tone: 'gold', size: 38 });
+      this.sfx('perfect');
+      return;
+    }
+    if (!this.puzzle && Math.abs(g.U - this.lv.want) < 0.02) {
       const extra = this.used - this.lv.par;
       const pts = 60 + this.lv.par * 40 + (extra <= 0 ? 60 : 0);
       this.win = 1.3;
@@ -144,6 +174,7 @@ export class SanDienSim extends Sim {
       return;
     }
     if (this.left > 0) return;
+    if (this.puzzle) { this.again += 1; this.fx('float', 480, 200, { text: 'Hết lượt nối, bày lại từ đầu', tone: 'info', size: 28 }); this.sfx('error'); this.load(); return; }
     this.hearts -= 1;
     this.hud('hearts', '♥'.repeat(Math.max(0, this.hearts)));
     this.sfx('error');
@@ -173,8 +204,9 @@ export class SanDienSim extends Sim {
   private hint(): void {
     if (this.tip || this.hints <= 0) { this.sfx('error'); return; }
     const C = this.caps.map((c) => c.C);
-    const found = this.explore(C, this.caps.map((c) => c.U), Math.min(4, this.left), this.lv.flip).find((s) => Math.abs(s.U[this.lv.goal] - this.lv.want) < 0.02);
+    const found = this.explore(C, this.caps.map((c) => c.U), Math.min(this.puzzle ? 6 : 4, this.left), this.lv.flip).find((s) => this.goals.every(([i, u]) => Math.abs(s.U[i] - u) < 0.02));
     this.hints -= 1;
+    this.asked += 1;
     if (found?.path[0]) this.tip = found.path[0];
     else this.fx('float', 480, 200, { text: 'Hướng này không tới được, lùi lại đi', tone: 'info', size: 24 });
     this.sfx('power');
@@ -189,6 +221,7 @@ export class SanDienSim extends Sim {
     }
     if (this.win > 0) {
       this.win -= dt;
+      if (this.win <= 0 && this.puzzle) { this.end(this.used <= this.lv.par ? 'Gọn nhất!' : 'Xong!', [`${this.used} lần nối, gọn nhất là ${this.lv.par}`], true); return; }
       if (this.win <= 0) { if (this.n % 6 === 0) { this.hints += 1; this.fx('float', HINT.x - 40, 430, { text: '+1 gợi ý', tone: 'info', size: 22 }); } this.next(); }
       return;
     }

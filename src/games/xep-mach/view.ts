@@ -1,5 +1,5 @@
 import { View } from '../../shell/view';
-import { BX, BY, CELL, N, type Piece, TRAY_X, TRAY_Y, type XepMachSim } from './sim';
+import { BX, BY, CELL, N, type Piece, TRAY_X, type XepMachSim } from './sim';
 
 const INK = '#1F2A44';
 const HUES = ['#F2784B', '#38A3A5', '#8E6BD1', '#E0567F', '#5B9E48'];
@@ -33,8 +33,8 @@ export class XepMachView extends View<XepMachSim> {
     if (s.flow) this.electric();
     this.side();
     for (const [i, p] of s.tray.entries()) {
-      this.box(TRAY_X - 98, TRAY_Y[i] - 62, 196, 124, 16, '#FBF4E3', INK, 3);
-      if (p && s.drag?.i !== i) this.piece(p, TRAY_X, TRAY_Y[i], Math.min(34, 104 / p.h, 172 / p.w), s.fitsAnywhere(p) ? 1 : 0.35);
+      this.box(TRAY_X - 98, s.trayY(i) - 60, 196, 120, 16, '#FBF4E3', INK, 3);
+      if (p && s.drag?.i !== i) this.piece(p, TRAY_X, s.trayY(i), Math.min(34, 104 / p.h, 172 / p.w), s.fitsAnywhere(p) ? 1 : 0.35);
     }
     const p = s.drag && s.tray[s.drag.i];
     if (p && s.drag) this.piece(p, s.drag.x, s.drag.y, CELL, a?.ok ? 0.35 : 0.95);
@@ -105,6 +105,7 @@ export class XepMachView extends View<XepMachSim> {
     this.box(24, BY - 8, 168, 200, 16, '#FBF4E3', INK, 3);
     this.text('Đèn cần sáng', 108, BY + 20, 20, INK, 'center', 800);
     const n = s.target;
+    if (!n) return;
     const per = Math.min(6, Math.ceil(Math.sqrt(n * 1.2)));
     const g = Math.min(28, 140 / per);
     for (let i = 0; i < n; i++) {
@@ -123,6 +124,7 @@ export class XepMachView extends View<XepMachSim> {
     this.text('nhánh cụt', 80, BY + 282 + u * 2, 16, INK, 'center', 700);
     this.text('ở lại', 80, BY + 300 + u * 2, 16, INK, 'center', 700);
     if (s.combo > 1) this.text(`Liền tay x${s.combo}`, 108, BY + 404, 22, '#D8432B', 'center', 800);
-    if (s.moves === 0 && s.tick > 0 && !s.drag) this.text('Kéo khối vào bàn', TRAY_X, 72, 19, INK, 'center', 800);
+    if (s.job && s.store.length) this.text(`Trong kho còn ${s.store.length} khối`, TRAY_X, 68, 17, INK, 'center', 700);
+    else if (s.moves === 0 && s.tick > 0 && !s.drag) this.text('Kéo khối vào bàn', TRAY_X, s.job ? 68 : 72, 19, INK, 'center', 800);
   }
 }

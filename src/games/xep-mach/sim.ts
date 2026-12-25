@@ -1,6 +1,7 @@
 import { Sim } from '../../core/sim';
 import { type Input, vn } from '../../core/types';
 import { type Flow, solve } from './circuit';
+import type { Job } from './jobs';
 
 export const N = 8;
 export const CELL = 52;
@@ -21,6 +22,30 @@ const SHAPES: [number, number][][] = [
   [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]], [[0, 0], [1, 0], [2, 0], [0, 1], [0, 2]], [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]],
 ];
 
+export interface Placed { piece: Piece; x: number; y: number; step: number }
+/** Đọc hình vẽ của một bàn: lưới ban đầu, và các khối kèm chỗ đặt mẫu theo thứ tự đợt. */
+export const readJob = (j: Job): { grid: Cell[]; pieces: Placed[] } => {
+  const grid = new Array<Cell>(N * N).fill(0);
+  const pieces: Placed[] = [];
+  let hue = 0;
+  j.steps.forEach((rows, step) => {
+    const at = new Map<string, { x: number; y: number; lamp: boolean }[]>();
+    rows.forEach((row, y) => [...row].forEach((ch, x) => {
+      if (ch === '.') return;
+      if ('#*x'.includes(ch)) { if (!step) grid[y * N + x] = ch === '#' ? 1 : ch === '*' ? 2 : 3; return; }
+      const k = ch.toUpperCase();
+      at.set(k, [...(at.get(k) ?? []), { x, y, lamp: ch !== k }]);
+    }));
+    // Đảo thứ tự trong khay để vị trí khối không chỉ sẵn đường đi
+    for (const [, c] of [...at.entries()].sort((a, b) => (a[0].charCodeAt(0) * 7) % 5 - (b[0].charCodeAt(0) * 7) % 5)) {
+      const x0 = Math.min(...c.map((q) => q.x));
+      const y0 = Math.min(...c.map((q) => q.y));
+      pieces.push({ step, x: x0, y: y0, piece: { cells: c.map((q) => [q.x - x0, q.y - y0]), lamp: c.findIndex((q) => q.lamp), hue: hue++ % 5, w: Math.max(...c.map((q) => q.x)) - x0 + 1, h: Math.max(...c.map((q) => q.y)) - y0 + 1 } });
+    }
+  });
+  return { grid, pieces };
+};
+
 /** Xếp khối dây dẫn. Nối liền cực trái với cực phải là có dòng điện; ô nào có dòng chạy qua thì biến mất. */
 export class XepMachSim extends Sim {
   grid: Cell[] = [];
@@ -35,6 +60,14 @@ export class XepMachSim extends Sim {
   lamps = 0;
   moves = 0;
   level = 1;
+  /** Bàn thiết kế tay đang chơi (chế độ dài). null là bàn vô tận như thường. */
+  job: Job | null = null;
+  store: Piece[] = [];
+  /** Tổng số đèn của bàn thiết kế tay. */
+  want = 0;
+  solved = false;
+  backs = 0;
+  private past: { grid: Cell[]; hue: number[]; tray: (Piece | null)[]; store: Piece[]; lamps: number }[] = [];
   private sinceClear = 0;
 
   protected init(): void {
@@ -44,6 +77,22 @@ export class XepMachSim extends Sim {
     this.flow = null;
     this.flash = this.combo = this.lamps = this.moves = this.sinceClear = 0;
     this.level = 1;
+    this.store = [];
+    this.past = [];
+    this.solved = false;
+    this.backs = 0;
+    if (this.job) {
+      const q = readJob(this.job);
+      this.left = this.job.left;
+      this.right = this.job.right;
+      this.grid = q.grid;
+      this.store = q.pieces.map((p) => p.piece);
+      this.want = this.grid.filter((g) => g === 2).length + this.store.reduce((a, p) => a + p.cells.filter((_, i) => i === p.lamp).length, 0);
+      this.tray = [null, null, null].map(() => this.store.shift() ?? null);
+      this.hud('lamps', `0/${this.want}`);
+      this.hud('stock', this.stock);
+      return;
+    }
     this.left = [1, 4, 6];
     this.right = [1, 3, 6];
     // Mở màn sẵn vài ô để cú nối đầu tiên tới nhanh
@@ -54,7 +103,13 @@ export class XepMachSim extends Sim {
     this.hud('combo', 'x1');
   }
 
-  get target(): number { return this.level * 6; }
+  /** Ở bàn thợ khay dồn lên một chút, chừa chỗ cho nút Lùi lại. */
+  trayY(i: number): number { return this.job ? 142 + i * 128 : TRAY_Y[i]; }
+  /** Số khối chưa đặt. */
+  get stock(): number { return this.store.length + this.tray.filter(Boolean).length; }
+  /** Số ô dây chưa dùng tới: còn trên bàn hoặc còn trong khay. */
+  get waste(): number { return this.grid.filter((g) => g === 1 || g === 2).length + [...this.store, ...this.tray].reduce((a, p) => a + (p?.cells.length ?? 0), 0); }
+  get target(): number { if (this.job) return this.want; return this.level * 6; }
 
   private makePiece(): Piece {
     const big = Math.min(1, this.moves / 60);
@@ -158,6 +213,7 @@ export class XepMachSim extends Sim {
     const pts = Math.round((n * 10 + lit * 50) * wide) * this.combo;
     this.addScore(pts);
     this.lamps += lit;
+    if (this.job) { this.hud('lamps', `${this.lamps}/${this.want}`); this.finish(); return; }
     this.hud('lamps', this.lamps);
     this.fx('float', BX + 4 * CELL, BY + 3.4 * CELL, { text: `+${pts}`, tone: 'gold', size: Math.min(54, 32 + this.combo * 4) });
     if (wide >= 1.5) this.fx('float', BX + 4 * CELL, BY + 4.6 * CELL, { text: `Song song! x${vn(wide, 1)}`, tone: 'good', size: 28 });
@@ -181,6 +237,28 @@ export class XepMachSim extends Sim {
     this.after();
   }
 
+  /** Sau mỗi khối của bàn thiết kế tay: sáng hết đèn thì xong, hết khối mà chưa sáng thì nhắc lùi lại. */
+  private finish(): void {
+    if (this.lamps >= this.want) {
+      this.solved = true;
+      const w = this.waste;
+      this.end(w ? 'Đèn sáng hết!' : 'Sạch bàn!', [w ? `Còn thừa ${w} ô dây` : 'Không thừa mẩu dây nào', `Lùi lại ${this.backs} lần`], true);
+      return;
+    }
+    if (!this.stock || !this.tray.some((p) => p && this.fitsAnywhere(p))) { this.fx('float', BX + 4 * CELL, BY + 4 * CELL, { text: 'Kẹt rồi, bấm Lùi lại', tone: 'bad', size: 28 }); this.sfx('error'); }
+  }
+
+  back(): void {
+    const p = this.past.pop();
+    if (!p) { this.sfx('error'); return; }
+    this.grid = p.grid; this.hue = p.hue; this.tray = p.tray; this.store = p.store; this.lamps = p.lamps;
+    this.backs += 1;
+    this.flow = null;
+    this.hud('lamps', `${this.lamps}/${this.want}`);
+    this.hud('stock', this.stock);
+    this.sfx('whoosh');
+  }
+
   private shuffleRails(): void {
     const n = this.level >= 4 ? 2 : 3;
     const pick = (): number[] => {
@@ -193,6 +271,7 @@ export class XepMachSim extends Sim {
   }
 
   private after(): void {
+    if (this.job) { this.finish(); return; }
     const every = this.level < 2 ? 0 : Math.max(3, 8 - this.level);
     if (every && this.moves % every === 0) {
       const free = this.grid.flatMap((g, i) => (g === 0 ? [i] : []));
@@ -215,8 +294,9 @@ export class XepMachSim extends Sim {
       if (this.flash <= 0) this.clear();
       return;
     }
+    if (this.job && input.altPressed && !this.drag) { this.back(); return; }
     if (input.ptrPressed) {
-      const i = TRAY_Y.findIndex((y, k) => this.tray[k] && Math.abs(input.y - y) < 68 && Math.abs(input.x - TRAY_X) < 104);
+      const i = TRAY_Y.findIndex((_, k) => this.tray[k] && Math.abs(input.y - this.trayY(k)) < 64 && Math.abs(input.x - TRAY_X) < 104);
       if (i >= 0) {
         this.drag = { i, x: input.x, y: input.y };
         this.sfx('pickup');
@@ -229,7 +309,9 @@ export class XepMachSim extends Sim {
     if (!input.ptrReleased && input.ptrDown) return;
     const a = this.aim();
     if (a?.ok) {
-      this.tray[this.drag.i] = null;
+      if (this.job) this.past.push({ grid: [...this.grid], hue: [...this.hue], tray: [...this.tray], store: [...this.store], lamps: this.lamps });
+      this.tray[this.drag.i] = this.store.shift() ?? null;
+      if (this.job) this.hud('stock', this.stock);
       this.drag = null;
       this.place(a.p, a.cx, a.cy);
     } else {

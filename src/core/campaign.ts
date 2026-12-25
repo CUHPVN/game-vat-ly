@@ -107,7 +107,7 @@ export abstract class Campaign<S extends Sim = Sim> {
   /** Trả sim về chế độ cơ bản. */
   protected abstract disarm(): void;
   /** Câu nhắc mục tiêu gần nhất trên đầu màn hình. */
-  goal(): string { return this.done ? 'Đã qua hết. Còn sao nào chưa lấy thì lấy nốt.' : `Tiếp theo: ${this.next().name}`; }
+  goal(): string { return this.done ? 'Đã qua hết. Còn sao nào chưa lấy thì lấy nốt.' : `${this.next().name}: ${this.next().note}`; }
   /** Vài dòng thành tích riêng của game này. */
   facts(): string[] { return []; }
   /** Đồng tiền kiếm được trong lúc vắng mặt (chỉ game idle dùng). */

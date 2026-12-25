@@ -22,8 +22,10 @@ export class GonView extends View<GonSim> {
       c.fillStyle = '#84CD75';
       c.fillRect(FX0 + i * 74, FY0, 74, FY1 - FY0);
     }
+    this.ground();
     this.fieldLines();
     c.restore();
+    this.doors();
     this.disc(s.cup.x, s.cup.y, s.cupR + 5, '#5FA853');
     this.disc(s.cup.x, s.cup.y, s.cupR, INK);
     if (s.sink <= 0) {
@@ -52,10 +54,54 @@ export class GonView extends View<GonSim> {
       this.disc(p.x, p.y, 22, p.q > 0 ? POS : NEG, INK, 4);
       this.text(p.q > 0 ? '+' : '−', p.x, p.y + 1, 30, '#fff', 'center', 800);
     }
+    this.tip();
     this.preview();
     this.ball(dt);
-    if (s.hole === 1 && s.used === 0 && s.tick > 0 && !s.aim) this.text('Kéo ngược từ quả bóng rồi thả tay để đánh', 480, 100, 26, '#fff', 'center', 800, INK);
-    else if (s.moving && !s.flipped && s.hole < 4) this.text('Bấm để đổi dấu bóng (một lần mỗi cú)', 480, 100, 22, '#fff', 'center', 800, INK);
+    if (s.hole === 1 && !(s.course && s.tries) && s.used === 0 && s.tick > 0 && !s.aim) this.text('Kéo ngược từ quả bóng rồi thả tay để đánh', 480, 100, 26, '#fff', 'center', 800, INK);
+    else if (s.moving && !s.flipped && s.hole < 4 && !s.course) this.text('Bấm để đổi dấu bóng (một lần mỗi cú)', 480, 100, 22, '#fff', 'center', 800, INK);
+  }
+
+  /** Cát, nước và tấm chạm của các lỗ thiết kế tay. */
+  private ground(): void {
+    const h = this.sim.course;
+    if (!h) return;
+    for (const [x, y, w, k] of h.sand ?? []) {
+      this.box(x, y, w, k, 22, '#EAD493', '#C9A95C', 4);
+      for (let i = 0; i < (w * k) / 900; i++) this.disc(x + 12 + ((i * 47) % (w - 24)), y + 12 + ((i * 83) % (k - 24)), 2, '#C9A95C');
+    }
+    for (const [x, y, w, k] of h.water ?? []) {
+      this.box(x, y, w, k, 14, '#4FA9E0', '#2B6E9E', 4);
+      for (let q = y + 20; q < y + k - 8; q += 30) { const p: number[] = []; for (let i = 0; i <= 8; i++) p.push(x + 10 + ((w - 20) * i) / 8, q + Math.sin(i * 1.4 + this.time * 2 + q) * 3); this.line(p, '#9BD8FF', 3); }
+    }
+    for (const [x, y, r, q] of h.pads ?? []) {
+      this.disc(x, y, r, q ? (q > 0 ? '#F9C2B4' : '#BFD3FB') : '#C5CBD1', INK, 4);
+      this.disc(x, y, r - 9, q ? (q > 0 ? POS : NEG) : '#8D949C');
+      if (q) this.text(q > 0 ? '+' : '−', x, y + 1, 26, '#fff', 'center', 800);
+      else for (let i = 0; i < 3; i++) this.line([x - 13 + i * 5, y - 4 + i * 7, x + 13 - i * 5, y - 4 + i * 7], '#fff', 3.5);
+    }
+  }
+
+  private doors(): void {
+    for (const g of this.sim.gates) {
+      const on = this.sim.ball.sign === g.s;
+      this.c.globalAlpha = on ? 0.4 : 1;
+      this.box(g.x, g.y, g.w, g.h, 6, g.s > 0 ? '#F0826F' : '#6E9BEE', INK, 4);
+      const tall = g.h > g.w;
+      for (let i = 24; i < Math.max(g.w, g.h) - 10; i += 44) this.text(g.s > 0 ? '+' : '−', tall ? g.x + g.w / 2 : g.x + i, tall ? g.y + i : g.y + g.h / 2, 19, '#fff', 'center', 800);
+      this.c.globalAlpha = 1;
+    }
+  }
+
+  /** Thua ba lần thì vẽ cú đánh đầu tiên của lời giải mẫu. */
+  private tip(): void {
+    const s = this.sim;
+    const k = s.course?.sol[0];
+    if (!s.course || !k || s.tries < 3 || s.used || s.moving || s.aim) return;
+    const p: number[] = [];
+    s.trace(s.ball, k, p);
+    for (let i = 0; i + 1 < p.length; i += 4) this.disc(p[i], p[i + 1], 4, '#FFE98A', INK, 1.5);
+    const m = k.flip < 0 ? 'Gợi ý: thử cú này' : `Gợi ý: cú này, và đổi dấu sau ${k.flip.toFixed(1).replace('.', ',')} giây`;
+    this.text(k.sign < 0 ? `${m}. Đặt bóng xanh trước` : m, 480, 100, 21, '#fff', 'center', 800, INK);
   }
 
   /** Vạch nhỏ chỉ hướng lực lên quả bóng ở từng chỗ trên sân. */
@@ -90,7 +136,7 @@ export class GonView extends View<GonSim> {
     const p = s.power(s.aim.x, s.aim.y);
     const q: Shot = { ...s.ball, vx: p.vx, vy: p.vy };
     this.line([s.ball.x, s.ball.y, s.aim.x, s.aim.y], 'rgba(255,255,255,.55)', 4);
-    const n = s.hole < 4 ? 75 : 46;
+    const n = s.course ? 64 : s.hole < 4 ? 75 : 46;
     for (let i = 0; i < n; i++) {
       const h = s.move(q, 1 / 60);
       if (i % 5 === 4) this.disc(q.x, q.y, 5 - i * (2.8 / n), '#fff', INK, 1.5);
@@ -103,7 +149,7 @@ export class GonView extends View<GonSim> {
   private ball(dt: number): void {
     const s = this.sim;
     const b = s.ball;
-    const col = b.sign > 0 ? POS : NEG;
+    const col = b.sign > 0 ? POS : b.sign < 0 ? NEG : '#8D949C';
     if (s.moving && dt > 0) this.tail.push(b.x, b.y);
     if (!s.moving && this.tail.length && !s.aim) this.tail.splice(0, 4);
     if (this.tail.length > 70) this.tail.splice(0, 2);
@@ -118,7 +164,7 @@ export class GonView extends View<GonSim> {
     this.disc(x + 3, y + 5, BR * k, 'rgba(32,48,42,.3)');
     this.disc(x, y, BR * k + 1, '#fff', INK, 3);
     this.disc(x, y, BR * k * 0.72, col);
-    if (k > 0.6) this.text(b.sign > 0 ? '+' : '−', x, y + 0.5, 17, '#fff', 'center', 800);
+    if (k > 0.6) if (b.sign) this.text(b.sign > 0 ? '+' : '−', x, y + 0.5, 17, '#fff', 'center', 800);
     if (!s.moving && s.sink <= 0 && !s.aim) {
       this.c.beginPath();
       this.c.arc(x, y, 20 + Math.sin(this.time * 5) * 3, 0, TAU);

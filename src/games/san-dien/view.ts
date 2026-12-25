@@ -17,17 +17,18 @@ export class SanDienView extends View<SanDienSim> {
     this.cable();
     this.pointer();
     this.buttons();
-    const g = s.caps[s.lv.goal];
-    if (g) {
-      const y = level(s.lv.want);
+    for (const [gi, want] of s.goals) {
+      const g = s.caps[gi];
+      if (!g) continue;
+      const y = level(want);
       const pulse = 1 + Math.sin(this.time * 4) * 0.06;
       this.c.setLineDash([12, 9]);
       this.line([g.x - g.w / 2 - 18, y, g.x + g.w / 2 + 14, y], '#D63A2A', 5);
       this.c.setLineDash([]);
       this.poly([g.x + g.w / 2 + 14, y, g.x + g.w / 2 + 28, y - 10, g.x + g.w / 2 + 28, y + 10], '#D63A2A');
-      this.text(`${num(s.lv.want)} V`, g.x + g.w / 2 + 31, y + 1, 20 * pulse, '#D63A2A', 'left', 800, '#F4E9DA');
+      this.text(`${num(want)} V`, g.x + g.w / 2 + 31, y + 1, 20 * pulse, '#D63A2A', 'left', 800, '#F4E9DA');
     }
-    if (s.n === 1 && s.phase === 'playing') this.text(s.sel < 0 ? 'Đưa tụ có cờ đỏ tới đúng vạch. Bấm một tụ trước đã' : 'Giờ bấm tụ kia để nối hai tụ', 480, 78, 21, INK, 'center', 800);
+    if (s.puzzle) this.coach(); else if (s.n === 1 && s.phase === 'playing') this.text(s.sel < 0 ? 'Đưa tụ có cờ đỏ tới đúng vạch. Bấm một tụ trước đã' : 'Giờ bấm tụ kia để nối hai tụ', 480, 78, 21, INK, 'center', 800);
     else if (s.lv.flip && s.used === 0) this.text('Câu này phải nối ngược cực: điện tích trừ nhau', 480, 78, 19, '#7A3AA8', 'center', 800);
   }
 
@@ -35,13 +36,14 @@ export class SanDienView extends View<SanDienSim> {
     const s = this.sim;
     const c = this.c;
     const x = k.x - k.w / 2;
-    const goal = i === s.lv.goal;
+    const goal = s.goals.some(([q]) => q === i);
+    const src = s.fix.includes(i);
     const on = s.sel === i || (s.tip && (s.tip.a === i || s.tip.b === i));
     const u = k.shown;
     if (on) this.box(x - 12, TOP - 20, k.w + 24, BASE - TOP + 44, 16, s.sel === i ? 'rgba(255,190,60,.45)' : 'rgba(90,190,120,.4)');
     this.line([k.x, TOP - 4, k.x, TOP - 26], INK, 8);
     this.disc(k.x, TOP - 28, 9, s.flip && s.sel >= 0 ? '#9A5BD0' : '#E8503A', INK, 3);
-    this.box(x, TOP - 8, k.w, BASE - TOP + 24, 12, '#FFFDF7', INK, 5);
+    this.box(x, TOP - 8, k.w, BASE - TOP + 24, 12, src ? '#D9DEE8' : '#FFFDF7', INK, 5);
     c.save();
     c.beginPath();
     c.roundRect(x + 4, TOP - 4, k.w - 8, BASE - TOP + 16, 9);
@@ -52,14 +54,28 @@ export class SanDienView extends View<SanDienSim> {
     const wob = s.spark && (s.spark.a === i || s.spark.b === i) ? 8 : 2.5;
     for (let q = 0; q <= 16; q++) p.push(x + (q / 16) * k.w, y + Math.sin(q * 0.9 + this.time * 5 + i) * wob * Math.min(1, u));
     if (u > 0.03) {
-      this.poly([...p, x + k.w, BASE + 20, x, BASE + 20], goal ? '#F2A33A' : '#4FA9D9');
+      this.poly([...p, x + k.w, BASE + 20, x, BASE + 20], src ? '#58B368' : goal ? '#F2A33A' : '#4FA9D9');
       this.line(p, '#fff', 3);
       for (let q = 0; q < k.C * 3; q++) { const yy = BASE - ((q * 53 + this.time * 26) % Math.max(20, BASE - y - 8)); this.disc(x + 18 + ((q * 41) % (k.w - 34)), yy, 4, 'rgba(255,255,255,.55)'); }
     }
     c.restore();
     this.text(`${num(u)} V`, k.x, Math.min(BASE - 14, Math.max(TOP + 18, y + (u > 2 ? 26 : -18))), 25, u > 2 ? '#fff' : INK, 'center', 800, u > 2 ? INK : undefined);
-    this.text(`C = ${k.C}`, k.x, BASE + 53, 20, INK, 'center', 800);
+    this.text(src ? (k.U > 0 ? 'Ổ pin' : 'Đất') : `C = ${k.C}`, k.x, BASE + 53, 20, INK, 'center', 800);
     if (goal) { this.line([x - 8, TOP - 8, x - 8, TOP - 48], INK, 4); this.poly([x - 6, TOP - 48, x + 20, TOP - 39, x - 6, TOP - 30], '#D63A2A'); }
+  }
+
+  /** Dây nối sẵn giữa các tụ, và câu nhắc của màn thiết kế tay. */
+  private coach(): void {
+    const s = this.sim;
+    for (const [a, b] of s.puzzle?.wires ?? []) {
+      const p = s.caps[a]; const q = s.caps[b];
+      if (!p || !q) continue;
+      const pts: number[] = [];
+      for (let i = 0; i <= 16; i++) { const u = i / 16; pts.push(p.x + (q.x - p.x) * u, TOP - 28 - Math.sin(u * Math.PI) * (12 + Math.abs(a - b) * 9)); }
+      const on = s.sel === a || s.sel === b;
+      this.line(pts, INK, on ? 7 : 5);
+      this.line(pts, on ? '#FFC23A' : '#B9A88C', on ? 4 : 2);
+    }
   }
 
   private pointer(): void {

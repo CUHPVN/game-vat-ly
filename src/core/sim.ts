@@ -49,6 +49,8 @@ export abstract class Sim {
 
   start(): void {
     this.rng.reset(this.seed);
+    // Thanh chỉ số có thể vừa được dựng lại, nên ván nào cũng báo lại từ đầu
+    this.hudCache.clear();
     this.t = 0;
     this.tick = 0;
     this.score = 0;

@@ -33,7 +33,7 @@ export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { 
         const open = camp.open(s);
         const n = camp.starsOf(s.id);
         const lock = s.gate && camp.allStars < s.gate ? `Cần ${s.gate} ★` : 'Chưa mở';
-        return `<button type="button" class="lvl${s.id === next.id ? ' next' : ''}" data-s="${s.id}" ${open ? '' : 'disabled'}>${small ? `<b>${i + 1}</b>` : ''}<strong>${esc(s.name)}</strong>${small ? '' : `<span>${esc(s.note)}</span>`}${open ? stars(n) : `<em>${lock}</em>`}</button>`;
+        return `<button type="button" class="lvl${s.id === next.id ? ' next' : ''}" data-s="${s.id}" title="${esc(s.note)}" ${open ? '' : 'disabled'}>${small ? `<b>${i + 1}</b>` : ''}<strong>${esc(s.name)}</strong>${small ? '' : `<span>${esc(s.note)}</span>`}${open ? stars(n) : `<em>${lock}</em>`}</button>`;
       }).join('')}</div>`;
     }).join('');
   };

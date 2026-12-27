@@ -1,0 +1,29 @@
+/* Trang của game nhiều level: bản đồ level, lời dẫn và kết quả */
+.camp.big header h1 { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800; }
+.camp.big header p { white-space: normal; line-height: 1.3; }
+.camp.big .about { margin: -4px auto 8px; opacity: .85; font-size: 15px; }
+.camp.big .lvls { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.camp.big .lvl { min-height: 92px; }
+.camp.big .how { max-width: 68ch; margin-left: 0; }
+.camp.big .kbody > p { max-width: 68ch; margin-left: 0; }
+.card.talk .no { margin: 0; font-weight: 700; opacity: .75; }
+.card.talk h2 { font-size: 30px; }
+.card.talk .tale { margin: 4px 0 10px; text-wrap: pretty; }
+.card.talk dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 0 0 14px; }
+.card.talk dt { font-weight: 800; }
+.card.talk dd { margin: 0; }
+.card.talk ul { margin: 0 0 10px; padding-left: 20px; }
+.card.talk .final { margin: 0 0 4px; }
+.card.talk .final .st { font-size: 40px; line-height: 1.1; }
+.card.talk .learn { margin: 0 0 12px; }
+[data-hud="level"] i { font-style: normal; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@container (max-width: 720px) {
+  .camp.big .lvls { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .camp.big header h1 { font-size: 22px; }
+}
+@container (max-width: 860px) { [data-hud="level"] i { display: none; } }
+@container (max-height: 460px) {
+  .card.talk h2 { font-size: 22px; }
+  .card.talk dl { font-size: 15px; margin-bottom: 8px; }
+}

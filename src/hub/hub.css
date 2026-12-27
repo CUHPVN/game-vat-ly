@@ -3,7 +3,7 @@ section { margin-top: 38px; font-weight: 500; padding-left: 36px; position: rela
 /* Sợi dây đồng nối các chặng */
 section::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: -56px; width: 5px; background: var(--dong); border-radius: 3px; }
 section:last-of-type::before { bottom: 0; }
-.daily::before, .daily::after, .you::before, .you::after { content: none; }
+.daily::before, .daily::after, .you::before, .you::after, .bigs::before, .bigs::after { content: none; }
 section::after { content: ''; position: absolute; left: 0; top: 8px; width: 19px; height: 19px; border-radius: 50%; background: var(--nen); border: 5px solid var(--dong); }
 section h2 { margin: 0; }
 section > p { margin: 0 0 14px; }
@@ -27,6 +27,7 @@ section > p { margin: 0 0 14px; }
 .tally { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; font-size: 17px; font-weight: 700; }
 .daily { margin-top: 28px; padding: 18px 22px 22px; background: var(--dam); color: var(--dam-chu); border-radius: 22px; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.three.two { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
 .three a { color: inherit; font-weight: inherit; text-decoration: none; display: grid; gap: 2px; line-height: 1.25; }
 .three img { display: block; width: 100%; height: auto; border-radius: 12px; margin-bottom: 6px; }
 .three b { font-size: 20px; font-weight: 800; }
@@ -36,7 +37,7 @@ section > p { margin: 0 0 14px; }
 .ask.top { margin-top: 22px; font-size: 16px; }
 .daily > p { max-width: none; }
 .daily p a { color: #ffd25a; font-weight: 700; }
-.you { margin-top: 30px; padding: 0; }
+.you, .bigs { margin-top: 30px; padding: 0; }
 .four { grid-template-columns: repeat(4, 1fr); }
 .four a { align-content: start; }
 .four img { border: 3px solid var(--vien); }
@@ -44,11 +45,11 @@ section > p { margin: 0 0 14px; }
 .three .ok span { color: #ffd25a; font-weight: 800; }
 /* Điện thoại: hai cột gọn, bớt lời để đỡ phải cuộn dài */
 @media (max-width: 600px) {
-  .you { margin-top: 14px; }
+  .you, .bigs { margin-top: 14px; }
   section { padding-left: 24px; }
   section::before { left: 5px; }
   section::after { width: 15px; height: 15px; border-width: 4px; }
-  .you { padding: 0; }
+  .you, .bigs { padding: 0; }
   .four { grid-template-columns: 1fr 1fr; }
   .row { grid-template-columns: 1fr 1fr; gap: 10px; }
   .game { border-radius: 14px; }

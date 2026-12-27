@@ -97,6 +97,21 @@ const STAGE = {
   'tiem-vong-mau': 's.guests = []; s.paint = []; s.sent = null; for (let i = 0; i < 4; i++) s.spawn(); s.spawnT = 9;',
   'tram-bien-ap': `s.houses = [['nha', 127, 0.8], ['quan', 220, 0.6], ['den', 36, 0.9], ['xuong', 380, 0.5], ['xa', 110, 0.75]].map(([kind, need, w], slot) => ({ slot, kind, need, far: kind === 'xa', wait: 60 * w, max: 60, fill: 0, hot: 0, gone: 0, ok: false })); s.sel = 1; s.speed = 0.4; s.spawnT = 99`,
 };
+/** Chụp canvas thành ảnh thẻ và ảnh xem trước. */
+const shoot = (page) => page.evaluate(() => {
+  const scene = document.querySelector('canvas');
+  // Ảnh xem trước theo khổ 1,91 : 1 của Facebook và Zalo, nên bớt mỗi mép trên dưới 18 điểm
+  const take = (w, h, cut, type) => {
+    const out = document.createElement('canvas');
+    out.width = w;
+    out.height = h;
+    const c = out.getContext('2d');
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(scene, 0, cut, 960, 540 - 2 * cut, 0, 0, w, h);
+    return out.toDataURL(type, 0.82);
+  };
+  return [take(640, 360, 0, 'image/webp'), take(960, 504, 18, 'image/jpeg')];
+});
 const only = process.argv.slice(2);
 const browser = await launch();
 await mkdir(resolve(root, 'public/xem-truoc'), { recursive: true });
@@ -111,25 +126,29 @@ await Promise.all(Object.entries(MOMENTS).filter(([slug]) => !only.length || onl
     await botPlay(g.page, slug, 0.1);
     found = await g.page.evaluate((code) => { const s = window.gameSim; return s.phase === 'playing' && !s.choice && Boolean((0, eval)(`(s) => ${code}`)(s)); }, test);
   }
-  const data = await g.page.evaluate(() => {
-    const scene = document.querySelector('canvas');
-    // Ảnh xem trước theo khổ 1,91 : 1 của Facebook và Zalo, nên bớt mỗi mép trên dưới 18 điểm
-    const take = (w, h, cut, type) => {
-      const out = document.createElement('canvas');
-      out.width = w;
-      out.height = h;
-      const c = out.getContext('2d');
-      c.imageSmoothingQuality = 'high';
-      c.drawImage(scene, 0, cut, 960, 540 - 2 * cut, 0, 0, w, h);
-      return out.toDataURL(type, 0.82);
-    };
-    return [take(640, 360, 0, 'image/webp'), take(960, 504, 18, 'image/jpeg')];
-  });
+  const data = await shoot(g.page);
   await save(`anh/${slug}.webp`, data[0]);
   await save(`xem-truoc/${slug}.jpg`, data[1]);
   console.log(slug, found ? 'ok' : 'không gặp đúng khoảnh khắc, lấy khung cuối', data.map((d) => Math.round(d.length / 1370)).join(' + '), 'KB');
   await g.close();
 }));
+// Hai game nhiều level: mở đúng một level, dựng một khoảnh khắc rồi chụp
+const BIG_MOMENTS = {
+  'vet-sang': [14, 's.open(1); s.crash = () => {}; s.wait = 0; s.knob = 0.55; s.amp = 0.72;', 2300],
+  'ba-giong': [13, "for (const d of '2223010323000103111122222330332210010323002110') s.update(1 / 60, { moveX: 0, moveY: 0, x: 0, y: 0, keys: [['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'][d]] });", 900],
+};
+for (const [slug, [level, code, ms]] of Object.entries(BIG_MOMENTS)) {
+  if (only.length && !only.includes(slug)) continue;
+  const g = await openGame(browser, slug, { query: `test=1&level=${level}` });
+  await g.page.click('#i-go');
+  await g.page.evaluate(([a, b]) => { (0, eval)(`(s) => { ${a} }`)(window.gameSim); window.advanceTime(b); }, [code, ms]);
+  await g.page.waitForTimeout(80);
+  const data = await shoot(g.page);
+  await save(`anh/${slug}.webp`, data[0]);
+  await save(`xem-truoc/${slug}.jpg`, data[1]);
+  console.log(slug, 'ok');
+  await g.close();
+}
 // Ảnh chung cho trang chủ: tên trang trên nền sáu cảnh chơi
 const COVER = ['canh-cut', 'bay-nhieu', 'dau-bai-ohm', 'gon-culong', 'tau-luon', 'doi-dan-duong'];
 const uri = async (path, type) => `data:${type};base64,${(await readFile(resolve(root, path))).toString('base64')}`;

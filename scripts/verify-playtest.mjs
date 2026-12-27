@@ -2,7 +2,7 @@
 import { access, mkdir, readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { botPlay, GAMES, launch, openGame, root } from './browser.mjs';
+import { BIG, botPlay, GAMES, launch, openGame, root } from './browser.mjs';
 
 const shots = resolve(root, 'test-results');
 await mkdir(shots, { recursive: true });
@@ -168,7 +168,7 @@ async function light() {
   const dead = await p.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src));
   check(dead.length === 0, `Ảnh hỏng ở trang chủ: ${dead.slice(0, 3)}`);
   await c.close();
-  for (const f of ['index', 'bai-hoc', 'xep-hang', ...GAMES]) {
+  for (const f of ['index', 'bai-hoc', 'xep-hang', ...BIG, ...GAMES]) {
     const html = await readFile(resolve(root, 'choi-ngay', `${f}.html`), 'utf8');
     const img = /property="og:image" content="https:\/\/cuhpvn\.github\.io\/game-vat-ly\/([^"]+)"/.exec(html)?.[1];
     check(img && await access(resolve(root, 'choi-ngay', img)).then(() => true, () => false), `${f}: không có ảnh xem trước`);
@@ -235,7 +235,71 @@ async function history() {
   check(errs.length === 0, `lịch sử: ${errs.join(' | ')}`);
   await other.close();
 }
-await Promise.all([...longs.map(long), history(), night(), upright('iPhone'), upright('Android'), light()]);
+/** Game nhiều level: bản đồ, lời dẫn, chơi hết level đầu bằng phím thật, sao được lưu, level sau mở ra, và điện thoại chạm được. */
+async function many(slug) {
+  const g = await openGame(browser, slug, { width: 1100, height: 640, query: 'test=1' });
+  const p = g.page;
+  check((await p.locator('.lvl').count()) === 20 && (await p.locator('.lvl:not([disabled])').count()) === 1, `${slug}: bản đồ level sai`);
+  check(!(await p.locator('.kbody').innerText()).includes('chặn'), `${slug}: bản đồ lộ trước cách chơi của cụm sau`);
+  await p.click('[data-t="how"]');
+  check((await p.locator('.how li').count()) >= 7, `${slug}: thiếu cách chơi`);
+  await p.click('[data-t="map"]'); await p.click('.lvl');
+  check((await p.locator('#s-intro dt').count()) >= 2, `${slug}: không có lời dẫn`);
+  await p.click('#i-go');
+  check(await p.evaluate(() => [...document.querySelectorAll('#hud b[data-hud]')].every((b) => b.textContent !== '–' || b.dataset.hud === 'left')), `${slug}: thanh chỉ số còn dấu gạch`);
+  await p.screenshot({ path: resolve(shots, `${slug}.png`) });
+  await p.keyboard.press('Escape');
+  check(await p.locator('#b-resume').isVisible(), `${slug}: Esc không tạm dừng`);
+  await p.click('#b-resume');
+  if (slug === 'ba-giong') { await p.keyboard.press('ArrowUp'); await g.step(3000); } else {
+    await p.keyboard.down('KeyW'); await g.step(4000); await p.keyboard.up('KeyW');
+    await p.evaluate(() => { window.gameSim.open(3); });
+    // Đo bằng phím: vặn về phía làm sai số nhỏ đi rồi chốt
+    for (let i = 0; i < 200; i++) {
+      const off = await p.evaluate(() => window.gameSim.off);
+      if (Math.abs(off) < 0.012) break;
+      const key = off > 0 ? 'KeyA' : 'KeyD'; await p.keyboard.down(key); await g.step(Math.abs(off) > 0.12 ? 250 : 34); await p.keyboard.up(key); await g.step(17);
+    }
+    await p.keyboard.press('Space'); await g.step(4000);
+  }
+  check(await p.locator('#s-over').isVisible() && (await p.locator('#o-next').innerText()).startsWith('Level 2'), `${slug}: chơi xong level 1 mà không sang được level 2`);
+  await p.screenshot({ path: resolve(shots, `${slug}-xong.png`) });
+  await p.click('#o-map');
+  check((await p.locator('.lvl:not([disabled])').count()) >= 2, `${slug}: level 2 không mở`);
+  check(await p.evaluate((k) => { const v = localStorage.getItem(k) ?? ''; return JSON.parse(v).stars[0] >= 1 && !/[<\\]/.test(v); }, `rlc_${slug}_ext`), `${slug}: sao không được lưu`);
+  await p.setViewportSize({ width: 390, height: 800 });
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug}: bản đồ tràn ngang trên điện thoại`);
+  await p.screenshot({ path: resolve(shots, `${slug}-nho.png`) });
+  check(g.errors.length === 0, `${slug}: ${g.errors.join(' | ')}`);
+  await g.close();
+  // Điện thoại nằm ngang: mọi nút nằm trong màn hình, lời dẫn không nhắc bàn phím, ngón tay điều khiển được
+  const f = await openGame(browser, slug, { width: 780, height: 360, query: 'test=1&level=3', hasTouch: true, isMobile: true });
+  const q = f.page;
+  const inside = await q.locator('#i-go').evaluate((e) => { const r = e.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.right <= innerWidth; });
+  check(inside, `${slug}: điện thoại không thấy nút vào level`);
+  await q.screenshot({ path: resolve(shots, `${slug}-loi-dan-nho.png`) });
+  await q.goto(q.url().replace('&level=3', '')); await q.click('[data-t="how"]');
+  const how = await q.locator('ol.how').innerText();
+  check(!/phím|chuột|\b[AWSDZ]\b|Space/.test(how), `${slug}: lời hướng dẫn điện thoại còn nhắc bàn phím: ${how}`);
+  await q.goBack();
+  await q.tap('#i-go');
+  await q.waitForFunction(() => window.gameSim.phase === 'playing');
+  const lay = await q.evaluate(() => { const c = document.querySelector('canvas').getBoundingClientRect(); return { fit: c.right <= innerWidth + 1 && c.bottom <= innerHeight + 1, chips: [...document.querySelectorAll('#hud button')].every((b) => { const r = b.getBoundingClientRect(); return r.right <= innerWidth && r.bottom < innerHeight; }) }; });
+  check(lay.fit && lay.chips, `${slug}: màn hình điện thoại bị lệch ${JSON.stringify(lay)}`);
+  await q.screenshot({ path: resolve(shots, `${slug}-dt.png`) });
+  if (slug === 'ba-giong') {
+    const at = await q.evaluate(() => { const s = window.gameSim; const w = s.lv.w; const free = [1, -1, w, -w].map((d) => s.s.me + d).find((c) => !s.lv.wall[c] && !s.s.at.includes(c) && !s.lv.speakerAt[c]); const [x, y] = s.at(free); const r = document.querySelector('canvas').getBoundingClientRect(); return [r.left + (x / 960) * r.width, r.top + (y / 540) * r.height, free]; });
+    await q.touchscreen.tap(at[0], at[1]); await f.step(600);
+    check((await q.evaluate(() => window.gameSim.s.me)) === at[2], `${slug}: chạm ô trống mà không đi tới`);
+  } else {
+    await f.step(1600);
+    await q.tap('#b-alt'); await f.step(50);
+    check(await q.evaluate(() => window.gameSim.inv), `${slug}: nút Đảo kênh không ăn`);
+  }
+  check(f.errors.length === 0, `${slug} (điện thoại): ${f.errors.join(' | ')}`);
+  await f.close();
+}
+await Promise.all([...longs.map(long), ...BIG.map(many), history(), night(), upright('iPhone'), upright('Android'), light()]);
 
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const hub = await ctx.newPage();

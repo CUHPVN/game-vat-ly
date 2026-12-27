@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
-import { GAMES } from './games.mjs';
+import { BIG, GAMES } from './games.mjs';
 
-export { GAMES };
+export { BIG, GAMES };
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 

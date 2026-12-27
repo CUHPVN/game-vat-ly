@@ -1,5 +1,5 @@
 /** Máy chỉ có màn cảm ứng: không chuột, không bàn phím. */
-const isTouch = (): boolean => typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
+export const isTouch = (): boolean => typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
 const on = isTouch();
 
 const RULES: [RegExp, string][] = [

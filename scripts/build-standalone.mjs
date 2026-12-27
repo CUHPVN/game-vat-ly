@@ -4,7 +4,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
-import { GAMES } from './games.mjs';
+import { BIG, GAMES } from './games.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = resolve(root, 'choi-ngay');
@@ -19,7 +19,7 @@ const card = (file, html) => {
   const title = /<title>(.*?)<\/title>/.exec(html)[1].replace(' – Phòng chơi RLC', '');
   const about = /name="description" content="([^"]*)"/.exec(html)[1];
   const url = SITE + (file === 'index.html' ? '' : file);
-  const tags = { 'og:type': 'website', 'og:site_name': 'Phòng chơi RLC', 'og:locale': 'vi_VN', 'og:url': url, 'og:title': quote(title), 'og:description': about, 'og:image': `${SITE}xem-truoc/${GAMES.includes(slug) ? slug : 'index'}.jpg`, 'og:image:width': 960, 'og:image:height': 504 };
+  const tags = { 'og:type': 'website', 'og:site_name': 'Phòng chơi RLC', 'og:locale': 'vi_VN', 'og:url': url, 'og:title': quote(title), 'og:description': about, 'og:image': `${SITE}xem-truoc/${[...GAMES, ...BIG].includes(slug) ? slug : 'index'}.jpg`, 'og:image:width': 960, 'og:image:height': 504 };
   return `${Object.entries(tags).map(([k, v]) => `<meta property="${k}" content="${v}" />`).join('\n    ')}\n    <meta name="twitter:card" content="summary_large_image" />\n    <link rel="canonical" href="${url}" />\n    `;
 };
 const pages = [
@@ -31,11 +31,14 @@ const pages = [
   { file: 'xep-hang.html', entry: 'src/board/main.ts' },
   { file: 'so-lieu.html', entry: 'src/stats/main.ts' },
   ...GAMES.map((g) => ({ file: `${g}.html`, entry: `src/games/${g}/main.ts` })),
+  ...BIG.map((g) => ({ file: `${g}.html`, entry: `src/big/${g}/main.ts` })),
 ];
 
-await rm(out, { recursive: true, force: true });
+if (process.argv.length < 3) await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(resolve(root, 'public'), out, { recursive: true });
+// Đang làm dở một trang thì chỉ build trang đó: node scripts/build-standalone.mjs ba-giong
+const only = process.argv.slice(2);
 async function bundle({ file, entry }) {
   const result = await build({
     root,
@@ -62,7 +65,7 @@ async function bundle({ file, entry }) {
   return `${file} ${(Buffer.byteLength(page) / 1024).toFixed(0)} KB`;
 }
 // Build vài trang cùng lúc cho nhanh
-const queue = [...pages];
+const queue = only.length ? pages.filter((p) => only.includes(p.file.replace('.html', ''))) : [...pages];
 const sizes = [];
 await Promise.all(Array.from({ length: 4 }, async () => {
   for (let p = queue.shift(); p; p = queue.shift()) sizes.push(await bundle(p));

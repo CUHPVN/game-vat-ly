@@ -12,6 +12,8 @@
 
 **Chế độ dài (giải đố, roguelike, roguelite, idle, mô phỏng):** https://cuhpvn.github.io/game-vat-ly/mo-rong.html
 
+**Hai game nhiều level (20 level mỗi game, có cốt truyện):** [Vệt Sáng](https://cuhpvn.github.io/game-vat-ly/vet-sang.html), uốn đường chạy của đốm sáng trên dao động kí, và [Ba Giọng](https://cuhpvn.github.io/game-vat-ly/ba-giong.html), đẩy tụ và cuộn dây để lọc tiếng loa phường. Mã nằm ở `src/big/`, chương trình tìm màn và đo độ khó ở `tools/`.
+
 **Lịch sử chơi, lưu tiến trình ra tệp:** https://cuhpvn.github.io/game-vat-ly/lich-su.html (cất trong trình duyệt; chỉ gửi số liệu ẩn danh khi người chơi đồng ý)
 
 **Bảng xếp hạng ba game hôm nay:** https://cuhpvn.github.io/game-vat-ly/xep-hang.html. Phần máy chủ nhận số liệu ẩn danh nằm ở [server/](server/README.md)

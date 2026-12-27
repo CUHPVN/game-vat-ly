@@ -12,6 +12,7 @@ import { askBox } from '../net/ask';
 import { consent, flush, lapsed, online } from '../net/net';
 import { STAGES } from './stages';
 import { bar } from '../shell/bar';
+import { BIG_LIST } from '../big/list';
 
 /** Ảnh nằm riêng ở public/anh, trình duyệt chỉ tải khi sắp kéo tới. Ảnh thấy ngay khi mở trang thì tải trước. */
 const shot = (slug: string, now = false): string => `<img src="./anh/${slug}.webp" alt="" width="640" height="360" decoding="async" ${now ? 'fetchpriority="high"' : 'loading="lazy"'} />`;
@@ -57,6 +58,13 @@ const today = (): string => {
       return `<a class="${ok ? 'ok' : ''}" href="./${g.slug}.html?tu=n#ngay">${shot(g.slug)}<b>${g.title}</b><span>${ok ? 'Xong' : `Cần ${medalsOf(g.slug)[0].toLocaleString('vi-VN')} ${g.scoreUnit ?? 'điểm'}`}</span></a>`;
     }).join('')}</div></section>`;
 };
+/** Hai game nhiều level, để riêng vì tính bằng sao chứ không bằng điểm. */
+const bigs = (): string => `<section class="bigs"><h2>Hai game nhiều level</h2>
+    <p>Mỗi game có 20 level nối nhau theo một câu chuyện, level sau dùng lại điều vừa nhận ra ở level trước.</p>
+    <div class="three two">${BIG_LIST.map((g) => {
+      const stars = Object.values(storage.getJson<{ stars?: Record<string, number> }>(`rlc_${g.slug}_ext`, {}).stars ?? {}).reduce((a, b) => a + b, 0);
+      return `<a href="./${g.slug}.html">${shot(g.slug)}<em>${stars ? `${stars}/60 sao` : g.genre}</em><b>${g.title}</b><span>${g.tagline}</span></a>`;
+    }).join('')}</div></section>`;
 /** Đếm huy chương đã có trong cả bộ. */
 const tally = (): string => {
   const got = GAME_LIST.map((g) => medalAt(g.slug, storage.getNumber(`rlc_${g.slug}_best`, 0)));
@@ -72,6 +80,7 @@ if (app) {
     <p class="lead">Bấm vào là chơi, không cần cài. Chưa học bài vẫn chơi được, hiểu bài thì chơi giỏi hơn.</p>${tally()}</header>
     ${forYou()}
     ${today()}
+    ${bigs()}
     <div class="segs chon" role="group" aria-label="Lọc theo kiểu người chơi"><button type="button" data-f="" aria-pressed="true">Tất cả</button>${(Object.keys(SEGMENTS) as Segment[]).map((k) => `<button type="button" data-f="${k}" aria-pressed="false">${SEGMENTS[k].name}</button>`).join('')}<button type="button" data-f="dai" aria-pressed="false">Có chế độ dài</button><button type="button" id="lucky">Chọn giúp tôi</button></div>
     <p id="seg-note">${ALL}</p>
     ${STAGES.map((s, i) => `<section><h2>${s.name}</h2><p>${s.note}</p>
@@ -97,7 +106,7 @@ if (app) {
     const f = b.dataset.f ?? '';
     for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
     for (const g of app.querySelectorAll<HTMLElement>('a.game')) g.hidden = f === 'dai' ? g.dataset.long === undefined : f !== '' && g.dataset.seg !== f;
-    for (const sec of app.querySelectorAll<HTMLElement>('section:not(.daily, .you)')) sec.hidden = !sec.querySelector('a.game:not([hidden])');
+    for (const sec of app.querySelectorAll<HTMLElement>('section:not(.daily, .you, .bigs)')) sec.hidden = !sec.querySelector('a.game:not([hidden])');
     const note = document.getElementById('seg-note');
     if (note) note.innerHTML = f === 'dai' ? 'Những game có thêm chế độ một tới vài giờ, tiến trình được lưu. Ván thường vẫn như cũ. <a href="./mo-rong.html">Xem từng chế độ</a>' : f ? SEGMENTS[f as Segment].who : ALL;
   };

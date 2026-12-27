@@ -7,7 +7,7 @@ import { played, tasteOf } from '../games/recommend';
 import { GAME_LIST, GAMES } from '../games/registry';
 import { LONG } from '../longmode/long';
 import { nick } from '../net/names';
-import { agree, consent, drop, flush, forget, me, online, refuse } from '../net/net';
+import { agree, consent, drop, flush, forget, hasSent, lapsed, me, online, refuse } from '../net/net';
 import { KEPT, KIDS, SENT } from '../net/told';
 import { bar, PAGES } from '../shell/bar';
 
@@ -42,13 +42,13 @@ const line = (x: Line): string => {
 /** Nói rõ gửi gì, giữ bao lâu, và cho bật tắt, xoá. */
 const privacy = (): string => {
   const m = me(storage);
-  return `<h2 id="so-lieu">Số liệu ẩn danh</h2><p>${m ? `Đang <b>bật</b>. Tên trên bảng xếp hạng của bạn là ${nick(m.n)}.` : 'Đang <b>tắt</b>, không có gì được gửi đi.'} Bật hay tắt thì mọi game vẫn chơi như nhau.</p>
+  return `<h2 id="so-lieu">Số liệu ẩn danh</h2><p>${m ? `Đang <b>bật</b>. Tên trên bảng xếp hạng của bạn là ${nick(m.n)}.` : lapsed(storage) ? 'Đang <b>tạm ngừng</b>, vì lần trước trang kể thiếu vài thứ được gửi. Đọc danh sách đầy đủ dưới đây, đồng ý thì bấm Bật.' : 'Đang <b>tắt</b>, không có gì được gửi đi.'} Bật hay tắt thì mọi game vẫn chơi như nhau.</p>
     <ul class="plain"><li><b>Bật thì gửi:</b> ${SENT.join(', ')}.</li>
     <li><b>Không bao giờ gửi:</b> ${KEPT}, và những ván chơi trước khi bật (trừ ván bạn vừa bấm đưa lên bảng).</li>
     <li><b>Để làm gì:</b> biết game nào được thích, chỗ nào nhiều người bỏ, và xếp hạng ba game mỗi ngày. Không quảng cáo, không bán.</li>
     <li><b>Giữ bao lâu:</b> lượt chơi 180 ngày, điểm xếp hạng 60 ngày, biệt danh và lượt chấm 180 ngày từ lần chơi cuối, rồi tự xoá. Máy chủ đặt ở Cloudflare. Như mọi trang web, Cloudflare thấy địa chỉ mạng lúc nhận, nhưng địa chỉ đó không được ghi vào số liệu.</li>
     <li>${KIDS}</li></ul>
-    <p class="acts">${m ? '<button type="button" class="btn alt" id="off">Tắt gửi</button><button type="button" class="btn alt" id="forget">Tắt và xoá số liệu đã gửi</button>' : '<button type="button" class="btn alt" id="on">Bật gửi số liệu ẩn danh</button>'}</p>`;
+    <p class="acts">${m ? '<button type="button" class="btn alt" id="off">Tắt gửi</button><button type="button" class="btn alt" id="forget">Tắt và xoá số liệu đã gửi</button>' : `<button type="button" class="btn alt" id="on">Bật gửi số liệu ẩn danh</button>${lapsed(storage) ? '<button type="button" class="btn alt" id="off">Không gửi nữa</button>' : ''}${hasSent(storage) ? '<button type="button" class="btn alt" id="forget">Xoá số liệu đã gửi</button>' : ''}`}</p>`;
 };
 
 function draw(): void {
@@ -65,7 +65,7 @@ function draw(): void {
   const order = [...slugs].sort((a, b) => (by[b]?.last ?? 0) - (by[a]?.last ?? 0));
 
   app.innerHTML = `<header><h1>${PAGES['lich-su']}</h1>
-    <p class="lead">Lịch sử được cất trong trình duyệt này. ${!online() ? 'Không có gì được gửi đi.' : `<a href="#so-lieu">Số liệu ẩn danh</a> đang ${consent(storage) === 'yes' ? 'bật' : 'tắt'}.`}</p></header>
+    <p class="lead">Lịch sử được cất trong trình duyệt này. ${!online() ? 'Không có gì được gửi đi.' : `<a href="#so-lieu">Số liệu ẩn danh</a> đang ${consent(storage) === 'yes' ? 'bật' : lapsed(storage) ? 'tạm ngừng, chờ bạn trả lời' : 'tắt'}.`}</p></header>
     ${say ? `<p class="say" role="status">${esc(say)}</p>` : ''}
     ${slugs.length ? `<dl class="sum"><div><dt>Đã chơi</dt><dd>${span(secs)}</dd></div><div><dt>Số ván</dt><dd>${vn(runs)}</dd></div><div><dt>Game đã thử</dt><dd>${slugs.length}/${GAME_LIST.length}</dd></div><div><dt>Game có huy chương</dt><dd>${medals}</dd></div></dl>`
     : `<p class="empty">Chưa có ván nào. Chơi thử một game rồi quay lại đây.</p><p><a class="btn" href="./index.html">Tất cả game</a></p>`}

@@ -48,7 +48,7 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Tên các trang và thanh đầu trang | `src/shell/bar.ts`. Tiêu đề, thẻ `title` và liên kết đều theo `PAGES`, có kiểm thử giữ cho khớp |
 | Bề ngang, cỡ chữ, nút, bảng dùng chung cho các trang | `src/shell/page.css`; trang chữ dài có mục lục thì thêm `src/shell/doc.css` |
 | Nền tối và nền sáng: bộ màu, nút đổi, màu bảng chọn trong game | `src/shell/page.css`, `src/shell/look.ts` |
-| Gửi số liệu ẩn danh, câu hỏi xin phép, địa chỉ máy chủ | `src/net/`. Lời kể những gì được gửi nằm một chỗ ở `told.ts` |
+| Gửi số liệu ẩn danh, câu hỏi xin phép, địa chỉ máy chủ | `src/net/`. Lời kể những gì được gửi nằm một chỗ ở `told.ts`; thêm mục thì người đã đồng ý được hỏi lại |
 | Bảng xếp hạng, trang xem số liệu | `src/board/`, `src/stats/` |
 | Máy chủ | `server/`, thử bằng `npm run verify:online` |
 | Ba game hôm nay, chuỗi ngày | `src/games/progress.ts` |

@@ -9,7 +9,7 @@ import { played, rank, tasteOf, type Tip, tips } from '../games/recommend';
 import { DIRECTIONS } from '../core/campaign';
 import { LONG } from '../longmode/long';
 import { askBox } from '../net/ask';
-import { consent, flush, online } from '../net/net';
+import { consent, flush, lapsed, online } from '../net/net';
 import { STAGES } from './stages';
 import { bar } from '../shell/bar';
 
@@ -76,8 +76,8 @@ if (app) {
     <p id="seg-note">${ALL}</p>
     ${STAGES.map((s, i) => `<section><h2>${s.name}</h2><p>${s.note}</p>
       <div class="row">${GAME_LIST.filter((g) => g.stage === i + 1).map(card).join('')}</div></section>`).join('')}`;
-  // Chỉ hỏi người đã chơi thử, và chỉ hỏi một lần
-  if (online() && tried && !consent(storage)) {
+  // Chỉ hỏi người đã chơi thử, và chỉ hỏi một lần. Danh sách gửi đi có thêm mục thì hỏi lại người đã đồng ý
+  if (online() && (tried || lapsed(storage)) && !consent(storage)) {
     const box = askBox(storage, 'Cho gửi số liệu ẩn danh để biết game nào cần sửa, và để bạn lên bảng xếp hạng nhé?', () => {});
     box.classList.add('top');
     app.querySelector('header')?.after(box);

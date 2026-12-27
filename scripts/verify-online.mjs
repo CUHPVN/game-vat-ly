@@ -101,6 +101,34 @@ await friend.ctx.unroute(`${SERVER}/**`);
 await friend.p.goto(url('xep-hang.html'));
 await friend.p.waitForFunction(() => document.querySelectorAll('.boards li.me').length === 2, null, { timeout: 8000 }).catch(() => fails.push('Có mạng lại mà không gửi bù'));
 
+// Người đồng ý từ lúc bản kể còn thiếu: ngừng gửi, được hỏi lại ở trang chủ, đồng ý thì vẫn là người cũ, từ chối thì vẫn xoá được
+const old = await person(390, 800);
+await old.p.goto(url('lich-su.html'));
+await old.p.click('#on');
+await run(old.p, today[2], 70);
+await old.p.waitForFunction(() => /Hạng/.test(document.getElementById('o-rank').textContent), null, { timeout: 8000 }).catch(() => fails.push('Người cũ chưa lên được bảng'));
+const who = () => old.p.evaluate(() => JSON.parse(localStorage.getItem('rlc_toi')).id);
+const id = await who();
+await old.p.evaluate(() => localStorage.setItem('rlc_dong-y', 'yes'));
+const before = old.sent.filter(([u]) => u === '/play').length;
+await run(old.p, 'cau-tu', 80);
+await old.p.goto(url('index.html'));
+check(/kể thiếu/.test(await old.p.locator('.ask').innerText().catch(() => '')), 'Không hỏi lại người đồng ý bản cũ');
+check(old.sent.filter(([u]) => u === '/play').length === before, 'Chưa trả lời lại mà vẫn gửi');
+await old.p.screenshot({ path: resolve(shots, 'hoi-lai.png') });
+await old.p.click('.ask [data-ok="1"]');
+await old.p.goto(url('index.html'));
+check(!(await old.p.locator('.ask').count()) && (await who()) === id, 'Đồng ý lại mà còn hỏi, hoặc bị đổi thành người khác');
+await old.p.evaluate(() => localStorage.setItem('rlc_dong-y', 'yes'));
+await old.p.goto(url('lich-su.html', '', '#so-lieu'));
+check(/tạm ngừng/.test(await old.p.locator('header .lead').innerText()), 'Trang lịch sử không nói đang tạm ngừng');
+await old.p.screenshot({ path: resolve(shots, 'tam-ngung.png') });
+await old.p.click('#off');
+check(await old.p.locator('#forget').isVisible(), 'Từ chối rồi thì không còn chỗ xoá số liệu cũ');
+await old.p.click('#forget');
+await old.p.waitForFunction(() => /Đã xoá mọi số liệu/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => fails.push('Tắt rồi thì không xoá được số liệu cũ'));
+check(!(await old.p.locator('#forget').count()), 'Xoá xong vẫn còn nút xoá');
+
 // Trang xem số liệu
 const boss = await person(1280, 900);
 await boss.p.goto(url('so-lieu.html'));
@@ -124,7 +152,7 @@ await a.p.waitForSelector('#grp'); await a.p.click('#grp');
 await a.p.waitForFunction(() => document.querySelectorAll('.boards article:first-child li').length === 1, null, { timeout: 8000 }).catch(() => fails.push('Đã xoá mà vẫn còn trên bảng'));
 await a.p.goto(url('xep-hang.html')); await a.p.setViewportSize({ width: 1280, height: 900 }); await a.p.waitForSelector('.boards:not(.wait) li.me');
 await a.p.screenshot({ path: resolve(shots, 'xep-hang.png'), fullPage: true });
-for (const x of [a, no, friend, boss]) check(x.errs.length === 0, `Lỗi trang: ${x.errs.join(' | ')}`);
+for (const x of [a, no, friend, old, boss]) check(x.errs.length === 0, `Lỗi trang: ${x.errs.join(' | ')}`);
 await browser.close();
 if (fails.length) { console.error(`\nHỎNG ${fails.length} mục:\n- ${fails.join('\n- ')}`); process.exit(1); }
 console.log('\nĐạt: xin phép, ván hôm nay, xếp hạng, nhóm, gửi bù, xoá và trang số liệu đều chạy với máy chủ thật.');

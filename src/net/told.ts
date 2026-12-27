@@ -10,6 +10,8 @@ const PLAY: Record<keyof Sent, string> = {
 const BODY: Record<Exclude<keyof PlayBody, 'plays'>, string> = {
   votes: 'lượt chấm Hay hay Không hợp', n: 'biệt danh máy bốc cho', grp: 'mã nhóm', id: 'một mã ngẫu nhiên để gộp các ván của cùng một người',
 };
+/** Tên các mục được gửi. Lời đồng ý lưu đúng danh sách này, nên thêm mục mới là người đã đồng ý được hỏi lại. */
+export const FIELDS = [...Object.keys(PLAY), ...Object.keys(BODY)];
 export const SENT = [...Object.values(PLAY), ...Object.values(BODY)];
 export const KEPT = 'tên thật, email, trường lớp, vị trí';
 export const KIDS = 'Bạn còn nhỏ thì hỏi bố mẹ hoặc thầy cô trước nhé.';

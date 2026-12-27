@@ -1,5 +1,6 @@
 import type { SafeStorage } from '../core/storage';
 import { ANIMALS, GROUP, isNick, type Nick, TRAITS } from './names';
+import { FIELDS } from './told';
 import type { BoardReply, Sent } from './types';
 
 /** Địa chỉ máy chủ. Để trống thì trang không gửi gì, không hỏi gì, và không hiện bảng xếp hạng. */
@@ -19,8 +20,15 @@ const ASKED = 'rlc_dong-y';
 const WHO = 'rlc_toi';
 const BOX = 'rlc_cho-gui';
 
-/** Người chơi đã trả lời câu hỏi gửi số liệu chưa. Chưa trả lời thì coi như không. */
-export const consent = (st: SafeStorage): Say => { const v = st.getItem(ASKED); return v === 'yes' || v === 'no' ? v : ''; };
+/** Người chơi đã trả lời câu hỏi gửi số liệu chưa. Chưa trả lời thì coi như không. Đồng ý với bản kể thiếu mục thì cũng là chưa. */
+export const consent = (st: SafeStorage): Say => {
+  const v = st.getItem(ASKED) ?? '';
+  if (v === 'no') return 'no';
+  const heard = v.startsWith('yes:') ? v.slice(4).split(',') : [];
+  return FIELDS.every((f) => heard.includes(f)) ? 'yes' : '';
+};
+/** Từng đồng ý, nhưng bản kể lúc đó thiếu mục: phải hỏi lại, và ngừng gửi cho tới khi có câu trả lời. */
+export const lapsed = (st: SafeStorage): boolean => (st.getItem(ASKED) ?? '').startsWith('yes') && consent(st) !== 'yes';
 const pick = (n: number): number => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 export const newNick = (): Nick => [pick(ANIMALS.length), pick(TRAITS.length), 1 + pick(99)];
 export const newGroup = (): string => Array.from({ length: 5 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[pick(31)]).join('');
@@ -34,7 +42,7 @@ export function me(st: SafeStorage): Me | null {
   return fresh;
 }
 export const edit = (st: SafeStorage, change: Partial<Pick<Me, 'n' | 'grp'>>): Me | null => { const m = me(st); if (m) st.setJson(WHO, { ...m, ...change }); return me(st); };
-export const agree = (st: SafeStorage): Me => { st.setItem(ASKED, 'yes'); return me(st) as Me; };
+export const agree = (st: SafeStorage): Me => { st.setItem(ASKED, `yes:${FIELDS.join()}`); return me(st) as Me; };
 export const refuse = (st: SafeStorage): void => { st.setItem(ASKED, 'no'); st.removeItem(BOX); };
 
 interface Box { plays: Sent[]; votes: Record<string, 1 | -1 | 0> }
@@ -76,10 +84,13 @@ export async function flush(st: SafeStorage, keep = false): Promise<boolean> {
   return true;
 }
 export const board = (st: SafeStorage, day: string, grp = ''): Promise<BoardReply> => post<BoardReply>('/board', { id: me(st)?.id, day, grp });
+/** Mã đã dùng để gửi trước đây, còn giữ cả khi đang tắt, để lúc nào cũng xoá được số liệu cũ. */
+const oldId = (st: SafeStorage): string => { const id = st.getJson<Partial<Me> | null>(WHO, null)?.id ?? ''; return /^[0-9a-f]{32}$/.test(id) ? id : ''; };
+export const hasSent = (st: SafeStorage): boolean => oldId(st) !== '';
 /** Xoá mọi thứ đã gửi, rồi quên luôn mã của người này. Xoá không được thì báo lỗi, không coi như xong. */
 export async function forget(st: SafeStorage): Promise<void> {
-  const m = me(st);
-  if (m) await post('/forget', { id: m.id });
+  const id = oldId(st);
+  if (id) await post('/forget', { id });
   refuse(st);
   st.removeItem(WHO);
 }

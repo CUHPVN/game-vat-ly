@@ -3,7 +3,8 @@ import { handle } from '../../server/src/index';
 import { SafeStorage } from '../../src/core/storage';
 import { daily, dailySeed, dayOf } from '../../src/games/progress';
 import { GAME_LIST, GAMES } from '../../src/games/registry';
-import { agree, board, consent, drop, edit, flush, forget, me, newGroup, refuse, server } from '../../src/net/net';
+import { agree, board, consent, drop, edit, flush, forget, hasSent, lapsed, me, newGroup, refuse, server } from '../../src/net/net';
+import { FIELDS } from '../../src/net/told';
 import { GROUP } from '../../src/net/names';
 import type { GameStat, Sent } from '../../src/net/types';
 import { csv, flags, love } from '../../src/stats/read';
@@ -38,6 +39,28 @@ describe('xin phép trước khi gửi', () => {
       expect(await flush(st)).toBe(false);
       expect([calls, me(st), st.getItem('rlc_toi'), st.getItem('rlc_cho-gui')]).toEqual([0, null, null, null]);
     }
+  });
+  it('đồng ý với bản kể thiếu thì ngừng gửi và được hỏi lại, trả lời xong thì vẫn là người cũ', async () => {
+    for (const heard of ['yes', 'yes:g,s,p,votes,id', `yes:${FIELDS.slice(1).join()}`]) {
+      const st = new SafeStorage(null); const id = agree(st).id;
+      drop(st, p(Date.now() - 9000)); await flush(st);
+      st.setItem('rlc_dong-y', heard); const n = calls;
+      drop(st, p(Date.now()), ['cau-ca', 1]);
+      expect([consent(st), lapsed(st), await flush(st), me(st), st.getItem('rlc_cho-gui'), calls - n], heard).toEqual(['', true, false, null, null, 0]);
+      expect(agree(st).id).toBe(id);
+      expect([consent(st), lapsed(st)]).toEqual(['yes', false]);
+    }
+    // Người đã từ chối thì không bị hỏi lại
+    const st = new SafeStorage(null); refuse(st);
+    expect([consent(st), lapsed(st)]).toEqual(['no', false]);
+  });
+  it('hỏi lại mà trả lời Không thì vẫn xoá được những gì đã gửi', async () => {
+    const st = new SafeStorage(null); agree(st);
+    drop(st, p(Date.now())); await flush(st);
+    st.setItem('rlc_dong-y', 'yes'); refuse(st);
+    expect([rows('plays'), hasSent(st), me(st)]).toEqual([1, true, null]);
+    await forget(st);
+    expect([rows('plays'), rows('players'), hasSent(st)]).toEqual([0, 0, false]);
   });
   it('chỉ nhận máy chủ thử trên chính máy này', () => {
     expect(server('?server=http://localhost:8787')).toBe('http://localhost:8787');

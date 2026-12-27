@@ -8,6 +8,10 @@ interface Ring { x: number; y: number; r: number; to: number; life: number; max:
 export const FONT = '"Baloo 2 Variable", "Segoe UI", system-ui, sans-serif';
 export const TAU = Math.PI * 2;
 
+/** Chữ nhỏ hơn chừng này điểm ảnh trên màn hình thì khó đọc, nên màn hình nhỏ được phóng chữ lên, tối đa BIGGER lần. */
+const READABLE = 11;
+const BIGGER = 1.45;
+
 /** Lớp vẽ nền: canvas 960×540 co giãn, hạt, chữ nổi, rung màn hình. Chỉ đọc mô phỏng, không sửa. */
 export abstract class View<S extends Sim> {
   readonly canvas = document.createElement('canvas');
@@ -23,6 +27,11 @@ export abstract class View<S extends Sim> {
   private flashAlpha = 0;
   private flashColor = '#fff';
   private scale = 1;
+  private dpr = 1;
+  /** Các khung vừa vẽ trong hình này, để chữ phóng lên không tràn khỏi khung chứa nó. */
+  private boxes: { x: number; y: number; w: number; h: number }[] = [];
+  /** Trang đang được vẽ nghiêng 90 độ, xem turn.ts. */
+  tilted = false;
 
   constructor(protected readonly sim: S) {
     const ctx = this.canvas.getContext('2d');
@@ -88,7 +97,7 @@ export abstract class View<S extends Sim> {
     const bw = box?.clientWidth || window.innerWidth;
     const bh = box?.clientHeight || window.innerHeight;
     this.scale = Math.min(bw / W, bh / H);
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = this.dpr = Math.min(2, window.devicePixelRatio || 1);
     this.canvas.style.width = `${W * this.scale}px`;
     this.canvas.style.height = `${H * this.scale}px`;
     this.canvas.width = Math.round(W * this.scale * dpr);
@@ -97,6 +106,7 @@ export abstract class View<S extends Sim> {
 
   toWorld = (cx: number, cy: number): { x: number; y: number } => {
     const r = this.canvas.getBoundingClientRect();
+    if (this.tilted) return { x: ((cy - r.top) / Math.max(1, r.height)) * W, y: ((r.right - cx) / Math.max(1, r.width)) * H };
     return { x: ((cx - r.left) / Math.max(1, r.width)) * W, y: ((cy - r.top) / Math.max(1, r.height)) * H };
   };
 
@@ -113,6 +123,7 @@ export abstract class View<S extends Sim> {
     c.lineCap = 'round';
     c.lineJoin = 'round';
     c.textBaseline = 'middle';
+    this.boxes = [];
     this.draw(c, dt);
     this.drawFx(c, dt);
     if (this.flashAlpha > 0) {
@@ -167,11 +178,35 @@ export abstract class View<S extends Sim> {
     c.globalAlpha = 1;
   }
 
+  /** Cỡ chữ thật sự sẽ vẽ. Màn hình đủ lớn thì giữ nguyên cỡ của game. */
+  private legible(s: string, x: number, y: number, size: number, align: CanvasTextAlign, weight: number): number {
+    if (this.scale >= 1) return size;
+    const m = this.c.getTransform();
+    const k = Math.hypot(m.a, m.b);
+    const want = Math.min(BIGGER, (READABLE * this.dpr) / Math.max(0.01, size * k));
+    if (want <= 1) return size;
+    this.c.font = `${weight} ${size}px ${FONT}`;
+    const wide = this.c.measureText(s).width * k;
+    const px = m.a * x + m.c * y + m.e;
+    const py = m.b * x + m.d * y + m.f;
+    let most = want;
+    for (let i = this.boxes.length - 1; i >= 0; i--) {
+      const b = this.boxes[i];
+      if (px < b.x || px > b.x + b.w || py < b.y || py > b.y + b.h) continue;
+      const pad = 3 * k;
+      const room = align === 'center' ? 2 * Math.min(px - b.x, b.x + b.w - px) - 2 * pad : align === 'right' || align === 'end' ? px - b.x - pad : b.x + b.w - px - pad;
+      most = Math.min(want, room / Math.max(1, wide), (2 * Math.min(py - b.y, b.y + b.h - py)) / (size * k * 0.8));
+      break;
+    }
+    return size * Math.max(1, most);
+  }
+
   protected text(
     s: string, x: number, y: number, size: number, color: string,
     align: CanvasTextAlign = 'center', weight = 700, outline?: string,
   ): void {
     const c = this.c;
+    size = this.legible(s, x, y, size, align, weight);
     c.font = `${weight} ${size}px ${FONT}`;
     c.textAlign = align;
     if (outline) {
@@ -185,6 +220,10 @@ export abstract class View<S extends Sim> {
 
   protected box(x: number, y: number, w: number, h: number, r: number, fill: string, stroke?: string, lw = 3): void {
     const c = this.c;
+    if (this.scale < 1) {
+      const m = c.getTransform();
+      this.boxes.push({ x: m.a * x + m.e, y: m.d * y + m.f, w: m.a * w, h: m.d * h });
+    }
     c.beginPath();
     c.roundRect(x, y, w, h, r);
     c.fillStyle = fill;

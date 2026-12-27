@@ -1,6 +1,7 @@
-// Chụp ảnh đại diện cho trang chọn game: cho bot chơi tới một khoảnh khắc đẹp rồi lưu canvas thành WebP.
+// Chụp ảnh đại diện cho trang chọn game (public/anh) và ảnh hiện ra khi gửi liên kết (public/xem-truoc):
+// cho bot chơi tới một khoảnh khắc đẹp rồi lưu canvas.
 // Chạy: npm run build && node scripts/thumbs.mjs && npm run build
-import { writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { botPlay, launch, openGame, root } from './browser.mjs';
 
@@ -98,6 +99,8 @@ const STAGE = {
 };
 const only = process.argv.slice(2);
 const browser = await launch();
+await mkdir(resolve(root, 'public/xem-truoc'), { recursive: true });
+const save = (file, data) => writeFile(resolve(root, 'public', file), Buffer.from(data.split(',')[1], 'base64'));
 await Promise.all(Object.entries(MOMENTS).filter(([slug]) => !only.length || only.includes(slug)).map(async ([slug, [from, test]]) => {
   const g = await openGame(browser, slug, { query: `test=1&seed=${slug === 'cong-huong' ? 7 : 42}` });
   await g.page.click('#b-start');
@@ -109,16 +112,35 @@ await Promise.all(Object.entries(MOMENTS).filter(([slug]) => !only.length || onl
     found = await g.page.evaluate((code) => { const s = window.gameSim; return s.phase === 'playing' && !s.choice && Boolean((0, eval)(`(s) => ${code}`)(s)); }, test);
   }
   const data = await g.page.evaluate(() => {
-    const out = document.createElement('canvas');
-    out.width = 640;
-    out.height = 360;
-    const c = out.getContext('2d');
-    c.imageSmoothingQuality = 'high';
-    c.drawImage(document.querySelector('canvas'), 0, 0, 640, 360);
-    return out.toDataURL('image/webp', 0.82);
+    const scene = document.querySelector('canvas');
+    // Ảnh xem trước theo khổ 1,91 : 1 của Facebook và Zalo, nên bớt mỗi mép trên dưới 18 điểm
+    const take = (w, h, cut, type) => {
+      const out = document.createElement('canvas');
+      out.width = w;
+      out.height = h;
+      const c = out.getContext('2d');
+      c.imageSmoothingQuality = 'high';
+      c.drawImage(scene, 0, cut, 960, 540 - 2 * cut, 0, 0, w, h);
+      return out.toDataURL(type, 0.82);
+    };
+    return [take(640, 360, 0, 'image/webp'), take(960, 504, 18, 'image/jpeg')];
   });
-  await writeFile(resolve(root, 'src/hub/thumbs', `${slug}.webp`), Buffer.from(data.split(',')[1], 'base64'));
-  console.log(slug, found ? 'ok' : 'không gặp đúng khoảnh khắc, lấy khung cuối', Math.round(data.length / 1370), 'KB');
+  await save(`anh/${slug}.webp`, data[0]);
+  await save(`xem-truoc/${slug}.jpg`, data[1]);
+  console.log(slug, found ? 'ok' : 'không gặp đúng khoảnh khắc, lấy khung cuối', data.map((d) => Math.round(d.length / 1370)).join(' + '), 'KB');
   await g.close();
 }));
+// Ảnh chung cho trang chủ: tên trang trên nền sáu cảnh chơi
+const COVER = ['canh-cut', 'bay-nhieu', 'dau-bai-ohm', 'gon-culong', 'tau-luon', 'doi-dan-duong'];
+const uri = async (path, type) => `data:${type};base64,${(await readFile(resolve(root, path))).toString('base64')}`;
+const [vn, latin] = await Promise.all(['vietnamese', 'latin'].map((k) => uri(`node_modules/@fontsource-variable/baloo-2/files/baloo-2-${k}-wght-normal.woff2`, 'font/woff2')));
+const tab = await browser.newPage({ viewport: { width: 960, height: 504 } });
+await tab.setContent(`<style>@font-face{font-family:B;font-weight:400 800;src:url(${latin})}@font-face{font-family:B;font-weight:400 800;src:url(${vn});unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0309,U+0323,U+1EA0-1EF9}
+  body{margin:0;width:960px;height:504px;overflow:hidden;background:#24303a;color:#fffdf7;font-family:B,sans-serif}
+  div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px}img{display:block;width:100%;border-radius:12px}
+  p{margin:0;padding:0 28px;font-weight:600;font-size:29px;line-height:1.2}b{display:block;font-weight:800;font-size:66px;line-height:1.1;padding-top:4px}</style>
+  <div>${(await Promise.all(COVER.map((s) => uri(`public/anh/${s}.webp`, 'image/webp')))).map((s) => `<img src="${s}">`).join('')}</div>
+  <p><b>Phòng chơi RLC</b>${Object.keys(MOMENTS).length} game nhỏ từ các bài vật lí, bấm vào là chơi</p>`);
+await tab.evaluate(() => Promise.all([document.fonts.load('800 60px B', 'Phòng chơi'), ...[...document.images].map((i) => i.decode())]).then(() => true));
+await tab.screenshot({ path: resolve(root, 'public/xem-truoc/index.jpg'), type: 'jpeg', quality: 84 });
 await browser.close();

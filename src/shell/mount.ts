@@ -1,5 +1,6 @@
 import './style.css';
 import { paper, watchLook } from './look';
+import { Turn } from './turn';
 import { AudioEngine } from '../core/audio';
 import { InputManager } from '../core/input';
 import { GameLoop } from '../core/loop';
@@ -93,6 +94,7 @@ export function mount<S extends Sim>(
       <button class="go" id="b-resume" type="button">Chơi tiếp</button>
       <button class="alt" id="b-again" type="button">Chơi lại từ đầu</button>
       <button class="alt" id="b-quit" type="button" hidden>Về bản đồ</button>
+      <button class="alt" id="b-turn" type="button" hidden></button>
       <a class="alt" href="./index.html">Về danh sách game</a>
     </section>
     <section class="card wide" id="s-choice" hidden>
@@ -121,6 +123,31 @@ export function mount<S extends Sim>(
   const view = createView(sim);
   stage.appendChild(view.canvas);
   view.resize();
+  const onResize = (): void => {
+    view.resize();
+    view.render(0);
+  };
+  const turn = new Turn(storage, app, () => { view.tilted = turn.tilted; onResize(); });
+  /** Nút đổi hướng và lời nhắc chỉ có nghĩa trên điện thoại. */
+  const turnText = (): void => {
+    $('b-turn').hidden = !turn.phone;
+    $('b-turn').textContent = turn.tall ? 'Chơi ngang màn hình' : 'Chơi dọc màn hình';
+    $('rotate').hidden = turn.phone && turn.tall;
+    if (turn.phone) $('rotate').textContent = 'Bấm Chơi là màn hình chuyển sang ngang';
+  };
+  turnText();
+  $('b-turn').onclick = () => { turn.flip(); turnText(); };
+  let turning = false;
+  /** Chuyển sang ngang xong mới vào ván, để không mất mấy giây đầu. */
+  const whenWide = (go: () => void): void => {
+    if (turning) return;
+    audio.unlock();
+    (document.activeElement as HTMLElement | null)?.blur();
+    const ready = turn.start();
+    if (!ready) { go(); return; }
+    turning = true;
+    void ready.then(() => { turning = false; go(); });
+  };
   const altBtn = document.getElementById('b-alt');
   const input = new InputManager(view.canvas, view.toWorld, () => sim.togglePause(), altBtn);
 
@@ -161,10 +188,10 @@ export function mount<S extends Sim>(
   });
   dayLine();
   /** Hạng của ván vừa xong. Chưa hỏi gửi số liệu thì hỏi ở đây, vì đây là lúc câu hỏi có nghĩa. */
-  let turn = 0;
+  let asked = 0;
   const showRank = async (day: string): Promise<void> => {
     const el = $('o-rank');
-    const mine = ++turn;
+    const mine = ++asked;
     const said = consent(storage);
     el.hidden = !day || !online() || said === 'no';
     if (el.hidden) return;
@@ -176,11 +203,11 @@ export function mount<S extends Sim>(
     try {
       const sent = await flush(storage);
       const g = sent ? (await board(storage, day)).games.find((q) => q.g === meta.slug) : undefined;
-      if (mine !== turn) return;
+      if (mine !== asked) return;
       const who = me(storage);
       el.innerHTML = g?.me && who ? `Hạng <b>${g.me.rank}</b> trên ${g.count} người hôm nay, tên bạn là ${esc(nick(who.n))}. <a href="./xep-hang.html">Xem bảng</a>` : sent ? 'Ván này không lên bảng.' : 'Chưa nối được máy chủ. Điểm đã cất lại, lần sau tự gửi.';
     } catch {
-      if (mine === turn) el.textContent = 'Chưa nối được máy chủ. Điểm đã cất lại, lần sau tự gửi.';
+      if (mine === asked) el.textContent = 'Chưa nối được máy chủ. Điểm đã cất lại, lần sau tự gửi.';
     }
   };
 
@@ -263,9 +290,7 @@ export function mount<S extends Sim>(
     if (n && sim.choice && sim.phase === 'playing') sim.choose(Number(n[1]) - 1);
   });
 
-  const begin = (): void => {
-    audio.unlock();
-    (document.activeElement as HTMLElement | null)?.blur();
+  const begin = (): void => whenWide(() => {
     if (!test) sim.seed = Date.now() % 1_000_000;
     const day = sim.extended ? '' : dayMode();
     if (day) sim.seed = dailySeed(day, meta.slug);
@@ -274,7 +299,7 @@ export function mount<S extends Sim>(
     log.close(sim.t, sim.score);
     log.open(sim.extended ? camp?.now?.name : '', Date.now(), day);
     if (sim.extended && camp?.now) camp.play(camp.now); else sim.start();
-  };
+  });
   $('b-start').onclick = begin;
   $('b-restart').onclick = begin;
   $('b-again').onclick = begin;
@@ -300,9 +325,7 @@ export function mount<S extends Sim>(
   };
   const screen = camp && campaignScreen(camp, {
     root: $('s-camp'), audio,
-    play: (st) => {
-      audio.unlock();
-      (document.activeElement as HTMLElement | null)?.blur();
+    play: (st) => whenWide(() => {
       if (!test) sim.seed = Date.now() % 1_000_000;
       input.releaseAll();
       sim.extended = true;
@@ -310,7 +333,7 @@ export function mount<S extends Sim>(
       log.open(st.name);
       dress();
       camp.play(st);
-    },
+    }),
     close: () => { camp.leave(); sim.toMenu(); dress(); view.render(0); },
   });
   if (screen) {
@@ -320,10 +343,6 @@ export function mount<S extends Sim>(
   }
 
   const loop = new GameLoop(sim, input, (dt) => view.render(dt), test);
-  const onResize = (): void => {
-    view.resize();
-    view.render(0);
-  };
   window.addEventListener('resize', onResize);
   // Đóng trang, đổi thẻ hay bấm về danh sách giữa ván: ghi phần đã chơi. Chơi tiếp thì lượt đó được ghi đè
   window.addEventListener('pagehide', () => log.save(sim.t, sim.score, true));

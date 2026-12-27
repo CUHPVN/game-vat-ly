@@ -7,17 +7,16 @@ header p { max-width: 60ch; margin: 0; font-size: 19px; }
 section { margin-top: 38px; padding-left: 36px; position: relative; }
 /* Sợi dây đồng nối các chặng */
 section::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: -56px; width: 5px; background: var(--dong); border-radius: 3px; }
-section:last-child::before { bottom: 0; }
+section:last-of-type::before { bottom: 0; }
 .daily::before, .daily::after, .you::before, .you::after { content: none; }
 section::after { content: ''; position: absolute; left: 0; top: 8px; width: 19px; height: 19px; border-radius: 50%; background: var(--nen); border: 5px solid var(--dong); }
 h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 800; }
 section > p { margin: 0 0 14px; }
-.to-lessons { display: inline-block; margin-top: 16px; padding: 8px 18px; background: var(--dam); color: var(--dam-chu); border-radius: 12px; font-weight: 700; font-size: 18px; text-decoration: none; }
-.to-lessons.alt { background: transparent; color: inherit; box-shadow: inset 0 0 0 3px var(--vien); margin-left: 8px; }
-.to-lessons.alt:hover { color: var(--dam-chu); box-shadow: none; }
-@media (max-width: 480px) { .to-lessons.alt { margin-left: 0; margin-top: 8px; } }
-.to-lessons:hover { background: #c4703a; }
-.to-lessons:focus-visible { outline: 4px solid var(--net); outline-offset: 3px; }
+/* Lối sang trang khác chỉ là một hàng chữ, để game lên đầu */
+.to { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 8px; }
+.to a, footer a { color: var(--lk); font-weight: 700; font-size: 18px; line-height: 2.2; text-underline-offset: 4px; }
+.to a:focus-visible, footer a:focus-visible { outline: 4px solid var(--net); outline-offset: 2px; border-radius: 4px; }
+footer { margin-top: 40px; }
 .segs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .segs button { font: inherit; font-weight: 700; padding: 5px 16px; border-radius: 12px; border: 3px solid var(--vien); background: transparent; color: inherit; cursor: pointer; }
 .segs button[aria-pressed="true"] { background: var(--chon); color: var(--chon-chu); }
@@ -64,6 +63,10 @@ section > p { margin: 0 0 14px; }
 /* Điện thoại: hai cột gọn, bớt lời để đỡ phải cuộn dài */
 @media (max-width: 600px) {
   #app { padding: 58px 14px 40px; }
+  .to { gap: 0 16px; }
+  .to a { font-size: 16px; line-height: 2.5; }
+  header p { font-size: 17px; }
+  .you { margin-top: 14px; }
   section { padding-left: 24px; }
   section::before { left: 5px; }
   section::after { width: 15px; height: 15px; border-width: 4px; }

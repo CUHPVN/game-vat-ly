@@ -31,10 +31,10 @@ export class BaiVectoView extends View<BaiVectoSim> {
       const on = now?.kind === k;
       if (on) this.box(18, y - 17, 184, 40, 8, '#FFD84D');
       const ink = on ? INK : '#E7F2DC';
-      this.text(HANDS[k].name, 26, y - 3, 18, ink, 'left', 800);
+      this.text(HANDS[k].name, 26, y - 5, 18, ink, 'left', 800);
       const extra = (k === 'cong' && s.has('q')) || (k === 'dep' && s.has('pyt')) ? 2 : k === 'thang' && s.has('pha') ? 1.5 : 0;
-      this.text(`×${num(HANDS[k].mult + extra)}`, 196, y - 3, 19, ink, 'right', 800);
-      this.text(HANDS[k].how, 26, y + 13, 12.5, on ? INK : '#B9D0BC', 'left', 600);
+      this.text(`×${num(HANDS[k].mult + extra)}`, 196, y - 5, 19, ink, 'right', 800);
+      this.text(HANDS[k].how, 26, y + 14, 12.5, on ? INK : '#B9D0BC', 'left', 600);
     });
     const f = Math.min(1, s.got / s.goal);
     this.box(12, 308, 196, 62, 12, '#2C4637', INK, 3);

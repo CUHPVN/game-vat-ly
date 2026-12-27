@@ -6,7 +6,7 @@ Nhiều game web nhỏ, mỗi game đi kèm một bài vật lí liên quan đ�
 
 **Chơi ngay:** https://cuhpvn.github.io/game-vat-ly/
 
-**Chơi không cần mạng:** chạy `npm run build` rồi bấm đúp `choi-ngay/index.html`. Mỗi game là một tệp HTML riêng khoảng 100 KB, gửi lẻ từng tệp cũng chạy.
+**Chơi không cần mạng:** chạy `npm run build` rồi bấm đúp `choi-ngay/index.html`. Mỗi game là một tệp HTML riêng, tải về khoảng 110 KB, gửi lẻ từng tệp cũng chạy. Trang chọn game cần thêm thư mục `anh/` nằm cạnh.
 
 **Ý tưởng từng game, nhóm người chơi, số liệu thị trường:** https://cuhpvn.github.io/game-vat-ly/thi-truong.html
 
@@ -50,7 +50,9 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Bảng xếp hạng, trang xem số liệu | `src/board/`, `src/stats/` |
 | Máy chủ | `server/`, thử bằng `npm run verify:online` |
 | Ba game hôm nay, chuỗi ngày | `src/games/progress.ts` |
-| Ảnh ở trang chọn game | `node scripts/thumbs.mjs`, rồi build lại |
+| Ảnh ở trang chọn game (`public/anh`) và ảnh hiện ra khi gửi liên kết (`public/xem-truoc`) | `node scripts/thumbs.mjs`, rồi build lại. Thẻ cho Zalo, Facebook ở `scripts/build-standalone.mjs` |
+| Điện thoại: tự chuyển sang ngang khi bấm Chơi | `src/shell/turn.ts` |
+| Điện thoại: chữ nhỏ tự phóng to | `legible` trong `src/shell/view.ts` |
 
 Mỗi game tách làm hai: `sim.ts` là luật chơi thuần, chạy được không cần trình duyệt nên kiểm thử được. `view.ts` chỉ đọc trạng thái rồi vẽ. Thêm `?test=1&seed=42` vào địa chỉ để chạy lại y hệt một ván.
 

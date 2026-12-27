@@ -72,11 +72,11 @@ export class ChimChumView extends View<ChimChumSim> {
     this.text('bỏ đi', 47, 112, 16, '#D9432A', 'center', 800, '#fff'); this.text('đông cứng', 58, 446, 16, '#2F63C9', 'center', 800, '#fff');
     const i = s.hover >= 0 && s.cells[s.hover]?.bird ? s.hover : s.pick;
     if (i < 0 || !s.cells[i]?.bird) return;
-    const r = s.rate(i); const x = 770; const y = 88;
-    this.box(x, y, 176, 142, 14, 'rgba(255,255,255,.93)', INK, 4);
+    const r = s.rate(i); const x = 758; const y = 88;
+    this.box(x, y, 188, 142, 14, 'rgba(255,255,255,.93)', INK, 4);
     const rows: [string, number][] = [['tự sinh nhiệt', r.body], ['bạn đứng cạnh', r.touch], ['gió lấy đi', r.wind]];
-    rows.forEach(([n, v], k) => { this.text(n, x + 12, y + 22 + k * 27, 16, '#4A5C7A', 'left', 700); this.text(`${v >= 0 ? '+' : '−'}${vn(Math.abs(v), 1)}`, x + 164, y + 22 + k * 27, 18, v >= 0 ? '#D9432A' : '#2F63C9', 'right', 800); });
-    const sum = r.body + r.touch + r.wind; this.line([x + 12, y + 98, x + 164, y + 98], INK, 2);
-    this.text('mỗi giây', x + 12, y + 119, 16, INK, 'left', 800); this.text(`${sum >= 0 ? '+' : '−'}${vn(Math.abs(sum), 1)}°`, x + 164, y + 119, 22, sum >= 0 ? '#D9432A' : '#2F63C9', 'right', 800);
+    rows.forEach(([n, v], k) => { this.text(n, x + 12, y + 22 + k * 27, 16, '#4A5C7A', 'left', 700); this.text(`${v >= 0 ? '+' : '−'}${vn(Math.abs(v), 1)}`, x + 176, y + 22 + k * 27, 18, v >= 0 ? '#D9432A' : '#2F63C9', 'right', 800); });
+    const sum = r.body + r.touch + r.wind; this.line([x + 12, y + 98, x + 176, y + 98], INK, 2);
+    this.text('mỗi giây', x + 12, y + 119, 16, INK, 'left', 800); this.text(`${sum >= 0 ? '+' : '−'}${vn(Math.abs(sum), 1)}°`, x + 176, y + 119, 22, sum >= 0 ? '#D9432A' : '#2F63C9', 'right', 800);
   }
 }

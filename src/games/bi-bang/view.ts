@@ -134,7 +134,7 @@ export class BiBangView extends View<BiBangSim> {
     const me = s.cur;
     let hint = '';
     if (s.mode === 'ngam') hint = s.charging ? 'Vòng đỏ là chỗ bi sẽ dừng nếu không quét. Nhả tay để ném' : 'Lượt của bạn: rê để ngắm, giữ để lấy lực';
-    else if (s.mode === 'truot' && me?.who === 0) hint = s.breath > 0 ? 'Bấm giữ để quét băng: bớt ma sát, bi đi xa và thẳng hơn' : 'Hết hơi rồi!';
+    else if (s.mode === 'truot' && me?.who === 0) hint = s.breath > 0 ? 'Giữ để quét băng: bi đi xa và thẳng hơn' : 'Hết hơi rồi!';
     else if (s.mode === 'truot' || s.mode === 'may') hint = 'Đội vàng đang ném';
     if (s.round < 4 || s.mode === 'ngam') this.text(hint, s.mode === 'ngam' ? 330 : 370, s.mode === 'ngam' ? 500 : 480, s.mode === 'ngam' ? 19 : 21, '#fff', 'center', 800, INK);
   }

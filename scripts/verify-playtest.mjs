@@ -1,5 +1,5 @@
 // Chơi thử mọi game trong trình duyệt thật, mở thẳng từ tệp (file://) như người dùng bấm đúp.
-import { mkdir } from 'node:fs/promises';
+import { access, mkdir, readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { botPlay, GAMES, launch, openGame, root } from './browser.mjs';
@@ -106,6 +106,63 @@ async function night() {
   check(errs.length === 0, `Nền tối có lỗi: ${errs.join(' | ')}`);
   await c.close();
 }
+/** Cầm dọc điện thoại rồi bấm Chơi: cảnh phải chuyển sang ngang, chạm phải trúng đúng chỗ, và đổi lại được. */
+async function upright(kind) {
+  const c = await browser.newContext({ viewport: { width: 390, height: 780 }, screen: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const p = await c.newPage(); const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  // Trình duyệt giả lập không xoay được khi đang toàn màn hình, nên thay hai hàm đó bằng bản giả
+  if (kind === 'Android') {
+    await p.exposeFunction('__xoay', () => p.setViewportSize({ width: 780, height: 390 }));
+    await p.addInitScript(() => { let on = null; Element.prototype.requestFullscreen = async () => { on = document.documentElement; }; Object.defineProperty(Document.prototype, 'fullscreenElement', { get: () => on }); Document.prototype.exitFullscreen = async () => { on = null; }; ScreenOrientation.prototype.lock = () => window.__xoay(); });
+  } else await p.addInitScript(() => { Element.prototype.requestFullscreen = undefined; });
+  const look = () => p.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return { tilt: document.getElementById('app').classList.contains('nghieng'), area: Math.round((r.width * r.height) / (innerWidth * innerHeight) * 100), phase: window.gameSim.phase, spill: document.documentElement.scrollWidth > innerWidth }; });
+  await p.goto(`${pathToFileURL(resolve(root, 'choi-ngay/bep-dien.html')).href}?test=1&seed=42`);
+  await p.tap('#b-start');
+  await p.waitForFunction(() => window.gameSim.phase === 'playing');
+  let l = await look();
+  check(l.tilt === (kind === 'iPhone') && l.area > 80 && !l.spill, `${kind}: bấm Chơi mà cảnh không sang ngang ${JSON.stringify(l)}`);
+  const at = await p.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect(); const s = window.gameSim; const u = s.update.bind(s); s.update = (dt, i) => { if (i.ptrPressed) window.cham = [Math.round(i.x), Math.round(i.y)]; u(dt, i); }; const [x, y] = [150 / 960, 330 / 540]; return document.getElementById('app').classList.contains('nghieng') ? [r.right - y * r.width, r.top + x * r.height] : [r.left + x * r.width, r.top + y * r.height]; });
+  await p.touchscreen.tap(...at);
+  await p.evaluate(() => window.advanceTime(50));
+  const hit = await p.evaluate(() => window.cham ?? []);
+  check(Math.hypot(hit[0] - 150, hit[1] - 330) < 4, `${kind}: chạm lệch chỗ, ra ${hit}`);
+  await p.tap('#b-pause');
+  check(await p.locator('#b-resume').evaluate((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }), `${kind}: nút Chơi tiếp nằm ngoài màn hình`);
+  await p.screenshot({ path: resolve(shots, `dung-${kind}.png`) });
+  await p.tap('#b-turn');
+  await p.setViewportSize({ width: 390, height: 780 });
+  l = await look();
+  check(!l.tilt && (await p.locator('#b-turn').innerText()) === 'Chơi ngang màn hình', `${kind}: chọn cầm dọc không ăn ${JSON.stringify(l)}`);
+  await p.reload(); await p.tap('#b-start');
+  l = await look();
+  check(!l.tilt && l.phase === 'playing', `${kind}: không nhớ lựa chọn cầm dọc ${JSON.stringify(l)}`);
+  check(errs.length === 0, `${kind}: ${errs.join(' | ')}`);
+  await c.close();
+}
+/** Trang chủ phải nhẹ, thấy game ngay ở màn hình đầu, và trang nào gửi đi cũng có ảnh xem trước. */
+async function light() {
+  const file = resolve(root, 'choi-ngay/index.html');
+  const kb = (await stat(file)).size / 1024;
+  check(kb < 350, `Trang chủ nặng ${Math.round(kb)} KB, ảnh lại bị nhét vào trang?`);
+  const c = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true });
+  const p = await c.newPage(); const got = new Set();
+  p.on('requestfinished', (r) => { if (r.url().endsWith('.webp')) got.add(r.url()); });
+  await p.goto(pathToFileURL(file).href);
+  await p.waitForTimeout(500);
+  check(got.size >= 4 && got.size < 30, `Mở trang chủ mà tải ${got.size} ảnh`);
+  check(await p.evaluate(() => document.querySelectorAll('.you a')[1].getBoundingClientRect().bottom < innerHeight), 'Điện thoại mở trang chủ chưa thấy game nào trọn vẹn');
+  await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((ok) => { setTimeout(ok, 40); }); } });
+  await p.waitForFunction(() => [...document.images].every((i) => i.complete), undefined, { timeout: 8000 }).catch(() => undefined);
+  const dead = await p.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src));
+  check(dead.length === 0, `Ảnh hỏng ở trang chủ: ${dead.slice(0, 3)}`);
+  await c.close();
+  for (const f of ['index', 'bai-hoc', 'xep-hang', ...GAMES]) {
+    const html = await readFile(resolve(root, 'choi-ngay', `${f}.html`), 'utf8');
+    const img = /property="og:image" content="https:\/\/cuhpvn\.github\.io\/game-vat-ly\/([^"]+)"/.exec(html)?.[1];
+    check(img && await access(resolve(root, 'choi-ngay', img)).then(() => true, () => false), `${f}: không có ảnh xem trước`);
+  }
+}
 async function history() {
   const url = (f) => pathToFileURL(resolve(root, 'choi-ngay', f)).href;
   const me = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -167,7 +224,7 @@ async function history() {
   check(errs.length === 0, `lịch sử: ${errs.join(' | ')}`);
   await other.close();
 }
-await Promise.all([...longs.map(long), history(), night()]);
+await Promise.all([...longs.map(long), history(), night(), upright('iPhone'), upright('Android'), light()]);
 
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const hub = await ctx.newPage();

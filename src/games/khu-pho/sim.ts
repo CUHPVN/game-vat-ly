@@ -12,6 +12,7 @@ export const OX = 24;
 export const OY = 70;
 export const BATTERY = { c: 3, r: 2 };
 export const SWITCH = { x: 730, y: 372, w: 206, h: 96 };
+export const HINT = { x: 773, y: OY + 208, w: 120, h: 36 };
 /** Hướng: 0 Đông, 1 Nam, 2 Tây, 3 Bắc. */
 const DX = [1, 0, -1, 0];
 const DY = [0, 1, 0, -1];
@@ -267,6 +268,7 @@ export class KhuPhoSim extends Sim {
       const c = Math.floor((input.x - OX) / CELL);
       const r = Math.floor((input.y - OY) / CELL);
       if (c >= 0 && r >= 0 && c < COLS && r < ROWS) this.rotate(r * COLS + c, input.altPressed ? -1 : 1);
+      else if (input.x > HINT.x && input.x < HINT.x + HINT.w && input.y > HINT.y && input.y < HINT.y + HINT.h) this.showHint();
       else if (input.x > SWITCH.x && input.x < SWITCH.x + SWITCH.w && input.y > SWITCH.y && input.y < SWITCH.y + SWITCH.h) this.closeSwitch();
     }
     if (input.keys.includes('Space')) this.closeSwitch();

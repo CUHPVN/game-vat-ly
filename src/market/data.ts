@@ -39,14 +39,14 @@ export const SEG_NOTES: Record<Segment, { where: string; need: string; rule: str
 /** Nhận định của người làm, không phải số liệu: game nào đáng làm tiếp thành sản phẩm. */
 export const BETS: { slug: string; why: string; risk: string }[] = [
   { slug: 'tha-tu', why: 'Đứng giữa ghép hai và thả rơi, hai kiểu chơi ai cũng quen. Luật nối tiếp, song song và cú phóng điện là thứ các game ghép quả không có.', risk: 'Thể loại rất chật. Cần thử giữ chân người chơi sớm trước khi làm thêm nội dung.' },
-  { slug: 'dau-bai-ohm', why: 'Nhóm PC chịu trả tiền trước cho game đấu bài hay. Luật I = U/R cho cảm giác tính nước đi rõ ràng.', risk: 'Phải có hàng trăm lá bài và cân bằng dài hơi, tốn công nhất trong ba game.' },
+  { slug: 'dau-bai-ohm', why: 'Đã có chế độ dài Leo tháp Sét, và là game hợp Steam nhất. Nhóm PC chịu trả tiền trước cho game đấu bài hay.', risk: 'Cần thêm nhiều lá bài, tranh vẽ riêng cho từng lá và cân bằng dài hơi. Tốn công nhất trong các game kể ở đây.' },
   { slug: 'dan-bau', why: 'Nhạc cụ Việt làm luật chơi, khó lẫn với bất cứ game nào. Ván ngắn, hợp đăng lên cổng game web.', risk: 'Cần âm thanh đàn bầu thật và nhiều bài nhạc hơn thì mới đủ hay.' },
-  { slug: 'xep-mach', why: 'Hợp bán theo gói cho trường học cùng phiếu bài học đã viết sẵn. Giáo viên nhìn là biết dạy bài nào.', risk: 'Phải thử với lớp học thật và xin góp ý giáo viên.' },
+  { slug: 'xep-mach', why: 'Đã có 30 bàn vẽ tay trong chế độ dài Bàn thợ. Hợp lớp học hơn là Steam: đi kèm bài học đã viết sẵn, giáo viên nhìn là biết dạy bài nào.', risk: 'Phải thử với lớp học thật và xin góp ý giáo viên.' },
 ];
 
 export const LIMITS = [
-  'Điểm khác biệt của mỗi game được so với các game ghi trong cột "lấy ý từ" và những game người làm biết. Chưa rà hết các cửa hàng, nên có thể đâu đó đã có game giống.',
+  'Điểm riêng của mỗi game được so với các game ghi ở dòng "Lấy ý từ" và những game người làm biết. Chưa rà hết các cửa hàng, nên có thể đâu đó đã có game giống.',
   'Ba nguồn của PocketGamer.biz chặn truy cập tự động nên mới đọc được phần tóm tắt. Nên mở lại trước khi trích dẫn chính thức.',
   'Không tìm được số liệu tuổi người chơi riêng cho Việt Nam. Phần chia nhóm dựa trên số liệu thế giới.',
-  'Chưa có người thật chơi thử để kiểm chứng nhóm nào hợp game nào. Độ khó mới được đo bằng người chơi giả lập.',
+  'Chưa đủ người chơi thật để biết nhóm nào hợp game nào. Độ khó mới được đo bằng người chơi giả lập.',
 ];

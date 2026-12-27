@@ -1,4 +1,5 @@
 import type { Sim } from '../core/sim';
+import { say } from './words';
 import { type Fx, H, type Tone, W } from '../core/types';
 
 interface Particle { x: number; y: number; vx: number; vy: number; life: number; max: number; r: number; color: string; g: number }
@@ -206,6 +207,8 @@ export abstract class View<S extends Sim> {
     align: CanvasTextAlign = 'center', weight = 700, outline?: string,
   ): void {
     const c = this.c;
+    s = say(s, this.sim.meta.altButton);
+    if (!s) return;
     size = this.legible(s, x, y, size, align, weight);
     c.font = `${weight} ${size}px ${FONT}`;
     c.textAlign = align;

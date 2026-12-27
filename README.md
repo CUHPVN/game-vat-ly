@@ -1,6 +1,6 @@
 # Phòng chơi RLC
 
-Nhiều game web nhỏ, mỗi game đi kèm một bài vật lí liên quan đến dao động điện từ trong mạch RLC, từ cái lò xo lớp 6 tới cộng hưởng lớp 12.
+80 game web nhỏ, mỗi game lấy ý từ một bài vật lí, từ lò xo lớp 6 tới mạch cộng hưởng RLC lớp 12. Bấm vào là chơi, chưa học bài vẫn chơi được.
 
 **Bài học (mục tiêu, nội dung, thí nghiệm, tự kiểm tra):** https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
 
@@ -8,15 +8,15 @@ Nhiều game web nhỏ, mỗi game đi kèm một bài vật lí liên quan đ�
 
 **Chơi không cần mạng:** chạy `npm run build` rồi bấm đúp `choi-ngay/index.html`. Mỗi game là một tệp HTML riêng, tải về khoảng 110 KB, gửi lẻ từng tệp cũng chạy. Trang chọn game cần thêm thư mục `anh/` nằm cạnh.
 
-**Ý tưởng từng game, nhóm người chơi, số liệu thị trường:** https://cuhpvn.github.io/game-vat-ly/thi-truong.html
+**Ý tưởng và thị trường (game lấy ý từ đâu, hợp với ai, số liệu có nguồn):** https://cuhpvn.github.io/game-vat-ly/thi-truong.html
 
-**Chế độ dài (giải đố, roguelike, roguelite, idle, mô phỏng) và cách giữ người chơi:** https://cuhpvn.github.io/game-vat-ly/mo-rong.html
+**Chế độ dài (giải đố, roguelike, roguelite, idle, mô phỏng):** https://cuhpvn.github.io/game-vat-ly/mo-rong.html
 
-**Lịch sử chơi, lưu tiến trình ra tệp:** https://cuhpvn.github.io/game-vat-ly/lich-su.html (mọi thứ nằm trong trình duyệt của người chơi)
+**Lịch sử chơi, lưu tiến trình ra tệp:** https://cuhpvn.github.io/game-vat-ly/lich-su.html (cất trong trình duyệt; chỉ gửi số liệu ẩn danh khi người chơi đồng ý)
 
-**Bảng xếp hạng ba game mỗi ngày:** https://cuhpvn.github.io/game-vat-ly/xep-hang.html. Phần máy chủ nhận số liệu ẩn danh nằm ở [server/](server/README.md)
+**Bảng xếp hạng ba game hôm nay:** https://cuhpvn.github.io/game-vat-ly/xep-hang.html. Phần máy chủ nhận số liệu ẩn danh nằm ở [server/](server/README.md)
 
-**Bản chữ:** [bài học và game](docs/bai-hoc-va-game.md), [thị trường và ý tưởng](docs/nghien-cuu-thi-truong.md), [chế độ dài](docs/che-do-dai.md)
+**Bản chữ:** [bài học và game](docs/bai-hoc-va-game.md), [ý tưởng và thị trường](docs/nghien-cuu-thi-truong.md), [chế độ dài](docs/che-do-dai.md)
 
 ## Sửa code
 
@@ -36,7 +36,7 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Âm thanh | `src/core/audio.ts` |
 | Mức "người mới" dùng để đo độ khó | `tests/human.ts` (độ trễ, tốc độ tay, độ run), ngưỡng ở `tests/unit/feel.test.ts` |
 | Nội dung, mục tiêu từng bài | `src/lessons/`, rồi `npm run docs` |
-| Ý tưởng lấy từ game nào, khác biệt gì | `src/games/profiles.ts`, rồi `npm run docs` |
+| Mỗi game lấy ý từ đâu, điểm riêng gì | `src/games/profiles.ts`, rồi `npm run docs` |
 | Số liệu thị trường, nguồn, nhận định | `src/market/data.ts`, rồi `npm run docs` |
 | Mốc huy chương đồng, bạc, vàng | `sh scripts/lab-all.sh` đo lại rồi ghi `src/games/medals.ts` |
 | Chế độ dài: màn, nâng cấp, sao | `src/games/<tên>/campaign.ts`, khung chung ở `src/core/campaign.ts` và `src/shell/campaign.ts` |
@@ -45,13 +45,16 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Phân tích từng hướng, nguồn | `src/longmode/`, rồi `npm run docs` |
 | Lịch sử chơi, chấm Hay / Không hợp, lưu ra tệp | `src/games/history.ts`, trang ở `src/history/` |
 | Cách chọn game gợi ý, danh sách nên thử trước (`TOP`) | `src/games/recommend.ts`, lối chơi từng game ở `src/games/kind.ts` |
+| Tên các trang và thanh đầu trang | `src/shell/bar.ts`. Tiêu đề, thẻ `title` và liên kết đều theo `PAGES`, có kiểm thử giữ cho khớp |
+| Bề ngang, cỡ chữ, nút, bảng dùng chung cho các trang | `src/shell/page.css`; trang chữ dài có mục lục thì thêm `src/shell/doc.css` |
 | Nền tối và nền sáng: bộ màu, nút đổi, màu bảng chọn trong game | `src/shell/page.css`, `src/shell/look.ts` |
-| Gửi số liệu ẩn danh, câu hỏi xin phép, địa chỉ máy chủ | `src/net/` |
+| Gửi số liệu ẩn danh, câu hỏi xin phép, địa chỉ máy chủ | `src/net/`. Lời kể những gì được gửi nằm một chỗ ở `told.ts` |
 | Bảng xếp hạng, trang xem số liệu | `src/board/`, `src/stats/` |
 | Máy chủ | `server/`, thử bằng `npm run verify:online` |
 | Ba game hôm nay, chuỗi ngày | `src/games/progress.ts` |
 | Ảnh ở trang chọn game (`public/anh`) và ảnh hiện ra khi gửi liên kết (`public/xem-truoc`) | `node scripts/thumbs.mjs`, rồi build lại. Thẻ cho Zalo, Facebook ở `scripts/build-standalone.mjs` |
 | Điện thoại: tự chuyển sang ngang khi bấm Chơi | `src/shell/turn.ts` |
+| Điện thoại: lời hướng dẫn đổi "chuột", "phím" thành "tay", "nút" | `src/shell/words.ts` |
 | Điện thoại: chữ nhỏ tự phóng to | `legible` trong `src/shell/view.ts` |
 
 Mỗi game tách làm hai: `sim.ts` là luật chơi thuần, chạy được không cần trình duyệt nên kiểm thử được. `view.ts` chỉ đọc trạng thái rồi vẽ. Thêm `?test=1&seed=42` vào địa chỉ để chạy lại y hệt một ván.

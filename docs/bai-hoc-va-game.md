@@ -2,11 +2,11 @@
 
 80 bài, mỗi bài một game. Tệp này sinh tự động bằng `npm run docs`, đừng sửa tay. Bản đọc trên web: https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
 
-Nguồn bài: SGK Kết nối tri thức KHTN 7–9, Vật lí 11–12, Chuyên đề Vật lí 12 và tài liệu *Bài 4. Khảo sát mạch dao động điện từ*. Nội dung được viết lại ngắn gọn, không chép nguyên văn.
+Nguồn bài: SGK Kết nối tri thức KHTN 6–9, Vật lí 10–12, Chuyên đề học tập Vật lí 12 (ghi tắt là Chuyên đề Vật lí 12) và tài liệu thực hành *Bài 4. Khảo sát mạch dao động điện từ*. Nội dung được viết lại ngắn gọn, không chép nguyên văn.
 
 Nguyên tắc chung: vật lí là **luật chơi**, không phải câu hỏi. Không game nào bắt trả lời trắc nghiệm. Chưa học vẫn chơi được, hiểu bài thì chơi giỏi hơn.
 
-| # | Bài | Game | Lấy ý tưởng từ | Hợp với |
+| # | Bài | Game | Lấy ý từ | Hợp với |
 |---|---|---|---|---|
 | 1 | KHTN 6, Bài 42: Biến dạng của lò xo (trang 151–153) | [Cần Câu Lò Xo](https://cuhpvn.github.io/game-vat-ly/cau-ca.html) | Ridiculous Fishing (Vlambeer); Sega Bass Fishing (Sega) | Khéo tay |
 | 2 | KHTN 6, Bài 44: Lực ma sát (trang 157–159) | [Bi Đá Băng](https://cuhpvn.github.io/game-vat-ly/bi-bang.html) | Mario & Sonic tại Thế vận hội mùa đông (Sega); 8 Ball Pool (Miniclip) | Chiến thuật |
@@ -41,7 +41,7 @@ Nguyên tắc chung: vật lí là **luật chơi**, không phải câu hỏi. K
 | 31 | KHTN 9, Bài 11: Điện trở, định luật Ohm (trang 53–59) | [Rắn Dây Đồng](https://cuhpvn.github.io/game-vat-ly/ran-dong.html) | Rắn săn mồi (Nokia); Slither.io (Lowtech Studios) | Chơi nhanh |
 | 32 | KHTN 9, Bài 11 và 12: Định luật Ohm, mạch nối tiếp và song song (trang 53–63) | [Đấu Bài Ôm](https://cuhpvn.github.io/game-vat-ly/dau-bai-ohm.html) | Slay the Spire (Mega Crit); Balatro (LocalThunk) | Chiến thuật |
 | 33 | KHTN 9, Bài 13: Năng lượng của dòng điện và công suất điện (trang 64–66) | [Đêm Tiệc Quá Tải](https://cuhpvn.github.io/game-vat-ly/dem-tiec.html) | Overcooked (Ghost Town Games); Diner Dash | Xoay xở |
-| 34 | KHTN 9, Bài 14: Cảm ứng điện từ, nguyên tắc tạo ra dòng điện xoay chiều (trang 67–71; nâng cao: Vật lí 12, Bài 17, trang 72) | [Hải Đăng Đêm Ma](https://cuhpvn.github.io/game-vat-ly/hai-dang.html) | Plants vs. Zombies (PopCap); Luigi's Mansion (Nintendo) | Khéo tay |
+| 34 | KHTN 9, Bài 14: Cảm ứng điện từ, nguyên tắc tạo ra dòng điện xoay chiều (trang 67–71; đọc thêm Vật lí 12, Bài 17, trang 72) | [Hải Đăng Đêm Ma](https://cuhpvn.github.io/game-vat-ly/hai-dang.html) | Plants vs. Zombies (PopCap); Luigi's Mansion (Nintendo) | Khéo tay |
 | 35 | KHTN 9, Bài 15: Tác dụng của dòng điện xoay chiều (trang 72–74) | [Điện Báo Viên](https://cuhpvn.github.io/game-vat-ly/dien-bao.html) | ZType (PhobosLab); Duolingo | Khéo tay |
 | 36 | KHTN 9, Bài 17: Một số dạng năng lượng tái tạo (trang 80–86) | [Làng Sáng Đèn](https://cuhpvn.github.io/game-vat-ly/lang-sang.html) | Cookie Clicker (Orteil); AdVenture Capitalist (Hyper Hippo) | Xoay xở |
 | 37 | Vật lí 10, Bài 12: Chuyển động ném (trang 49–52) | [Thả Hàng Cứu Trợ](https://cuhpvn.github.io/game-vat-ly/tha-hang.html) | Paperboy (Atari Games); Canabalt (Adam Saltsman) | Chơi nhanh |
@@ -51,7 +51,7 @@ Nguyên tắc chung: vật lí là **luật chơi**, không phải câu hỏi. K
 | 41 | Vật lí 11, Bài 4: Bài tập về dao động điều hoà (trang 17–19) | [Thả Kẹo](https://cuhpvn.github.io/game-vat-ly/tha-keo.html) | Cut the Rope (ZeptoLab); Stack (Ketchapp) | Chơi nhanh |
 | 42 | Vật lí 11, Bài 5: Động năng, thế năng, sự chuyển hoá năng lượng trong dao động điều hoà (trang 20–23) | [Cánh Cụt Trượt Đồi](https://cuhpvn.github.io/game-vat-ly/canh-cut.html) | Tiny Wings (Andreas Illiger); Alto's Adventure (Snowman) | Chơi nhanh |
 | 43 | Vật lí 11, Bài 6: Dao động tắt dần, dao động cưỡng bức, cộng hưởng (trang 24–27) | [Đu Cất Cánh](https://cuhpvn.github.io/game-vat-ly/du-cat-canh.html) | Learn to Fly (Light Bringer Games); Trò đu tre hội làng | Chơi nhanh |
-| 44 | Vật lí 11, Bài 6: Dao động tắt dần. Tài liệu Bài 4: các chế độ tắt dần của mạch RLC (trang 24–27) | [Xe Chở Trứng](https://cuhpvn.github.io/game-vat-ly/xe-trung.html) | Hill Climb Racing (Fingersoft) | Khéo tay |
+| 44 | Vật lí 11, Bài 6: Dao động tắt dần. Tài liệu thực hành, Bài 4: Các chế độ tắt dần của mạch RLC (trang 24–27; phần cơ sở lí thuyết) | [Xe Chở Trứng](https://cuhpvn.github.io/game-vat-ly/xe-trung.html) | Hill Climb Racing (Fingersoft) | Khéo tay |
 | 45 | Vật lí 11, Bài 7: Bài tập về sự chuyển hoá năng lượng trong dao động điều hoà (trang 28–30) | [Vượn Đu Dây](https://cuhpvn.github.io/game-vat-ly/vuon-du.html) | Stickman Hook (Madbox); Tiny Wings (Andreas Illiger) | Chơi nhanh |
 | 46 | Vật lí 11, Bài 8: Mô tả sóng (trang 32–36) | [Ếch Cưỡi Sóng](https://cuhpvn.github.io/game-vat-ly/ech-song.html) | Crossy Road (Hipster Whale); Frogger (Konami) | Chơi nhanh |
 | 47 | Vật lí 11, Bài 9: Sóng ngang, sóng dọc, sự truyền năng lượng của sóng cơ (trang 37–40) | [Trạm Báo Động Đất](https://cuhpvn.github.io/game-vat-ly/dong-dat.html) | GeoGuessr; Missile Command (Atari) | Giải đố |
@@ -76,18 +76,18 @@ Nguyên tắc chung: vật lí là **luật chơi**, không phải câu hỏi. K
 | 66 | Vật lí 12, Bài 16: Từ thông, hiện tượng cảm ứng điện từ. Phần mở rộng: tự cảm (trang 66–71) | [Đánh Lửa](https://cuhpvn.github.io/game-vat-ly/danh-lua.html) | CSR Racing (NaturalMotion); OutRun (Sega) | Khéo tay |
 | 67 | Vật lí 12, Bài 17: Máy phát điện xoay chiều (trang 72–77) | [Giữ Nhịp 50](https://cuhpvn.github.io/game-vat-ly/giu-nhip.html) | Mini Metro (Dinosaur Polo Club); FTL (Subset Games) | Xoay xở |
 | 68 | Vật lí 12, Bài 18: Ứng dụng hiện tượng cảm ứng điện từ, máy biến áp (trang 78–81) | [Trạm Biến Áp](https://cuhpvn.github.io/game-vat-ly/tram-bien-ap.html) | Mini Metro (Dinosaur Polo Club); Trò chỉnh nước cho khách ở tiệm trà sữa | Xoay xở |
-| 69 | Vật lí 12, Bài 19: Điện từ trường, sóng điện từ. Vật lí 11, Bài 11: Sóng điện từ (VL12 trang 82–85, VL11 trang 44–47) | [Điệp Viên Dò Sóng](https://cuhpvn.github.io/game-vat-ly/do-song.html) | Câu cá trong Stardew Valley (ConcernedApe) | Khéo tay |
+| 69 | Vật lí 12, Bài 19: Điện từ trường, sóng điện từ. Vật lí 11, Bài 11: Sóng điện từ (trang 82–85 và trang 44–47) | [Điệp Viên Dò Sóng](https://cuhpvn.github.io/game-vat-ly/do-song.html) | Câu cá trong Stardew Valley (ConcernedApe) | Khéo tay |
 | 70 | Vật lí 12, Bài 19: Điện từ trường, mô hình sóng điện từ (trang 82–85) | [Phủ Sóng](https://cuhpvn.github.io/game-vat-ly/phu-song.html) | Mini Metro (Dinosaur Polo Club); Islanders (Coatsink) | Xoay xở |
 | 71 | Vật lí 12, Bài 22: Phản ứng hạt nhân và năng lượng liên kết (trang 96–103) | [Nổ Dây Chuyền](https://cuhpvn.github.io/game-vat-ly/day-chuyen.html) | Boomshine (Danny Miller); Every Extend (Kanta Matsuhisa) | Giải đố |
-| 72 | Chuyên đề Vật lí 12, Bài 1: Dòng điện xoay chiều và chỉnh lưu (Chuyên đề học tập Vật lí 12) | [Lật Sóng](https://cuhpvn.github.io/game-vat-ly/lat-song.html) | Geometry Dash (RobTop Games); VVVVVV (Terry Cavanagh) | Chơi nhanh |
-| 73 | Tài liệu thực hành, Bài 4: Dao động điện từ trong mạch RLC (Bài 4, phần dao động tự do và tắt dần) | [Bóng Bàn LC](https://cuhpvn.github.io/game-vat-ly/bong-ban-lc.html) | Pong (Atari); Lethal League (Team Reptile) | Khéo tay |
-| 74 | Tài liệu Bài 4, thí nghiệm 1–3: Đo Rx, Cx, Lx bằng dao động kí (mục III.3) | [Siêu Trộm Lissajous](https://cuhpvn.github.io/game-vat-ly/trom-lissajous.html) | Phá khoá trong Skyrim (Bethesda); Trò "được ăn cả, ngã về không" | Giải đố |
-| 75 | Tài liệu Bài 4, thí nghiệm 4: Cộng hưởng RLC nối tiếp và LC song song (mục III.3; Chuyên đề Vật lí 12, Bài 2) | [Tháp Cộng Hưởng](https://cuhpvn.github.io/game-vat-ly/cong-huong.html) | Vampire Survivors (poncle); Peggle (PopCap) | Chiến thuật |
-| 76 | Chuyên đề Vật lí 12, Bài 1: Dòng xoay chiều qua cuộn dây và tụ điện. Tài liệu Bài 4: LC nối tiếp và song song (Tài liệu mục III, thí nghiệm 4) | [Tín Hiệu Vượt Ải](https://cuhpvn.github.io/game-vat-ly/vuot-ai.html) | Geometry Dash (RobTop), màn bay hình sóng; Jetpack Joyride (Halfbrick) | Chơi nhanh |
-| 77 | Chuyên đề Vật lí 12, Bài 1: Mạch RLC nối tiếp, giản đồ vectơ (Chuyên đề học tập Vật lí 12) | [Bài Véctơ](https://cuhpvn.github.io/game-vat-ly/bai-vecto.html) | Balatro (LocalThunk); Slay the Spire (Mega Crit) | Chiến thuật |
-| 78 | Tài liệu thực hành, Bài 4: Vai trò của R, L, C và chu kì dao động riêng (Bài 4, phần cơ sở lí thuyết) | [Bầy Nhiễu](https://cuhpvn.github.io/game-vat-ly/bay-nhieu.html) | Vampire Survivors (poncle); Brotato (Blobfish) | Chiến thuật |
-| 79 | Tài liệu thực hành, Bài 4: Dao động kí, đo dao động trong mạch RLC (ôn cả Bài 4) | [Thí Nghiệm 5 Giây](https://cuhpvn.github.io/game-vat-ly/nam-giay.html) | WarioWare (Nintendo); Dumb Ways to Die (Metro Trains Melbourne) | Chơi nhanh |
-| 80 | Tài liệu thực hành, Bài 4: Chu kì dao động riêng của mạch LC (Bài 4, phần cơ sở lí thuyết) | [Săn Kho Báu](https://cuhpvn.github.io/game-vat-ly/do-kim-loai.html) | SteamWorld Dig (Image & Form); Dave the Diver (Mintrocket) | Xoay xở |
+| 72 | Chuyên đề Vật lí 12, Bài 1: Đặc trưng của dòng điện xoay chiều. Bài 4: Chỉnh lưu dòng điện xoay chiều (phần cầu bốn điốt) | [Lật Sóng](https://cuhpvn.github.io/game-vat-ly/lat-song.html) | Geometry Dash (RobTop Games); VVVVVV (Terry Cavanagh) | Chơi nhanh |
+| 73 | Tài liệu thực hành, Bài 4: Dao động điện từ trong mạch RLC (phần dao động tự do và tắt dần) | [Bóng Bàn LC](https://cuhpvn.github.io/game-vat-ly/bong-ban-lc.html) | Pong (Atari); Lethal League (Team Reptile) | Khéo tay |
+| 74 | Tài liệu thực hành, Bài 4: Đo Rx, Cx, Lx bằng dao động kí (mục III.3, thí nghiệm 1–3) | [Siêu Trộm Lissajous](https://cuhpvn.github.io/game-vat-ly/trom-lissajous.html) | Phá khoá trong Skyrim (Bethesda); Trò "được ăn cả, ngã về không" | Giải đố |
+| 75 | Tài liệu thực hành, Bài 4: Cộng hưởng RLC nối tiếp và LC song song (mục III.3, thí nghiệm 4; đọc thêm Chuyên đề Vật lí 12, Bài 2) | [Tháp Cộng Hưởng](https://cuhpvn.github.io/game-vat-ly/cong-huong.html) | Vampire Survivors (poncle); Peggle (PopCap) | Chiến thuật |
+| 76 | Chuyên đề Vật lí 12, Bài 2: Đoạn mạch điện xoay chiều RLC mắc nối tiếp. Tài liệu thực hành, Bài 4: LC nối tiếp và song song (phần cảm kháng và dung kháng; mục III.3, thí nghiệm 4) | [Tín Hiệu Vượt Ải](https://cuhpvn.github.io/game-vat-ly/vuot-ai.html) | Geometry Dash (RobTop), màn bay hình sóng; Jetpack Joyride (Halfbrick) | Chơi nhanh |
+| 77 | Chuyên đề Vật lí 12, Bài 2: Đoạn mạch điện xoay chiều RLC mắc nối tiếp (phần giản đồ vectơ) | [Bài Vectơ](https://cuhpvn.github.io/game-vat-ly/bai-vecto.html) | Balatro (LocalThunk); Slay the Spire (Mega Crit) | Chiến thuật |
+| 78 | Tài liệu thực hành, Bài 4: Vai trò của R, L, C và chu kì dao động riêng (phần cơ sở lí thuyết) | [Bầy Nhiễu](https://cuhpvn.github.io/game-vat-ly/bay-nhieu.html) | Vampire Survivors (poncle); Brotato (Blobfish) | Chiến thuật |
+| 79 | Tài liệu thực hành, Bài 4: Dao động kí, đo dao động trong mạch RLC (ôn cả bài) | [Thí Nghiệm 5 Giây](https://cuhpvn.github.io/game-vat-ly/nam-giay.html) | WarioWare (Nintendo); Dumb Ways to Die (Metro Trains Melbourne) | Chơi nhanh |
+| 80 | Tài liệu thực hành, Bài 4: Chu kì dao động riêng của mạch LC (phần cơ sở lí thuyết) | [Săn Kho Báu](https://cuhpvn.github.io/game-vat-ly/do-kim-loai.html) | SteamWorld Dig (Image & Form); Dave the Diver (Mintrocket) | Xoay xở |
 
 ## Lực, sóng và nam châm
 
@@ -135,8 +135,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Cá cắn rồi thì **giữ** để cuộn dây. Lực kế bên phải vào vùng đỏ là sắp đứt, **nhả** ra ngay.
 - Thả càng sâu cá càng to và càng khoẻ. Cứ ba con thì ghé tiệm nâng đồ một lần.
 - Kiến thức nằm ở đâu: Lực căng tính bằng độ giãn nhân độ cứng, cập nhật từng khoảnh khắc. Sức cá và giới hạn đứt dây là số bịa để chơi cho vui.
-- Lấy ý tưởng từ: *Ridiculous Fishing (Vlambeer)* (thả lưỡi câu xuống thật sâu, càng sâu càng gặp cá quý); *Sega Bass Fishing (Sega)* (canh lực căng dây khi cá vùng vẫy).
-- Điểm khác biệt: Thanh lực căng là một cái lực kế lò xo thật, chia vạch niutơn và giãn đúng theo lực. Cần câu cong bao nhiêu thì số chỉ bấy nhiêu.
+- Lấy ý từ: *Ridiculous Fishing (Vlambeer)* (thả lưỡi câu xuống thật sâu, càng sâu càng gặp cá quý); *Sega Bass Fishing (Sega)* (canh lực căng dây khi cá vùng vẫy).
+- Điểm riêng: Thanh lực căng là một cái lực kế lò xo thật, chia vạch niutơn và giãn đúng theo lực. Cần câu cong bao nhiêu thì số chỉ bấy nhiêu.
 - Hợp với: khéo tay. Người thích game thư giãn nhưng vẫn cần khéo tay, trẻ từ lớp 6.
 
 ### KHTN 6, Bài 44: Lực ma sát
@@ -180,8 +180,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Bi đang trượt thì **giữ** để quét: băng trơn hơn, ma sát giảm, bi đi xa và thẳng hơn.
 - Hết bi mới tính điểm: chỉ bên có viên gần tâm nhất được ăn. Phím **E** để đổi chiều xoáy.
 - Kiến thức nằm ở đâu: Bi giảm tốc đều trên cùng một loại băng, quét băng làm ma sát còn một nửa. Con số một nửa là để chơi, ngoài đời quét băng chỉ giảm được ít hơn.
-- Lấy ý tưởng từ: *Mario & Sonic tại Thế vận hội mùa đông (Sega)* (ném bi đá rồi quét băng cho nó đi tới); *8 Ball Pool (Miniclip)* (đấu theo lượt, tính đường va chạm).
-- Điểm khác biệt: Bạn điều khiển ma sát chứ không điều khiển viên bi. Băng nhám và băng bóng đổi chỗ mỗi ván, và máy cũng phải tính theo đúng mặt băng đó.
+- Lấy ý từ: *Mario & Sonic tại Thế vận hội mùa đông (Sega)* (ném bi đá rồi quét băng cho nó đi tới); *8 Ball Pool (Miniclip)* (đấu theo lượt, tính đường va chạm).
+- Điểm riêng: Bạn điều khiển ma sát chứ không điều khiển viên bi. Băng nhám và băng bóng đổi chỗ mỗi ván, và máy cũng phải tính theo đúng mặt băng đó.
 - Hợp với: chiến thuật. Người thích đấu trí từng lượt, chơi thong thả, từ lớp 6 trở lên.
 
 ### KHTN 6, Bài 45: Lực cản của nước
@@ -221,8 +221,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - **Giữ** chuột để phồng to và xù gai. Kẻ săn mồi lao vào là bị đâm, phồng sát nút thì gấp đôi điểm.
 - Gặp lưới thì phải thon lại mới chui lọt. Vòng quanh mình là hơi, hết hơi thì xẹp.
 - Kiến thức nằm ở đâu: Game cho lực cản tỉ lệ với diện tích và với bình phương tốc độ. Phần diện tích có trong sách, phần bình phương là kiến thức mở rộng. Phồng lên thì mặt cản gấp sáu lần, con số này được chọn cho dễ thấy.
-- Lấy ý tưởng từ: *Feeding Frenzy (Sprout Games)* (bơi khắp nơi ăn con nhỏ, né con to); *Cuphead (Studio MDHR)* (đỡ đòn sát nút thì được thưởng).
-- Điểm khác biệt: Hai dáng người là hai bộ lực cản khác nhau thật sự. Phồng lên là phanh gấp, là áo giáp, mà cũng là lúc dễ mắc lưới nhất.
+- Lấy ý từ: *Feeding Frenzy (Sprout Games)* (bơi khắp nơi ăn con nhỏ, né con to); *Cuphead (Studio MDHR)* (đỡ đòn sát nút thì được thưởng).
+- Điểm riêng: Hai dáng người là hai bộ lực cản khác nhau thật sự. Phồng lên là phanh gấp, là áo giáp, mà cũng là lúc dễ mắc lưới nhất.
 - Hợp với: chơi nhanh. Trẻ em và người thích phản xạ nhanh, chơi bằng một ngón tay cũng được.
 
 ### KHTN 6, Bài 48 và 49: Sự chuyển hoá năng lượng, năng lượng hao phí
@@ -267,8 +267,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Mỗi máy đổi một dạng thành dạng khác: màu nửa trái là dạng nhận vào, nửa phải là dạng cho ra.
 - Lần đổi nào cũng hao một ít thành nhiệt. Đi đường dài thì khách nhận ít và xưởng nóng dần, nóng quá là mất mạng.
 - Kiến thức nằm ở đâu: Mỗi máy có hiệu suất riêng, làm tròn theo máy thật. Tấm pin mặt trời được nới từ khoảng 20% lên 50% cho dễ chơi. Xưởng nóng lên theo đúng số jun hao phí.
-- Lấy ý tưởng từ: *Overcooked (Ghost Town Games)* (khách sốt ruột, làm nhanh kẻo họ bỏ đi); *Flow Free (Big Duck Games)* (kéo một đường liền, tránh chỗ vướng).
-- Điểm khác biệt: Không có công thức để thuộc: bạn tự tìm đường đổi năng lượng, và mỗi jun bị hao đều hiện ra thành nhiệt làm nóng xưởng.
+- Lấy ý từ: *Overcooked (Ghost Town Games)* (khách sốt ruột, làm nhanh kẻo họ bỏ đi); *Flow Free (Big Duck Games)* (kéo một đường liền, tránh chỗ vướng).
+- Điểm riêng: Không có công thức để thuộc: bạn tự tìm đường đổi năng lượng, và mỗi jun bị hao đều hiện ra thành nhiệt làm nóng xưởng.
 - Hợp với: xoay xở. Người thích game phục vụ khách, học sinh lớp 6 học về các dạng năng lượng.
 
 ### KHTN 7, Bài 2: Nguyên tử
@@ -312,8 +312,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Cân bên trái phải về 0 thì mới được **thả tay**. Từ 6 ô trở lên sẽ rơi thêm ô sét.
 - Ô có số ở góc là sắp phóng điện: dọn nó trước khi số đếm về 0. Phím **E** để xin gợi ý.
 - Kiến thức nằm ở đâu: Số trên hạt là điện tích, cộng trừ đúng như thật. Các ô +2, −3 là nhóm hạt gộp lại cho nhanh. Ô sét và lượt nối là luật chơi.
-- Lấy ý tưởng từ: *Two Dots (Playdots)* (kéo ngón tay nối các chấm, có số lượt mỗi bàn); *Best Fiends (Seriously)* (chuỗi càng dài thưởng càng lớn).
-- Điểm khác biệt: Không ghép cùng màu mà ghép cho tổng bằng 0. Một hạt −3 lẻ loi thành cơ hội gom ba hạt cộng để kéo chuỗi dài.
+- Lấy ý từ: *Two Dots (Playdots)* (kéo ngón tay nối các chấm, có số lượt mỗi bàn); *Best Fiends (Seriously)* (chuỗi càng dài thưởng càng lớn).
+- Điểm riêng: Không ghép cùng màu mà ghép cho tổng bằng 0. Một hạt −3 lẻ loi thành cơ hội gom ba hạt cộng để kéo chuỗi dài.
 - Hợp với: giải đố. Người chơi ghép hình trên điện thoại, học sinh mới làm quen số âm.
 
 ### KHTN 7, Bài 8: Tốc độ chuyển động
@@ -359,8 +359,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Vạch xanh trên thước là khoảng tốc độ tới ngã tư đúng lúc đèn xanh. Giữ kim trong đó.
 - Vượt xe chậm, nhặt hộp cơm để thêm giờ. Hết giờ hoặc hết mạng thì nghỉ.
 - Kiến thức nằm ở đâu: Khoảng tốc độ xanh trên thước được tính bằng v = s/t từ quãng đường còn lại và giờ bật đèn. Tốc độ các xe lấy theo bảng 8.2 trong sách. Xe trong game đi được tới 28 m/s, ra đường thật thì phải theo biển báo và giữ khoảng cách.
-- Lấy ý tưởng từ: *Traffic Rider (Soner Kara)* (lách qua xe chậm ở khoảng cách sát sạt); *Crazy Taxi (Hitmaker)* (đồng hồ chạy lùi, tới nơi thì được cộng giờ).
-- Điểm khác biệt: Phóng hết ga không phải cách thắng. Đi đúng tốc độ thì đèn nào tới nơi cũng vừa xanh, cảm giác rất đã.
+- Lấy ý từ: *Traffic Rider (Soner Kara)* (lách qua xe chậm ở khoảng cách sát sạt); *Crazy Taxi (Hitmaker)* (đồng hồ chạy lùi, tới nơi thì được cộng giờ).
+- Điểm riêng: Phóng hết ga không phải cách thắng. Đi đúng tốc độ thì đèn nào tới nơi cũng vừa xanh, cảm giác rất đã.
 - Hợp với: chơi nhanh. Người thích lái xe nhưng muốn dùng đầu, học sinh lớp 7.
 
 ### KHTN 7, Bài 10: Đồ thị quãng đường – thời gian
@@ -404,8 +404,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Dấu **✕** đỏ là chỗ hai tàu sẽ đâm nhau. Cắt nhau trong dải xanh thì một tàu rẽ vào đường tránh của ga, mỗi ga chứa được ba tàu.
 - **Kéo** một đường sang phải để tàu đó chờ thêm ở ga trước. Chờ ít thì điểm cao.
 - Kiến thức nằm ở đâu: Tàu chạy đều giữa hai ga nên các đoạn đều thẳng, đúng như sách. Thời gian khởi hành và dừng được bỏ qua. Mỗi đường trên giấy là điểm giữa của đoàn tàu; tàu có chiều dài nên hai mũi tàu chạm nhau sớm hơn chỗ cắt một chút. Một phút trong game là một giây thật.
-- Lấy ý tưởng từ: *Mini Metro (Dinosaur Polo Club)* (bản đồ tối giản, tàu dày dần lên); *Conduct THIS! (Northplay)* (cho tàu dừng đúng lúc để khỏi đâm nhau).
-- Điểm khác biệt: Bạn không lái tàu mà sửa đồ thị quãng đường – thời gian. Nhìn thấy tai nạn trước cả chục giây, đúng cách người điều độ đường sắt làm việc.
+- Lấy ý từ: *Mini Metro (Dinosaur Polo Club)* (bản đồ tối giản, tàu dày dần lên); *Conduct THIS! (Northplay)* (cho tàu dừng đúng lúc để khỏi đâm nhau).
+- Điểm riêng: Bạn không lái tàu mà sửa đồ thị quãng đường – thời gian. Nhìn thấy tai nạn trước cả chục giây, đúng cách người điều độ đường sắt làm việc.
 - Hợp với: giải đố. Người thích sắp xếp và lập kế hoạch, dân mê tàu hoả.
 
 ### KHTN 7, Bài 12: Sóng âm. Bài 13: Độ to và độ cao của âm
@@ -449,8 +449,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Nghe nốt mẫu trước. Nước dâng thì cột khí ngắn lại, tiếng cao dần, kim đồng hồ chạy lên.
 - Chai thắt cổ thì nước dâng nhanh hơn. Đổ đúng cả bài thì được nghe dàn chai hát lại.
 - Kiến thức nằm ở đâu: Mực nước quyết định chiều dài cột khí, chiều dài cột khí quyết định nốt nhạc. Lúc hát lại, mỗi chai phát đúng tần số bạn đã rót.
-- Lấy ý tưởng từ: *Perfect Slices và các game "canh vừa đủ" trên điện thoại* (giữ rồi nhả đúng lúc, xong ngay trong vài giây); *Rhythm Heaven (Nintendo)* (mỗi thao tác đúng góp một nốt vào bài hát).
-- Điểm khác biệt: Bạn chơi bằng tai: tiếng rót nước cao dần báo sắp tới vạch. Chai rót lệch thì lúc hát lại nghe lệch thật, nên lỗi của mình thành trò cười.
+- Lấy ý từ: *Perfect Slices và các game "canh vừa đủ" trên điện thoại* (giữ rồi nhả đúng lúc, xong ngay trong vài giây); *Rhythm Heaven (Nintendo)* (mỗi thao tác đúng góp một nốt vào bài hát).
+- Điểm riêng: Bạn chơi bằng tai: tiếng rót nước cao dần báo sắp tới vạch. Chai rót lệch thì lúc hát lại nghe lệch thật, nên lỗi của mình thành trò cười.
 - Hợp với: chơi nhanh. Học sinh lớp 7, trẻ em chơi cùng bố mẹ, lớp học có loa.
 
 ### KHTN 7, Bài 14: Phản xạ âm, chống ô nhiễm tiếng ồn
@@ -495,8 +495,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Tiếng dội soi sáng vách đá. Rêu mềm nuốt âm nên chỉ hiện lờ mờ, coi chừng.
 - Ăn ngài để khỏi đói. Gần cú mèo thì kêu ít thôi: nghe ba lần là nó thức dậy đuổi bạn.
 - Kiến thức nằm ở đâu: Dơi chỉ thấy đường khi sóng âm chạm vách và dội lại. Vách đá sáng rõ, rêu mềm gần như không dội nên rất dễ đâm phải.
-- Lấy ý tưởng từ: *Dark Echo (RAC7 Games)* (vẽ âm thanh thành tia sáng trong bóng tối); *Flappy Bird (dotGears)* (bay qua hang hẹp, ván ngắn, thua là chơi lại ngay).
-- Điểm khác biệt: Mỗi tiếng kêu cho bạn nhìn thấy đường nhưng cũng đánh thức cú mèo. Vách đá dội âm rõ, rêu mềm nuốt âm: vật liệu quyết định bạn có thấy bẫy hay không.
+- Lấy ý từ: *Dark Echo (RAC7 Games)* (vẽ âm thanh thành tia sáng trong bóng tối); *Flappy Bird (dotGears)* (bay qua hang hẹp, ván ngắn, thua là chơi lại ngay).
+- Điểm riêng: Mỗi tiếng kêu cho bạn nhìn thấy đường nhưng cũng đánh thức cú mèo. Vách đá dội âm rõ, rêu mềm nuốt âm: vật liệu quyết định bạn có thấy bẫy hay không.
 - Hợp với: khéo tay. Học sinh lớp 7 học bài phản xạ âm, người thích game không khí tối và căng.
 
 ### KHTN 7, Bài 15: Năng lượng ánh sáng. Tia sáng, vùng tối
@@ -536,8 +536,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Ánh sáng đi thẳng nên sau thùng gỗ là vùng tối. Bị soi thì thanh trên đầu đầy dần, đầy là bị tóm.
 - Bí quá thì **giữ** chuột để chui vào hộp giấy. Lấy đủ cá rồi chạy ra cửa.
 - Kiến thức nằm ở đâu: Vùng sáng được tính bằng cách kẻ tia từ đèn tới từng góc thùng, đúng luật truyền thẳng. Đèn ống được chia thành năm điểm sáng. Mèo bị phát hiện nhanh hay chậm là luật chơi.
-- Lấy ý tưởng từ: *Metal Gear (Konami)* (lén sau lưng lính gác, chui vào thùng giấy khi bí); *Robbery Bob (Level Eight)* (lẻn vào nhà, lấy đủ đồ rồi chuồn).
-- Điểm khác biệt: Bóng tối được tính từ đường đi của tia sáng, không vẽ sẵn. Đèn ống tạo ra dải nửa tối, đứng đó chỉ an toàn một nửa.
+- Lấy ý từ: *Metal Gear (Konami)* (lén sau lưng lính gác, chui vào thùng giấy khi bí); *Robbery Bob (Level Eight)* (lẻn vào nhà, lấy đủ đồ rồi chuồn).
+- Điểm riêng: Bóng tối được tính từ đường đi của tia sáng, không vẽ sẵn. Đèn ống tạo ra dải nửa tối, đứng đó chỉ an toàn một nửa.
 - Hợp với: khéo tay. Người thích hồi hộp mà không thích bắn nhau, học sinh lớp 7.
 
 ### KHTN 7, Bài 16: Sự phản xạ ánh sáng
@@ -581,8 +581,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Tia sáng bật ra với góc phản xạ bằng góc tới, nên phải chĩa gương vào chính giữa đom đóm và con ma.
 - Ma sương làm gương mờ, tia sáng toả lung tung. **Giữ chuột** để lau.
 - Kiến thức nằm ở đâu: Hướng tia phản xạ được tính đúng theo định luật. Sức nóng của tia sáng và chuyện đèn đom đóm trị được ma là bịa cho vui.
-- Lấy ý tưởng từ: *Luigi's Mansion (Nintendo)* (dùng ánh sáng để trị ma); *The Legend of Zelda: Ocarina of Time (Nintendo)* (khiên gương hắt tia sáng vào mục tiêu).
-- Điểm khác biệt: Không được ngắm thẳng vào kẻ địch. Phải ngắm vào chính giữa nguồn sáng và mục tiêu, mà nguồn sáng lại luôn di chuyển.
+- Lấy ý từ: *Luigi's Mansion (Nintendo)* (dùng ánh sáng để trị ma); *The Legend of Zelda: Ocarina of Time (Nintendo)* (khiên gương hắt tia sáng vào mục tiêu).
+- Điểm riêng: Không được ngắm thẳng vào kẻ địch. Phải ngắm vào chính giữa nguồn sáng và mục tiêu, mà nguồn sáng lại luôn di chuyển.
 - Hợp với: chơi nhanh. Người thích phản xạ nhanh, học sinh lớp 7.
 
 ### KHTN 7, Bài 17: Ảnh của vật qua gương phẳng
@@ -626,8 +626,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Muốn nhặt ngọc thì đưa ảnh của bạn tới trùng ảnh của viên ngọc.
 - **Bấm** để soi thấy hết trong chốc lát. Càng về sau gương càng xoay.
 - Kiến thức nằm ở đâu: Vị trí của ảnh đúng theo phép đối xứng, kể cả khi gương xoay. Ma và ngọc chỉ hiện trong gương là luật chơi, ngoài đời vật nào có ảnh thì cũng nhìn thấy được trực tiếp.
-- Lấy ý tưởng từ: *Pac-Man (Namco)* (nhặt đồ trong lúc bị ma đuổi); *Nhà gương ở hội chợ* (nhìn đâu cũng thấy mình mà không biết đi lối nào).
-- Điểm khác biệt: Thứ cần nhặt và thứ cần tránh đều vô hình ở phía thật. Phải lật ngược hình trong đầu, và cái gương còn xoay dần.
+- Lấy ý từ: *Pac-Man (Namco)* (nhặt đồ trong lúc bị ma đuổi); *Nhà gương ở hội chợ* (nhìn đâu cũng thấy mình mà không biết đi lối nào).
+- Điểm riêng: Thứ cần nhặt và thứ cần tránh đều vô hình ở phía thật. Phải lật ngược hình trong đầu, và cái gương còn xoay dần.
 - Hợp với: khéo tay. Người thích thử thách trí não, chơi từng ván ngắn.
 
 ### KHTN 7, Bài 18 và 19: Nam châm, từ trường
@@ -667,9 +667,9 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - **Bấm chuột** hoặc **Space** để đổi cực N và S.
 - Cùng màu với ray thì bị đẩy ra, khác màu thì bị hút vào. Càng gần lực càng mạnh.
 - Né đá, nhặt sao, bay sát ray để ăn thêm điểm. Qua vạch vàng là hai ray đổi cực cho nhau.
-- Kiến thức nằm ở đâu: Phi thuyền đổi cực bằng một nút: khác cực thì bị cọc hút vào, cùng cực thì bị đẩy ra. Càng gần cọc lực càng mạnh.
-- Lấy ý tưởng từ: *Flappy Bird (dotGears)* (một nút, khó ngay từ giây đầu); *Ikaruga (Treasure)* (đổi cực để biến thứ nguy hiểm thành có lợi).
-- Điểm khác biệt: Nút bấm không làm tàu bay lên mà đổi cực N/S. Cùng một cọc nam châm, lúc là lực kéo, lúc là lực đẩy.
+- Kiến thức nằm ở đâu: Phi thuyền đổi cực bằng một nút: khác cực thì bị ray hút vào, cùng cực thì bị ray đẩy ra. Càng gần ray lực càng mạnh.
+- Lấy ý từ: *Flappy Bird (dotGears)* (một nút, khó ngay từ giây đầu); *Ikaruga (Treasure)* (đổi cực để biến thứ nguy hiểm thành có lợi).
+- Điểm riêng: Nút bấm không làm tàu bay lên mà đổi cực N/S. Cùng một đường ray, lúc thì hút bạn vào, lúc thì đẩy bạn ra.
 - Hợp với: chơi nhanh. Người chơi điện thoại lúc chờ xe, học sinh lớp 7 học bài nam châm.
 
 ### KHTN 7, Bài 20: Chế tạo nam châm điện đơn giản
@@ -709,8 +709,8 @@ Lớp 6 và 7. Lò xo, ma sát, lực cản, tốc độ, rồi tới âm, ánh 
 - Thả sắt vào thùng xe. Nhựa, đồng, gỗ không dính nam châm.
 - Bom vỏ thép thì dính! Cẩu nó sang hố cát bên trái để được cộng giờ.
 - Kiến thức nằm ở đâu: Bật dòng mới hút, ngắt dòng thì rơi. Ba nâng cấp trong game đúng là ba cách làm nam châm điện mạnh lên.
-- Lấy ý tưởng từ: *Máy gắp thú ở khu vui chơi* (cảm giác vừa hụt vừa thèm gắp thêm); *World of Goo (2D Boy)* (vật thể có trọng lượng, văng theo quán tính).
-- Điểm khác biệt: Lực hút bật tắt được, nên có thể quăng cả chùm sắt vào thùng. Ba nâng cấp là ba cách làm nam châm điện mạnh lên ngoài đời.
+- Lấy ý từ: *Máy gắp thú ở khu vui chơi* (cảm giác vừa hụt vừa thèm gắp thêm); *World of Goo (2D Boy)* (vật thể có trọng lượng, văng theo quán tính).
+- Điểm riêng: Lực hút bật tắt được, nên có thể quăng cả chùm sắt vào thùng. Ba nâng cấp là ba cách làm nam châm điện mạnh lên ngoài đời.
 - Hợp với: khéo tay. Trẻ từ lớp 5 trở lên, chơi trên máy chiếu cả lớp cổ vũ cũng vui.
 
 ## Cân bằng lực và mạch điện đầu tiên
@@ -759,8 +759,8 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - **Thả** ra là đi ván to, đáp êm lên gối bông. Đi guốc mà giẫm gối thì mất mạng.
 - **Rê ngang** để chọn ô. Trần gai đuổi theo sau lưng, đừng đứng lại lâu.
 - Kiến thức nằm ở đâu: Áp suất tính đúng bằng lực chia diện tích: guốc 0,01 m², ván 1 m². Lực ép lúc rơi được cho tăng theo tốc độ, đây là ước chừng. Ngưỡng vỡ của gỗ, gạch, bê tông là số chọn cho dễ chơi.
-- Lấy ý tưởng từ: *Helix Jump (H8games)* (rơi xuyên qua từng tầng, tầng nào né tầng nào); *Downwell (Moppin)* (rơi mãi xuống dưới, trên đầu là chuỗi điểm nhân).
-- Điểm khác biệt: Chỉ có một nút, và nút đó đổi diện tích bàn chân. Voi ăn càng nhiều thì đập bê tông càng khoẻ, nhưng gối bông cũng bắt đầu thủng.
+- Lấy ý từ: *Helix Jump (H8games)* (rơi xuyên qua từng tầng, tầng nào né tầng nào); *Downwell (Moppin)* (rơi mãi xuống dưới, trên đầu là chuỗi điểm nhân).
+- Điểm riêng: Chỉ có một nút, và nút đó đổi diện tích bàn chân. Voi ăn càng nhiều thì đập bê tông càng khoẻ, nhưng gối bông cũng bắt đầu thủng.
 - Hợp với: chơi nhanh. Người thích game rơi nhanh, chơi từng ván một hai phút.
 
 ### KHTN 8, Bài 16: Áp suất chất lỏng. Áp suất khí quyển
@@ -804,8 +804,8 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - Mưa làm nước dâng, áp suất tăng thì nút cũ bật ra. Nút nào đỏ thì gia cố thêm.
 - Giữ phím **E** để mở cửa xả: hồ hạ xuống nhưng làng ngập thêm. Chuột đục đập thì gõ nó.
 - Kiến thức nằm ở đâu: Áp suất ở mỗi lỗ tính đúng p = d·h, 10 điểm ảnh là 1 mét. Lượng nước phun tỉ lệ với căn bậc hai của độ sâu, đúng định luật Torricelli ở bậc học cao hơn. Sức giữ của cái nút và lũ chuột là luật chơi.
-- Lấy ý tưởng từ: *Đập chuột ở khu trò chơi* (thấy chỗ nào nhô lên thì lao tới gõ); *FTL (Subset Games)* (chạy đi vá lỗ thủng, chỗ nào nguy thì vá trước).
-- Điểm khác biệt: Cả con đập nối với nhau qua mực nước. Mở cửa xả thì mọi lỗ đều phun yếu đi, đổi lại làng ngập thêm, và bạn phải tự chọn lúc nào đáng.
+- Lấy ý từ: *Đập chuột ở khu trò chơi* (thấy chỗ nào nhô lên thì lao tới gõ); *FTL (Subset Games)* (chạy đi vá lỗ thủng, chỗ nào nguy thì vá trước).
+- Điểm riêng: Cả con đập nối với nhau qua mực nước. Mở cửa xả thì mọi lỗ đều phun yếu đi, đổi lại làng ngập thêm, và bạn phải tự chọn lúc nào đáng.
 - Hợp với: xoay xở. Người thích cảm giác xoay xở nhiều việc một lúc.
 
 ### KHTN 8, Bài 17: Lực đẩy Archimedes
@@ -851,8 +851,8 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - **Rê chuột** sang trái phải để lái. Đem đồ lên mặt nước là bán được.
 - Mũi tên xanh là lực đẩy, đỏ là trọng lượng. Chở quá nặng thì vứt bớt bằng phím **E**.
 - Kiến thức nằm ở đâu: Lực đẩy, trọng lượng và gia tốc tính đúng công thức, hai mũi tên dài đúng tỉ lệ. Khối lượng đồ vật được chọn cho dễ chơi, chênh lệch nước mặn được phóng to từ khoảng 3% lên 10%.
-- Lấy ý tưởng từ: *Motherload (XGen Studios)* (đi xuống sâu lấy đồ quý, về bán rồi nâng cấp); *Subnautica (Unknown Worlds)* (ham thêm một món thì hết dưỡng khí).
-- Điểm khác biệt: Không có nút lên xuống. Bạn chỉ đổi trọng lượng của tàu, còn nổi hay chìm là do lực đẩy của nước quyết định, và mỗi thỏi vàng nhặt lên làm tàu ì hơn thấy rõ.
+- Lấy ý từ: *Motherload (XGen Studios)* (đi xuống sâu lấy đồ quý, về bán rồi nâng cấp); *Subnautica (Unknown Worlds)* (ham thêm một món thì hết dưỡng khí).
+- Điểm riêng: Không có nút lên xuống. Bạn chỉ đổi trọng lượng của tàu, còn nổi hay chìm là do lực đẩy của nước quyết định, và mỗi thỏi vàng nhặt lên làm tàu ì hơn thấy rõ.
 - Hợp với: xoay xở. Người thích khám phá và tính toán lời lỗ.
 
 ### KHTN 8, Bài 18 và 19: Moment lực, đòn bẩy
@@ -897,8 +897,8 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - Số trên con thú là cân nặng, số dưới thanh là khoảng cách tới trục. Nhân hai số lại, bên trái bằng bên phải thì thăng bằng.
 - Gom càng nhiều con rồi mới cho thăng bằng thì càng nhiều điểm. Phím **E** để đổi con sắp nhảy.
 - Kiến thức nằm ở đâu: Phép nhân cân nặng với khoảng cách là đúng luật moment. Bỏ qua trọng lượng của thanh gỗ, kể cả khi trục lệch khỏi giữa. Voi chỉ nặng gấp tám lần chuột là để tính nhẩm cho dễ.
-- Lấy ý tưởng từ: *Tricky Towers (WeirdBeard)* (xếp đồ lên cao mà không được đổ); *Trò bập bênh ở sân trường* (bạn nhỏ ngồi xa nâng được bạn to ngồi gần).
-- Điểm khác biệt: Cho thăng bằng sớm thì an toàn, chờ thêm vài con nữa thì điểm cao gấp nhiều lần. Về sau trục quay lệch khỏi giữa nên hai bên không còn đều.
+- Lấy ý từ: *Tricky Towers (WeirdBeard)* (xếp đồ lên cao mà không được đổ); *Trò bập bênh ở sân trường* (bạn nhỏ ngồi xa nâng được bạn to ngồi gần).
+- Điểm riêng: Cho thăng bằng sớm thì an toàn, chờ thêm vài con nữa thì điểm cao gấp nhiều lần. Về sau trục quay lệch khỏi giữa nên hai bên không còn đều.
 - Hợp với: giải đố. Người thích tính nhẩm, học sinh lớp 8, chơi cả nhà cùng góp ý.
 
 ### KHTN 8, Bài 20: Hiện tượng nhiễm điện do cọ xát
@@ -938,8 +938,8 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - Lăn trên thảm len để tích điện. Càng nhiều điện, đồ bị hút từ càng xa.
 - Chạm kim loại là mất sạch điện. Tích quá đầy thì phóng tia lửa, rơi bớt đồ.
 - Kiến thức nằm ở đâu: Lăn trên thảm len để tích điện, điện càng nhiều thì hút đồ càng xa. Chạm kim loại là mất sạch điện, tích quá đầy thì phóng tia lửa.
-- Lấy ý tưởng từ: *Katamari Damacy (Namco)* (lăn, dính đồ, to dần lên); *Hole.io (Voodoo)* (ván hai phút, dọn sạch bản đồ).
-- Điểm khác biệt: Phải lăn trên thảm len để tích điện thì mới hút được đồ, và phải tránh kim loại vì chạm vào là mất sạch điện.
+- Lấy ý từ: *Katamari Damacy (Namco)* (lăn, dính đồ, to dần lên); *Hole.io (Voodoo)* (ván hai phút, dọn sạch bản đồ).
+- Điểm riêng: Phải lăn trên thảm len để tích điện thì mới hút được đồ, và phải tránh kim loại vì chạm vào là mất sạch điện.
 - Hợp với: chơi nhanh. Người chơi nhanh mọi tuổi, học sinh lớp 8 học bài nhiễm điện.
 
 ### KHTN 8, Bài 21: Dòng điện, nguồn điện
@@ -979,8 +979,8 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - Nối một cực đỏ với một cực xanh là có dòng điện. Ô nào có dòng chạy qua sẽ biến mất, nhánh cụt ở lại.
 - Đèn cho nhiều điểm. Nhiều đường song song thì điện trở nhỏ, điểm nhân lên. Hết chỗ đặt là thua.
 - Kiến thức nằm ở đâu: Mỗi khối là một đoạn dây dẫn. Nối liền hai cực thì có dòng điện, ô nằm trên đường dòng chạy sẽ nổ, còn nhánh cụt và ô gỉ sét thì ở lại.
-- Lấy ý tưởng từ: *Block Blast! (Hungry Studio)* (xếp ba khối một lượt lên bàn 8×8, không bị giục giờ); *Tetris* (cảm giác xoá hàng).
-- Điểm khác biệt: Không cần lấp đầy hàng, chỉ cần nối liền hai cực. Game giải mạch thật: ô có dòng điện chạy qua mới nổ, nhánh cụt ở lại, nhiều nhánh song song thì R nhỏ và điểm nhân lên.
+- Lấy ý từ: *Block Blast! (Hungry Studio)* (xếp ba khối một lượt lên bàn 8×8, không bị giục giờ); *Tetris* (cảm giác xoá hàng).
+- Điểm riêng: Không cần lấp đầy hàng, chỉ cần nối liền hai cực. Game giải mạch thật: ô có dòng điện chạy qua mới nổ, nhánh cụt ở lại, nhiều nhánh song song thì R nhỏ và điểm nhân lên.
 - Hợp với: giải đố. Người thích giải đố thong thả, cả phụ huynh. Đây là thể loại tăng mạnh nhất đầu năm 2026.
 
 ### KHTN 8, Bài 22 và 25: Mạch điện đơn giản, thực hành đo I và U
@@ -1021,8 +1021,8 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - Nối từ cực này của nguồn, qua các nhà, về cực kia rồi bấm **Space** để đóng công tắc.
 - Một mạch qua nhiều nhà được nhiều điểm hơn hẳn. Mạch không qua nhà nào là nổ cầu chì.
 - Kiến thức nằm ở đâu: Phải nối được vòng kín qua nhà thì đèn mới sáng. Nhiều nhà quá thì điện yếu, không qua nhà nào thì nổ cầu chì.
-- Lấy ý tưởng từ: *Pipe Mania (The Assembly Line)* (xoay, ghép ống cho dòng chảy); *Overcooked (Ghost Town Games)* (khách chờ có đồng hồ đếm ngược).
-- Điểm khác biệt: Đường nối phải thành vòng kín quay về nguồn, và một vòng qua nhiều nhà thì điện yếu đi: tham quá là không đóng được mạch.
+- Lấy ý từ: *Pipe Mania (The Assembly Line)* (xoay, ghép ống cho dòng chảy); *Overcooked (Ghost Town Games)* (khách chờ có đồng hồ đếm ngược).
+- Điểm riêng: Đường nối phải thành vòng kín quay về nguồn, và một vòng qua nhiều nhà thì điện yếu đi: tham quá là không đóng được mạch.
 - Hợp với: giải đố. Người thích giải đố có chút áp lực, học sinh lớp 8 học mạch điện.
 
 ### KHTN 8, Bài 23: Tác dụng của dòng điện
@@ -1062,8 +1062,8 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - Thêm máy thì điện trở tăng, dòng yếu đi. Thêm pin thì dòng mạnh lên, quá 4 A là nổ cầu chì.
 - Đèn trị bướm đêm, bình mạ làm mềm giáp bọ hung, rào giật chặn châu chấu. Bấm **E** để bán máy.
 - Kiến thức nằm ở đâu: Mỗi máy là một tác dụng của dòng điện. Dòng trên luống tính bằng U : R nên phải cân giữa số pin và số máy.
-- Lấy ý tưởng từ: *Plants vs. Zombies (PopCap)* (giữ từng luống, mỗi loại cây trị một loại địch); *Kingdom Rush (Ironhide)* (nâng cấp trụ giữa các đợt).
-- Điểm khác biệt: Các trụ trên một luống mắc nối tiếp nên đặt thêm trụ làm cả luống yếu đi, thêm pin thì mạnh lên tới lúc nổ cầu chì. Trụ nào bị gặm đứt là cả luống tắt.
+- Lấy ý từ: *Plants vs. Zombies (PopCap)* (giữ từng luống, mỗi loại cây trị một loại địch); *Kingdom Rush (Ironhide)* (nâng cấp trụ giữa các đợt).
+- Điểm riêng: Các trụ trên một luống mắc nối tiếp nên đặt thêm trụ làm cả luống yếu đi, thêm pin thì mạnh lên tới lúc nổ cầu chì. Trụ nào bị gặm đứt là cả luống tắt.
 - Hợp với: chiến thuật. Người thích thủ thành, học sinh lớp 8 vừa học các tác dụng của dòng điện.
 
 ### KHTN 8, Bài 24: Cường độ dòng điện và hiệu điện thế
@@ -1095,7 +1095,7 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - Vôn kế đo hai đầu một dây dẫn lành trong mạch đang hở chỉ bao nhiêu? *Bằng 0 V, vì hai đầu dây lành có cùng điện thế.*
 - Tám linh kiện nối tiếp, một cái đứt. Cần đo nhiều nhất mấy lần nếu luôn đo ở giữa? *Ba lần: 8 còn 4, còn 2, còn 1.*
 
-**Trong mạch RLC:** Trong tài liệu Bài 4, ta cũng tìm R, L, C chưa biết bằng cách đo và so sánh điện áp trên từng phần tử.
+**Trong mạch RLC:** Bài thực hành về mạch RLC cũng tìm R, L, C chưa biết bằng cách đo và so sánh điện áp trên từng phần tử.
 
 **Game Bệnh Viện Đồ Điện** (suy luận, tranh thời gian)
 
@@ -1103,8 +1103,8 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - Trước chỗ đứt vôn kế chỉ 12 V, sau chỗ đứt chỉ 0 V. **Bấm khúc dây** nằm giữa để hàn.
 - Hàn nhầm chỗ lành thì bệnh nhân bị giật, mất 6 giây. Đèn nào cũng lờ mờ thì thay pin.
 - Kiến thức nằm ở đâu: Mỗi bệnh nhân là một mạch có chỗ đứt. Đặt que đo khéo thì chỉ 2–3 lần đo là tìm ra, đo bừa thì hết giờ.
-- Lấy ý tưởng từ: *Dò mìn (Minesweeper)* (mỗi con số là một manh mối); *Keep Talking and Nobody Explodes (Steel Crate Games)* (máy móc cần xử lí trước khi hết giờ).
-- Điểm khác biệt: Manh mối là số đo vôn kế thật. Biết đo ở giữa là tìm ra chỗ đứt trong 2–3 lần, đúng cách thợ điện làm.
+- Lấy ý từ: *Dò mìn (Minesweeper)* (mỗi con số là một manh mối); *Keep Talking and Nobody Explodes (Steel Crate Games)* (máy móc cần xử lí trước khi hết giờ).
+- Điểm riêng: Manh mối là số đo vôn kế thật. Biết đo ở giữa là tìm ra chỗ đứt trong 2–3 lần, đúng cách thợ điện làm.
 - Hợp với: giải đố. Người thích suy luận. Hợp làm hoạt động khởi động đầu tiết học đo U và I.
 
 ### KHTN 8, Bài 28: Sự truyền nhiệt
@@ -1145,8 +1145,8 @@ Lớp 8. Áp suất, lực đẩy Archimedes, đòn bẩy, truyền nhiệt, r�
 - Số trên bụng là thân nhiệt. Dưới 30 độ thì đông cứng, trên 42 độ thì bỏ đi.
 - Hai con lệch nhau càng nhiều độ thì càng nhiều điểm. Giữ con ấp trứng đủ ấm cho trứng nở.
 - Kiến thức nằm ở đâu: Nhiệt truyền giữa hai con tỉ lệ với độ chênh nhiệt độ, gió lấy nhiệt tỉ lệ với độ chênh so với không khí. Thân nhiệt đổi nhanh hơn ngoài đời hàng trăm lần cho vừa một ván chơi. Bức xạ nhiệt không được tính.
-- Lấy ý tưởng từ: *Bejeweled (PopCap)* (đổi chỗ hai món để ăn điểm); *Phim tài liệu Hành trình của chim cánh cụt* (cả đàn thay phiên nhau đứng vào giữa cho ấm).
-- Điểm khác biệt: Nhiệt độ của từng con được tính từ bạn đứng cạnh và hướng gió, không theo kịch bản. Gió đổi chiều là phải nghĩ lại cả đàn.
+- Lấy ý từ: *Bejeweled (PopCap)* (đổi chỗ hai món để ăn điểm); *Phim tài liệu Hành trình của chim cánh cụt* (cả đàn thay phiên nhau đứng vào giữa cho ấm).
+- Điểm riêng: Nhiệt độ của từng con được tính từ bạn đứng cạnh và hướng gió, không theo kịch bản. Gió đổi chiều là phải nghĩ lại cả đàn.
 - Hợp với: giải đố. Người thích đồ dễ thương, học sinh lớp 8, chơi cùng trẻ nhỏ được.
 
 ## Năng lượng, điện trở, cảm ứng
@@ -1196,8 +1196,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Vạch cam là cơ năng. Càng xuống thấp càng nhanh, leo gần tới vạch là tàu đứng khựng.
 - Leo qua núi, chui dưới dầm, qua cổng đủ tốc độ. Ăn ắc quy xanh để nâng vạch cam lên.
 - Kiến thức nằm ở đâu: Tốc độ tính từ cơ năng còn lại tại từng độ cao, đúng công thức. Ma sát lấy đi một lượng đều theo quãng đường. Ắc quy cộng thêm cơ năng là luật chơi.
-- Lấy ý tưởng từ: *Line Rider (Boštjan Čadež)* (vẽ đường cho nhân vật trượt theo); *RollerCoaster Tycoon (Chris Sawyer)* (tàu lượn đủ đà thì mới qua được đỉnh).
-- Điểm khác biệt: Vẽ ray ngay lúc tàu đang chạy, và luôn thấy vạch cơ năng cùng hai cột động năng, thế năng đổi chỗ cho nhau.
+- Lấy ý từ: *Line Rider (Boštjan Čadež)* (vẽ đường cho nhân vật trượt theo); *RollerCoaster Tycoon (Chris Sawyer)* (tàu lượn đủ đà thì mới qua được đỉnh).
+- Điểm riêng: Vẽ ray ngay lúc tàu đang chạy, và luôn thấy vạch cơ năng cùng hai cột động năng, thế năng đổi chỗ cho nhau.
 - Hợp với: khéo tay. Người thích game sáng tạo và tốc độ, học sinh lớp 9.
 
 ### KHTN 9, Bài 5: Khúc xạ ánh sáng
@@ -1242,8 +1242,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Ánh sáng gãy khúc ở mặt nước nên hình con bọ bị lệch về phía bạn. Hãy ngắm xa hơn hình một chút.
 - Bơi tới ngay bên dưới thì hết lệch, nhưng bắn từ xa được gấp đôi điểm. Thấy vùng đỏ là cò sắp mổ, bơi ra ngay.
 - Kiến thức nằm ở đâu: Chỗ nhìn thấy con bọ được tính bằng đúng định luật khúc xạ với n = 1,33. Tia nước được cho đi thẳng, bỏ qua trọng lực. Cá phun nước ngoài đời cũng phải tự bù độ lệch này.
-- Lấy ý tưởng từ: *Duck Hunt (Nintendo)* (ngắm bắn những con bay ngang); *Hungry Shark Evolution (Ubisoft)* (luôn đói, phải ăn liên tục mới sống).
-- Điểm khác biệt: Mục tiêu bạn thấy không phải là chỗ cần bắn. Độ lệch tính theo định luật khúc xạ và đổi theo chỗ bạn đứng.
+- Lấy ý từ: *Duck Hunt (Nintendo)* (ngắm bắn những con bay ngang); *Hungry Shark Evolution (Ubisoft)* (luôn đói, phải ăn liên tục mới sống).
+- Điểm riêng: Mục tiêu bạn thấy không phải là chỗ cần bắn. Độ lệch tính theo định luật khúc xạ và đổi theo chỗ bạn đứng.
 - Hợp với: khéo tay. Người thích game bắn nhẹ nhàng, học sinh lớp 9.
 
 ### KHTN 9, Bài 6: Phản xạ toàn phần
@@ -1288,8 +1288,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Khúc cong gắt hiện đỏ: ánh sáng rò ra ở đó. Tránh ao và máy xúc.
 - Nhà vừa có mạng thì kéo tiếp từ đó được. Bệnh viện cần ít nhất 85% ánh sáng.
 - Kiến thức nằm ở đâu: Bán kính cong nhỏ nhất tính từ góc tới hạn bằng công thức (R − a)/(R + a) = n₂/n₁, với a là bán kính lõi. Sợi trong game to hơn sợi thật rất nhiều nên chỗ rò nhìn thấy được, tỉ lệ rò là ước chừng.
-- Lấy ý tưởng từ: *Mini Motorways (Dinosaur Polo Club)* (nối nhà mới mọc lên với phần còn lại của thành phố); *Flight Control (Firemint)* (dùng ngón tay vẽ đường đi, càng lúc càng nhiều).
-- Điểm khác biệt: Nét vẽ được chấm bằng vật lí: bán kính cong nhỏ nhất tính từ góc tới hạn của sợi quang, chỗ nào gắt hơn là thấy ánh sáng lọt ra ngay chỗ đó.
+- Lấy ý từ: *Mini Motorways (Dinosaur Polo Club)* (nối nhà mới mọc lên với phần còn lại của thành phố); *Flight Control (Firemint)* (dùng ngón tay vẽ đường đi, càng lúc càng nhiều).
+- Điểm riêng: Nét vẽ được chấm bằng vật lí: bán kính cong nhỏ nhất tính từ góc tới hạn của sợi quang, chỗ nào gắt hơn là thấy ánh sáng lọt ra ngay chỗ đó.
 - Hợp với: xoay xở. Người thích vẽ và sắp xếp, dùng màn hình cảm ứng càng hay.
 
 ### KHTN 9, Bài 7: Lăng kính. Phần màu sắc của vật
@@ -1334,8 +1334,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Dưới đèn đỏ, quả lục và quả lam trông đen thui, y như quả mực. Nhớ xem lúc nãy nó màu gì.
 - Quả mực thì đèn nào cũng đen, chém vào là mất mạng. Phím **E** bật đèn trắng để nhìn cho rõ.
 - Kiến thức nằm ở đâu: Màu được rút gọn còn ba thành phần đỏ, lục, lam bật hoặc tắt. Hoa quả thật phản xạ cả một dải tần số nên dưới đèn đỏ vẫn còn thấy hơi mờ chứ không đen hẳn.
-- Lấy ý tưởng từ: *Fruit Ninja (Halfbrick)* (vung tay chém hoa quả, né bom); *Hue (Fiddlesticks Games)* (đổi màu nền thì đồ vật hiện ra hoặc biến mất).
-- Điểm khác biệt: Quả bom không khác gì hoa quả khi đèn đổi màu. Phải nhớ và suy luận chứ không chỉ nhanh tay.
+- Lấy ý từ: *Fruit Ninja (Halfbrick)* (vung tay chém hoa quả, né bom); *Hue (Fiddlesticks Games)* (đổi màu nền thì đồ vật hiện ra hoặc biến mất).
+- Điểm riêng: Quả bom không khác gì hoa quả khi đèn đổi màu. Phải nhớ và suy luận chứ không chỉ nhanh tay.
 - Hợp với: chơi nhanh. Người chơi điện thoại thích phản xạ nhanh. Người khó phân biệt màu sẽ thấy game này khó.
 
 ### KHTN 9, Bài 8: Thấu kính
@@ -1379,8 +1379,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - **Bấm** khi khung chuyển vàng hoặc xanh. Mờ quá thì đèn chớp không ăn thua.
 - Để thú tới càng gần mới chụp thì càng nhiều điểm, nhưng gần quá là nó húc đổ máy.
 - Kiến thức nằm ở đâu: Vị trí phim tính đúng công thức thấu kính với tiêu cự 50 mm, khoảng cách từ 1,1 tới 10 m. Độ nhoè tỉ lệ với độ lệch của phim. Thú dữ bỏ chạy vì đèn chớp là luật chơi, đừng thử ngoài đời.
-- Lấy ý tưởng từ: *Pokémon Snap (HAL Laboratory)* (chụp thú hoang, chấm điểm từng tấm); *Fatal Frame (Tecmo)* (máy ảnh là vũ khí, để càng gần càng ăn đậm).
-- Điểm khác biệt: Phải tự lấy nét bằng tay theo công thức thấu kính. Thú càng gần thì chỗ ảnh rõ dời càng nhanh, đúng như khi chụp thật.
+- Lấy ý từ: *Pokémon Snap (HAL Laboratory)* (chụp thú hoang, chấm điểm từng tấm); *Fatal Frame (Tecmo)* (máy ảnh là vũ khí, để càng gần càng ăn đậm).
+- Điểm riêng: Phải tự lấy nét bằng tay theo công thức thấu kính. Thú càng gần thì chỗ ảnh rõ dời càng nhanh, đúng như khi chụp thật.
 - Hợp với: khéo tay. Người thích chụp ảnh, người thích cảm giác thót tim.
 
 ### KHTN 9, Bài 10: Kính lúp. Bài tập thấu kính
@@ -1424,8 +1424,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Đối chiếu với tranh truy nã: con gì, màu gì, mũ, kính, ria mép. Đúng thì **bấm**.
 - Phím **E** đổi kính: 3× nhìn được vùng rộng, 6× nhìn được cái ria.
 - Kiến thức nằm ở đâu: Độ phóng đại trong kính đúng bằng số ghi trên vành, tiêu cự tính theo 25 : G. Kính tự nâng dần khi tay rê chậm, bỏ qua ảnh bị méo và mờ ở mép. Kính thật có số bội giác càng lớn thì mặt kính thường càng nhỏ.
-- Lấy ý tưởng từ: *Hidden Folks (Adriaan de Jongh và Sylvain Tegroeg)* (tìm một nhân vật tí xíu giữa đám đông); *Wally ở đâu? (Martin Handford)* (kẻ giống gần hết, chỉ khác một nét).
-- Điểm khác biệt: Hình trong kính được vẽ lại ở đúng tỉ lệ phóng đại, nên nét nhỏ như cái ria chỉ hiện ra khi kính đủ mạnh. Kính mạnh thì vùng nhìn lại hẹp.
+- Lấy ý từ: *Hidden Folks (Adriaan de Jongh và Sylvain Tegroeg)* (tìm một nhân vật tí xíu giữa đám đông); *Wally ở đâu? (Martin Handford)* (kẻ giống gần hết, chỉ khác một nét).
+- Điểm riêng: Hình trong kính được vẽ lại ở đúng tỉ lệ phóng đại, nên nét nhỏ như cái ria chỉ hiện ra khi kính đủ mạnh. Kính mạnh thì vùng nhìn lại hẹp.
 - Hợp với: giải đố. Người thích tìm đồ vật ẩn, chơi chung cả nhà được.
 
 ### KHTN 9, Bài 11: Điện trở, định luật Ohm
@@ -1471,8 +1471,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Ăn bóng đèn thì dây dài ra, điện trở tăng. Đèn đuôi càng sáng, điểm ăn được càng cao.
 - Nhặt đồng (Cu) cho dây to ra, bạc (Ag) dẫn điện tốt hơn, kìm cắt bớt dây. Tránh gỉ sét, đuổi chuột.
 - Kiến thức nằm ở đâu: Rắn chính là sợi dây. Ăn càng nhiều càng dài, điện trở càng lớn và điện càng yếu. Phải nhặt thỏi đồng để dây to ra.
-- Lấy ý tưởng từ: *Rắn săn mồi (Nokia)* (luật ai cũng biết); *Slither.io (Lowtech Studios)* (rê chuột là rắn uốn theo).
-- Điểm khác biệt: Dài ra không chỉ khó tránh mình mà còn làm điện yếu đi thật theo R = ρl/S. Đèn tắt là thua, nên phải nhặt đồng cho dây to ra.
+- Lấy ý từ: *Rắn săn mồi (Nokia)* (luật ai cũng biết); *Slither.io (Lowtech Studios)* (rê chuột là rắn uốn theo).
+- Điểm riêng: Dài ra không chỉ khó tránh mình mà còn làm điện yếu đi thật theo R = ρl/S. Đèn tắt là thua, nên phải nhặt đồng cho dây to ra.
 - Hợp với: chơi nhanh. Ai từng chơi rắn săn mồi, học sinh lớp 9 học điện trở dây dẫn.
 
 ### KHTN 9, Bài 11 và 12: Định luật Ohm, mạch nối tiếp và song song
@@ -1509,7 +1509,7 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Hai điện trở 6 Ω mắc song song tương đương bao nhiêu? *3 Ω.*
 - Mắc thêm một điện trở song song vào mạch thì dòng mạch chính tăng hay giảm? *Tăng, vì điện trở tương đương giảm.*
 
-**Trong mạch RLC:** Bài 4 khảo sát cả hai kiểu mắc: RLC nối tiếp và LC song song. Chúng cộng hưởng ngược nhau: nối tiếp thì dòng lớn nhất, song song thì dòng nhỏ nhất.
+**Trong mạch RLC:** Bài thực hành về mạch RLC khảo sát cả hai kiểu mắc: RLC nối tiếp và LC song song. Chúng cộng hưởng ngược nhau: nối tiếp thì dòng lớn nhất, song song thì dòng nhỏ nhất.
 
 **Game Đấu Bài Ôm** (đấu bài theo lượt)
 
@@ -1517,8 +1517,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Dòng điện các lá cộng lại thành sát thương. Bằng đúng mức cầu chì thì đánh mạnh gấp rưỡi, vượt quá thì nổ.
 - Ôm ở ô đỡ càng lớn thì đòn của địch càng yếu. Bấm **Space** để đóng mạch.
 - Kiến thức nằm ở đâu: Bài đánh mắc song song nên dòng cộng lại, bài đỡ mắc nối tiếp nên ôm cộng lại. Vượt mức cầu chì là nổ.
-- Lấy ý tưởng từ: *Slay the Spire (Mega Crit)* (đấu bài theo lượt, thấy trước đòn của địch, thưởng sau mỗi trận); *Balatro (LocalThunk)* (ghép bài cho khớp một con số để nhân điểm).
-- Điểm khác biệt: Bài không có số sát thương in sẵn. Cùng một lá, mắc song song thì thành đòn đánh, mắc nối tiếp thì thành khiên.
+- Lấy ý từ: *Slay the Spire (Mega Crit)* (đấu bài theo lượt, thấy trước đòn của địch, thưởng sau mỗi trận); *Balatro (LocalThunk)* (ghép bài cho khớp một con số để nhân điểm).
+- Điểm riêng: Bài không có số sát thương in sẵn. Cùng một lá, mắc song song thì thành đòn đánh, mắc nối tiếp thì thành khiên.
 - Hợp với: chiến thuật. Người chơi PC thích roguelike đấu bài, học sinh lớp 9 trở lên.
 
 ### KHTN 9, Bài 13: Năng lượng của dòng điện và công suất điện
@@ -1563,13 +1563,13 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Tổng công suất vượt vạch đỏ thì cầu dao nóng dần rồi nhảy, cả nhà tối om.
 - Chạy sát vạch đỏ mà không quá thì được thưởng. Coi chừng tủ lạnh thỉnh thoảng tự chạy.
 - Kiến thức nằm ở đâu: Khách đòi bật đủ thứ, nhưng tổng công suất không được vượt cầu dao. Biết đồ nào ngốn điện thì xoay xở được.
-- Lấy ý tưởng từ: *Overcooked (Ghost Town Games)* (khách gọi dồn dập, tay làm không kịp); *Diner Dash* (giữ khách khỏi bỏ về).
-- Điểm khác biệt: Thứ thiếu không phải tay mà là công suất. Bật ấm nước thì phải tắt máy sấy, quá mức là cả nhà tối om.
+- Lấy ý từ: *Overcooked (Ghost Town Games)* (khách gọi dồn dập, tay làm không kịp); *Diner Dash* (giữ khách khỏi bỏ về).
+- Điểm riêng: Thứ thiếu không phải tay mà là công suất. Bật ấm nước thì phải tắt máy sấy, quá mức là cả nhà tối om.
 - Hợp với: xoay xở. Người thích game xoay xở, hợp chơi chung với gia đình.
 
 ### KHTN 9, Bài 14: Cảm ứng điện từ, nguyên tắc tạo ra dòng điện xoay chiều
 
-*trang 67–71; nâng cao: Vật lí 12, Bài 17, trang 72. Game: [Hải Đăng Đêm Ma](https://cuhpvn.github.io/game-vat-ly/hai-dang.html)*
+*trang 67–71; đọc thêm Vật lí 12, Bài 17, trang 72. Game: [Hải Đăng Đêm Ma](https://cuhpvn.github.io/game-vat-ly/hai-dang.html)*
 
 **Mục tiêu cần đạt**
 
@@ -1604,8 +1604,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Lắc càng nhanh đèn càng sáng, nhưng lắc quá tay thì cháy bóng.
 - Phía có thuyền chài thì đi chậm thôi, kẻo làm họ chói mắt.
 - Kiến thức nằm ở đâu: Đèn chỉ sáng khi tay đang lắc. Đẩy vào sáng đèn này, rút ra sáng đèn kia, lắc nhanh thì sáng mạnh.
-- Lấy ý tưởng từ: *Plants vs. Zombies (PopCap)* (địch tới theo đợt từ hai phía, chọn nâng cấp); *Luigi's Mansion (Nintendo)* (đuổi ma bằng ánh sáng).
-- Điểm khác biệt: Không có nút bắn. Ánh sáng do tay bạn lắc nam châm sinh ra: ngừng tay là tối, lắc quá tay là cháy bóng.
+- Lấy ý từ: *Plants vs. Zombies (PopCap)* (địch tới theo đợt từ hai phía, chọn nâng cấp); *Luigi's Mansion (Nintendo)* (đuổi ma bằng ánh sáng).
+- Điểm riêng: Không có nút bắn. Ánh sáng do tay bạn lắc nam châm sinh ra: ngừng tay là tối, lắc quá tay là cháy bóng.
 - Hợp với: khéo tay. Người thích hành động có không khí, chơi bằng chuột hoặc ngón tay đều được.
 
 ### KHTN 9, Bài 15: Tác dụng của dòng điện xoay chiều
@@ -1645,8 +1645,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Gõ đúng mã ghi cạnh chữ trên tàu. Tàu có nhiều chữ thì gõ lần lượt từng chữ.
 - Gõ đúng một chữ đủ 3 lần thì tàu giấu mã đi. Nhớ ra được thì điểm cao hơn.
 - Kiến thức nằm ở đâu: Mã Morse trong game là mã quốc tế thật. Thời gian giữ phím được nới rộng hơn chuẩn để người mới theo kịp.
-- Lấy ý tưởng từ: *ZType (PhobosLab)* (gõ đúng chữ trên mục tiêu trước khi nó lao tới); *Duolingo* (chữ mới được lặp lại nhiều, thuộc rồi thì thôi nhắc).
-- Điểm khác biệt: Chơi xong là thuộc mã Morse thật. Gợi ý tự biến mất với từng chữ bạn đã thuộc, không cần chọn độ khó.
+- Lấy ý từ: *ZType (PhobosLab)* (gõ đúng chữ trên mục tiêu trước khi nó lao tới); *Duolingo* (chữ mới được lặp lại nhiều, thuộc rồi thì thôi nhắc).
+- Điểm riêng: Chơi xong là thuộc mã Morse thật. Gợi ý tự biến mất với từng chữ bạn đã thuộc, không cần chọn độ khó.
 - Hợp với: khéo tay. Người thích học một kĩ năng thật, hướng đạo sinh, người thích game một nút.
 
 ### KHTN 9, Bài 17: Một số dạng năng lượng tái tạo
@@ -1692,8 +1692,8 @@ Lớp 9. Cơ năng, khúc xạ và thấu kính, mảnh ghép R, cách nam châm
 - Nước chảy đều, gió lúc có lúc không, nắng mạnh nhất nhưng đêm thì nghỉ. Bình đầy thì điện bỏ phí.
 - Bong bóng thời tiết bay qua thì **bấm ngay**: nguồn đó mạnh gấp ba một lúc.
 - Kiến thức nằm ở đâu: Nắng, gió đổi theo thời gian và hao phí dây tính theo phần trăm. Giá tiền, số kWh và thời gian một ngày chỉ là số để chơi.
-- Lấy ý tưởng từ: *Cookie Clicker (Orteil)* (bấm tay lúc đầu rồi mua máy làm thay); *AdVenture Capitalist (Hyper Hippo)* (chọn mua món nào trước để lớn nhanh nhất).
-- Điểm khác biệt: Có điểm kết: ba phút rưỡi là xong chứ không kéo dài vô tận. Mỗi máy phát có thời tiết riêng, và bạn thấy rõ bao nhiêu điện mất trên dây.
+- Lấy ý từ: *Cookie Clicker (Orteil)* (bấm tay lúc đầu rồi mua máy làm thay); *AdVenture Capitalist (Hyper Hippo)* (chọn mua món nào trước để lớn nhanh nhất).
+- Điểm riêng: Có điểm kết: hơn ba phút là xong chứ không kéo dài vô tận. Mỗi máy phát có thời tiết riêng, và bạn thấy rõ bao nhiêu điện mất trên dây.
 - Hợp với: xoay xở. Người thích game bấm và xây dần, chơi được bằng một tay.
 
 ## Dao động và sóng
@@ -1742,8 +1742,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - **Rê chuột** lên xuống để đổi độ cao. Bay cao được nhân điểm nhưng khó trúng.
 - Tránh cột điện và đàn cò. Bóng bay chở thêm thùng hàng.
 - Kiến thức nằm ở đâu: Thùng hàng rơi đúng công thức, bỏ qua lực cản không khí như sách. Độ cao và tốc độ được thu nhỏ để vừa màn hình. Bè và xuồng trôi là thêm vào cho khó.
-- Lấy ý tưởng từ: *Paperboy (Atari Games)* (vừa chạy vừa ném báo trúng cửa từng nhà); *Canabalt (Adam Saltsman)* (tự chạy tới trước, càng lúc càng nhanh).
-- Điểm khác biệt: Chọn độ cao là chọn mức cược: lên cao nhân ba điểm nhưng thùng rơi lâu hơn, phải thả sớm cả trăm mét.
+- Lấy ý từ: *Paperboy (Atari Games)* (vừa chạy vừa ném báo trúng cửa từng nhà); *Canabalt (Adam Saltsman)* (tự chạy tới trước, càng lúc càng nhanh).
+- Điểm riêng: Chọn độ cao là chọn mức cược: lên cao nhân ba điểm nhưng thùng rơi lâu hơn, phải thả sớm cả trăm mét.
 - Hợp với: chơi nhanh. Người có vài phút rảnh, học sinh lớp 10.
 
 ### Vật lí 10, Bài 28 và 29: Động lượng, định luật bảo toàn động lượng
@@ -1790,8 +1790,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - **Giữ** rồi thả ra để bắn phát nặng: tốn hai viên, giật mạnh gấp ba.
 - Hạ quái để rơi pin, trôi tới nhặt pin thì được thêm đạn và điểm.
 - Kiến thức nằm ở đâu: Độ giật tính đúng V = m·v : M với người 70 kg. Đạn trong game nặng tới 8 kg để giật cho rõ, đạn thật chỉ vài gam nên phải bắn hàng nghìn viên mới được như vậy. Va vào vách trạm thì bật lại chậm hơn, và tốc độ của người bị chặn trên cho dễ điều khiển.
-- Lấy ý tưởng từ: *Asteroids (Atari)* (trôi theo quán tính giữa đám đá bay); *Luftrausers (Vlambeer)* (lái bằng đà, tắt máy vẫn trôi).
-- Điểm khác biệt: Không có nút di chuyển. Viên đạn vừa là vũ khí vừa là chân đi, nên mỗi phát bắn đều phải nghĩ cả hai chuyện.
+- Lấy ý từ: *Asteroids (Atari)* (trôi theo quán tính giữa đám đá bay); *Luftrausers (Vlambeer)* (lái bằng đà, tắt máy vẫn trôi).
+- Điểm riêng: Không có nút di chuyển. Viên đạn vừa là vũ khí vừa là chân đi, nên mỗi phát bắn đều phải nghĩ cả hai chuyện.
 - Hợp với: chơi nhanh. Người chơi quen tay, thích bắn súng, học sinh lớp 10.
 
 ### Vật lí 10, Bài 31 và 32: Động học của chuyển động tròn đều, lực hướng tâm
@@ -1837,8 +1837,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Vòng nhỏ quay nhanh hơn vòng to dù tốc độ bay như nhau, vì v = ω·r.
 - Buông trước khi quay hết một vòng thì được nhân điểm. Cọc nứt chỉ chịu được hai vòng.
 - Kiến thức nằm ở đâu: Tốc độ bay bằng đúng tốc độ lúc quay, hướng bay đúng tiếp tuyến, không có trọng lực. Cọc nứt, bão cát là luật chơi.
-- Lấy ý tưởng từ: *Super Mario Galaxy (Nintendo)* (nhảy từ hành tinh nhỏ này sang hành tinh khác); *Temple Run (Imangi Studios)* (luôn có thứ đuổi sau lưng).
-- Điểm khác biệt: Bóng của nhân vật dưới đất cho thấy chuyển động tròn và dao động điều hoà là một, đúng cách sách lớp 11 định nghĩa pha và tần số góc.
+- Lấy ý từ: *Super Mario Galaxy (Nintendo)* (nhảy từ hành tinh nhỏ này sang hành tinh khác); *Temple Run (Imangi Studios)* (luôn có thứ đuổi sau lưng).
+- Điểm riêng: Bóng của nhân vật dưới đất cho thấy chuyển động tròn và dao động điều hoà là một, đúng cách sách lớp 11 định nghĩa pha và tần số góc.
 - Hợp với: chơi nhanh. Người có vài phút rảnh, chơi bằng một ngón tay.
 
 ### Vật lí 11, Bài 1 tới 3: Dao động điều hoà, vận tốc và gia tốc
@@ -1884,8 +1884,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Nhìn bóng của bánh trên đỉnh tháp mà bấm. Bóng vàng là chuẩn, chuẩn ba lần liền thì bánh nở rộng lại.
 - Mỗi tầng một chu kì T, một biên độ A. Rơi hẳn ra ngoài thì mất một đế dự phòng, hết đế là hết ván.
 - Kiến thức nằm ở đâu: Bánh trượt theo hàm cosin: qua giữa rất nhanh, tới mép thì chậm lại. Muốn thả trúng giữa phải bấm sớm hơn một chút.
-- Lấy ý tưởng từ: *Stack (Ketchapp)* (một chạm, chồng tầng, phần thừa bị cắt).
-- Điểm khác biệt: Bánh không trôi đều mà dao động điều hoà: qua giữa rất nhanh, ra mép thì chậm. Tầng nào cũng có chu kì riêng phải bắt nhịp lại.
+- Lấy ý từ: *Stack (Ketchapp)* (một chạm, chồng tầng, phần thừa bị cắt).
+- Điểm riêng: Bánh không trôi đều mà dao động điều hoà: qua giữa rất nhanh, ra mép thì chậm. Tầng nào cũng có chu kì riêng phải bắt nhịp lại.
 - Hợp với: chơi nhanh. Mọi người, ván dưới một phút, hợp thi điểm trong lớp.
 
 ### Vật lí 11, Bài 4: Bài tập về dao động điều hoà
@@ -1931,8 +1931,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Ở biên kẹo đứng lại một thoáng nên rơi thẳng. Ở giữa kẹo nhanh nhất nên văng xa nhất.
 - Ăn hết sao trên đường bay để được thêm điểm. Đừng để bé quái đói quá lâu.
 - Kiến thức nằm ở đâu: Góc lệch theo đúng hàm cos với ω = √(g/l), viên kẹo rời dây với đúng vận tốc lúc đó rồi rơi theo trọng lực. Biên độ vẽ to hơn góc nhỏ để dễ nhìn.
-- Lấy ý tưởng từ: *Cut the Rope (ZeptoLab)* (cắt dây cho kẹo rơi vào miệng bé quái); *Stack (Ketchapp)* (chỉ một nút, ăn thua ở lúc bấm).
-- Điểm khác biệt: Kẹo rời dây với đúng vận tốc của con lắc lúc đó. Đường chấm báo trước ngắn dần theo màn, cuối cùng bạn đoán được bằng mắt.
+- Lấy ý từ: *Cut the Rope (ZeptoLab)* (cắt dây cho kẹo rơi vào miệng bé quái); *Stack (Ketchapp)* (chỉ một nút, ăn thua ở lúc bấm).
+- Điểm riêng: Kẹo rời dây với đúng vận tốc của con lắc lúc đó. Đường chấm báo trước ngắn dần theo màn, cuối cùng bạn đoán được bằng mắt.
 - Hợp với: chơi nhanh. Mọi lứa tuổi, hợp chơi vài phút trên điện thoại.
 
 ### Vật lí 11, Bài 5: Động năng, thế năng, sự chuyển hoá năng lượng trong dao động điều hoà
@@ -1978,8 +1978,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Đáp xuôi theo sườn dốc thì giữ được đà và nhân điểm. Đáp vào sườn đang lên là bẹp.
 - Giữ nút khi chạm pha lê tím ở đáy dốc để vọt mạnh.
 - Kiến thức nằm ở đâu: Đè xuống lúc xuống dốc để đổi thế năng thành tốc độ, thả ra lúc lên dốc để bay. Đè sai lúc là mất đà.
-- Lấy ý tưởng từ: *Tiny Wings (Andreas Illiger)* (đè để lao xuống dốc, thả để bay lên); *Alto's Adventure (Snowman)* (cảnh tuyết, trượt mãi không dừng).
-- Điểm khác biệt: Có thước đo động năng và thế năng đổi chỗ cho nhau ngay trên màn hình. Pha lê tím nằm ở đáy dốc, đúng chỗ động năng lớn nhất, và chỉ đẩy mạnh khi bạn đang đè.
+- Lấy ý từ: *Tiny Wings (Andreas Illiger)* (đè để lao xuống dốc, thả để bay lên); *Alto's Adventure (Snowman)* (cảnh tuyết, trượt mãi không dừng).
+- Điểm riêng: Có thước đo động năng và thế năng đổi chỗ cho nhau ngay trên màn hình. Pha lê tím nằm ở đáy dốc, đúng chỗ động năng lớn nhất, và chỉ đẩy mạnh khi bạn đang đè.
 - Hợp với: chơi nhanh. Người thích cảm giác trôi, tốc độ. Một ngón tay là chơi được.
 
 ### Vật lí 11, Bài 6: Dao động tắt dần, dao động cưỡng bức, cộng hưởng
@@ -2020,13 +2020,13 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Bấm **E**, **chuột phải** hoặc nút Nhảy để buông tay khi đang văng tới trước.
 - Trên không, **giữ** để bung dù. Nhặt xu, đạp diều, rơi trúng đống rơm để đi tiếp.
 - Kiến thức nằm ở đâu: Nhún đúng nhịp thì đu lên cao dần, sai nhịp thì tự hãm mình. Ngừng nhún là đu tắt dần.
-- Lấy ý tưởng từ: *Learn to Fly (Light Bringer Games)* (phóng xa hơn mỗi lượt nhờ mua nâng cấp); *Trò đu tre hội làng* (bối cảnh Việt Nam).
-- Điểm khác biệt: Lực phóng không phải canh thanh lực mà do bạn nhún đúng nhịp nhiều lần: cộng hưởng là cách chơi, không phải lời giải thích.
+- Lấy ý từ: *Learn to Fly (Light Bringer Games)* (phóng xa hơn mỗi lượt nhờ mua nâng cấp); *Trò đu tre hội làng* (bối cảnh Việt Nam).
+- Điểm riêng: Lực phóng không phải canh thanh lực mà do bạn nhún đúng nhịp nhiều lần: cộng hưởng là cách chơi, không phải lời giải thích.
 - Hợp với: chơi nhanh. Người thích nâng cấp dần, chơi đi chơi lại để phá kỉ lục.
 
-### Vật lí 11, Bài 6: Dao động tắt dần. Tài liệu Bài 4: các chế độ tắt dần của mạch RLC
+### Vật lí 11, Bài 6: Dao động tắt dần. Tài liệu thực hành, Bài 4: Các chế độ tắt dần của mạch RLC
 
-*trang 24–27. Game: [Xe Chở Trứng](https://cuhpvn.github.io/game-vat-ly/xe-trung.html)*
+*trang 24–27; phần cơ sở lí thuyết. Game: [Xe Chở Trứng](https://cuhpvn.github.io/game-vat-ly/xe-trung.html)*
 
 **Mục tiêu cần đạt**
 
@@ -2066,8 +2066,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Gợn thưa dễ cộng hưởng nên cần cứng. Gợn dày thì để mềm cho lò xo nuốt hết. Ổ gà, bậc cao thì để vừa.
 - Tới chợ thì bán trứng, nhận vỉ mới và chọn một món nâng cấp. Hết sạch trứng là thua.
 - Kiến thức nằm ở đâu: Kéo núm giảm xóc theo mặt đường để trứng khỏi vỡ. Mềm quá thì nhún mãi, cứng quá thì xóc thẳng.
-- Lấy ý tưởng từ: *Hill Climb Racing (Fingersoft)* (lái xe trên địa hình gồ ghề, giữ thăng bằng).
-- Điểm khác biệt: Bạn không lái mà chỉnh giảm xóc ngay lúc xe chạy. Mềm quá trứng nhảy mãi, cứng quá trứng nứt vì xóc thẳng.
+- Lấy ý từ: *Hill Climb Racing (Fingersoft)* (lái xe trên địa hình gồ ghề, giữ thăng bằng).
+- Điểm riêng: Bạn không lái mà chỉnh giảm xóc ngay lúc xe chạy. Mềm quá trứng nhảy mãi, cứng quá trứng nứt vì xóc thẳng.
 - Hợp với: khéo tay. Người thích game xe vật lí, một trong những dòng game điện thoại sống lâu nhất.
 
 ### Vật lí 11, Bài 7: Bài tập về sự chuyển hoá năng lượng trong dao động điều hoà
@@ -2113,8 +2113,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Buông khi vừa qua đáy và đang bay chếch lên thì bay xa nhất và được nhân điểm.
 - Cành mục chỉ chịu được hơn một giây. Tránh tổ ong, đừng rơi xuống nước.
 - Kiến thức nằm ở đâu: Mỗi cú đu là một con lắc. Vượn đạp thêm một chút nên không bị tắt dần. Số T trên cành tính theo chiều dài dây lúc đó, đúng nhất khi góc lệch nhỏ.
-- Lấy ý tưởng từ: *Stickman Hook (Madbox)* (giữ để bám, nhả để bay, chơi được bằng một ngón); *Tiny Wings (Andreas Illiger)* (canh đúng lúc đổi độ cao lấy tốc độ).
-- Điểm khác biệt: Sợi dây là con lắc thật: dây dài thì đu chậm, dây ngắn thì đu nhanh, và số đo T hiện ngay trên cành. Buông đẹp là buông lúc động năng còn nhiều nhất.
+- Lấy ý từ: *Stickman Hook (Madbox)* (giữ để bám, nhả để bay, chơi được bằng một ngón); *Tiny Wings (Andreas Illiger)* (canh đúng lúc đổi độ cao lấy tốc độ).
+- Điểm riêng: Sợi dây là con lắc thật: dây dài thì đu chậm, dây ngắn thì đu nhanh, và số đo T hiện ngay trên cành. Buông đẹp là buông lúc động năng còn nhiều nhất.
 - Hợp với: chơi nhanh. Người chơi điện thoại mọi tuổi, học sinh lớp 11 học về con lắc.
 
 ### Vật lí 11, Bài 8: Mô tả sóng
@@ -2159,8 +2159,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - **Giữ rồi nhả** để nhảy xa đúng một bước sóng: lá đó luôn cao thấp y như lá đang đứng.
 - Lá ở đáy sóng thì chìm. Có chỗ mất lá, phải canh trước. Đứng lâu thì cò đuổi tới.
 - Kiến thức nằm ở đâu: Độ cao từng lá tính đúng theo u = A·cos(2πft − 2πx/λ). Cú nhảy xa dài đúng λ, nên lá đích luôn cùng pha với lá đang đứng.
-- Lấy ý tưởng từ: *Crossy Road (Hipster Whale)* (bấm để nhảy một ô, đứng lâu thì bị chim bắt); *Frogger (Konami)* (ếch qua sông trên vật nổi, sai nhịp là ướt).
-- Điểm khác biệt: Cả bàn chơi là một đường sin đang chạy. Cú nhảy xa dài đúng một bước sóng, nên hiểu chữ "cùng pha" là có ngay một đường thoát an toàn.
+- Lấy ý từ: *Crossy Road (Hipster Whale)* (bấm để nhảy một ô, đứng lâu thì bị chim bắt); *Frogger (Konami)* (ếch qua sông trên vật nổi, sai nhịp là ướt).
+- Điểm riêng: Cả bàn chơi là một đường sin đang chạy. Cú nhảy xa dài đúng một bước sóng, nên hiểu chữ "cùng pha" là có ngay một đường thoát an toàn.
 - Hợp với: chơi nhanh. Người chơi web và điện thoại, học sinh lớp 11 hay nhầm bước sóng với chu kì.
 
 ### Vật lí 11, Bài 9: Sóng ngang, sóng dọc, sự truyền năng lượng của sóng cơ
@@ -2205,8 +2205,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Vòng tròn quanh trạm lớn dần rồi đứng yên khi sóng S tới. Tâm chấn nằm đúng trên vòng.
 - **Bấm vào bản đồ** chỗ các vòng cắt nhau. Hai vòng cho hai chỗ: liều đoán sớm hay chờ vòng thứ ba?
 - Kiến thức nằm ở đâu: Game dùng P 6 km/s và S 3,5 km/s, một giây chơi bằng 20 giây thật. Mặt đất được coi là phẳng và đồng đều nên vòng tròn cắt nhau gọn gàng.
-- Lấy ý tưởng từ: *GeoGuessr* (suy luận từ manh mối rồi ghim một điểm lên bản đồ); *Missile Command (Atari)* (giữ cho các thành phố không bị trúng).
-- Điểm khác biệt: Thông tin tới dần theo tốc độ sóng thật. Đợi đủ ba vòng thì chắc chắn, đoán từ hai vòng thì cứu được nhiều người hơn.
+- Lấy ý từ: *GeoGuessr* (suy luận từ manh mối rồi ghim một điểm lên bản đồ); *Missile Command (Atari)* (giữ cho các thành phố không bị trúng).
+- Điểm riêng: Thông tin tới dần theo tốc độ sóng thật. Đợi đủ ba vòng thì chắc chắn, đoán từ hai vòng thì cứu được nhiều người hơn.
 - Hợp với: giải đố. Người thích suy luận nhanh, học sinh lớp 11 học về sóng.
 
 ### Vật lí 11, Bài 10: Thực hành đo tần số của sóng âm
@@ -2243,7 +2243,7 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Một chu kì dài 5 ô, mỗi ô 0,5 ms. Tần số là bao nhiêu? *T = 2,5 ms nên f = 400 Hz.*
 - Gõ âm thoa mạnh hơn thì hình trên màn thay đổi thế nào? *Sóng cao hơn, chu kì không đổi.*
 
-**Trong mạch RLC:** Dao động kí chính là "mắt" để nhìn mạch RLC trong Bài 4. Biết đọc T và biên độ ở đây là dùng được ngay.
+**Trong mạch RLC:** Dao động kí chính là "mắt" để nhìn mạch RLC trong bài thực hành. Biết đọc T và biên độ ở đây là dùng được ngay.
 
 **Game Lướt Sóng Âm** (âm nhạc, né và bắt)
 
@@ -2251,8 +2251,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Rê chuột **ra xa hoặc lại gần** đường giữa để đổi biên độ. Bàn phím: bốn phím mũi tên.
 - Chỉnh cho nét đứt trùng các chấm vàng. Tần số gần đúng thì máy tự khoá nhịp giúp bạn.
 - Kiến thức nằm ở đâu: Rê ngang đổi tần số, rê dọc đổi biên độ. Tần số gần đúng thì máy khoá nhịp, giống núm TRIGGER.
-- Lấy ý tưởng từ: *Guitar Hero (Harmonix)* (bắt nốt theo giai điệu, có chuỗi nhân điểm); *Dao động kí trong phòng thí nghiệm* (màn hình và cách đọc).
-- Điểm khác biệt: Không bấm nốt mà uốn cả đường sóng: rê ngang là cao độ, rê dọc là độ to. Bạn nghe được chính sóng mình đang vẽ.
+- Lấy ý từ: *Guitar Hero (Harmonix)* (bắt nốt theo giai điệu, có chuỗi nhân điểm); *Dao động kí trong phòng thí nghiệm* (màn hình và cách đọc).
+- Điểm riêng: Không bấm nốt mà uốn cả đường sóng: rê ngang là cao độ, rê dọc là độ to. Bạn nghe được chính sóng mình đang vẽ.
 - Hợp với: khéo tay. Người thích game nhạc nhưng ngại bấm nhanh.
 
 ### Vật lí 11, Bài 11: Sóng điện từ, thang sóng điện từ
@@ -2296,8 +2296,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Tia X thấy kim loại, hồng ngoại thấy con vật còn ấm, tử ngoại làm tem thật phát sáng. Thấy đồ cấm thì **bấm vào nó**.
 - Sạch rồi thì bấm **Cho qua** hoặc phím **E**. Đừng rọi tia X lâu vào con vật sống.
 - Kiến thức nằm ở đâu: Chọn đúng loại tia thì mới thấy đúng thứ cần tìm. Tia X xuyên thấu nhưng rọi lâu vào con vật thì bị phạt.
-- Lấy ý tưởng từ: *Papers, Please (Lucas Pope)* (soi giấy tờ, quyết định nhanh trong lúc hàng người dài ra); *Hidden Folks (Adriaan de Jongh)* (tìm vật giấu trong tranh).
-- Điểm khác biệt: Mỗi loại tia cho thấy một lớp khác của cùng chiếc vali. Tia X nhìn rõ nhất nhưng hại con vật, nên phải soi hồng ngoại trước.
+- Lấy ý từ: *Papers, Please (Lucas Pope)* (soi giấy tờ, quyết định nhanh trong lúc hàng người dài ra); *Hidden Folks (Adriaan de Jongh)* (tìm vật giấu trong tranh).
+- Điểm riêng: Mỗi loại tia cho thấy một lớp khác của cùng chiếc vali. Tia X nhìn rõ nhất nhưng hại con vật, nên phải soi hồng ngoại trước.
 - Hợp với: xoay xở. Người thích game tìm đồ và làm thám tử, chơi được cùng gia đình.
 
 ### Vật lí 11, Bài 12: Giao thoa sóng
@@ -2344,8 +2344,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - **Bấm chuột** hoặc **Space** để đổi tần số: các dải lặng thưa ra hoặc dày lại, đủ cho hai ba đàn cùng lúc.
 - Cá sấu tới thì cho nó nằm vào chỗ sóng mạnh nhất tới khi say sóng.
 - Kiến thức nằm ở đâu: Rê chuột là chỉnh độ lệch pha giữa hai máy để dời dải nước lặng tới đàn vịt. Bấm là đổi bước sóng, các dải thưa ra hay dày lại.
-- Lấy ý tưởng từ: *Lemmings (DMA Design)* (không điều khiển con vật, chỉ sửa môi trường cho chúng đi qua).
-- Điểm khác biệt: Công cụ duy nhất là hai nguồn sóng. Bạn tự tay làm ra dải nước lặng bằng giao thoa, hình sóng được tính thật từng điểm ảnh.
+- Lấy ý từ: *Lemmings (DMA Design)* (không điều khiển con vật, chỉ sửa môi trường cho chúng đi qua).
+- Điểm riêng: Công cụ duy nhất là hai nguồn sóng. Bạn tự tay làm ra dải nước lặng bằng giao thoa, hình sóng được tính thật từng điểm ảnh.
 - Hợp với: giải đố. Người thích giải đố nhẹ, hình ảnh êm mắt.
 
 ### Vật lí 11, Bài 13: Sóng dừng
@@ -2391,8 +2391,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Sâu nằm ở bụng sóng bị hất văng, nằm ở nút thì không sao. Hất nhiều con một lần được nhân điểm.
 - Bọ rùa là bạn: chừa cho nó nằm đúng nút. Để sâu gặm đứt dây là thua.
 - Kiến thức nằm ở đâu: Đổi số bụng sóng để hất sâu văng khỏi dây, còn bọ rùa thì phải nằm đúng nút mới an toàn.
-- Lấy ý tưởng từ: *Trò đập chuột ở khu vui chơi* (nhìn đâu đánh đó, càng lúc càng nhanh); *Rhythm Heaven (Nintendo)* (nhịp nhạc đi cùng thao tác).
-- Điểm khác biệt: Một thao tác tác động lên cả sợi dây cùng lúc. Chọn số bụng là chọn chỗ nào bị hất và chỗ nào an toàn.
+- Lấy ý từ: *Trò đập chuột ở khu vui chơi* (nhìn đâu đánh đó, càng lúc càng nhanh); *Rhythm Heaven (Nintendo)* (nhịp nhạc đi cùng thao tác).
+- Điểm riêng: Một thao tác tác động lên cả sợi dây cùng lúc. Chọn số bụng là chọn chỗ nào bị hất và chỗ nào an toàn.
 - Hợp với: khéo tay. Người thích phản xạ, giáo viên dạy sóng dừng cần minh hoạ sống động.
 
 ### Vật lí 11, Bài 15: Thực hành đo tốc độ truyền âm
@@ -2429,7 +2429,7 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - Với f = 500 Hz, đo được l₁ = 16 cm, l₂ = 50 cm. Tính v. *d = 0,34 m nên v = 2 × 0,34 × 500 = 340 m/s.*
 - Thấy chớp, 6 giây sau nghe sấm. Sét cách bao xa? *Khoảng 340 × 6 ≈ 2 km.*
 
-**Trong mạch RLC:** Dò vị trí âm to nhất là dò cộng hưởng bằng tai. Thí nghiệm 4 của Bài 4 làm y như vậy với dòng điện.
+**Trong mạch RLC:** Dò vị trí âm to nhất là dò cộng hưởng bằng tai. Thí nghiệm tìm tần số cộng hưởng của mạch RLC làm y như vậy với dòng điện.
 
 **Game Thợ Săn Sấm** (đếm giây, đoán khoảng cách)
 
@@ -2437,8 +2437,8 @@ Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng h�
 - **Bấm** vào dải sáng, ở vòng đúng bằng số giây vừa đếm: âm đi 340 m mỗi giây, mỗi vòng là một giây.
 - Đoán sai thì dông tiến gần chòi hơn. Sau vài cơn là phải tự đếm, có khi hai ba cơn cùng lúc.
 - Kiến thức nằm ở đâu: Thấy chớp rồi đếm tới lúc nghe sấm để đoán sét ở vòng nào. Đoán sai thì dông tiến lại gần chòi.
-- Lấy ý tưởng từ: *GeoGuessr* (đoán vị trí, càng sát càng nhiều điểm); *Bắn tàu (Battleship)* (đánh dấu lên bản đồ chưa biết).
-- Điểm khác biệt: Manh mối là khoảng im lặng giữa chớp và sấm. Đây là game mà tai và khả năng đếm quan trọng hơn mắt.
+- Lấy ý từ: *GeoGuessr* (đoán vị trí, càng sát càng nhiều điểm); *Bắn tàu (Battleship)* (đánh dấu lên bản đồ chưa biết).
+- Điểm riêng: Manh mối là khoảng im lặng giữa chớp và sấm. Đây là game mà tai và khả năng đếm quan trọng hơn mắt.
 - Hợp với: chơi nhanh. Chơi theo nhóm, cả lớp cùng đếm giây.
 
 ## Điện trường, tụ điện, nguồn điện
@@ -2485,9 +2485,9 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - **Kéo ngược** từ quả bóng rồi thả tay để đánh. Kéo càng dài đánh càng mạnh.
 - Bóng đỏ (+) bị cọc đỏ đẩy, cọc xanh hút. Chạm cọc thì bóng nhiễm điện cùng dấu với cọc và bật ra.
 - Lúc bóng đang lăn, **bấm** một lần để đổi dấu điện tích. Hết gậy là hết ván, vào lỗ được thêm gậy.
-- Kiến thức nằm ở đâu: Bóng mang điện dương: cột dương đẩy, cột âm hút. Đi càng sát cột thì đường bóng càng cong. Chạm cột thì bóng nhiễm điện cùng dấu và bật ra.
-- Lấy ý tưởng từ: *Angry Birds Space (Rovio)* (đường bay cong quanh vật hút); *Desert Golfing (Justin Smith)* (một cú kéo, một lỗ, chơi mãi).
-- Điểm khác biệt: Có cả vật hút lẫn vật đẩy, và bạn đổi được dấu điện tích của bóng giữa đường bay một lần mỗi cú đánh.
+- Kiến thức nằm ở đâu: Bóng mang điện dương: cọc dương đẩy, cọc âm hút. Đi càng sát cọc thì đường bóng càng cong. Chạm cọc thì bóng nhiễm điện cùng dấu và bật ra.
+- Lấy ý từ: *Angry Birds Space (Rovio)* (đường bay cong quanh vật hút); *Desert Golfing (Justin Smith)* (một cú kéo, một lỗ, chơi mãi).
+- Điểm riêng: Có cả vật hút lẫn vật đẩy, và bạn đổi được dấu điện tích của bóng giữa đường bay một lần mỗi cú đánh.
 - Hợp với: giải đố. Người thích giải đố bằng cú đánh, mỗi lỗ dưới 30 giây.
 
 ### Vật lí 11, Bài 17 và 18: Điện trường, điện trường đều
@@ -2525,7 +2525,7 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Hai bản cách nhau 2 cm, hiệu điện thế 100 V. Tính E. *E = 100 / 0,02 = 5000 V/m.*
 - Electron bay vào giữa hai bản, bản trên dương. Nó lệch về đâu? *Lệch lên trên, về phía bản dương.*
 
-**Trong mạch RLC:** Dao động kí trong Bài 4 lái tia electron bằng hai cặp bản như vậy. Khoảng giữa hai bản tụ C cũng là điện trường đều.
+**Trong mạch RLC:** Dao động kí dùng để đo mạch RLC lái tia electron bằng hai cặp bản như vậy. Khoảng giữa hai bản tụ C cũng là điện trường đều.
 
 **Game Xưởng Lọc Bụi** (phản xạ, phân loại)
 
@@ -2533,8 +2533,8 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Hạt đỏ và hạt xanh luôn bị kéo về hai phía ngược nhau. Đưa mỗi hạt vào thùng cùng màu.
 - Hạt to nặng nên lệch ít. Đừng để hạt dính vào bản cực. Khói đầy thì phải đóng xưởng.
 - Kiến thức nằm ở đâu: Hạt bụi rơi giữa hai bản. Bạn đổi điện áp để lái hạt dương, hạt âm vào đúng thùng.
-- Lấy ý tưởng từ: *Egg, dòng Game & Watch (Nintendo)* (hứng đồ rơi bốn phía, nhanh dần); *Color Switch* (màu quyết định đúng sai).
-- Điểm khác biệt: Một cần gạt điều khiển mọi hạt cùng lúc, nhưng hạt dương và hạt âm lệch ngược nhau. Phải tìm nhịp để cả hai cùng vào đúng thùng.
+- Lấy ý từ: *Egg, dòng Game & Watch (Nintendo)* (hứng đồ rơi bốn phía, nhanh dần); *Color Switch* (màu quyết định đúng sai).
+- Điểm riêng: Một cần gạt điều khiển mọi hạt cùng lúc, nhưng hạt dương và hạt âm lệch ngược nhau. Phải tìm nhịp để cả hai cùng vào đúng thùng.
 - Hợp với: khéo tay. Người thích phản xạ ngắn, học sinh lớp 11 học điện trường đều.
 
 ### Vật lí 11, Bài 19: Thế năng điện
@@ -2580,8 +2580,8 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Phím **E** hoặc **chuột phải** để đổi dấu viên bi. Cùng dấu thì đẩy, trái dấu thì hút.
 - Cho bi chạm hết các bóng đèn để lên bàn mới. Để trụ hút bi vào sát rồi đổi dấu là bi vọt đi.
 - Kiến thức nằm ở đâu: Điện thế quanh mỗi trụ là kQ/r, lực đúng bằng độ dốc của nó, màu nền vẽ từ đó. Cú hất của trụ cùng dấu và lực gạt là thêm vào cho giống pinball.
-- Lấy ý tưởng từ: *3D Pinball: Space Cadet (Cinematronics)* (gạt bi và thắp đèn trên bàn); *Ikaruga (Treasure)* (một nút đổi cực, thứ đang hại bạn thành thứ có lợi).
-- Điểm khác biệt: Viên bi đổi dấu được giữa đường bay. Cả bàn là một bản đồ điện thế có màu, trũng thì hút, đồi thì đẩy, và cột năng lượng chạy đúng theo đó.
+- Lấy ý từ: *3D Pinball: Space Cadet (Cinematronics)* (gạt bi và thắp đèn trên bàn); *Ikaruga (Treasure)* (một nút đổi cực, thứ đang hại bạn thành thứ có lợi).
+- Điểm riêng: Viên bi đổi dấu được giữa đường bay. Cả bàn là một bản đồ điện thế có màu, trũng thì hút, đồi thì đẩy, và cột năng lượng chạy đúng theo đó.
 - Hợp với: khéo tay. Người lớn từng mê pinball trên Windows, học sinh lớp 11.
 
 ### Vật lí 11, Bài 20: Điện thế. Bài 21: Tụ điện, bảo toàn điện tích
@@ -2627,8 +2627,8 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Tụ càng rộng thì điện dung càng lớn, càng khó đổi mức. Đưa tụ có cờ đỏ tới đúng vạch.
 - Có câu phải nối ngược cực: điện tích trừ nhau. Sai thì **Z** để lùi, **H** để xin gợi ý.
 - Kiến thức nằm ở đâu: Mực trong bình là điện áp, đáy bình là điện dung. Mỗi lần nối, game tính đúng công thức bảo toàn điện tích.
-- Lấy ý tưởng từ: *Các game Water Sort* (rót qua rót lại giữa các ống); *Câu đố đong nước bằng hai bình* (đạt đúng một mức với ít bước nhất).
-- Điểm khác biệt: Không chọn được rót bao nhiêu: hai bình luôn tự cân bằng mức, bình to kéo bình nhỏ theo. Có kiểu nối ngược cực làm điện trừ nhau.
+- Lấy ý từ: *Các game Water Sort* (rót qua rót lại giữa các ống); *Câu đố đong nước bằng hai bình* (đạt đúng một mức với ít bước nhất).
+- Điểm riêng: Không chọn được rót bao nhiêu: hai bình luôn tự cân bằng mức, bình to kéo bình nhỏ theo. Có kiểu nối ngược cực làm điện trừ nhau.
 - Hợp với: giải đố. Người thích câu đố ngắn, không đồng hồ, nghĩ bao lâu cũng được.
 
 ### Vật lí 11, Bài 21: Tụ điện
@@ -2674,8 +2674,8 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Quá 10 V là tụ bị đánh thủng, nổ luôn.
 - Mái xanh là tụ nhỏ, nạp nhanh. Mái hồng là tụ lớn, nạp chậm nhưng bật xa. Đứng lâu mái sẽ sập.
 - Kiến thức nằm ở đâu: Giữ nút là nạp tụ. Năng lượng ½CU² quyết định nhảy xa hay gần, quá điện áp ghi trên tụ là nổ.
-- Lấy ý tưởng từ: *Tiao Yi Tiao, tức Jump Jump (Tencent)* (giữ lâu nhảy xa, đáp giữa được thưởng).
-- Điểm khác biệt: Lực nhảy tăng theo đường cong nạp tụ chứ không tăng đều, mỗi mái nhà là một tụ khác, và tham quá thì nổ.
+- Lấy ý từ: *Tiao Yi Tiao, tức Jump Jump (Tencent)* (giữ lâu nhảy xa, đáp giữa được thưởng).
+- Điểm riêng: Lực nhảy tăng theo đường cong nạp tụ chứ không tăng đều, mỗi mái nhà là một tụ khác, và tham quá thì nổ.
 - Hợp với: chơi nhanh. Người chơi điện thoại, ván một phút.
 
 ### Vật lí 11, Bài 21: Tụ điện, phần ghép tụ thành bộ
@@ -2720,8 +2720,8 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Ghép nhiều thì nạp đầy ô phóng điện. Bấm **E**, **chuột phải** hoặc nút Phóng để tụ to nhất nổ, dọn chỗ quanh nó.
 - Kẹp nối tiếp chạm tụ nào thì điện dung tụ đó còn một nửa. Tràn qua vạch là thua.
 - Kiến thức nằm ở đâu: Hai tụ giống nhau chạm nhau là ghép song song nên số trên tụ cộng lại. Kẹp nối tiếp làm tụ còn một nửa.
-- Lấy ý tưởng từ: *Suika Game, tức trò ghép dưa hấu (Aladdin X)* (thả đồ tròn, hai cái giống nhau chạm nhau thì gộp).
-- Điểm khác biệt: Gộp là phép ghép tụ song song: 1 + 1 = 2, 2 + 2 = 4 µF. Bấm phóng điện để tụ to nhất nổ, dọn chỗ quanh nó.
+- Lấy ý từ: *Suika Game, tức trò ghép dưa hấu (Aladdin X)* (thả đồ tròn, hai cái giống nhau chạm nhau thì gộp).
+- Điểm riêng: Gộp là phép ghép tụ song song: 1 + 1 = 2, 2 + 2 = 4 µF. Bấm phóng điện để tụ to nhất nổ, dọn chỗ quanh nó.
 - Hợp với: giải đố. Người thích game ghép, chơi thư giãn, mọi tuổi.
 
 ### Vật lí 11, Bài 22: Cường độ dòng điện
@@ -2766,8 +2766,8 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Chọn cổng có lợi: đang ít thì cộng, đang đông thì nhân. Tránh ion đỏ và đám lỗ trống.
 - Tới cuối dây, đủ số electron thì đèn sáng và được qua màn.
 - Kiến thức nằm ở đâu: Số hạt nhân với tốc độ cho ra I hiện ở góc trái. Các cổng cộng và nhân là luật chơi, không phải hiện tượng thật.
-- Lấy ý tưởng từ: *Count Masters (Freeplay)* (đoàn quân chạy qua cổng cộng và nhân); *Mob Control (Voodoo)* (nhìn đám đông phình to rồi tràn vào đích).
-- Điểm khác biệt: Đám đông chính là dòng điện. Vào đoạn dây hẹp thì cả đoàn tự dàn mỏng và chạy nhanh lên, đúng như công thức I = n·e·S·v.
+- Lấy ý từ: *Count Masters (Freeplay)* (đoàn quân chạy qua cổng cộng và nhân); *Mob Control (Voodoo)* (nhìn đám đông phình to rồi tràn vào đích).
+- Điểm riêng: Đám đông chính là dòng điện. Vào đoạn dây hẹp thì cả đoàn tự dàn mỏng và chạy nhanh lên, đúng như công thức I = n·e·S·v.
 - Hợp với: chơi nhanh. Người hay gặp loại game này trong quảng cáo, học sinh lớp 11 học cường độ dòng điện.
 
 ### Vật lí 11, Bài 23: Điện trở, định luật Ohm. Phần đọc trị số điện trở
@@ -2812,8 +2812,8 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Khách mang điện trở tới hỏi thì đọc màu rồi bấm đúng con số. Khách nối tiếp cần hai con giống nhau.
 - Bán chạy thì nhãn số trên lọ bong dần. Nhớ được màu nào thì khỏi cần nhãn màu đó.
 - Kiến thức nằm ở đâu: Sơn đúng ba vòng cho khách, và đọc ngược từ màu ra số. Nhãn bong dần nên cuối cùng phải nhớ thật.
-- Lấy ý tưởng từ: *Papa's Pizzeria (Flipline)* (phục vụ khách theo phiếu, khách chờ lâu thì bực); *Cook, Serve, Delicious! (Vertigo)* (nhớ công thức thành phản xạ tay).
-- Điểm khác biệt: Nhãn số trên lọ màu bong dần khi bạn bán giỏi. Chơi một lúc là thuộc bảng màu điện trở thật ngoài đời.
+- Lấy ý từ: *Papa's Pizzeria (Flipline)* (phục vụ khách theo phiếu, khách chờ lâu thì bực); *Cook, Serve, Delicious! (Vertigo)* (nhớ công thức thành phản xạ tay).
+- Điểm riêng: Nhãn số trên lọ màu bong dần khi bạn bán giỏi. Chơi một lúc là thuộc bảng màu điện trở thật ngoài đời.
 - Hợp với: xoay xở. Học sinh và thợ điện tử mới vào nghề muốn thuộc bảng màu điện trở.
 
 ### Vật lí 11, Bài 24: Nguồn điện, Bài 26: Đo suất điện động và điện trở trong
@@ -2858,8 +2858,8 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Bóp ga là rút dòng: điện áp tụt, pin nóng dần, điện trở trong tăng nên xe ì. Nhả ga thì pin nguội lại.
 - Hai chặng đầu chỉ cần đừng về chót, từ chặng 3 phải về nhất hoặc nhì. Qua chặng được lắp thêm một món.
 - Kiến thức nằm ở đâu: Bóp ga là rút dòng: pin nóng, điện áp tụt, xe ì. Nhả ga đúng lúc vào cua thì vừa khỏi văng vừa cho pin nghỉ.
-- Lấy ý tưởng từ: *Đồ chơi đua xe đường ray (slot car)* (bóp ga trên đường ray, vào cua nhanh quá là văng); *F-Zero (Nintendo)* (tăng tốc phải trả bằng năng lượng).
-- Điểm khác biệt: Đối thủ thật là điện trở trong: ép ga liên tục thì pin nóng, điện áp tụt, xe chậm hơn cả người nhả ga đúng lúc.
+- Lấy ý từ: *Đồ chơi đua xe đường ray (slot car)* (bóp ga trên đường ray, vào cua nhanh quá là văng); *F-Zero (Nintendo)* (tăng tốc phải trả bằng năng lượng).
+- Điểm riêng: Đối thủ thật là điện trở trong: ép ga liên tục thì pin nóng, điện áp tụt, xe chậm hơn cả người nhả ga đúng lúc.
 - Hợp với: khéo tay. Người thích đua xe nhưng chỉ muốn một nút.
 
 ### Vật lí 11, Bài 25: Năng lượng và công suất điện
@@ -2905,8 +2905,8 @@ Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.
 - Đủ số Wh trên phiếu thì kim vào vùng xanh: **bấm nồi** để dọn. Quá tay là khét.
 - Mỗi món chỉ chịu tới một mức W. Tổng công suất quá aptomat một lúc là nhảy, cả bếp tối om.
 - Kiến thức nằm ở đâu: Một giây chơi tính là một phút nấu. Đồng hồ trên nồi cộng P·t từng chút một, còn aptomat cộng công suất của cả bốn bếp.
-- Lấy ý tưởng từ: *Overcooked (Ghost Town Games)* (nhiều nồi cùng lúc, chậm tay là cháy bếp); *Cooking Fever (Nordcurrent)* (phiếu gọi món, khách chờ có hạn, nâng cấp bếp).
-- Điểm khác biệt: Món ăn chín theo đúng số Wh chứ không theo giờ cố định. Bạn tự đổi giữa nấu nhanh tốn công suất và nấu chậm mà an toàn, và cuối ngày biết mình dùng mấy số điện.
+- Lấy ý từ: *Overcooked (Ghost Town Games)* (nhiều nồi cùng lúc, chậm tay là cháy bếp); *Cooking Fever (Nordcurrent)* (phiếu gọi món, khách chờ có hạn, nâng cấp bếp).
+- Điểm riêng: Món ăn chín theo đúng số Wh chứ không theo giờ cố định. Bạn tự đổi giữa nấu nhanh tốn công suất và nấu chậm mà an toàn, và cuối ngày biết mình dùng mấy số điện.
 - Hợp với: xoay xở. Người thích game nấu ăn, gia đình muốn hiểu hoá đơn tiền điện.
 
 ## Từ trường và cảm ứng
@@ -2950,8 +2950,8 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài 
 - Cùng cực thì đẩy ra, khác cực thì hút lại. Mũi tên cho thấy trước robot sẽ bị xô về đâu.
 - Xô vào tường, vào nhau hay xuống hố đều được. Xong thì bấm **Kết thúc lượt** hoặc phím **E**.
 - Kiến thức nằm ở đâu: Cùng cực thì xô robot ra xa xe, khác cực thì kéo lại gần. Game chia thành từng ô cho dễ tính, còn lực từ thật yếu dần rất nhanh theo khoảng cách.
-- Lấy ý tưởng từ: *Into the Breach (Subset Games)* (địch báo trước nước đánh, mình xô đẩy chứ không cần tiêu diệt); *Cờ vua đánh thế* (mỗi lượt ít nước nhưng phải tính kĩ).
-- Điểm khác biệt: Hai xe khác cực nên cùng một robot, xe này đẩy thì xe kia hút. Không có vũ khí nào khác ngoài lực từ, và mũi tên cho thấy trước kết quả.
+- Lấy ý từ: *Into the Breach (Subset Games)* (địch báo trước nước đánh, mình xô đẩy chứ không cần tiêu diệt); *Cờ vua đánh thế* (mỗi lượt ít nước nhưng phải tính kĩ).
+- Điểm riêng: Hai xe khác cực nên cùng một robot, xe này đẩy thì xe kia hút. Không có vũ khí nào khác ngoài lực từ, và mũi tên cho thấy trước kết quả.
 - Hợp với: chiến thuật. Người chơi PC thích chiến thuật theo lượt, không cần nhanh tay.
 
 ### Vật lí 12, Bài 15: Lực từ tác dụng lên dòng điện, cảm ứng từ
@@ -2996,8 +2996,8 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài 
 - Bấm chuẩn thì khung được đẩy tiếp và quay nhanh hơn. Sớm hay muộn quá là lực từ kéo ngược lại.
 - Càng quay nhanh nhịp bấm càng dồn. Thắng thuyền trước mặt để gặp thuyền nhanh hơn, thua ba lần là hết.
 - Kiến thức nằm ở đâu: Bạn chính là cổ góp: bấm đảo dòng đúng lúc khung dây qua vị trí đứng thì thuyền tăng tốc, bấm sai thì hãm lại.
-- Lấy ý tưởng từ: *Track & Field (Konami)* (bấm để chạy đua với đối thủ); *Rhythm Heaven (Nintendo)* (bấm đúng nhịp chứ không bấm nhiều).
-- Điểm khác biệt: Càng quay nhanh thì nhịp bấm càng dồn, nhịp do chính bạn tạo ra. Bấm sớm hay muộn quá là tự phanh mình.
+- Lấy ý từ: *Track & Field (Konami)* (bấm để chạy đua với đối thủ); *Rhythm Heaven (Nintendo)* (bấm đúng nhịp chứ không bấm nhiều).
+- Điểm riêng: Càng quay nhanh thì nhịp bấm càng dồn, nhịp do chính bạn tạo ra. Bấm sớm hay muộn quá là tự phanh mình.
 - Hợp với: khéo tay. Thi hai người thay phiên, hợp giờ học động cơ điện.
 
 ### Vật lí 12, Bài 16: Từ thông, hiện tượng cảm ứng điện từ
@@ -3043,8 +3043,8 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài 
 - Phanh chỉ ăn ở đoạn vách đồng, vách nhôm. Rơi càng nhanh phanh càng mạnh, rơi chậm thì gần như không hãm.
 - Đáp xuống trạm lúc kim còn ở vùng xanh. Giữ phanh lâu thì cạn pin.
 - Kiến thức nằm ở đâu: Khoang tàu là nam châm rơi trong giếng có các vòng đồng. Phanh chỉ ăn khi đang rơi nhanh, nên phải canh mà hãm.
-- Lấy ý tưởng từ: *Lunar Lander (Atari)* (hạ cánh nhẹ nhàng, tiết kiệm nhiên liệu); *Downwell (Moppin)* (rơi xuống giếng sâu, né hai bên).
-- Điểm khác biệt: Phanh từ chỉ mạnh khi đang rơi nhanh, rơi chậm thì gần như vô dụng. Không thể treo lơ lửng như tên lửa.
+- Lấy ý từ: *Lunar Lander (Atari)* (hạ cánh nhẹ nhàng, tiết kiệm nhiên liệu); *Downwell (Moppin)* (rơi xuống giếng sâu, né hai bên).
+- Điểm riêng: Phanh từ chỉ mạnh khi đang rơi nhanh, rơi chậm thì gần như vô dụng. Không thể treo lơ lửng như tên lửa.
 - Hợp với: khéo tay. Người thích thử thách kiểm soát tốc độ.
 
 ### Vật lí 12, Bài 16: Từ thông, hiện tượng cảm ứng điện từ. Phần mở rộng: tự cảm
@@ -3091,8 +3091,8 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài 
 - **Nhả** khi kim chạm vùng xanh lá: tia lửa nhảy, xe tăng tốc.
 - Nạp thiếu thì tia yếu, giữ quá lâu thì cuộn dây nóng. Tới trạm kịp giờ để được cộng thêm giây.
 - Kiến thức nằm ở đâu: Đường cong trên bảng tối là i(t) với hằng số L/R. Chọn món "Cuộn dây nhanh" là giảm L, đường cong dựng đứng hơn.
-- Lấy ý tưởng từ: *CSR Racing (NaturalMotion)* (cả cuộc đua nằm ở lúc bấm đúng vạch); *OutRun (Sega)* (chạy đua với đồng hồ, tới trạm được cộng giờ).
-- Điểm khác biệt: Phải tính hai mốc trong một nhịp: lúc bắt đầu nạp và lúc nhả. Máy quay càng nhanh thì càng ít thời gian nạp, đúng nỗi khổ của bộ đánh lửa thật.
+- Lấy ý từ: *CSR Racing (NaturalMotion)* (cả cuộc đua nằm ở lúc bấm đúng vạch); *OutRun (Sega)* (chạy đua với đồng hồ, tới trạm được cộng giờ).
+- Điểm riêng: Phải tính hai mốc trong một nhịp: lúc bắt đầu nạp và lúc nhả. Máy quay càng nhanh thì càng ít thời gian nạp, đúng nỗi khổ của bộ đánh lửa thật.
 - Hợp với: khéo tay. Người mê xe máy, học sinh lớp 12, học viên nghề sửa xe.
 
 ### Vật lí 12, Bài 17: Máy phát điện xoay chiều
@@ -3137,8 +3137,8 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài 
 - Đường trắng là lượng điện sắp cần. Phát thừa thì rôto quay nhanh, phát thiếu thì ì lại. Phát vừa khớp thì bắt được <b>nốt vàng</b>, tám nốt liền thì hồ thêm nước.
 - Nhiệt điện chậm nên đẩy trước, thuỷ điện nhanh nhưng hồ có hạn. Nhà máy nào hỏng thì hai nhà máy kia phải gánh.
 - Kiến thức nằm ở đâu: Kim tần số lên khi phát thừa, xuống khi phát thiếu, đúng như rôto thật. Đường dự báo giúp bạn đẩy nhà máy chậm đi trước. Lưới điện thật cũng phải bù ngay khi một nhà máy hỏng. Nốt vàng, nước thưởng và việc cần gạt tự bám đường tải là thêm vào cho dễ chơi.
-- Lấy ý tưởng từ: *Mini Metro (Dinosaur Polo Club)* (giữ hệ thống sống sót khi nhu cầu cứ tăng); *FTL (Subset Games)* (chia công suất giữa các bộ phận trong lúc căng).
-- Điểm khác biệt: Thứ phải giữ là nhịp quay của rôto. Có đường dự báo để đoán trước, và nghe được lưới điện lên giọng hay xuống giọng.
+- Lấy ý từ: *Mini Metro (Dinosaur Polo Club)* (giữ hệ thống sống sót khi nhu cầu cứ tăng); *FTL (Subset Games)* (chia công suất giữa các bộ phận trong lúc căng).
+- Điểm riêng: Thứ phải giữ là nhịp quay của rôto. Có đường dự báo để đoán trước, và nghe được lưới điện lên giọng hay xuống giọng.
 - Hợp với: xoay xở. Người thích mô phỏng, học sinh lớp 12, ai tò mò vì sao lưới điện phải đúng 50 Hz.
 
 ### Vật lí 12, Bài 18: Ứng dụng hiện tượng cảm ứng điện từ, máy biến áp
@@ -3184,13 +3184,13 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài 
 - **Bấm vào nhà** để chuyển đường dây sang đó. Quá áp là cháy bóng, chờ lâu là mất khách.
 - Nhà trên núi ở xa nên hao điện dọc đường: bấm **E**, **chuột phải** hoặc nút Cao thế.
 - Kiến thức nằm ở đâu: Đường điện tới với điện áp đủ kiểu, bạn chỉnh số vòng dây cho ra đúng mức mỗi nhà cần. Tăng áp trước khi đi xa thì ít hao.
-- Lấy ý tưởng từ: *Mini Metro (Dinosaur Polo Club)* (mạng lưới lớn dần tới lúc quá tải); *Trò chỉnh nước cho khách ở tiệm trà sữa* (pha đúng mức khách gọi).
-- Điểm khác biệt: Chỉnh tỉ số vòng dây để điện ra đúng mức nhà cần. Nhà ở xa thì phải tăng áp trước, nếu không điện rơi rụng dọc đường.
+- Lấy ý từ: *Mini Metro (Dinosaur Polo Club)* (mạng lưới lớn dần tới lúc quá tải); *Trò chỉnh nước cho khách ở tiệm trà sữa* (pha đúng mức khách gọi).
+- Điểm riêng: Chỉnh tỉ số vòng dây để điện ra đúng mức nhà cần. Nhà ở xa thì phải tăng áp trước, nếu không điện rơi rụng dọc đường.
 - Hợp với: xoay xở. Người thích quản lí, thích con số khớp nhau.
 
 ### Vật lí 12, Bài 19: Điện từ trường, sóng điện từ. Vật lí 11, Bài 11: Sóng điện từ
 
-*VL12 trang 82–85, VL11 trang 44–47. Game: [Điệp Viên Dò Sóng](https://cuhpvn.github.io/game-vat-ly/do-song.html)*
+*trang 82–85 và trang 44–47. Game: [Điệp Viên Dò Sóng](https://cuhpvn.github.io/game-vat-ly/do-song.html)*
 
 **Mục tiêu cần đạt**
 
@@ -3231,8 +3231,8 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài 
 - **Giữ chuột** hoặc **Space** cho mạch nhọn lại: nghe rõ gấp bội nhưng dễ trượt khỏi đài.
 - Tránh đài phá sóng màu đỏ. Chép đủ chữ thì xong bản tin, mức bị dò đầy là lộ.
 - Kiến thức nằm ở đâu: Vặn tụ để bám theo tín hiệu đang trôi. Mạch nhọn (R nhỏ) nghe rất rõ nhưng dễ trượt, mạch tù thì dễ bám mà lẫn nhiễu.
-- Lấy ý tưởng từ: *Câu cá trong Stardew Valley (ConcernedApe)* (giữ khung trùng với con cá đang chạy).
-- Điểm khác biệt: Độ rộng khung bắt sóng do bạn chọn: mạch nhọn nghe rõ gấp bội nhưng dễ trượt, mạch tù dễ bám mà lẫn tạp âm.
+- Lấy ý từ: *Câu cá trong Stardew Valley (ConcernedApe)* (giữ khung trùng với con cá đang chạy).
+- Điểm riêng: Độ rộng khung bắt sóng do bạn chọn: mạch nhọn nghe rõ gấp bội nhưng dễ trượt, mạch tù dễ bám mà lẫn tạp âm.
 - Hợp với: khéo tay. Người thích không khí điệp viên, chơi có tai nghe càng hay.
 
 ### Vật lí 12, Bài 19: Điện từ trường, mô hình sóng điện từ
@@ -3277,8 +3277,8 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài 
 - **Bấm vào trạm** để đổi kênh, **kéo trạm** để dời chỗ, phím **E** để gỡ.
 - Hai vòng cùng màu chồng nhau thì nhà ở giữa bị nhiễu. Trạm đông quá thì nghẽn.
 - Kiến thức nằm ở đâu: Vòng tròn là nơi sóng còn đủ mạnh. Mỗi nhà bắt trạm gần nhất, có thêm trạm cùng kênh phủ tới là bị nhiễu. Sóng thật không tắt đột ngột ở mép như vậy.
-- Lấy ý tưởng từ: *Mini Metro (Dinosaur Polo Club)* (thành phố mọc dần, mỗi tuần thêm một món); *Islanders (Coatsink)* (đặt công trình, nhìn vòng ảnh hưởng để tính chỗ).
-- Điểm khác biệt: Vừa là bài toán che kín bản đồ, vừa là bài toán tô màu: hai vùng chồng nhau phải khác kênh. Nhà mất sóng nói rõ lí do, do xa, do nhiễu hay do nghẽn.
+- Lấy ý từ: *Mini Metro (Dinosaur Polo Club)* (thành phố mọc dần, mỗi tuần thêm một món); *Islanders (Coatsink)* (đặt công trình, nhìn vòng ảnh hưởng để tính chỗ).
+- Điểm riêng: Vừa là bài toán che kín bản đồ, vừa là bài toán tô màu: hai vùng chồng nhau phải khác kênh. Nhà mất sóng nói rõ lí do, do xa, do nhiễu hay do nghẽn.
 - Hợp với: xoay xở. Người thích quy hoạch nhẹ nhàng, học sinh thắc mắc vì sao điện thoại mất sóng.
 
 ### Vật lí 12, Bài 22: Phản ứng hạt nhân và năng lượng liên kết
@@ -3325,17 +3325,17 @@ Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài 
 - **Thả** ra là bắn neutron mồi. Hạt nào trúng thì vỡ và bắn tiếp neutron mới.
 - Tách đủ số hạt thì qua lượt. Quả Cd nuốt neutron, đừng gom gần nó.
 - Kiến thức nằm ở đâu: Mỗi hạt vỡ bắn ra hai hoặc ba neutron, gần với số trung bình khoảng 2,5 của U-235 ngoài đời. Hệ số k được đếm thật trong lúc nổ. Lò thật không dùng tay để gom hạt nhân lại: người ta sắp sẵn thanh nhiên liệu rồi điều chỉnh bằng thanh hấp thụ, và luôn giữ k = 1 chứ không để nổ.
-- Lấy ý tưởng từ: *Boomshine (Danny Miller)* (bấm một lần rồi xem nổ lan ra); *Every Extend (Kanta Matsuhisa)* (chờ đúng lúc đông nhất mới kích nổ).
-- Điểm khác biệt: Bạn được gom hạt lại trước khi thả, nên thắng là nhờ tay chứ không nhờ may. Số k hiện ngay trong lúc nổ cho biết phản ứng đang lan hay đang tắt.
+- Lấy ý từ: *Boomshine (Danny Miller)* (bấm một lần rồi xem nổ lan ra); *Every Extend (Kanta Matsuhisa)* (chờ đúng lúc đông nhất mới kích nổ).
+- Điểm riêng: Bạn được gom hạt lại trước khi thả, nên thắng là nhờ tay chứ không nhờ may. Số k hiện ngay trong lúc nổ cho biết phản ứng đang lan hay đang tắt.
 - Hợp với: giải đố. Người thích xem phản ứng nổ dây chuyền, chơi một tay lúc rảnh.
 
 ## Mạch dao động RLC
 
-Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
+Tài liệu thực hành, Bài 4 và Chuyên đề Vật lí 12. Ráp mọi thứ lại.
 
-### Chuyên đề Vật lí 12, Bài 1: Dòng điện xoay chiều và chỉnh lưu
+### Chuyên đề Vật lí 12, Bài 1: Đặc trưng của dòng điện xoay chiều. Bài 4: Chỉnh lưu dòng điện xoay chiều
 
-*Chuyên đề học tập Vật lí 12. Game: [Lật Sóng](https://cuhpvn.github.io/game-vat-ly/lat-song.html)*
+*phần cầu bốn điốt. Game: [Lật Sóng](https://cuhpvn.github.io/game-vat-ly/lat-song.html)*
 
 **Mục tiêu cần đạt**
 
@@ -3368,7 +3368,7 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - Mạng điện 220 V có điện áp cực đại bao nhiêu? *220 × √2 ≈ 311 V.*
 - Chỉnh lưu cả chu kì hơn nửa chu kì ở điểm nào? *Dùng được cả hai nửa sóng nên dòng ra lớn hơn và đỡ nhấp nhô hơn.*
 
-**Trong mạch RLC:** Nguồn nuôi mạch RLC trong Bài 4 chính là dòng xoay chiều này. Tụ C san phẳng điện áp cũng là một cách dùng khác của mảnh ghép C.
+**Trong mạch RLC:** Nguồn nuôi mạch RLC trong bài thực hành chính là dòng xoay chiều này. Tụ C san phẳng điện áp cũng là một cách dùng khác của mảnh ghép C.
 
 **Game Lật Sóng** (chạy một nút theo nhịp)
 
@@ -3376,13 +3376,13 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - Dòng chạy đúng chiều thì pin được sạc, chạy ngược thì pin tụt. Pin cạn là hết ván.
 - Mỗi chặng mua một điốt chặn dòng ngược. Đủ bốn cái thì máy tự lật, bạn giữ tụ để lấp chỗ sóng tụt.
 - Kiến thức nằm ở đâu: Sóng tới lúc dương lúc âm. Bạn lật nửa âm lên đúng lúc để sạc pin, bấm nhầm thì dòng chạy ngược.
-- Lấy ý tưởng từ: *Geometry Dash (RobTop Games)* (chạy theo nhạc, một nút, sai là trả giá); *VVVVVV (Terry Cavanagh)* (lật trọng lực thay vì nhảy).
-- Điểm khác biệt: Thứ bị lật là chính dòng điện. Bốn điốt là bốn nấc trợ giúp mua được, đủ bốn thì máy tự lật và bạn chuyển sang giữ tụ cho phẳng.
+- Lấy ý từ: *Geometry Dash (RobTop Games)* (chạy theo nhạc, một nút, sai là trả giá); *VVVVVV (Terry Cavanagh)* (lật trọng lực thay vì nhảy).
+- Điểm riêng: Thứ bị lật là chính dòng điện. Bốn điốt là bốn nấc trợ giúp mua được, đủ bốn thì máy tự lật và bạn chuyển sang giữ tụ cho phẳng.
 - Hợp với: chơi nhanh. Người thích nhịp nhanh, học sinh lớp 12 học chỉnh lưu.
 
 ### Tài liệu thực hành, Bài 4: Dao động điện từ trong mạch RLC
 
-*Bài 4, phần dao động tự do và tắt dần. Game: [Bóng Bàn LC](https://cuhpvn.github.io/game-vat-ly/bong-ban-lc.html)*
+*phần dao động tự do và tắt dần. Game: [Bóng Bàn LC](https://cuhpvn.github.io/game-vat-ly/bong-ban-lc.html)*
 
 **Mục tiêu cần đạt**
 
@@ -3423,25 +3423,25 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - **Bấm** ngay trước khi bóng chạm vợt để bơm thêm năng lượng. Trượt bóng là mất một mảng lớn.
 - Bóng đập vỡ các con điện trở. Sạch bàn thì sang đợt mới, năng lượng về 0 là mạch tắt.
 - Kiến thức nằm ở đâu: Quả bóng năng lượng bay qua lại giữa tụ và cuộn dây. Đánh đúng lúc nó chạm bản thì được bơm thêm, đánh trượt là R nuốt mất.
-- Lấy ý tưởng từ: *Pong (Atari)* (bóng qua lại hai đầu bàn); *Lethal League (Team Reptile)* (đánh trúng thì bóng càng nhanh, càng đáng sợ).
-- Điểm khác biệt: Bạn đứng ở cả hai đầu bàn: tụ C và cuộn dây L. Bóng chính là năng lượng, đổi màu khi đổi dạng, và R ăn bớt sau mỗi lượt.
+- Lấy ý từ: *Pong (Atari)* (bóng qua lại hai đầu bàn); *Lethal League (Team Reptile)* (đánh trúng thì bóng càng nhanh, càng đáng sợ).
+- Điểm riêng: Bạn đứng ở cả hai đầu bàn: tụ C và cuộn dây L. Bóng chính là năng lượng, đổi màu khi đổi dạng, và R ăn bớt sau mỗi lượt.
 - Hợp với: khéo tay. Chơi nhanh, thi điểm với bạn.
 
-### Tài liệu Bài 4, thí nghiệm 1–3: Đo Rx, Cx, Lx bằng dao động kí
+### Tài liệu thực hành, Bài 4: Đo Rx, Cx, Lx bằng dao động kí
 
-*mục III.3. Game: [Siêu Trộm Lissajous](https://cuhpvn.github.io/game-vat-ly/trom-lissajous.html)*
+*mục III.3, thí nghiệm 1–3. Game: [Siêu Trộm Lissajous](https://cuhpvn.github.io/game-vat-ly/trom-lissajous.html)*
 
 **Mục tiêu cần đạt**
 
 - Dùng được phương pháp tổng hợp hai dao động vuông góc cùng tần số để đo Rx, Cx, Lx bằng dao động kí.
-- Nhận ra được độ lệch pha từ hình trên màn: đoạn thẳng, hình tròn hay hình elip.
+- Nhận ra được độ lệch pha từ hình trên màn: đoạn thẳng, hình tròn hay hình bầu dục.
 - Tính được C và L khi biết R₀ và tần số f.
 
 **Nội dung**
 
 - Đặt điện áp trên R₀ vào kênh X, điện áp trên linh kiện chưa biết vào kênh Y, để dao động kí ở chế độ X–Y.
 - Điện trở: hai điện áp cùng pha nên hình là đoạn thẳng. Nghiêng đúng 45° khi Rx = R₀.
-- Tụ hoặc cuộn dây: hai điện áp lệch nhau 90° nên hình là elip. Thành hình tròn khi trở kháng bằng R₀.
+- Tụ hoặc cuộn dây: hai điện áp lệch nhau 90° nên hình là bầu dục. Thành hình tròn khi trở kháng bằng R₀.
 - Hai kênh phải để cùng thang đo (VOLTS/DIV) thì mới so sánh được.
 
 **Công thức**
@@ -3450,7 +3450,7 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - `Cx = 1/(2πf·R₀)`: khi hình tròn, linh kiện là tụ
 - `Lx = R₀/(2πf)`: khi hình tròn, linh kiện là cuộn dây
 
-**Thí nghiệm: Thí nghiệm 1–3, tài liệu Bài 4.** Dụng cụ: Dao động kí hai kênh, máy phát tần số, hộp điện trở R₀, linh kiện Rx, Cx, Lx.
+**Thí nghiệm: Đo Rx, Cx, Lx.** Dụng cụ: Dao động kí hai kênh, máy phát tần số, hộp điện trở R₀, linh kiện Rx, Cx, Lx.
 
 1. Mắc Rx nối tiếp với R₀, đưa hai điện áp vào hai kênh, chọn chế độ X–Y.
 2. Vặn R₀ tới khi đường sáng nghiêng 45°, đọc Rx.
@@ -3460,9 +3460,9 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 **Tự kiểm tra**
 
 - f = 1000 Hz, hình tròn khi R₀ = 159 Ω, linh kiện là tụ. Tính C. *C = 1/(2π × 1000 × 159) ≈ 1 µF.*
-- Hình là elip dẹt theo phương ngang nghĩa là gì? *Điện áp trên R₀ lớn hơn điện áp trên linh kiện, tức R₀ lớn hơn trở kháng cần đo. Phải giảm R₀.*
+- Hình bầu dục dẹt theo phương ngang nghĩa là gì? *Điện áp trên R₀ lớn hơn điện áp trên linh kiện, tức R₀ lớn hơn trở kháng cần đo. Phải giảm R₀.*
 
-**Trong mạch RLC:** Đo xong ba thí nghiệm này là biết đủ R, L, C để tính trước tần số cộng hưởng ở thí nghiệm 4.
+**Trong mạch RLC:** Đo xong ba thí nghiệm này là biết đủ R, L, C để tính trước tần số cộng hưởng ở thí nghiệm sau.
 
 **Game Siêu Trộm Lissajous** (lén lút, liều ăn nhiều)
 
@@ -3470,13 +3470,13 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - Khoá R: chỉnh vạch sáng nghiêng đúng 45°. Khoá C và L: chỉnh thành hình tròn, rồi giữ yên.
 - Bảo vệ tới gần cửa thì nhả chuột. Mỗi két mở xong, chọn đi tiếp hay chuồn: bị bắt hoặc để trời sáng là mất sạch túi.
 - Kiến thức nằm ở đâu: Mỗi ổ khoá là một linh kiện bí ẩn. Vặn núm tới khi hình tròn hoặc vạch 45° là mở được.
-- Lấy ý tưởng từ: *Phá khoá trong Skyrim (Bethesda)* (xoay thật khẽ để tìm điểm mở); *Trò "được ăn cả, ngã về không"* (đi tiếp hay mang tiền về).
-- Điểm khác biệt: Ổ khoá là hình Lissajous thật trên dao động kí. Chơi xong là biết cách đo R, L, C trong phòng thí nghiệm.
-- Hợp với: giải đố. Người thích căng thẳng và liều, sinh viên sắp làm thí nghiệm Bài 4.
+- Lấy ý từ: *Phá khoá trong Skyrim (Bethesda)* (xoay thật khẽ để tìm điểm mở); *Trò "được ăn cả, ngã về không"* (đi tiếp hay mang tiền về).
+- Điểm riêng: Ổ khoá là hình Lissajous thật trên dao động kí. Chơi xong là biết cách đo R, L, C trong phòng thí nghiệm.
+- Hợp với: giải đố. Người thích căng thẳng và liều, sinh viên sắp làm thí nghiệm về mạch RLC.
 
-### Tài liệu Bài 4, thí nghiệm 4: Cộng hưởng RLC nối tiếp và LC song song
+### Tài liệu thực hành, Bài 4: Cộng hưởng RLC nối tiếp và LC song song
 
-*mục III.3; Chuyên đề Vật lí 12, Bài 2. Game: [Tháp Cộng Hưởng](https://cuhpvn.github.io/game-vat-ly/cong-huong.html)*
+*mục III.3, thí nghiệm 4; đọc thêm Chuyên đề Vật lí 12, Bài 2. Game: [Tháp Cộng Hưởng](https://cuhpvn.github.io/game-vat-ly/cong-huong.html)*
 
 **Mục tiêu cần đạt**
 
@@ -3496,7 +3496,7 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - `f₀ = 1/(2π√(LC))`: tần số cộng hưởng
 - `Z = √(R² + (ωL − 1/(ωC))²)`: tổng trở mạch nối tiếp, nhỏ nhất bằng R khi cộng hưởng
 
-**Thí nghiệm: Thí nghiệm 4, tài liệu Bài 4.** Dụng cụ: Máy phát tần số, dao động kí, R, L, C, dây nối.
+**Thí nghiệm: Tìm tần số cộng hưởng.** Dụng cụ: Máy phát tần số, dao động kí, R, L, C, dây nối.
 
 1. Mắc RLC nối tiếp, nối dao động kí để xem điện áp trên R (tỉ lệ với dòng điện).
 2. Giữ biên độ nguồn, tăng dần tần số và ghi biên độ ở từng giá trị.
@@ -3516,13 +3516,13 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - **Giữ chuột** hoặc **Space** để bật bẫy LC chặn sóng đang bay tới, nhớ đưa con trỏ tới vòng nhấp nháy.
 - Pha lê vàng có tần số trôi dần. Phá được nó thì tháp phát ra mọi hướng trong 5 giây.
 - Kiến thức nằm ở đâu: Phát đúng tần số riêng thì pha lê rung mạnh dần tới vỡ. Bẫy LC song song chặn đúng tần số sóng địch. Pha lê vàng có tần số riêng trôi dần, giống mạch có tụ xoay đang bị vặn. Tháp phát ra mọi hướng là phần thưởng của trò chơi.
-- Lấy ý tưởng từ: *Vampire Survivors (poncle)* (quái tràn tới, chọn nâng cấp sau mỗi đợt); *Peggle (PopCap)* (khoảnh khắc nổ dây chuyền đã mắt).
-- Điểm khác biệt: Vũ khí là tần số. Quái không mất máu vì bị bắn mà tự rung tới vỡ khi bạn phát đúng tần số riêng của nó, rồi kéo cả bầy vỡ theo.
+- Lấy ý từ: *Vampire Survivors (poncle)* (quái tràn tới, chọn nâng cấp sau mỗi đợt); *Peggle (PopCap)* (khoảnh khắc nổ dây chuyền đã mắt).
+- Điểm riêng: Vũ khí là tần số. Quái không mất máu vì bị bắn mà tự rung tới vỡ khi bạn phát đúng tần số riêng của nó, rồi kéo cả bầy vỡ theo.
 - Hợp với: chiến thuật. Người chơi PC thích sinh tồn, xây lối chơi.
 
-### Chuyên đề Vật lí 12, Bài 1: Dòng xoay chiều qua cuộn dây và tụ điện. Tài liệu Bài 4: LC nối tiếp và song song
+### Chuyên đề Vật lí 12, Bài 2: Đoạn mạch điện xoay chiều RLC mắc nối tiếp. Tài liệu thực hành, Bài 4: LC nối tiếp và song song
 
-*Tài liệu mục III, thí nghiệm 4. Game: [Tín Hiệu Vượt Ải](https://cuhpvn.github.io/game-vat-ly/vuot-ai.html)*
+*phần cảm kháng và dung kháng; mục III.3, thí nghiệm 4. Game: [Tín Hiệu Vượt Ải](https://cuhpvn.github.io/game-vat-ly/vuot-ai.html)*
 
 **Mục tiêu cần đạt**
 
@@ -3563,13 +3563,13 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - Cuộn dây L chặn tần số cao, tụ C chặn tần số thấp. LC nối tiếp chỉ cho lọt một khe hẹp, LC song song chặn khúc giữa.
 - Ăn sao dẫn đường, lách sát mép để thêm điểm. Tim hồng giúp tín hiệu mạnh lại.
 - Kiến thức nằm ở đâu: Độ cao của bạn là tần số. L chặn phía trên, C chặn phía dưới, LC nối tiếp chừa một khe, LC song song chặn khúc giữa.
-- Lấy ý tưởng từ: *Geometry Dash (RobTop), màn bay hình sóng* (giữ để lên, nhả để xuống); *Jetpack Joyride (Halfbrick)* (một nút, chạy mãi, nhặt đồ dẫn đường).
-- Điểm khác biệt: Độ cao chính là tần số, vệt sóng sau lưng dày thưa theo độ cao. Hình dạng cửa nào cũng do linh kiện thật quyết định, nhìn kí hiệu là biết phải đi đâu.
+- Lấy ý từ: *Geometry Dash (RobTop), màn bay hình sóng* (giữ để lên, nhả để xuống); *Jetpack Joyride (Halfbrick)* (một nút, chạy mãi, nhặt đồ dẫn đường).
+- Điểm riêng: Độ cao chính là tần số, vệt sóng sau lưng dày thưa theo độ cao. Hình dạng cửa nào cũng do linh kiện thật quyết định, nhìn kí hiệu là biết phải đi đâu.
 - Hợp với: chơi nhanh. Người chơi web và điện thoại thích game một nút. Học sinh lớp 12 học cảm kháng, dung kháng.
 
-### Chuyên đề Vật lí 12, Bài 1: Mạch RLC nối tiếp, giản đồ vectơ
+### Chuyên đề Vật lí 12, Bài 2: Đoạn mạch điện xoay chiều RLC mắc nối tiếp
 
-*Chuyên đề học tập Vật lí 12. Game: [Bài Véctơ](https://cuhpvn.github.io/game-vat-ly/bai-vecto.html)*
+*phần giản đồ vectơ. Game: [Bài Vectơ](https://cuhpvn.github.io/game-vat-ly/bai-vecto.html)*
 
 **Mục tiêu cần đạt**
 
@@ -3604,19 +3604,19 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 
 **Trong mạch RLC:** Bài này chính là mạch RLC nối tiếp. Lá Tần số cao làm L dài ra và C ngắn lại, đúng như khi vặn máy phát tần.
 
-**Game Bài Véctơ** (đấu bài, xếp bộ)
+**Game Bài Vectơ** (đấu bài, xếp bộ)
 
 - **Bấm chọn** tối đa 5 lá (hoặc phím số) rồi bấm **Đánh**. Các mũi tên nối đuôi nhau, điểm là độ dài mũi tên tổng.
 - L bằng C thì triệt tiêu, còn lại R: đó là Cộng hưởng, nhân 4. Vuông góc mà độ dài tròn số thì nhân 3.
 - Bài xấu thì chọn lá rồi bấm **Đổi lá**. Đủ điểm qua vòng thì được gắn thêm linh kiện.
 - Kiến thức nằm ở đâu: Đánh bài là cộng mũi tên. Muốn điểm cao thì hoặc xếp thẳng hàng, hoặc khéo cho L và C triệt tiêu.
-- Lấy ý tưởng từ: *Balatro (LocalThunk)* (xếp bộ lấy điểm nhân hệ số, gắn thẻ đổi luật giữa các vòng); *Slay the Spire (Mega Crit)* (chọn một trong ba phần thưởng để dựng lối chơi).
-- Điểm khác biệt: Lá bài là mũi tên có hướng. Bộ bài mạnh nhất lại là bộ triệt tiêu nhau, và phép tính Pytago nằm ngay trong cách tính điểm.
+- Lấy ý từ: *Balatro (LocalThunk)* (xếp bộ lấy điểm nhân hệ số, gắn thẻ đổi luật giữa các vòng); *Slay the Spire (Mega Crit)* (chọn một trong ba phần thưởng để dựng lối chơi).
+- Điểm riêng: Lá bài là mũi tên có hướng. Bộ bài mạnh nhất lại là bộ triệt tiêu nhau, và phép tính Pytago nằm ngay trong cách tính điểm.
 - Hợp với: chiến thuật. Người mê đấu bài trên PC, học sinh lớp 12 thấy giản đồ vectơ khó hình dung.
 
 ### Tài liệu thực hành, Bài 4: Vai trò của R, L, C và chu kì dao động riêng
 
-*Bài 4, phần cơ sở lí thuyết. Game: [Bầy Nhiễu](https://cuhpvn.github.io/game-vat-ly/bay-nhieu.html)*
+*phần cơ sở lí thuyết. Game: [Bầy Nhiễu](https://cuhpvn.github.io/game-vat-ly/bay-nhieu.html)*
 
 **Mục tiêu cần đạt**
 
@@ -3656,13 +3656,13 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - Mỗi cấp chọn một món: R đốt quanh người, C phóng tia, L quay vòng. Có cả L lẫn C thì mạch dao động, mỗi chu kì toả một vòng sóng.
 - Để ý cảnh báo: nhặt tụ sét, đuổi nhiễu vàng, né tường nhiễu, chạy ra kẽ hở khi sắp bị vây. Trụ đủ 5 phút là thắng.
 - Kiến thức nằm ở đâu: R là vùng nóng, C là tia phóng, L là vòng dây quay. Có đủ L và C thì đồng hồ góc phải bắt đầu dao động và phát sóng. Tụ sét, nhiễu vàng, tường nhiễu và vòng vây là luật chơi, không phải hiện tượng thật.
-- Lấy ý tưởng từ: *Vampire Survivors (poncle)* (chỉ điều khiển chạy, vũ khí tự đánh, lên cấp chọn một trong ba); *Brotato (Blobfish)* (ván ngắn, dựng bộ đồ khác nhau mỗi lần).
-- Điểm khác biệt: Ba vũ khí là ba linh kiện thật. Ghép L với C thì mạch tự dao động, chu kì đổi theo √(LC): lên cấp thì sóng mạnh hơn nhưng thưa hơn.
+- Lấy ý từ: *Vampire Survivors (poncle)* (chỉ điều khiển chạy, vũ khí tự đánh, lên cấp chọn một trong ba); *Brotato (Blobfish)* (ván ngắn, dựng bộ đồ khác nhau mỗi lần).
+- Điểm riêng: Ba vũ khí là ba linh kiện thật. Ghép L với C thì mạch tự dao động, chu kì đổi theo √(LC): lên cấp thì sóng mạnh hơn nhưng thưa hơn.
 - Hợp với: chiến thuật. Người chơi PC thích roguelike ván ngắn năm phút.
 
 ### Tài liệu thực hành, Bài 4: Dao động kí, đo dao động trong mạch RLC
 
-*ôn cả Bài 4. Game: [Thí Nghiệm 5 Giây](https://cuhpvn.github.io/game-vat-ly/nam-giay.html)*
+*ôn cả bài. Game: [Thí Nghiệm 5 Giây](https://cuhpvn.github.io/game-vat-ly/nam-giay.html)*
 
 **Mục tiêu cần đạt**
 
@@ -3703,13 +3703,13 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - Có trò thì **bấm**, có trò thì **giữ rồi nhả**, có trò chỉ cần **rê chuột**.
 - Được phép hỏng bốn lần. Càng về sau nhịp càng nhanh.
 - Kiến thức nằm ở đâu: Đường cộng hưởng dùng đúng dạng đường cong thật. Vạch đồng hồ, thời gian và tốc độ đã được đơn giản đi để chơi trong vài giây.
-- Lấy ý tưởng từ: *WarioWare (Nintendo)* (loạt trò vài giây, chỉ hô một mệnh lệnh); *Dumb Ways to Die (Metro Trains Melbourne)* (trò nhỏ nối nhau, nhanh dần, hỏng vài lần là hết).
-- Điểm khác biệt: Mười trò đều là thao tác thật trên dao động kí và mạch RLC, nên ôn được cả bài thực hành mà không phải đọc chữ nào dài.
+- Lấy ý từ: *WarioWare (Nintendo)* (loạt trò vài giây, chỉ hô một mệnh lệnh); *Dumb Ways to Die (Metro Trains Melbourne)* (trò nhỏ nối nhau, nhanh dần, hỏng vài lần là hết).
+- Điểm riêng: Mười trò đều là thao tác thật trên dao động kí và mạch RLC, nên ôn được cả bài thực hành mà không phải đọc chữ nào dài.
 - Hợp với: chơi nhanh. Chơi cả lớp chuyền tay nhau, người chỉ có một phút rảnh.
 
 ### Tài liệu thực hành, Bài 4: Chu kì dao động riêng của mạch LC
 
-*Bài 4, phần cơ sở lí thuyết. Game: [Săn Kho Báu](https://cuhpvn.github.io/game-vat-ly/do-kim-loai.html)*
+*phần cơ sở lí thuyết. Game: [Săn Kho Báu](https://cuhpvn.github.io/game-vat-ly/do-kim-loai.html)*
 
 **Mục tiêu cần đạt**
 
@@ -3751,6 +3751,6 @@ Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.
 - Tiếng cao, kim lệch phải: vàng, bạc hoặc nhôm. Tiếng trầm, kim lệch trái: sắt vụn.
 - Đứng ngay trên đó rồi **giữ** để đào. Đồ quý ở gần mép nước, mà nước thì đang lên.
 - Kiến thức nằm ở đâu: Chiều lệch của tần số theo loại kim loại là đúng thật. Máy thật còn phải lọc nhiễu của đất và nước mặn. Độ lệch trong game được phóng đại để nghe cho rõ.
-- Lấy ý tưởng từ: *SteamWorld Dig (Image & Form)* (đào, bán, nâng cấp đồ nghề); *Dave the Diver (Mintrocket)* (ham lấy thêm một món hay quay về cho kịp).
-- Điểm khác biệt: Tai quan trọng hơn mắt. Tiếng máy dò là tần số lệch của mạch LC, cao hay trầm cho biết vàng hay sắt trước khi đào.
+- Lấy ý từ: *SteamWorld Dig (Image & Form)* (đào, bán, nâng cấp đồ nghề); *Dave the Diver (Mintrocket)* (ham lấy thêm một món hay quay về cho kịp).
+- Điểm riêng: Tai quan trọng hơn mắt. Tiếng máy dò là tần số lệch của mạch LC, cao hay trầm cho biết vàng hay sắt trước khi đào.
 - Hợp với: xoay xở. Người thích khám phá thong thả, người chơi có đeo tai nghe.

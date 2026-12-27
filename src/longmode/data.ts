@@ -84,21 +84,21 @@ export const SHORT: { why: string; slugs: string[] }[] = [
 ];
 
 export const RULES: [string, string][] = [
-  ['Không giục', 'Không thông báo, không chuỗi ngày bị mất, không sự kiện hết hạn trong chế độ dài.'],
+  ['Không giục', 'Không thông báo, không sự kiện hết hạn, không chuỗi ngày trong chế độ dài. Chuỗi ngày chỉ có ở mục Ba game hôm nay, đứt chuỗi thì đếm lại, không mất gì khác.'],
   ['Không phạt vắng mặt', 'Nghỉ bao lâu thì tiến trình vẫn y nguyên.'],
   ['Nhắc nghỉ', 'Ngồi liền 45 phút thì có một dòng nhắc nghỉ mắt.'],
-  ['Không chạm tới chế độ cơ bản', 'Kỉ lục, huy chương và luật của ván thường giữ nguyên. Có bài kiểm tra tự động cho việc này.'],
+  ['Không chạm tới ván thường', 'Kỉ lục, huy chương và luật cũ giữ nguyên. Có bài kiểm tra tự động cho việc này.'],
   ['Thứ gì giúp học thì để sẵn', 'Bài học vẫn mở được từ đầu, không phải chơi mới mở.'],
 ];
 
 export interface Ref { what: string; so: string; src: string; url: string }
 export const REFS: { group: string; rows: Ref[] }[] = [
-  { group: 'Tâm lý người chơi', rows: [
+  { group: 'Tâm lí người chơi', rows: [
     { what: 'Cảm giác tự chủ và cảm giác làm được trong game đi cùng với việc thấy vui và muốn chơi tiếp.', so: 'Mọi hướng đều phải có chỗ cho người chơi chọn, và có dấu hiệu rõ là mình đang giỏi lên.', src: 'Ryan, Rigby, Przybylski, 2006', url: 'https://www.doi.org/10.1007/S11031-006-9051-8' },
     { what: 'Thẻ rửa xe được đóng sẵn hai dấu có 34% khách hoàn thành, thẻ thường 19%, dù số lần phải rửa như nhau.', so: 'Cho người chơi thấy mình đã đi được một đoạn: gục vẫn có tiền, vào xưởng lần đầu là mua được ngay.', src: 'Nunes và Drèze, 2006', url: 'https://msbfile03.usc.edu/digitalmeasures/jnunes/intellcont/Endowed%20Progress%20Effect-1.pdf' },
     { what: 'Càng gần phần thưởng, người ta càng cố nhanh hơn.', so: 'Luôn ghi món kế tiếp và khoảng cách còn lại.', src: 'Kivetz, Urminsky, Zheng, 2006', url: 'https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal' },
     { what: 'Khảo sát 66 game idle cho thấy chờ đợi được xem như một phần của trò chơi, và nhiều người khó chịu với việc trả tiền để khỏi chờ.', so: 'Có tổ trực đêm, có trần 8 giờ, không bán tăng tốc.', src: 'Phân loại game idle, kho của NSF', url: 'https://par.nsf.gov/servlets/purl/10061230' },
-    { what: 'Bài tổng quan nhắc rằng nhiều nghiên cứu game dùng thuyết tự quyết khá hời hợt.', so: 'Coi phần tâm lý ở đây là gợi ý thiết kế, phải thử với người thật mới biết đúng không.', src: 'arXiv 2405.12639', url: 'https://arxiv.org/abs/2405.12639' },
+    { what: 'Bài tổng quan nhắc rằng nhiều nghiên cứu game dùng thuyết tự quyết khá hời hợt.', so: 'Coi phần tâm lí ở đây là gợi ý thiết kế, phải thử với người thật mới biết đúng không.', src: 'arXiv 2405.12639', url: 'https://arxiv.org/abs/2405.12639' },
   ] },
   { group: 'Steam', rows: [
     { what: 'Steam cho hoàn tiền trong 14 ngày nếu mới chơi dưới 2 giờ.', so: 'Đây là lí do mốc 2 giờ quan trọng. Game ngắn hơn vẫn bán được, nhưng chịu rủi ro hoàn tiền cao hơn.', src: 'Steam', url: 'https://store.steampowered.com/steam_refunds/' },
@@ -109,9 +109,9 @@ export const REFS: { group: string; rows: Ref[] }[] = [
 ];
 
 export const DOUBTS = [
-  'Chưa có người thật nào chơi các chế độ này. Số giờ có chữ "giả lập" là do một người chơi giả ngắm lệch, phản ứng chậm như người, chơi hết từ đầu tới cuối. Người thật có thể nhanh hơn hoặc chậm hơn nhiều.',
+  'Chưa đủ người chơi thật để biết các chế độ này giữ chân tới đâu. Số giờ có chữ "giả lập" là do một người chơi giả ngắm lệch, phản ứng chậm như người, chơi hết từ đầu tới cuối. Người thật có thể nhanh hơn hoặc chậm hơn nhiều.',
   'Số giờ của phần giải đố và Leo tháp là ước lượng theo số màn, chưa đo.',
-  'Các bài nghiên cứu tâm lý mới đọc phần tóm tắt và trích đoạn, chưa đọc trọn bài.',
+  'Các bài nghiên cứu tâm lí mới đọc phần tóm tắt và trích đoạn, chưa đọc trọn bài.',
   'Không tìm thấy số liệu nào nói chơi lâu hơn thì bán được nhiều hơn. Mốc 2 giờ ở đây chỉ dựa vào chính sách hoàn tiền.',
   'Muốn lên Steam còn thiếu: nhạc và âm thanh riêng, tranh vẽ, tiếng Anh, bản cài cho máy tính, và thử với ít nhất vài chục người lạ.',
 ];

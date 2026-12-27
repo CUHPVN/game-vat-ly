@@ -16,6 +16,7 @@ import { nextUp } from '../games/recommend';
 import { GAMES } from '../games/registry';
 import { type Campaign, DIRECTIONS } from '../core/campaign';
 import { campaignScreen } from './campaign';
+import { say } from './words';
 import type { View } from './view';
 
 declare global {
@@ -59,7 +60,7 @@ export function mount<S extends Sim>(
     void flush(storage, left);
   };
   log.onWrite = report;
-  /** Đang ở ván của ngày thì trả về ngày đó. */
+  /** Đang ở ván hôm nay thì trả về ngày đó. */
   const dayGame = (d = dayOf(new Date())): string => (daily(d).some((g) => g.slug === meta.slug) ? d : '');
   const dayMode = (): string => (location.hash === '#ngay' ? dayGame() : '');
   document.title = `${meta.title} – Phòng chơi RLC`;
@@ -84,8 +85,8 @@ export function mount<S extends Sim>(
       <div class="head"><a class="back" href="./index.html">Tất cả game</a>
       <h1>${esc(meta.title)}</h1>
       <p class="tag">${esc(meta.tagline)}</p></div>
-      <ol class="how">${meta.how.map((h) => `<li>${h}</li>`).join('')}</ol>
-      <div class="foot"><p id="m-day" hidden></p><button class="go" id="b-start" type="button">Chơi</button>${camp ? `<button class="alt long" id="b-camp" type="button"><b>${esc(camp.title)}</b><span>${DIRECTIONS[camp.dir]}, chơi dài, có lưu tiến trình</span></button>` : ''}
+      <ol class="how">${meta.how.map((h) => `<li>${say(h, meta.altButton)}</li>`).join('')}</ol>
+      <div class="foot"><p id="m-day" hidden></p><button class="go" id="b-start" type="button">Chơi</button>${camp ? `<button class="alt long" id="b-camp" type="button"><b>${esc(camp.title)}</b><span>Chế độ dài: ${DIRECTIONS[camp.dir]}, có lưu tiến trình</span></button>` : ''}
       <p class="medals" id="m-medals"></p>
       <p class="src">Từ bài: <a href="./bai-hoc.html#${meta.slug}">${esc(meta.lesson)}</a> <span>(${esc(meta.lessonRef)})</span></p></div>
     </section>
@@ -95,7 +96,7 @@ export function mount<S extends Sim>(
       <button class="alt" id="b-again" type="button">Chơi lại từ đầu</button>
       <button class="alt" id="b-quit" type="button" hidden>Về bản đồ</button>
       <button class="alt" id="b-turn" type="button" hidden></button>
-      <a class="alt" href="./index.html">Về danh sách game</a>
+      <a class="alt" href="./index.html">Tất cả game</a>
     </section>
     <section class="card wide" id="s-choice" hidden>
       <h2 id="c-title"></h2><p class="tag" id="c-sub"></p><div id="c-opts"></div>
@@ -170,14 +171,14 @@ export function mount<S extends Sim>(
     suggest();
   };
 
-  /** Dòng nói về ván của ngày ở menu, và chỗ đổi qua lại với ván thường. */
+  /** Dòng nói về ván hôm nay ở menu, và chỗ đổi qua lại với ván thường. */
   const dayLine = (): void => {
     const el = $('m-day');
     const on = dayMode();
     el.hidden = !dayGame();
     el.innerHTML = on
-      ? `<b>Ván của ngày.</b> Hôm nay ai cũng gặp đúng ván này${online() ? ', điểm cao nhất của bạn lên bảng xếp hạng' : ''}. <a href="#">Chơi ván thường</a>`
-      : `Game này có ván của ngày, ai cũng gặp như nhau. <a href="#ngay">Chơi ván của ngày</a>`;
+      ? `<b>Ván hôm nay.</b> Ai cũng gặp đúng ván này${online() ? ', điểm cao nhất của bạn lên bảng xếp hạng' : ''}. <a href="#">Chơi ván thường</a>`
+      : `Đây là một trong ba game hôm nay, ai cũng gặp cùng một ván. <a href="#ngay">Chơi ván hôm nay</a>`;
   };
   $('m-day').addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
@@ -264,7 +265,7 @@ export function mount<S extends Sim>(
       log.close(sim.t, sim.score, true);
       suggest();
       void showRank(last?.d ?? '');
-      $('o-lines').innerHTML = sim.result.lines.map((l) => `<li>${esc(l)}</li>`).join('');
+      $('o-lines').innerHTML = sim.result.lines.map((l) => `<li>${esc(say(l, meta.altButton))}</li>`).join('');
       $('b-restart').focus({ preventScroll: true });
     }
   });

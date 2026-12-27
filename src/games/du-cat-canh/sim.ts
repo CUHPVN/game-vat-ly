@@ -271,7 +271,7 @@ export class DuSim extends Sim {
       ['day', 'l', 'Dây đu dài hơn', 'Văng nhanh hơn, nhưng nhịp đu chậm lại.'],
       ['truc', 'R', 'Tra dầu trục đu', 'Ít ma sát, dao động tắt chậm hơn.'],
       ['chan', 'F', 'Tập chân', 'Nhún khoẻ hơn và thêm 1 lần nhún.'],
-      ['du', 'dù', 'Dù to hơn', 'Lượn được lâu hơn khi giữ phím.'],
+      ['du', 'dù', 'Dù to hơn', 'Bung dù thì lượn được lâu hơn.'],
       ['giay', 'k', 'Giày lò xo', 'Chạm đất nảy cao hơn.'],
     ];
     const options: ChoiceOption[] = defs.map(([k, icon, title, desc]) => {

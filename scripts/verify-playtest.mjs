@@ -89,12 +89,18 @@ async function night() {
   const mau = () => p.evaluate(() => [document.documentElement.dataset.mau, getComputedStyle(document.body).backgroundColor].join(' '));
   // Màu phải có trước khi phần chính của trang chạy, nếu không sẽ loé nền sáng
   await p.addInitScript(() => { new MutationObserver((_, o) => { if (document.body) { window.som = document.documentElement.dataset.mau; o.disconnect(); } }).observe(document, { childList: true, subtree: true }); });
+  const bars = new Set();
   for (const f of ['index.html', 'bai-hoc.html', 'thi-truong.html', 'mo-rong.html', 'lich-su.html', 'xep-hang.html', 'so-lieu.html']) {
     await p.goto(at(f));
     check((await mau()) === 'toi rgb(20, 25, 30)' && (await p.evaluate(() => window.som)) === 'toi', `${f}: máy để nền tối mà trang không tối ngay: ${await mau()}`);
-    const hit = await p.evaluate(() => { const b = document.getElementById('nen').getBoundingClientRect(); return [...document.querySelectorAll('h1, .home')].some((e) => { const r = document.createRange(); r.selectNodeContents(e); const line = e.getBoundingClientRect(); return [...r.getClientRects()].some((q) => q.right > b.left && q.left < b.right && Math.min(q.bottom, line.bottom) > b.top && Math.max(q.top, line.top) < b.bottom); }); });
+    const hit = await p.evaluate(() => { const b = document.getElementById('nen').getBoundingClientRect(); return [...document.querySelectorAll('h1, #thanh a')].some((e) => { const r = document.createRange(); r.selectNodeContents(e); const line = e.getBoundingClientRect(); return [...r.getClientRects()].some((q) => q.right > b.left && q.left < b.right && Math.min(q.bottom, line.bottom) > b.top && Math.max(q.top, line.top) < b.bottom); }); });
     check(!hit, `${f}: nút đổi nền đè lên chữ`);
+    // Trang nào cũng cùng một thanh: cùng các liên kết, đúng một chỗ đánh dấu trang đang mở, tên trùng với tiêu đề lớn
+    const top = await p.evaluate(() => ({ all: [...document.querySelectorAll('#thanh nav a')].map((a) => a.textContent).join(), on: [...document.querySelectorAll('#thanh nav [aria-current]')].map((a) => a.textContent).join(), h1: [...document.querySelectorAll('h1')].map((h) => h.textContent).join('|'), first: document.querySelector('#app h1, #app h2, #app h3').tagName, wide: document.documentElement.scrollWidth - innerWidth }));
+    bars.add(top.all);
+    check(top.first === 'H1' && top.wide <= 0 && (top.on === top.h1 || (['index.html', 'xep-hang.html', 'so-lieu.html'].includes(f) && !top.on)), `${f}: đầu trang lệch ${JSON.stringify(top)}`);
   }
+  check(bars.size === 1, `Thanh đầu trang khác nhau giữa các trang: ${[...bars].join(' / ')}`);
   await p.goto(at('index.html'));
   await p.click('#nen');
   check((await mau()).startsWith('sang') && (await p.locator('#nen').innerText()) === 'Nền tối', 'Bấm nút không về nền sáng');
@@ -118,6 +124,11 @@ async function upright(kind) {
   } else await p.addInitScript(() => { Element.prototype.requestFullscreen = undefined; });
   const look = () => p.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return { tilt: document.getElementById('app').classList.contains('nghieng'), area: Math.round((r.width * r.height) / (innerWidth * innerHeight) * 100), phase: window.gameSim.phase, spill: document.documentElement.scrollWidth > innerWidth }; });
   await p.goto(`${pathToFileURL(resolve(root, 'choi-ngay/bep-dien.html')).href}?test=1&seed=42`);
+  // Điện thoại không có chuột và bàn phím thì lời hướng dẫn không được nhắc tới
+  await p.goto(p.url().replace('bep-dien', 'tha-tu'));
+  const how = await p.locator('.how').innerText();
+  check(/Rê tay/.test(how) && /nút Phóng/.test(how) && !/chuột|phím|\bE\b/.test(how), `${kind}: lời hướng dẫn còn nhắc chuột hay phím: ${how}`);
+  await p.goBack();
   await p.tap('#b-start');
   await p.waitForFunction(() => window.gameSim.phase === 'playing');
   let l = await look();
@@ -264,7 +275,7 @@ await hub.click('.pick button[data-f=""]');
 await hub.screenshot({ path: resolve(shots, 'thi-truong-nho.png') });
 await hub.setViewportSize({ width: 1280, height: 900 });
 await hub.screenshot({ path: resolve(shots, 'thi-truong.png') });
-// Trang chế độ dài: đủ game, nguồn nào cũng có liên kết, không tràn trên điện thoại. Bộ lọc "Chơi dài" ở trang chọn game đúng số
+// Trang chế độ dài: đủ game, nguồn nào cũng có liên kết, không tràn trên điện thoại. Bộ lọc "Có chế độ dài" ở trang chọn game đúng số
 await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/mo-rong.html')).href);
 check((await hub.locator('table').first().locator('tbody tr').count()) === longs.length, 'Trang chế độ dài thiếu game');
 check((await hub.locator('.facts section').count()) === (await hub.locator('.facts .src a[href^="https://"]').count()), 'Trang chế độ dài có số liệu thiếu nguồn');
@@ -273,10 +284,10 @@ await hub.setViewportSize({ width: 390, height: 800 });
 check(await hub.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Trang chế độ dài bị tràn ngang trên điện thoại');
 await hub.setViewportSize({ width: 1280, height: 900 });
 await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/index.html')).href);
-// Bản chơi từ tệp không có máy chủ: không hỏi gửi số liệu, không chỉ sang bảng xếp hạng, nhưng vẫn có ván của ngày
+// Bản chơi từ tệp không có máy chủ: không hỏi gửi số liệu, không chỉ sang bảng xếp hạng, nhưng vẫn có ván hôm nay
 check((await hub.locator('.ask, a[href="./xep-hang.html"]').count()) === 0 && (await hub.locator('.daily a[href$="#ngay"]').count()) === 3, 'Bản chơi từ tệp hiện nhầm phần xếp hạng');
 await hub.click('.segs button[data-f="dai"]');
-check((await hub.locator('a.game:visible').count()) === longs.length, 'Bộ lọc Chơi dài không đúng số game');
+check((await hub.locator('a.game:visible').count()) === longs.length, 'Bộ lọc Có chế độ dài không đúng số game');
 await browser.close();
 if (fails.length) {
   console.error(`\nHỎNG ${fails.length} mục:\n- ${fails.join('\n- ')}`);

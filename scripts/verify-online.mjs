@@ -23,7 +23,7 @@ async function person(w = 1000, h = 640) {
   p.on('request', (r) => { if (r.url().startsWith(SERVER)) sent.push([new URL(r.url()).pathname, r.postData() ?? '']); });
   return { ctx, p, errs, sent };
 }
-/** Chơi một ván của ngày tới hết với số điểm cho trước. */
+/** Chơi một ván hôm nay tới hết với số điểm cho trước. */
 const run = async (p, slug, score, secs = 30) => {
   await p.goto(url(`${slug}.html`, '&test=1&tu=n', '#ngay'));
   await p.click('#b-start');
@@ -35,14 +35,14 @@ check(!(await a.p.locator('.ask').count()), 'Người mới chưa chơi gì đã
 const today = await a.p.locator('.daily .three a').evaluateAll((l) => l.map((x) => /([a-z0-9-]+)\.html/.exec(x.getAttribute('href'))[1]));
 check((await a.p.locator('.daily a[href="./xep-hang.html"]').count()) === 1, 'Trang chủ thiếu liên kết bảng xếp hạng');
 
-// Ván của ngày: hai người khác nhau mở ra cùng một ván
+// Ván hôm nay: hai người khác nhau mở ra cùng một ván
 const seeds = await Promise.all([a, await person()].map(async (x) => { await x.p.goto(url(`${today[0]}.html`, '', '#ngay')); const s = await x.p.locator('#m-day').innerText(); await x.p.goto(url(`${today[0]}.html`, '&test=1&seed=' + Math.ceil(Math.random() * 999), '#ngay')); await x.p.click('#b-start'); return [s, await x.p.evaluate(() => window.gameSim.seed)].join(); }));
-check(seeds[0] === seeds[1] && seeds[0].includes('Ván của ngày'), `Ván của ngày khác nhau giữa hai người: ${seeds}`);
+check(seeds[0] === seeds[1] && seeds[0].includes('Ván hôm nay'), `Ván hôm nay khác nhau giữa hai người: ${seeds}`);
 
 // Chưa đồng ý thì không gửi gì
 await run(a.p, today[0], 120);
 check(a.sent.length === 0, 'Chưa đồng ý mà đã gửi số liệu');
-check(await a.p.locator('#o-rank .ask').isVisible(), 'Hết ván của ngày không hỏi đưa lên bảng');
+check(await a.p.locator('#o-rank .ask').isVisible(), 'Hết ván hôm nay không hỏi đưa lên bảng');
 await a.p.screenshot({ path: resolve(shots, 'hoi-gui.png') });
 await a.p.click('#o-rank [data-ok="1"]');
 await a.p.waitForFunction(() => /Hạng/.test(document.getElementById('o-rank').textContent), null, { timeout: 8000 }).catch(() => {});
@@ -127,4 +127,4 @@ await a.p.screenshot({ path: resolve(shots, 'xep-hang.png'), fullPage: true });
 for (const x of [a, no, friend, boss]) check(x.errs.length === 0, `Lỗi trang: ${x.errs.join(' | ')}`);
 await browser.close();
 if (fails.length) { console.error(`\nHỎNG ${fails.length} mục:\n- ${fails.join('\n- ')}`); process.exit(1); }
-console.log('\nĐạt: xin phép, ván của ngày, xếp hạng, nhóm, gửi bù, xoá và trang số liệu đều chạy với máy chủ thật.');
+console.log('\nĐạt: xin phép, ván hôm nay, xếp hạng, nhóm, gửi bù, xoá và trang số liệu đều chạy với máy chủ thật.');

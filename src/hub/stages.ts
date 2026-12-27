@@ -6,5 +6,5 @@ export const STAGES: { name: string; note: string }[] = [
   { name: 'Dao động và sóng', note: 'Lớp 10 và 11. Ném ngang, động lượng, chuyển động tròn, cộng hưởng, tắt dần, giao thoa: những thứ mạch RLC cũng làm y như vậy.' },
   { name: 'Điện trường, tụ điện, nguồn điện', note: 'Lớp 11. Mảnh ghép C và nguồn nuôi cả mạch.' },
   { name: 'Từ trường và cảm ứng', note: 'Lớp 12. Mảnh ghép L, máy biến áp, sóng điện từ. Thêm một bài về phản ứng dây chuyền.' },
-  { name: 'Mạch dao động RLC', note: 'Tài liệu Bài 4 và Chuyên đề lớp 12. Ráp mọi thứ lại.' },
+  { name: 'Mạch dao động RLC', note: 'Tài liệu thực hành, Bài 4 và Chuyên đề Vật lí 12. Ráp mọi thứ lại.' },
 ];

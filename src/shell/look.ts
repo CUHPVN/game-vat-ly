@@ -18,13 +18,13 @@ export function watchLook(st: SafeStorage, change: (look: Look) => void = () => 
   window.addEventListener('pageshow', paint);
   paint();
 }
-/** Nút đổi nền ở góc trang. */
-export function lookButton(st: SafeStorage): void {
+/** Nút đổi nền trên thanh đầu trang. */
+export function lookButton(st: SafeStorage): HTMLButtonElement {
   const b = document.createElement('button');
   b.id = 'nen'; b.type = 'button';
   watchLook(st, (l) => { b.textContent = l === 'toi' ? 'Nền sáng' : 'Nền tối'; });
   b.addEventListener('click', () => { setLook(st, lookOf(st) === 'toi' ? 'sang' : 'toi'); window.dispatchEvent(new Event('pageshow')); });
-  document.body.prepend(b);
+  return b;
 }
 
 const lin = (v: number): number => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);

@@ -1,11 +1,12 @@
-#app > main { min-width: 0; }
-.scroll { overflow-x: auto; max-width: 100%; margin-bottom: 16px; }
-table { width: 100%; border-collapse: collapse; background: var(--giay); border-radius: 14px; overflow: hidden; }
-th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 2px solid var(--nhat); }
-th { background: var(--dam); color: var(--dam-chu); font-weight: 700; }
-td a { color: var(--lk); font-weight: 700; text-underline-offset: 3px; }
+@import '../market/market.css';
 td i { font-style: normal; opacity: .75; }
-.seg ul { margin: 6px 0 0; padding-left: 22px; }
-.seg li { margin-bottom: 4px; }
-main > h3 { margin: 22px 0 10px; }
-@media (max-width: 700px) { table { min-width: 640px; } }
+/* Điện thoại: mỗi hàng thành một khối, tên cột đứng trước từng ý, khỏi phải kéo ngang */
+@media (max-width: 700px) {
+  .scroll thead { display: none; }
+  .scroll :is(table, tbody, tr, td) { display: block; }
+  .scroll tr { padding: 10px 16px; border-bottom: 3px solid var(--ranh); }
+  .scroll tr:last-child { border-bottom: 0; }
+  .scroll td { border: 0; padding: 2px 0; }
+  .scroll td:first-child { font-size: 19px; }
+  .scroll td:not(:first-child)::before { content: attr(data-l) ': '; font-weight: 800; }
+}

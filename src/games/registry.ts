@@ -94,7 +94,7 @@ const list: GameMeta[] = [
   {
     slug: 'hai-dang', stage: 3, title: 'Hải Đăng Đêm Ma', genre: 'Thủ thành bằng cách lắc tay',
     tagline: 'Hải đăng mất điện. Lắc nam châm qua cuộn dây để có ánh sáng xua ma biển.',
-    lesson: 'KHTN 9, Bài 14: Cảm ứng điện từ, nguyên tắc tạo ra dòng điện xoay chiều', lessonRef: 'trang 67–71; nâng cao: Vật lí 12, Bài 17, trang 72',
+    lesson: 'KHTN 9, Bài 14: Cảm ứng điện từ, nguyên tắc tạo ra dòng điện xoay chiều', lessonRef: 'trang 67–71; đọc thêm Vật lí 12, Bài 17, trang 72',
     how: ['<kbd>Rê chuột</kbd> ngang (hoặc <kbd>A</kbd> <kbd>D</kbd>). Đẩy vào: đèn đỏ rọi bên phải. Rút ra: đèn vàng rọi bên trái.', 'Lắc càng nhanh đèn càng sáng, nhưng lắc quá tay thì cháy bóng.', 'Phía có thuyền chài thì đi chậm thôi, kẻo làm họ chói mắt.'],
     learn: 'Nam châm đứng yên thì không có điện. Đẩy vào rồi rút ra làm dòng điện đổi chiều liên tục: đó chính là dòng điện xoay chiều.',
     hud: [{ key: 'wave', label: 'Đợt' }, { key: 'lives', label: 'Mạng' }, { key: 'score', label: 'Điểm' }],
@@ -131,7 +131,7 @@ const list: GameMeta[] = [
   {
     slug: 'xe-trung', stage: 4, title: 'Xe Chở Trứng', genre: 'Giữ thăng bằng, nâng cấp',
     tagline: 'Đường làng lổn nhổn, sau xe là cả vỉ trứng. Chỉnh giảm xóc cho khéo kẻo vỡ hết.',
-    lesson: 'Vật lí 11, Bài 6: Dao động tắt dần. Tài liệu Bài 4: các chế độ tắt dần của mạch RLC', lessonRef: 'trang 24–27',
+    lesson: 'Vật lí 11, Bài 6: Dao động tắt dần. Tài liệu thực hành, Bài 4: Các chế độ tắt dần của mạch RLC', lessonRef: 'trang 24–27; phần cơ sở lí thuyết',
     how: ['Rê chuột <kbd>trái/phải</kbd> (hoặc <kbd>A</kbd> <kbd>D</kbd>) để chỉnh giảm xóc mềm hay cứng.', 'Gợn thưa dễ cộng hưởng nên cần cứng. Gợn dày thì để mềm cho lò xo nuốt hết. Ổ gà, bậc cao thì để vừa.', 'Tới chợ thì bán trứng, nhận vỉ mới và chọn một món nâng cấp. Hết sạch trứng là thua.'],
     learn: 'Giảm chấn nhỏ thì xe nhún mãi, giảm chấn lớn thì xe cứng đơ và xóc truyền thẳng lên. Mức tới hạn làm hết rung nhanh nhất. Trong mạch RLC, điện trở R đóng đúng vai giảm chấn.',
     hud: [{ key: 'market', label: 'Chuyến' }, { key: 'eggs', label: 'Trứng' }, { key: 'score', label: 'Điểm' }],
@@ -248,7 +248,7 @@ const list: GameMeta[] = [
   {
     slug: 'do-song', stage: 6, title: 'Điệp Viên Dò Sóng', genre: 'Bám mục tiêu, giải mã',
     tagline: 'Đài bí mật cứ trôi đi trôi lại. Vặn tụ bám theo và chép cho xong bản tin.',
-    lesson: 'Vật lí 12, Bài 19: Điện từ trường, sóng điện từ. Vật lí 11, Bài 11: Sóng điện từ', lessonRef: 'VL12 trang 82–85, VL11 trang 44–47',
+    lesson: 'Vật lí 12, Bài 19: Điện từ trường, sóng điện từ. Vật lí 11, Bài 11: Sóng điện từ', lessonRef: 'trang 82–85 và trang 44–47',
     how: ['<kbd>Rê ngang</kbd> để vặn tụ xoay, đưa đỉnh vàng trùng với đài đang phát.', '<kbd>Giữ chuột</kbd> hoặc <kbd>Space</kbd> cho mạch nhọn lại: nghe rõ gấp bội nhưng dễ trượt khỏi đài.', 'Tránh đài phá sóng màu đỏ. Chép đủ chữ thì xong bản tin, mức bị dò đầy là lộ.'],
     learn: 'Máy thu chọn đài bằng mạch LC cộng hưởng: f₀ = 1/(2π√(LC)). Vặn tụ xoay là đổi C, tức là đổi f₀. Điện trở R càng nhỏ thì đỉnh cộng hưởng càng nhọn, chọn đài càng rõ.',
     hud: [{ key: 'msg', label: 'Bản tin' }, { key: 'freq', label: 'f₀' }, { key: 'q', label: 'Mạch' }, { key: 'trace', label: 'Bị dò' }, { key: 'score', label: 'Điểm' }],
@@ -257,7 +257,7 @@ const list: GameMeta[] = [
   {
     slug: 'lat-song', stage: 7, title: 'Lật Sóng', genre: 'Chạy một nút theo nhịp',
     tagline: 'Tia điện cưỡi sóng xoay chiều. Sóng lao xuống gai thì lật nó lên.',
-    lesson: 'Chuyên đề Vật lí 12, Bài 1: Dòng điện xoay chiều và chỉnh lưu', lessonRef: 'Chuyên đề học tập Vật lí 12',
+    lesson: 'Chuyên đề Vật lí 12, Bài 1: Đặc trưng của dòng điện xoay chiều. Bài 4: Chỉnh lưu dòng điện xoay chiều', lessonRef: 'phần cầu bốn điốt',
     how: ['Sóng xuống dưới vạch (màu hồng) thì <kbd>giữ</kbd> để lật nó lên. Sóng ở trên thì thả ra.', 'Dòng chạy đúng chiều thì pin được sạc, chạy ngược thì pin tụt. Pin cạn là hết ván.', 'Mỗi chặng mua một điốt chặn dòng ngược. Đủ bốn cái thì máy tự lật, bạn giữ tụ để lấp chỗ sóng tụt.'],
     learn: 'Cầu bốn điốt lật nửa chu kì âm thành dương, đổi điện xoay chiều thành một chiều. Tụ điện mắc song song nạp lúc sóng cao, xả lúc sóng thấp nên điện áp phẳng hơn. Củ sạc điện thoại làm đúng việc này.',
     hud: [{ key: 'charge', label: 'Pin' }, { key: 'diodes', label: 'Điốt' }, { key: 'combo', label: 'Liền' }, { key: 'score', label: 'Điểm' }],
@@ -266,7 +266,7 @@ const list: GameMeta[] = [
   {
     slug: 'bong-ban-lc', stage: 7, title: 'Bóng Bàn LC', genre: 'Đỡ bóng, phá gạch',
     tagline: 'Năng lượng bay qua lại giữa tụ và cuộn dây. Đỡ cho trúng, đập cho đúng nhịp.',
-    lesson: 'Tài liệu thực hành, Bài 4: Dao động điện từ trong mạch RLC', lessonRef: 'Bài 4, phần dao động tự do và tắt dần',
+    lesson: 'Tài liệu thực hành, Bài 4: Dao động điện từ trong mạch RLC', lessonRef: 'phần dao động tự do và tắt dần',
     how: ['<kbd>Rê lên xuống</kbd> (hoặc <kbd>W</kbd> <kbd>S</kbd>): hai vợt ở hai đầu bàn cùng chạy theo tay.', '<kbd>Bấm</kbd> ngay trước khi bóng chạm vợt để bơm thêm năng lượng. Trượt bóng là mất một mảng lớn.', 'Bóng đập vỡ các con điện trở. Sạch bàn thì sang đợt mới, năng lượng về 0 là mạch tắt.'],
     learn: 'Trong mạch LC năng lượng chuyển qua lại: ½CU² ở tụ rồi ½LI² ở cuộn dây, tổng không đổi. Có điện trở R thì mỗi lượt mất một phần thành nhiệt, muốn dao động mãi phải bơm thêm đúng nhịp.',
     hud: [{ key: 'E', label: 'Năng lượng' }, { key: 'wave', label: 'Đợt' }, { key: 'rally', label: 'Lượt liền' }, { key: 'score', label: 'Điểm' }],
@@ -275,7 +275,7 @@ const list: GameMeta[] = [
   {
     slug: 'trom-lissajous', stage: 7, title: 'Siêu Trộm Lissajous', genre: 'Lén lút, liều ăn nhiều',
     tagline: 'Phá két bằng dao động kí: vặn cho hình bầu dục thành hình tròn, và im lặng khi bảo vệ đi ngang.',
-    lesson: 'Tài liệu Bài 4, thí nghiệm 1–3: Đo Rx, Cx, Lx bằng dao động kí', lessonRef: 'mục III.3',
+    lesson: 'Tài liệu thực hành, Bài 4: Đo Rx, Cx, Lx bằng dao động kí', lessonRef: 'mục III.3, thí nghiệm 1–3',
     how: ['<kbd>Giữ chuột và kéo ngang</kbd> để vặn núm (hoặc giữ <kbd>A</kbd> <kbd>D</kbd>). Nhả ra thì màn hình tắt.', 'Khoá R: chỉnh vạch sáng nghiêng đúng 45°. Khoá C và L: chỉnh thành hình tròn, rồi giữ yên.', 'Bảo vệ tới gần cửa thì nhả chuột. Mỗi két mở xong, chọn đi tiếp hay chuồn: bị bắt hoặc để trời sáng là mất sạch túi.'],
     learn: 'Khi hình thành đường tròn, điện áp trên linh kiện bằng điện áp trên điện trở mẫu, nên Z của linh kiện đúng bằng R₀. Từ đó tính ra C = 1/(2πf·R₀) hoặc L = R₀/(2πf).',
     hud: [{ key: 'night', label: 'Đêm' }, { key: 'safe', label: 'Két số' }, { key: 'dawn', label: 'Trời sáng' }, { key: 'bag', label: 'Túi đồ' }, { key: 'score', label: 'Đã cất' }],
@@ -284,7 +284,7 @@ const list: GameMeta[] = [
   {
     slug: 'cong-huong', stage: 7, title: 'Tháp Cộng Hưởng', genre: 'Bắn phá, nổ dây chuyền',
     tagline: 'Phát đúng tần số riêng của pha lê, cho nó tự rung đến vỡ rồi kéo cả bầy nổ theo.',
-    lesson: 'Tài liệu Bài 4, thí nghiệm 4: Cộng hưởng RLC nối tiếp và LC song song', lessonRef: 'mục III.3; Chuyên đề Vật lí 12, Bài 2',
+    lesson: 'Tài liệu thực hành, Bài 4: Cộng hưởng RLC nối tiếp và LC song song', lessonRef: 'mục III.3, thí nghiệm 4; đọc thêm Chuyên đề Vật lí 12, Bài 2',
     how: ['Hướng chuột để ngắm. <kbd>Khoảng cách chuột</kbd> tới tháp là tần số: đặt lên vòng cùng màu với pha lê thì nó rung tới vỡ, viên cùng màu ở gần nổ theo.', '<kbd>Giữ chuột</kbd> hoặc <kbd>Space</kbd> để bật bẫy LC chặn sóng đang bay tới, nhớ đưa con trỏ tới vòng nhấp nháy.', 'Pha lê vàng có tần số trôi dần. Phá được nó thì tháp phát ra mọi hướng trong 5 giây.'],
     learn: 'RLC nối tiếp: khi f = 1/(2π√(LC)) thì dòng điện lớn nhất, R càng nhỏ đỉnh càng nhọn. LC song song thì ngược lại, dòng qua mạch nhỏ nhất, nên dùng để chặn đúng tần số đó.',
     hud: [{ key: 'wave', label: 'Đợt' }, { key: 'hp', label: 'Tháp' }, { key: 'score', label: 'Điểm' }],
@@ -338,16 +338,16 @@ const list: GameMeta[] = [
   {
     slug: 'vuot-ai', stage: 7, title: 'Tín Hiệu Vượt Ải', genre: 'Một nút, né chướng ngại',
     tagline: 'Bạn là một tín hiệu. Bay cao là tần số cao, và mỗi linh kiện chỉ cho một số tần số đi qua.',
-    lesson: 'Chuyên đề Vật lí 12, Bài 1: Dòng xoay chiều qua cuộn dây và tụ điện. Tài liệu Bài 4: LC nối tiếp và song song', lessonRef: 'Tài liệu mục III, thí nghiệm 4',
+    lesson: 'Chuyên đề Vật lí 12, Bài 2: Đoạn mạch điện xoay chiều RLC mắc nối tiếp. Tài liệu thực hành, Bài 4: LC nối tiếp và song song', lessonRef: 'phần cảm kháng và dung kháng; mục III.3, thí nghiệm 4',
     how: ['<kbd>Giữ chuột</kbd> hoặc <kbd>Space</kbd> để tăng tần số và bay lên, nhả ra để hạ xuống.', 'Cuộn dây L chặn tần số cao, tụ C chặn tần số thấp. LC nối tiếp chỉ cho lọt một khe hẹp, LC song song chặn khúc giữa.', 'Ăn sao dẫn đường, lách sát mép để thêm điểm. Tim hồng giúp tín hiệu mạnh lại.'],
     learn: 'Cảm kháng Z_L = 2πfL tăng theo tần số, dung kháng Z_C = 1/(2πfC) giảm theo tần số. Ở đúng f₀, LC nối tiếp gần như không cản, còn LC song song cản mạnh nhất.',
     hud: [{ key: 'hearts', label: 'Mạng' }, { key: 'f', label: 'Tần số' }, { key: 'passed', label: 'Cửa' }, { key: 'combo', label: 'Nhân' }, { key: 'score', label: 'Điểm' }],
     scoreLabel: 'Điểm', theme: { bg: '#141233', panel: '#F6F2FF', ink: '#141233', accent: '#FFC23A', accentInk: '#141233' },
   },
   {
-    slug: 'bai-vecto', stage: 7, title: 'Bài Véctơ', genre: 'Đấu bài, xếp bộ',
+    slug: 'bai-vecto', stage: 7, title: 'Bài Vectơ', genre: 'Đấu bài, xếp bộ',
     tagline: 'Lá R chỉ sang phải, L chỉ lên, C chỉ xuống. Xếp mũi tên cho dài hoặc cho triệt tiêu thật khéo.',
-    lesson: 'Chuyên đề Vật lí 12, Bài 1: Mạch RLC nối tiếp, giản đồ vectơ', lessonRef: 'Chuyên đề học tập Vật lí 12',
+    lesson: 'Chuyên đề Vật lí 12, Bài 2: Đoạn mạch điện xoay chiều RLC mắc nối tiếp', lessonRef: 'phần giản đồ vectơ',
     how: ['<kbd>Bấm chọn</kbd> tối đa 5 lá (hoặc phím số) rồi bấm <kbd>Đánh</kbd>. Các mũi tên nối đuôi nhau, điểm là độ dài mũi tên tổng.', 'L bằng C thì triệt tiêu, còn lại R: đó là Cộng hưởng, nhân 4. Vuông góc mà độ dài tròn số thì nhân 3.', 'Bài xấu thì chọn lá rồi bấm <kbd>Đổi lá</kbd>. Đủ điểm qua vòng thì được gắn thêm linh kiện.'],
     learn: 'Trong mạch RLC nối tiếp, điện áp trên L sớm pha và trên C trễ pha so với R, nên phải cộng như mũi tên: U² = U_R² + (U_L − U_C)². Khi U_L = U_C thì mạch cộng hưởng.',
     hud: [{ key: 'round', label: 'Vòng' }, { key: 'plays', label: 'Lượt đánh' }, { key: 'swaps', label: 'Lượt đổi' }, { key: 'score', label: 'Điểm' }],
@@ -356,7 +356,7 @@ const list: GameMeta[] = [
   {
     slug: 'bay-nhieu', stage: 7, title: 'Bầy Nhiễu', genre: 'Sinh tồn, tự lắp vũ khí',
     tagline: 'Nhiễu tràn tới từ mọi phía. Lắp R, L, C thành vũ khí và trụ đủ năm phút.',
-    lesson: 'Tài liệu thực hành, Bài 4: Vai trò của R, L, C và chu kì dao động riêng', lessonRef: 'Bài 4, phần cơ sở lí thuyết',
+    lesson: 'Tài liệu thực hành, Bài 4: Vai trò của R, L, C và chu kì dao động riêng', lessonRef: 'phần cơ sở lí thuyết',
     how: ['<kbd>Rê chuột</kbd> hoặc dùng phím mũi tên để chạy, vũ khí tự đánh. Nhặt hạt sáng để lên cấp.', 'Mỗi cấp chọn một món: R đốt quanh người, C phóng tia, L quay vòng. Có cả L lẫn C thì mạch dao động, mỗi chu kì toả một vòng sóng.', 'Để ý cảnh báo: nhặt tụ sét, đuổi nhiễu vàng, né tường nhiễu, chạy ra kẽ hở khi sắp bị vây. Trụ đủ 5 phút là thắng.'],
     learn: 'Tụ C tích năng lượng điện rồi phóng, cuộn L giữ năng lượng từ và có quán tính, R biến điện thành nhiệt. L và C ghép lại thì dao động với chu kì T = 2π√(LC).',
     hud: [{ key: 'hp', label: 'Máu' }, { key: 'time', label: 'Còn' }, { key: 'lv', label: 'Cấp' }, { key: 'kills', label: 'Hạ' }, { key: 'score', label: 'Điểm' }],
@@ -500,7 +500,7 @@ const list: GameMeta[] = [
   {
     slug: 'nam-giay', stage: 7, title: 'Thí Nghiệm 5 Giây', genre: 'Mười trò tí hon, nhanh dần',
     tagline: 'Dừng ở đỉnh! Sạc đầy! Dò cộng hưởng! Mỗi thí nghiệm vài giây, làm xong là tới cái khác.',
-    lesson: 'Tài liệu thực hành, Bài 4: Dao động kí, đo dao động trong mạch RLC', lessonRef: 'ôn cả Bài 4',
+    lesson: 'Tài liệu thực hành, Bài 4: Dao động kí, đo dao động trong mạch RLC', lessonRef: 'ôn cả bài',
     how: ['Đọc chữ to hiện ra, rồi làm đúng việc đó trước khi thanh giờ cạn.', 'Có trò thì <kbd>bấm</kbd>, có trò thì <kbd>giữ rồi nhả</kbd>, có trò chỉ cần <kbd>rê chuột</kbd>.', 'Được phép hỏng bốn lần. Càng về sau nhịp càng nhanh.'],
     learn: 'Đếm chu kì, bắt đỉnh sóng, chỉnh tần số cho khớp, dò chỗ cộng hưởng: đó là những thao tác bạn sẽ làm thật khi ngồi trước dao động kí.',
     hud: [{ key: 'hearts', label: 'Mạng' }, { key: 'n', label: 'Đã xong' }, { key: 'combo', label: 'Nhân' }, { key: 'score', label: 'Điểm' }],
@@ -572,7 +572,7 @@ const list: GameMeta[] = [
   {
     slug: 'do-kim-loai', stage: 7, title: 'Săn Kho Báu', genre: 'Dò tìm bằng tai, chạy nước lên',
     tagline: 'Máy dò kim loại là một mạch LC biết kêu. Nghe tiếng cao thì đào, nghe tiếng trầm thì đi tiếp.',
-    lesson: 'Tài liệu thực hành, Bài 4: Chu kì dao động riêng của mạch LC', lessonRef: 'Bài 4, phần cơ sở lí thuyết',
+    lesson: 'Tài liệu thực hành, Bài 4: Chu kì dao động riêng của mạch LC', lessonRef: 'phần cơ sở lí thuyết',
     how: ['<kbd>Rê chuột</kbd> để đi trên bãi cát. Tiếng bíp càng dồn là càng gần kim loại.', 'Tiếng cao, kim lệch phải: vàng, bạc hoặc nhôm. Tiếng trầm, kim lệch trái: sắt vụn.', 'Đứng ngay trên đó rồi <kbd>giữ</kbd> để đào. Đồ quý ở gần mép nước, mà nước thì đang lên.'],
     learn: 'Tần số của mạch LC phụ thuộc L. Sắt lại gần làm L tăng nên tần số giảm. Vàng, bạc, nhôm có dòng điện cảm ứng chống lại từ trường của cuộn dây, L giảm nên tần số tăng.',
     hud: [{ key: 'day', label: 'Ngày' }, { key: 'time', label: 'Còn' }, { key: 'money', label: 'Tiền' }, { key: 'score', label: 'Điểm' }],

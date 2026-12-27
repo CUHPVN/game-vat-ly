@@ -1,6 +1,6 @@
 import type { Lesson } from './types';
 
-/** Vật lí 12, Chuyên đề 12 và tài liệu Bài 4. */
+/** Vật lí 12, Chuyên đề Vật lí 12 và Tài liệu thực hành, Bài 4. */
 export const VL12: Record<string, Lesson> = {
   'dong-co': {
     goals: [
@@ -124,7 +124,7 @@ export const VL12: Record<string, Lesson> = {
       ['Mạng điện 220 V có điện áp cực đại bao nhiêu?', '220 × √2 ≈ 311 V.'],
       ['Chỉnh lưu cả chu kì hơn nửa chu kì ở điểm nào?', 'Dùng được cả hai nửa sóng nên dòng ra lớn hơn và đỡ nhấp nhô hơn.'],
     ],
-    rlc: 'Nguồn nuôi mạch RLC trong Bài 4 chính là dòng xoay chiều này. Tụ C san phẳng điện áp cũng là một cách dùng khác của mảnh ghép C.',
+    rlc: 'Nguồn nuôi mạch RLC trong bài thực hành chính là dòng xoay chiều này. Tụ C san phẳng điện áp cũng là một cách dùng khác của mảnh ghép C.',
     inGame: 'Sóng tới lúc dương lúc âm. Bạn lật nửa âm lên đúng lúc để sạc pin, bấm nhầm thì dòng chạy ngược.',
   },
   'bong-ban-lc': {
@@ -154,25 +154,25 @@ export const VL12: Record<string, Lesson> = {
   'trom-lissajous': {
     goals: [
       'Dùng được phương pháp tổng hợp hai dao động vuông góc cùng tần số để đo Rx, Cx, Lx bằng dao động kí.',
-      'Nhận ra được độ lệch pha từ hình trên màn: đoạn thẳng, hình tròn hay hình elip.',
+      'Nhận ra được độ lệch pha từ hình trên màn: đoạn thẳng, hình tròn hay hình bầu dục.',
       'Tính được C và L khi biết R₀ và tần số f.',
     ],
     content: [
       'Đặt điện áp trên R₀ vào kênh X, điện áp trên linh kiện chưa biết vào kênh Y, để dao động kí ở chế độ X–Y.',
       'Điện trở: hai điện áp cùng pha nên hình là đoạn thẳng. Nghiêng đúng 45° khi Rx = R₀.',
-      'Tụ hoặc cuộn dây: hai điện áp lệch nhau 90° nên hình là elip. Thành hình tròn khi trở kháng bằng R₀.',
+      'Tụ hoặc cuộn dây: hai điện áp lệch nhau 90° nên hình là bầu dục. Thành hình tròn khi trở kháng bằng R₀.',
       'Hai kênh phải để cùng thang đo (VOLTS/DIV) thì mới so sánh được.',
     ],
     formulas: [['Rx = R₀', 'khi đường sáng nghiêng 45°'], ['Cx = 1/(2πf·R₀)', 'khi hình tròn, linh kiện là tụ'], ['Lx = R₀/(2πf)', 'khi hình tròn, linh kiện là cuộn dây']],
     lab: {
-      name: 'Thí nghiệm 1–3, tài liệu Bài 4', tools: 'Dao động kí hai kênh, máy phát tần số, hộp điện trở R₀, linh kiện Rx, Cx, Lx.',
+      name: 'Đo Rx, Cx, Lx', tools: 'Dao động kí hai kênh, máy phát tần số, hộp điện trở R₀, linh kiện Rx, Cx, Lx.',
       steps: ['Mắc Rx nối tiếp với R₀, đưa hai điện áp vào hai kênh, chọn chế độ X–Y.', 'Vặn R₀ tới khi đường sáng nghiêng 45°, đọc Rx.', 'Thay bằng Cx, vặn R₀ tới khi có hình tròn, ghi R₀ và f rồi tính Cx.', 'Thay bằng Lx, làm tương tự. Lặp lại ở ba tần số để tính sai số.'],
     },
     check: [
       ['f = 1000 Hz, hình tròn khi R₀ = 159 Ω, linh kiện là tụ. Tính C.', 'C = 1/(2π × 1000 × 159) ≈ 1 µF.'],
-      ['Hình là elip dẹt theo phương ngang nghĩa là gì?', 'Điện áp trên R₀ lớn hơn điện áp trên linh kiện, tức R₀ lớn hơn trở kháng cần đo. Phải giảm R₀.'],
+      ['Hình bầu dục dẹt theo phương ngang nghĩa là gì?', 'Điện áp trên R₀ lớn hơn điện áp trên linh kiện, tức R₀ lớn hơn trở kháng cần đo. Phải giảm R₀.'],
     ],
-    rlc: 'Đo xong ba thí nghiệm này là biết đủ R, L, C để tính trước tần số cộng hưởng ở thí nghiệm 4.',
+    rlc: 'Đo xong ba thí nghiệm này là biết đủ R, L, C để tính trước tần số cộng hưởng ở thí nghiệm sau.',
     inGame: 'Mỗi ổ khoá là một linh kiện bí ẩn. Vặn núm tới khi hình tròn hoặc vạch 45° là mở được.',
   },
   'cong-huong': {
@@ -189,7 +189,7 @@ export const VL12: Record<string, Lesson> = {
     ],
     formulas: [['f₀ = 1/(2π√(LC))', 'tần số cộng hưởng'], ['Z = √(R² + (ωL − 1/(ωC))²)', 'tổng trở mạch nối tiếp, nhỏ nhất bằng R khi cộng hưởng']],
     lab: {
-      name: 'Thí nghiệm 4, tài liệu Bài 4', tools: 'Máy phát tần số, dao động kí, R, L, C, dây nối.',
+      name: 'Tìm tần số cộng hưởng', tools: 'Máy phát tần số, dao động kí, R, L, C, dây nối.',
       steps: ['Mắc RLC nối tiếp, nối dao động kí để xem điện áp trên R (tỉ lệ với dòng điện).', 'Giữ biên độ nguồn, tăng dần tần số và ghi biên độ ở từng giá trị.', 'Vẽ đồ thị biên độ theo tần số, đọc tần số ở đỉnh.', 'Mắc lại thành LC song song, tìm tần số cho dòng nhỏ nhất. So cả hai với f₀ tính được.'],
     },
     check: [

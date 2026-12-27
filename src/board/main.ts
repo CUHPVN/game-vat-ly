@@ -7,7 +7,7 @@ import { askBox } from '../net/ask';
 import { GROUP, nick } from '../net/names';
 import { board, consent, edit, flush, me, newGroup, newNick, online, post, Refused } from '../net/net';
 import type { BoardReply, GameBoard } from '../net/types';
-import { lookButton } from '../shell/look';
+import { bar, PAGES } from '../shell/bar';
 
 const storage = new SafeStorage();
 const app = document.getElementById('app') as HTMLElement;
@@ -37,15 +37,15 @@ const empty = (): BoardReply => ({ day: dayAt(back), games: daily(dayAt(back)).m
 function draw(): void {
   const m = me(storage);
   const tab = (on: boolean, id: string, text: string): string => `<button type="button" id="${id}" aria-pressed="${on}">${text}</button>`;
-  app.innerHTML = `<header><a class="home" href="./index.html">Tất cả game</a><h1>Bảng xếp hạng</h1>
-    <p>Mỗi ngày ba game, ai cũng gặp đúng những ván giống nhau. Chơi bao nhiêu lần cũng được, chỉ tính lần cao nhất. Hết ngày là bảng mới.</p></header>
+  app.innerHTML = `<header><h1>${PAGES['xep-hang']}</h1>
+    <p class="lead">Ba game hôm nay, ai cũng gặp đúng những ván giống nhau. Chơi bao nhiêu lần cũng được, chỉ tính lần cao nhất. Hết ngày là bảng mới.</p></header>
     ${online() ? `<div id="ask"></div>${m ? `<p class="who">Bạn là <b>${nick(m.n)}</b> <button type="button" class="btn alt small" id="rename">Đổi tên khác</button></p>` : consent(storage) === 'no' ? '<p class="who">Bạn đang xem mà không tham gia. Muốn lên bảng thì bật ở <a href="./lich-su.html#so-lieu">Lịch sử chơi</a>.</p>' : ''}
-    <div class="tabs"><div role="group" aria-label="Ngày">${tab(!back, 'd0', 'Hôm nay')}${tab(back === 1, 'd1', 'Hôm qua')}</div>${m?.grp ? `<div role="group" aria-label="Bảng">${tab(!inGroup, 'all', 'Mọi người')}${tab(inGroup, 'grp', `Nhóm ${m.grp}`)}</div>` : ''}</div>
+    <div class="tabs"><div class="chon" role="group" aria-label="Ngày">${tab(!back, 'd0', 'Hôm nay')}${tab(back === 1, 'd1', 'Hôm qua')}</div>${m?.grp ? `<div class="chon" role="group" aria-label="Bảng">${tab(!inGroup, 'all', 'Mọi người')}${tab(inGroup, 'grp', `Nhóm ${m.grp}`)}</div>` : ''}</div>
     ${trouble ? `<p class="say" role="status">${trouble}</p>` : ''}
     <div class="boards${data || trouble ? '' : ' wait'}">${(data ?? empty()).games.map(table).join('')}</div>
     ${m ? `<h2>Chơi theo nhóm</h2>${m.grp ? `<p>Bạn đang ở nhóm <b class="code">${m.grp}</b>. Gửi mã này hoặc liên kết cho bạn bè, cả lớp dùng chung một mã cũng được.</p><p class="acts"><button type="button" class="btn" id="share">Chép liên kết mời</button><button type="button" class="btn alt" id="leave">Rời nhóm</button></p>`
     : `<p>Có nhóm thì có bảng riêng cho bạn bè hay cả lớp. Ai có mã cũng vào được.</p><form class="acts" id="join"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Mã 5 kí tự" aria-label="Mã nhóm" /><button class="btn">Vào nhóm</button><button type="button" class="btn alt" id="make">Lập nhóm mới</button></form>`}
-      <p id="g-note" role="status">${note}</p>` : ''}` : '<p class="empty">Bảng xếp hạng chưa mở. Bạn vẫn chơi được ván của ngày từ trang chủ.</p>'}`;
+      <p id="g-note" role="status">${note}</p>` : ''}` : '<p class="empty">Bảng xếp hạng chưa mở. Bạn vẫn chơi được ba game hôm nay từ trang chủ.</p>'}`;
   note = '';
   if (online() && !consent(storage)) document.getElementById('ask')?.append(askBox(storage, 'Muốn có tên trên bảng này không?', (yes) => { if (yes) hash(); void load(); }));
 }
@@ -96,6 +96,6 @@ app.addEventListener('submit', async (e) => {
   else { const n = document.getElementById('g-note'); if (n) n.textContent = 'Mã nhóm có 5 chữ hoặc số, không có O, 0, I, L, 1.'; }
 });
 window.addEventListener('pageshow', (e) => { if (e.persisted) void load(); });
+bar(storage, 'xep-hang');
 hash();
 void load();
-lookButton(storage);

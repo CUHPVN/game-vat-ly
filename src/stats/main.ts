@@ -6,7 +6,7 @@ import { GAMES } from '../games/registry';
 import { LONG } from '../longmode/long';
 import { online, post, Refused } from '../net/net';
 import type { GameStat, StatsReply } from '../net/types';
-import { lookButton } from '../shell/look';
+import { bar } from '../shell/bar';
 import { csv, ENOUGH, flags, love, rate } from './read';
 
 /** Không bắt đầu bằng rlc_ để khoá không lọt vào tệp lưu tiến trình. */
@@ -64,16 +64,16 @@ const table = (r: StatsReply): string => {
 };
 
 function draw(): void {
-  if (!online()) { app.innerHTML = '<header><a class="home" href="./index.html">Tất cả game</a><h1>Số liệu</h1></header><p class="empty">Máy chủ số liệu chưa mở.</p>'; return; }
+  if (!online()) { app.innerHTML = '<header><h1>Số liệu</h1></header><p class="empty">Máy chủ số liệu chưa mở.</p>'; return; }
   if (!key || !data) {
-    app.innerHTML = `<header><a class="home" href="./index.html">Tất cả game</a><h1>Số liệu</h1><p>Trang này chỉ dành cho người làm game. Nhập khoá bạn đã đặt cho máy chủ.</p></header>
+    app.innerHTML = `<header><h1>Số liệu</h1><p class="lead">Trang này chỉ dành cho người làm game. Nhập khoá bạn đã đặt cho máy chủ.</p></header>
       <form class="acts" id="in"><input type="password" id="key" autocomplete="current-password" aria-label="Khoá" /><button class="btn">Xem</button></form><p class="say" role="status" ${trouble ? '' : 'hidden'}>${trouble}</p>`;
     return;
   }
   const r = data;
   const list = flags(r.games, r.stages);
-  app.innerHTML = `<header><a class="home" href="./index.html">Tất cả game</a><h1>Số liệu</h1><p>Chỉ tính những người đã đồng ý gửi. Cập nhật lúc ${new Date(r.at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}.</p></header>
-    <div class="tabs"><div role="group" aria-label="Khoảng thời gian">${[7, 30, 90].map((d) => `<button type="button" data-d="${d}" aria-pressed="${d === days}">${d} ngày</button>`).join('')}</div></div>
+  app.innerHTML = `<header><h1>Số liệu</h1><p class="lead">Chỉ tính những người đã đồng ý gửi. Cập nhật lúc ${new Date(r.at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}.</p></header>
+    <div class="tabs"><div class="chon" role="group" aria-label="Khoảng thời gian">${[7, 30, 90].map((d) => `<button type="button" data-d="${d}" aria-pressed="${d === days}">${d} ngày</button>`).join('')}</div></div>
     <dl class="sum"><div><dt>Người chơi</dt><dd>${vn(r.people)}</dd></div><div><dt>Lượt chơi</dt><dd>${vn(r.plays)}</dd></div><div><dt>Tổng thời gian</dt><dd>${span(r.secs)}</dd></div><div><dt>Quay lại ngày khác</dt><dd>${pc(r.back, r.people) || '0%'}</dd></div><div><dt>Lên bảng xếp hạng</dt><dd>${vn(r.ranked)}</dd></div></dl>
     ${r.people < 30 ? `<p class="say">Mới có ${r.people} người. Từ khoảng 30 người trở lên thì các tỉ lệ dưới đây mới đáng tin.</p>` : ''}
     ${chart(r)}
@@ -108,4 +108,4 @@ app.addEventListener('click', (e) => {
   }
 });
 void load();
-lookButton(new SafeStorage());
+bar(new SafeStorage());

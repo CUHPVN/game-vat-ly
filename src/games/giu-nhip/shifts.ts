@@ -34,7 +34,7 @@ export const PLOTS: Plot[] = [
   { name: 'Nắng đầu hè', note: 'Trưa chiều cũng cao, không có lúc nghỉ' },
   { name: 'Bốn mươi mốt độ', note: 'Điều hoà chạy hết cỡ', k: 1.06, events: [{ from: 12, to: 16, name: 'Nóng 41 độ', dem: 110 }] },
   { name: 'Hồ cạn', note: 'Chỉ còn một phần ba hồ. Để dành cho tối', lake: 34, rain: 0.4 },
-  { name: 'Cơn giông chiều', note: 'Nắng tắt trong vài phút', sun: 90, events: [{ from: 14.5, to: 16.5, name: 'Giông kéo tới, mất nắng', sun: -110, dem: -40 }, { from: 16.5, to: 18, name: 'Tạnh mưa, oi trở lại', dem: 80 }] },
+  { name: 'Cơn dông chiều', note: 'Nắng tắt trong vài phút', sun: 90, events: [{ from: 14.5, to: 16.5, name: 'Dông kéo tới, mất nắng', sun: -110, dem: -40 }, { from: 16.5, to: 18, name: 'Tạnh mưa, oi trở lại', dem: 80 }] },
   { name: 'Kẹt cửa nước', note: 'Thuỷ điện hỏng đúng giờ cao điểm', faults: [{ h: 17.5, i: 1, len: 8 }] },
   { name: 'Đêm oi', note: 'Khuya rồi mà tải không chịu xuống', events: [{ from: 21.5, to: 24, name: 'Không ai tắt điều hoà', dem: 130 }, { from: 0, to: 2, name: 'Đêm oi', dem: 60 }] },
   { name: 'Mây chạy', note: 'Pin mặt trời lên xuống theo từng đám mây', sun: 130, clouds: 0.95 },

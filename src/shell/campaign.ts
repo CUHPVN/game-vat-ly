@@ -1,3 +1,4 @@
+import { say } from './words';
 import type { AudioEngine } from '../core/audio';
 import { type Campaign, DIRECTIONS, type Stage, type Upgrade } from '../core/campaign';
 import type { Sim } from '../core/sim';
@@ -47,7 +48,7 @@ export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { 
   const log = (): string => {
     const s = camp.save;
     return `<ul class="log"><li>Đã chơi <b>${span(s.secs)}</b>, <b>${s.runs}</b> ván</li><li>Qua <b>${camp.cleared}/${camp.stages.length}</b> màn, <b>${camp.allStars}/${camp.stages.length * 3}</b> sao</li>${camp.upgrades.length ? `<li>Kiếm được tổng cộng <b>${num(s.total)}</b> ${esc(camp.coin.name)}</li>` : ''}${camp.facts().map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
-      <h3>Cách chơi</h3><ol class="how">${camp.how.map((h) => `<li>${h}</li>`).join('')}</ol>
+      <h3>Cách chơi</h3><ol class="how">${camp.how.map((h) => `<li>${say(h, camp.altButton)}</li>`).join('')}</ol>
       <p>Tiến trình nằm trong trình duyệt này. Nghỉ bao lâu cũng không bị trừ gì. Muốn mang sang máy khác thì vào <a href="./lich-su.html">Lịch sử chơi</a>, bấm Lưu ra tệp.</p>
       <button type="button" class="alt" id="k-reset">Xoá tiến trình và chơi lại từ đầu</button>`;
   };

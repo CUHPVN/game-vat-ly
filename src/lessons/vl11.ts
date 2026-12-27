@@ -120,7 +120,7 @@ export const VL11: Record<string, Lesson> = {
       ['Một chu kì dài 5 ô, mỗi ô 0,5 ms. Tần số là bao nhiêu?', 'T = 2,5 ms nên f = 400 Hz.'],
       ['Gõ âm thoa mạnh hơn thì hình trên màn thay đổi thế nào?', 'Sóng cao hơn, chu kì không đổi.'],
     ],
-    rlc: 'Dao động kí chính là "mắt" để nhìn mạch RLC trong Bài 4. Biết đọc T và biên độ ở đây là dùng được ngay.',
+    rlc: 'Dao động kí chính là "mắt" để nhìn mạch RLC trong bài thực hành. Biết đọc T và biên độ ở đây là dùng được ngay.',
     inGame: 'Rê ngang đổi tần số, rê dọc đổi biên độ. Tần số gần đúng thì máy khoá nhịp, giống núm TRIGGER.',
   },
   'vit-qua-dam': {
@@ -192,7 +192,7 @@ export const VL11: Record<string, Lesson> = {
       ['Với f = 500 Hz, đo được l₁ = 16 cm, l₂ = 50 cm. Tính v.', 'd = 0,34 m nên v = 2 × 0,34 × 500 = 340 m/s.'],
       ['Thấy chớp, 6 giây sau nghe sấm. Sét cách bao xa?', 'Khoảng 340 × 6 ≈ 2 km.'],
     ],
-    rlc: 'Dò vị trí âm to nhất là dò cộng hưởng bằng tai. Thí nghiệm 4 của Bài 4 làm y như vậy với dòng điện.',
+    rlc: 'Dò vị trí âm to nhất là dò cộng hưởng bằng tai. Thí nghiệm tìm tần số cộng hưởng của mạch RLC làm y như vậy với dòng điện.',
     inGame: 'Thấy chớp rồi đếm tới lúc nghe sấm để đoán sét ở vòng nào. Đoán sai thì dông tiến lại gần chòi.',
   },
   'gon-culong': {
@@ -217,7 +217,7 @@ export const VL11: Record<string, Lesson> = {
       ['Hai quả cầu nhỏ đẩy nhau. Kết luận gì về dấu điện tích?', 'Chúng cùng dấu, cùng dương hoặc cùng âm.'],
     ],
     rlc: 'Lực này giữ điện tích trái dấu bám trên hai bản tụ, và đẩy chúng chạy khi tụ phóng điện.',
-    inGame: 'Bóng mang điện dương: cột dương đẩy, cột âm hút. Đi càng sát cột thì đường bóng càng cong. Chạm cột thì bóng nhiễm điện cùng dấu và bật ra.',
+    inGame: 'Bóng mang điện dương: cọc dương đẩy, cọc âm hút. Đi càng sát cọc thì đường bóng càng cong. Chạm cọc thì bóng nhiễm điện cùng dấu và bật ra.',
   },
   'loc-bui': {
     goals: [
@@ -241,7 +241,7 @@ export const VL11: Record<string, Lesson> = {
       ['Hai bản cách nhau 2 cm, hiệu điện thế 100 V. Tính E.', 'E = 100 / 0,02 = 5000 V/m.'],
       ['Electron bay vào giữa hai bản, bản trên dương. Nó lệch về đâu?', 'Lệch lên trên, về phía bản dương.'],
     ],
-    rlc: 'Dao động kí trong Bài 4 lái tia electron bằng hai cặp bản như vậy. Khoảng giữa hai bản tụ C cũng là điện trường đều.',
+    rlc: 'Dao động kí dùng để đo mạch RLC lái tia electron bằng hai cặp bản như vậy. Khoảng giữa hai bản tụ C cũng là điện trường đều.',
     inGame: 'Hạt bụi rơi giữa hai bản. Bạn đổi điện áp để lái hạt dương, hạt âm vào đúng thùng.',
   },
   'nhay-tu': {

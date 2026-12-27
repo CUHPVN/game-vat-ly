@@ -1,4 +1,4 @@
-# Chế độ dài và cách giữ người chơi
+# Chế độ dài
 
 Sinh tự động bằng `npm run docs` từ `src/longmode/`. Bản đọc trên web: https://cuhpvn.github.io/game-vat-ly/mo-rong.html
 
@@ -8,7 +8,7 @@ Sinh tự động bằng `npm run docs` từ `src/longmode/`. Bản đọc trên
 | [Bầy Nhiễu](https://cuhpvn.github.io/game-vat-ly/bay-nhieu.html) | Viễn chinh bo mạch | Roguelite | 5 bo mạch, mỗi bo 3 mức, 17 món nâng cấp, 4 chip | 1,8 tới 3 giờ để tới bo cuối, trên 4 giờ để lấy hết sao (giả lập) | Có tiềm năng nhưng thể loại chật. Điểm bám được là nhịp dao động LC làm nhịp bắn. |
 | [Giữ Nhịp 50](https://cuhpvn.github.io/game-vat-ly/giu-nhip.html) | Nghề điều độ | Mô phỏng | 48 ca trực trong hai năm, 16 hạng mục đầu tư | 2,1 tới 2,2 giờ (giả lập) | Đề tài lưới điện ít người làm, người thích mô phỏng nghề dễ tò mò. Còn thiếu: bản đồ lưới và nhiều sự cố hơn. |
 | [Nổ Dây Chuyền](https://cuhpvn.github.io/game-vat-ly/day-chuyen.html) | Nhà máy dây chuyền | Idle | 8 lò, 16 món nâng cấp với 135 bậc | 3,6 giờ để mở hết 8 lò (giả lập) | Gần nhất với các game "bấm để nổ số" đang bán giá vài euro. Một người làm nốt được. |
-| [Chạy Tàu Đường Đơn](https://cuhpvn.github.io/game-vat-ly/chay-tau.html) | Sa bàn điều độ | Giải đố | 38 bàn thiết kế | 1,5 tới 2,5 giờ (ước lượng) | Luật lạ, nhìn ảnh là thấy khác. Cần gấp đôi số bàn và trình tự vẽ bàn cho người chơi. |
+| [Chạy Tàu Đường Đơn](https://cuhpvn.github.io/game-vat-ly/chay-tau.html) | Sa bàn điều độ | Giải đố | 38 bàn thiết kế | 1,5 tới 2,5 giờ (ước lượng) | Luật lạ, nhìn ảnh là thấy khác. Cần gấp đôi số bàn và chỗ cho người chơi tự vẽ bàn. |
 | [Gôn Cu-lông](https://cuhpvn.github.io/game-vat-ly/gon-culong.html) | Bốn mươi lỗ | Giải đố | 40 lỗ, 4 sân, 120 sao | 1 tới 2 giờ (ước lượng) | Dễ quay clip ngắn vì đường bóng đẹp. Nên thêm chỗ cho người chơi tự vẽ sân. |
 | [San Điện](https://cuhpvn.github.io/game-vat-ly/san-dien.html) | Sổ tay thủ kho | Giải đố | 40 bộ tụ, 5 chương | 1 tới 1,5 giờ (ước lượng) | Hợp điện thoại và lớp học hơn là Steam. |
 | [Xếp Mạch](https://cuhpvn.github.io/game-vat-ly/xep-mach.html) | Bàn thợ | Giải đố | 30 bàn vẽ tay, 4 chương | 1 tới 1,5 giờ (ước lượng) | Hợp điện thoại và lớp học hơn là Steam. |
@@ -63,7 +63,7 @@ Sinh tự động bằng `npm run docs` từ `src/longmode/`. Bản đọc trên
 
 **Game khác hợp hướng này**
 
-- Bài Véctơ: Đã có thẻ nhân điểm, chỉ thiếu bản đồ và nhiều thẻ hơn.
+- Bài Vectơ: Đã có thẻ nhân điểm, chỉ thiếu bản đồ và nhiều thẻ hơn.
 - Pinball Tích Điện: Pinball nhặt bi và cọc mới sau mỗi bàn.
 - Tháp Cộng Hưởng: Mỗi chuyến một bộ đạn tần số khác.
 
@@ -160,21 +160,21 @@ Sinh tự động bằng `npm run docs` từ `src/longmode/`. Bản đọc trên
 
 ## Điều không làm
 
-- **Không giục.** Không thông báo, không chuỗi ngày bị mất, không sự kiện hết hạn trong chế độ dài.
+- **Không giục.** Không thông báo, không sự kiện hết hạn, không chuỗi ngày trong chế độ dài. Chuỗi ngày chỉ có ở mục Ba game hôm nay, đứt chuỗi thì đếm lại, không mất gì khác.
 - **Không phạt vắng mặt.** Nghỉ bao lâu thì tiến trình vẫn y nguyên.
 - **Nhắc nghỉ.** Ngồi liền 45 phút thì có một dòng nhắc nghỉ mắt.
-- **Không chạm tới chế độ cơ bản.** Kỉ lục, huy chương và luật của ván thường giữ nguyên. Có bài kiểm tra tự động cho việc này.
+- **Không chạm tới ván thường.** Kỉ lục, huy chương và luật cũ giữ nguyên. Có bài kiểm tra tự động cho việc này.
 - **Thứ gì giúp học thì để sẵn.** Bài học vẫn mở được từ đầu, không phải chơi mới mở.
 
 ## Nguồn
 
-### Tâm lý người chơi
+### Tâm lí người chơi
 
 - Cảm giác tự chủ và cảm giác làm được trong game đi cùng với việc thấy vui và muốn chơi tiếp. **Rút ra:** Mọi hướng đều phải có chỗ cho người chơi chọn, và có dấu hiệu rõ là mình đang giỏi lên. Nguồn: [Ryan, Rigby, Przybylski, 2006](https://www.doi.org/10.1007/S11031-006-9051-8)
 - Thẻ rửa xe được đóng sẵn hai dấu có 34% khách hoàn thành, thẻ thường 19%, dù số lần phải rửa như nhau. **Rút ra:** Cho người chơi thấy mình đã đi được một đoạn: gục vẫn có tiền, vào xưởng lần đầu là mua được ngay. Nguồn: [Nunes và Drèze, 2006](https://msbfile03.usc.edu/digitalmeasures/jnunes/intellcont/Endowed%20Progress%20Effect-1.pdf)
 - Càng gần phần thưởng, người ta càng cố nhanh hơn. **Rút ra:** Luôn ghi món kế tiếp và khoảng cách còn lại. Nguồn: [Kivetz, Urminsky, Zheng, 2006](https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal)
 - Khảo sát 66 game idle cho thấy chờ đợi được xem như một phần của trò chơi, và nhiều người khó chịu với việc trả tiền để khỏi chờ. **Rút ra:** Có tổ trực đêm, có trần 8 giờ, không bán tăng tốc. Nguồn: [Phân loại game idle, kho của NSF](https://par.nsf.gov/servlets/purl/10061230)
-- Bài tổng quan nhắc rằng nhiều nghiên cứu game dùng thuyết tự quyết khá hời hợt. **Rút ra:** Coi phần tâm lý ở đây là gợi ý thiết kế, phải thử với người thật mới biết đúng không. Nguồn: [arXiv 2405.12639](https://arxiv.org/abs/2405.12639)
+- Bài tổng quan nhắc rằng nhiều nghiên cứu game dùng thuyết tự quyết khá hời hợt. **Rút ra:** Coi phần tâm lí ở đây là gợi ý thiết kế, phải thử với người thật mới biết đúng không. Nguồn: [arXiv 2405.12639](https://arxiv.org/abs/2405.12639)
 
 ### Steam
 
@@ -185,8 +185,8 @@ Sinh tự động bằng `npm run docs` từ `src/longmode/`. Bản đọc trên
 
 ## Chỗ còn chưa chắc
 
-- Chưa có người thật nào chơi các chế độ này. Số giờ có chữ "giả lập" là do một người chơi giả ngắm lệch, phản ứng chậm như người, chơi hết từ đầu tới cuối. Người thật có thể nhanh hơn hoặc chậm hơn nhiều.
+- Chưa đủ người chơi thật để biết các chế độ này giữ chân tới đâu. Số giờ có chữ "giả lập" là do một người chơi giả ngắm lệch, phản ứng chậm như người, chơi hết từ đầu tới cuối. Người thật có thể nhanh hơn hoặc chậm hơn nhiều.
 - Số giờ của phần giải đố và Leo tháp là ước lượng theo số màn, chưa đo.
-- Các bài nghiên cứu tâm lý mới đọc phần tóm tắt và trích đoạn, chưa đọc trọn bài.
+- Các bài nghiên cứu tâm lí mới đọc phần tóm tắt và trích đoạn, chưa đọc trọn bài.
 - Không tìm thấy số liệu nào nói chơi lâu hơn thì bán được nhiều hơn. Mốc 2 giờ ở đây chỉ dựa vào chính sách hoàn tiền.
 - Muốn lên Steam còn thiếu: nhạc và âm thanh riêng, tranh vẽ, tiếng Anh, bản cài cho máy tính, và thử với ít nhất vài chục người lạ.

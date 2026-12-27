@@ -3,7 +3,7 @@ import { SafeStorage } from '../core/storage';
 import { GAME_LIST } from '../games/registry';
 import { PROFILES, SEGMENTS } from '../games/profiles';
 import { STAGES } from '../hub/stages';
-import { lookButton } from '../shell/look';
+import { bar, openToc, PAGES, toc } from '../shell/bar';
 import { LESSONS } from './index';
 
 const li = (xs: string[]): string => xs.map((x) => `<li>${x}</li>`).join('');
@@ -26,24 +26,23 @@ const article = (slug: string): string => {
     <section class="game" style="--c:${g.theme.accent};--ci:${g.theme.accentInk}">
       <h4>Game: ${g.title}</h4><p>${l.inGame}</p><a class="play" href="./${slug}.html">Chơi ${g.title}</a>
       <dl>
-        <dt>Lấy ý tưởng từ</dt><dd>${p.from.map(([n, w]) => `<b>${n}</b>: ${w}.`).join(' ')}</dd>
-        <dt>Điểm khác biệt</dt><dd>${p.only}</dd>
+        <dt>Lấy ý từ</dt><dd>${p.from.map(([n, w]) => `<b>${n}</b>: ${w}.`).join(' ')}</dd>
+        <dt>Điểm riêng</dt><dd>${p.only}</dd>
         <dt>Hợp với</dt><dd><b>${SEGMENTS[p.seg].name}.</b> ${p.fit}</dd>
       </dl>
     </section>
   </article>`;
 };
 
+bar(new SafeStorage(), 'bai-hoc');
 const app = document.getElementById('app');
 if (app) {
   const groups = STAGES.map((s, i) => ({ ...s, games: GAME_LIST.filter((g) => g.stage === i + 1) })).filter((s) => s.games.length);
   app.innerHTML = `
-    <nav aria-label="Danh sách bài"><a class="home" href="./index.html">Tất cả game</a>
-      ${groups.map((s) => `<h2>${s.name}</h2><ul>${s.games.map((g) => `<li><a href="#${g.slug}">${g.lesson}</a></li>`).join('')}</ul>`).join('')}</nav>
-    <main><h1>Bài học</h1>
-      <p class="lead">Mỗi bài có mục tiêu cần đạt, nội dung chính, một thí nghiệm làm được và câu hỏi tự kiểm tra. Cuối bài là game đi kèm.</p>
-      ${groups.map((s) => `<h2>${s.name}</h2><p class="note">${s.note}</p>${s.games.map((g) => article(g.slug)).join('')}`).join('')}</main>`;
-  // Nội dung vừa dựng xong nên phải tự cuộn tới bài được trỏ tới
-  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    <header><h1>${PAGES['bai-hoc']}</h1>
+      <p class="lead">${GAME_LIST.length} bài, từ lò xo lớp 6 tới mạch cộng hưởng lớp 12. Mỗi bài có mục tiêu cần đạt, nội dung chính, một thí nghiệm làm được và câu hỏi tự kiểm tra. Cuối bài là game đi kèm.</p></header>
+    <div class="hai">${toc(groups.map((s) => `<h2>${s.name}</h2><ul>${s.games.map((g) => `<li><a href="#${g.slug}">${g.lesson}</a></li>`).join('')}</ul>`).join(''))}
+    <div class="noi">
+      ${groups.map((s) => `<h2>${s.name}</h2><p class="note">${s.note}</p>${s.games.map((g) => article(g.slug)).join('')}`).join('')}</div></div>`;
+  openToc();
 }
-lookButton(new SafeStorage());

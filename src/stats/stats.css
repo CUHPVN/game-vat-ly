@@ -1,6 +1,6 @@
 @import '../board/board.css';
 #key { font: 500 18px/1.4 "Baloo 2 Variable", "Segoe UI", sans-serif; width: min(320px, 100%); padding: 6px 12px; border: 3px solid var(--vien); border-radius: 12px; background: var(--giay); color: inherit; }
-#key:focus-visible { outline: 4px solid var(--net); outline-offset: 2px; }
+#in { margin-top: 18px; }
 figure { margin: 30px 0 0; }
 figcaption { font-weight: 700; margin-bottom: 8px; }
 .cols { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; height: 180px; border-bottom: 2px solid var(--vien); margin-bottom: 26px; }

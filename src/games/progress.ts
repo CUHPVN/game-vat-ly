@@ -24,7 +24,7 @@ export function daily(day: string): GameMeta[] {
   });
 }
 
-/** Mã ván của ngày: ai chơi cùng ngày cũng gặp cùng một ván mở đầu, nên so điểm được. */
+/** Mã ván hôm nay: ai chơi cùng ngày cũng gặp cùng một ván mở đầu, nên so điểm được. */
 export const dailySeed = (day: string, slug: string): number => 1 + ([...`${day}/${slug}`].reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) >>> 0, 11) % 999_983);
 
 /** Ghi lại hôm nay đã đạt huy chương đồng ở game này. */

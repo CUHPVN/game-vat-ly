@@ -11,11 +11,12 @@ import { LONG } from '../longmode/long';
 import { askBox } from '../net/ask';
 import { consent, flush, online } from '../net/net';
 import { STAGES } from './stages';
-import { lookButton } from '../shell/look';
+import { bar } from '../shell/bar';
 
 /** Ảnh nằm riêng ở public/anh, trình duyệt chỉ tải khi sắp kéo tới. Ảnh thấy ngay khi mở trang thì tải trước. */
 const shot = (slug: string, now = false): string => `<img src="./anh/${slug}.webp" alt="" width="640" height="360" decoding="async" ${now ? 'fetchpriority="high"' : 'loading="lazy"'} />`;
 const storage = new SafeStorage();
+bar(storage, 'index');
 const taste = tasteOf(storage);
 const tried = GAME_LIST.some((g) => played(taste, g.slug));
 
@@ -40,7 +41,7 @@ const forYou = (): string => {
   const fresh = !tried;
   const one = (x: Tip): string => `<a href="${x.href}">${shot(x.slug, true)}<em>${x.tag}</em><b>${GAMES[x.slug].title}</b><span>${x.why}</span></a>`;
   return `<section class="you"><h2>${fresh ? 'Nên thử trước' : 'Hợp với bạn'}</h2>
-    <p>${fresh ? 'Bốn game, bốn kiểu chơi khác nhau. Chơi vài ván là chỗ này tự đổi theo ý bạn.' : `${runs ? `Dựa trên ${runs} ván, ${span(by.reduce((a, s) => a + s.s, 0))} bạn đã chơi trên máy này.` : 'Dựa trên các kỉ lục bạn đã có trên máy này.'} <a href="./lich-su.html">Xem lịch sử chơi</a>`}</p>
+    <p>${fresh ? 'Bốn game, bốn kiểu chơi khác nhau. Chơi vài ván là chỗ này tự đổi theo bạn.' : `${runs ? `Dựa trên ${runs} ván, ${span(by.reduce((a, s) => a + s.s, 0))} bạn đã chơi trên máy này.` : 'Dựa trên các kỉ lục bạn đã có trên máy này.'} <a href="./lich-su.html">Xem lịch sử chơi</a>`}</p>
     <div class="three four">${list.map(one).join('')}</div></section>`;
 };
 /** Ba game của ngày, xong cả ba là giữ được chuỗi. */
@@ -63,20 +64,18 @@ const tally = (): string => {
   return `<p class="tally">${[2, 1, 0].map((i) => `<span><i class="m${i}">${MEDAL_NAMES[i]}</i> ${got.filter((m) => m === i + 1).length}</span>`).join('')}<span>trên ${GAME_LIST.length} game</span></p>`;
 };
 
-const ALL = 'Đi từ trên xuống là đi từ cái lò xo lớp 6 tới mạch cộng hưởng lớp 12.';
+const ALL = 'Đi từ trên xuống là đi từ lò xo lớp 6 tới mạch cộng hưởng lớp 12.';
 const app = document.getElementById('app');
 if (app) {
   app.innerHTML = `
-    <header><h1>Phòng chơi RLC</h1>
-    <p>${GAME_LIST.length} game nhỏ, mỗi game lấy ý từ một bài vật lí. Bấm vào là chơi, không cần cài.</p>
-    <nav class="to" aria-label="Trang khác"><a href="./bai-hoc.html">Bài học</a>${online() ? '<a href="./xep-hang.html">Xếp hạng</a>' : ''}<a href="./lich-su.html">Lịch sử chơi</a><a href="./mo-rong.html">Chế độ dài</a></nav>${tally()}</header>
+    <header><h1>${GAME_LIST.length} game nhỏ, mỗi game một bài vật lí</h1>
+    <p class="lead">Bấm vào là chơi, không cần cài. Chưa học bài vẫn chơi được, hiểu bài thì chơi giỏi hơn.</p>${tally()}</header>
     ${forYou()}
     ${today()}
-    <div class="segs" role="group" aria-label="Lọc theo kiểu người chơi"><button type="button" data-f="" aria-pressed="true">Tất cả</button>${(Object.keys(SEGMENTS) as Segment[]).map((k) => `<button type="button" data-f="${k}" aria-pressed="false">${SEGMENTS[k].name}</button>`).join('')}<button type="button" data-f="dai" aria-pressed="false">Chơi dài</button><button type="button" id="lucky">Chọn giúp tôi</button></div>
+    <div class="segs chon" role="group" aria-label="Lọc theo kiểu người chơi"><button type="button" data-f="" aria-pressed="true">Tất cả</button>${(Object.keys(SEGMENTS) as Segment[]).map((k) => `<button type="button" data-f="${k}" aria-pressed="false">${SEGMENTS[k].name}</button>`).join('')}<button type="button" data-f="dai" aria-pressed="false">Có chế độ dài</button><button type="button" id="lucky">Chọn giúp tôi</button></div>
     <p id="seg-note">${ALL}</p>
     ${STAGES.map((s, i) => `<section><h2>${s.name}</h2><p>${s.note}</p>
-      <div class="row">${GAME_LIST.filter((g) => g.stage === i + 1).map(card).join('')}</div></section>`).join('')}
-    <footer><a href="./thi-truong.html">Ý tưởng từng game và thị trường</a></footer>`;
+      <div class="row">${GAME_LIST.filter((g) => g.stage === i + 1).map(card).join('')}</div></section>`).join('')}`;
   // Chỉ hỏi người đã chơi thử, và chỉ hỏi một lần
   if (online() && tried && !consent(storage)) {
     const box = askBox(storage, 'Cho gửi số liệu ẩn danh để biết game nào cần sửa, và để bạn lên bảng xếp hạng nhé?', () => {});
@@ -100,9 +99,8 @@ if (app) {
     for (const g of app.querySelectorAll<HTMLElement>('a.game')) g.hidden = f === 'dai' ? g.dataset.long === undefined : f !== '' && g.dataset.seg !== f;
     for (const sec of app.querySelectorAll<HTMLElement>('section:not(.daily, .you)')) sec.hidden = !sec.querySelector('a.game:not([hidden])');
     const note = document.getElementById('seg-note');
-    if (note) note.textContent = f === 'dai' ? 'Những game có thêm chế độ một tới vài giờ: bản đồ màn, nâng cấp, tiến trình được lưu. Ván thường vẫn như cũ.' : f ? SEGMENTS[f as Segment].who : ALL;
+    if (note) note.innerHTML = f === 'dai' ? 'Những game có thêm chế độ một tới vài giờ, tiến trình được lưu. Ván thường vẫn như cũ. <a href="./mo-rong.html">Xem từng chế độ</a>' : f ? SEGMENTS[f as Segment].who : ALL;
   };
 }
 // Bấm nút Quay lại từ một game: trình duyệt có thể đưa lại trang cũ, nên tải lại cho đúng số mới
 window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
-lookButton(storage);

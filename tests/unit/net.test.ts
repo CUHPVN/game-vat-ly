@@ -92,7 +92,7 @@ describe('gửi', () => {
   });
 });
 
-describe('ván của ngày', () => {
+describe('ván hôm nay', () => {
   it('mã ván đổi theo ngày và theo game', () => {
     const s = new Set(GAME_LIST.flatMap((g) => ['2027-01-01', '2027-01-02', '2027-01-03'].map((d) => dailySeed(d, g.slug))));
     expect(s.size).toBeGreaterThan(235);

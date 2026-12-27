@@ -14,7 +14,7 @@ export interface Profile {
   from: [string, string][];
   /** Hợp với ai, dùng lúc nào. */
   fit: string;
-  /** Điểm khác biệt so với game gốc. */
+  /** Điểm riêng so với game gốc. */
   only: string;
 }
 
@@ -27,7 +27,7 @@ export const PROFILES: Record<string, Profile> = {
   'dao-cuc': {
     seg: 'nhanh', from: [['Flappy Bird (dotGears)', 'một nút, khó ngay từ giây đầu'], ['Ikaruga (Treasure)', 'đổi cực để biến thứ nguy hiểm thành có lợi']],
     fit: 'Người chơi điện thoại lúc chờ xe, học sinh lớp 7 học bài nam châm.',
-    only: 'Nút bấm không làm tàu bay lên mà đổi cực N/S. Cùng một cọc nam châm, lúc là lực kéo, lúc là lực đẩy.',
+    only: 'Nút bấm không làm tàu bay lên mà đổi cực N/S. Cùng một đường ray, lúc thì hút bạn vào, lúc thì đẩy bạn ra.',
   },
   'cau-tu': {
     seg: 'tay', from: [['Máy gắp thú ở khu vui chơi', 'cảm giác vừa hụt vừa thèm gắp thêm'], ['World of Goo (2D Boy)', 'vật thể có trọng lượng, văng theo quán tính']],
@@ -171,7 +171,7 @@ export const PROFILES: Record<string, Profile> = {
   },
   'trom-lissajous': {
     seg: 'do', from: [['Phá khoá trong Skyrim (Bethesda)', 'xoay thật khẽ để tìm điểm mở'], ['Trò "được ăn cả, ngã về không"', 'đi tiếp hay mang tiền về']],
-    fit: 'Người thích căng thẳng và liều, sinh viên sắp làm thí nghiệm Bài 4.',
+    fit: 'Người thích căng thẳng và liều, sinh viên sắp làm thí nghiệm về mạch RLC.',
     only: 'Ổ khoá là hình Lissajous thật trên dao động kí. Chơi xong là biết cách đo R, L, C trong phòng thí nghiệm.',
   },
   'cong-huong': {
@@ -277,7 +277,7 @@ export const PROFILES: Record<string, Profile> = {
   'lang-sang': {
     seg: 'quan', from: [['Cookie Clicker (Orteil)', 'bấm tay lúc đầu rồi mua máy làm thay'], ['AdVenture Capitalist (Hyper Hippo)', 'chọn mua món nào trước để lớn nhanh nhất']],
     fit: 'Người thích game bấm và xây dần, chơi được bằng một tay.',
-    only: 'Có điểm kết: ba phút rưỡi là xong chứ không kéo dài vô tận. Mỗi máy phát có thời tiết riêng, và bạn thấy rõ bao nhiêu điện mất trên dây.',
+    only: 'Có điểm kết: hơn ba phút là xong chứ không kéo dài vô tận. Mỗi máy phát có thời tiết riêng, và bạn thấy rõ bao nhiêu điện mất trên dây.',
   },
   'tha-keo': {
     seg: 'nhanh', from: [['Cut the Rope (ZeptoLab)', 'cắt dây cho kẹo rơi vào miệng bé quái'], ['Stack (Ketchapp)', 'chỉ một nút, ăn thua ở lúc bấm']],

@@ -49,7 +49,7 @@ export const THCS: Record<string, Lesson> = {
       ['Cầm nam châm có hai cực, đưa cực Bắc lại gần cực Bắc của nam châm khác thì sao?', 'Hai cực cùng tên đẩy nhau.'],
     ],
     rlc: 'Từ trường là nơi cuộn dây L cất năng lượng. Trong mạch dao động, năng lượng chạy qua lại giữa từ trường của cuộn dây và điện trường của tụ.',
-    inGame: 'Phi thuyền đổi cực bằng một nút: khác cực thì bị cọc hút vào, cùng cực thì bị đẩy ra. Càng gần cọc lực càng mạnh.',
+    inGame: 'Phi thuyền đổi cực bằng một nút: khác cực thì bị ray hút vào, cùng cực thì bị ray đẩy ra. Càng gần ray lực càng mạnh.',
   },
   'cau-tu': {
     goals: [
@@ -164,7 +164,7 @@ export const THCS: Record<string, Lesson> = {
       ['Vôn kế đo hai đầu một dây dẫn lành trong mạch đang hở chỉ bao nhiêu?', 'Bằng 0 V, vì hai đầu dây lành có cùng điện thế.'],
       ['Tám linh kiện nối tiếp, một cái đứt. Cần đo nhiều nhất mấy lần nếu luôn đo ở giữa?', 'Ba lần: 8 còn 4, còn 2, còn 1.'],
     ],
-    rlc: 'Trong tài liệu Bài 4, ta cũng tìm R, L, C chưa biết bằng cách đo và so sánh điện áp trên từng phần tử.',
+    rlc: 'Bài thực hành về mạch RLC cũng tìm R, L, C chưa biết bằng cách đo và so sánh điện áp trên từng phần tử.',
     inGame: 'Mỗi bệnh nhân là một mạch có chỗ đứt. Đặt que đo khéo thì chỉ 2–3 lần đo là tìm ra, đo bừa thì hết giờ.',
   },
   'ran-dong': {
@@ -213,7 +213,7 @@ export const THCS: Record<string, Lesson> = {
       ['Hai điện trở 6 Ω mắc song song tương đương bao nhiêu?', '3 Ω.'],
       ['Mắc thêm một điện trở song song vào mạch thì dòng mạch chính tăng hay giảm?', 'Tăng, vì điện trở tương đương giảm.'],
     ],
-    rlc: 'Bài 4 khảo sát cả hai kiểu mắc: RLC nối tiếp và LC song song. Chúng cộng hưởng ngược nhau: nối tiếp thì dòng lớn nhất, song song thì dòng nhỏ nhất.',
+    rlc: 'Bài thực hành về mạch RLC khảo sát cả hai kiểu mắc: RLC nối tiếp và LC song song. Chúng cộng hưởng ngược nhau: nối tiếp thì dòng lớn nhất, song song thì dòng nhỏ nhất.',
     inGame: 'Bài đánh mắc song song nên dòng cộng lại, bài đỡ mắc nối tiếp nên ôm cộng lại. Vượt mức cầu chì là nổ.',
   },
   'dem-tiec': {

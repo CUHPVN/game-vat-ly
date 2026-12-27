@@ -13,7 +13,7 @@ export interface Play {
   /** Tên màn, chỉ có ở chế độ dài. */
   l?: string;
   st?: number;
-  /** Ván của ngày nào, nếu chơi ván của ngày. */
+  /** Ngày của ván, nếu chơi ván hôm nay. */
   d?: string;
 }
 /** Số cộng dồn của một game, không mất đi khi lượt chơi cũ bị dọn. */

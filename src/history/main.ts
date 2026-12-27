@@ -8,12 +8,14 @@ import { GAME_LIST, GAMES } from '../games/registry';
 import { LONG } from '../longmode/long';
 import { nick } from '../net/names';
 import { agree, consent, drop, flush, forget, me, online, refuse } from '../net/net';
-import { lookButton } from '../shell/look';
+import { KEPT, KIDS, SENT } from '../net/told';
+import { bar, PAGES } from '../shell/bar';
 
 const storage = new SafeStorage();
 const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
 const vn = (n: number): string => n.toLocaleString('vi-VN');
 const app = document.getElementById('app') as HTMLElement;
+app.className = 'hep';
 let say = '';
 
 /** Gộp các lượt cùng game trong một ngày thành một dòng. */
@@ -40,12 +42,12 @@ const line = (x: Line): string => {
 /** Nói rõ gửi gì, giữ bao lâu, và cho bật tắt, xoá. */
 const privacy = (): string => {
   const m = me(storage);
-  return `<h2 id="so-lieu">Số liệu gửi đi</h2><p>${m ? `Đang <b>bật</b>. Tên trên bảng xếp hạng của bạn là ${nick(m.n)}.` : 'Đang <b>tắt</b>. Không có gì được gửi đi.'} Bật hay tắt thì mọi game vẫn chơi như nhau.</p>
-    <ul class="plain"><li><b>Có gửi:</b> game và màn nào, lúc nào, chơi bao lâu, mấy điểm, chấm Hay hay Không hợp, biệt danh máy bốc cho, mã nhóm nếu có, và một mã ngẫu nhiên để biết các ván là của cùng một người.</li>
-    <li><b>Không gửi:</b> tên thật, email, trường lớp, vị trí, những ván chơi trước khi bật (trừ ván bạn vừa bấm đưa lên bảng).</li>
+  return `<h2 id="so-lieu">Số liệu ẩn danh</h2><p>${m ? `Đang <b>bật</b>. Tên trên bảng xếp hạng của bạn là ${nick(m.n)}.` : 'Đang <b>tắt</b>, không có gì được gửi đi.'} Bật hay tắt thì mọi game vẫn chơi như nhau.</p>
+    <ul class="plain"><li><b>Bật thì gửi:</b> ${SENT.join(', ')}.</li>
+    <li><b>Không bao giờ gửi:</b> ${KEPT}, và những ván chơi trước khi bật (trừ ván bạn vừa bấm đưa lên bảng).</li>
     <li><b>Để làm gì:</b> biết game nào được thích, chỗ nào nhiều người bỏ, và xếp hạng ba game mỗi ngày. Không quảng cáo, không bán.</li>
-    <li><b>Giữ bao lâu:</b> lượt chơi 180 ngày, điểm xếp hạng 60 ngày, rồi tự xoá. Máy chủ đặt ở Cloudflare. Như mọi trang web, Cloudflare thấy địa chỉ mạng lúc nhận, nhưng địa chỉ đó không được ghi vào số liệu.</li>
-    <li>Còn nhỏ thì hỏi bố mẹ hoặc thầy cô trước khi bật nhé.</li></ul>
+    <li><b>Giữ bao lâu:</b> lượt chơi 180 ngày, điểm xếp hạng 60 ngày, biệt danh và lượt chấm 180 ngày từ lần chơi cuối, rồi tự xoá. Máy chủ đặt ở Cloudflare. Như mọi trang web, Cloudflare thấy địa chỉ mạng lúc nhận, nhưng địa chỉ đó không được ghi vào số liệu.</li>
+    <li>${KIDS}</li></ul>
     <p class="acts">${m ? '<button type="button" class="btn alt" id="off">Tắt gửi</button><button type="button" class="btn alt" id="forget">Tắt và xoá số liệu đã gửi</button>' : '<button type="button" class="btn alt" id="on">Bật gửi số liệu ẩn danh</button>'}</p>`;
 };
 
@@ -62,11 +64,11 @@ function draw(): void {
   const top = Math.max(1, segs[0].s);
   const order = [...slugs].sort((a, b) => (by[b]?.last ?? 0) - (by[a]?.last ?? 0));
 
-  app.innerHTML = `<header><a class="home" href="./index.html">Tất cả game</a><h1>Lịch sử chơi</h1>
-    <p>${consent(storage) === 'yes' ? 'Bản đầy đủ nằm trong trình duyệt này. Bạn đang cho gửi <a href="#so-lieu">số liệu ẩn danh</a>.' : 'Mọi thứ ở đây nằm trong trình duyệt này, không gửi đi đâu.'}</p></header>
+  app.innerHTML = `<header><h1>${PAGES['lich-su']}</h1>
+    <p class="lead">Lịch sử được cất trong trình duyệt này. ${!online() ? 'Không có gì được gửi đi.' : `<a href="#so-lieu">Số liệu ẩn danh</a> đang ${consent(storage) === 'yes' ? 'bật' : 'tắt'}.`}</p></header>
     ${say ? `<p class="say" role="status">${esc(say)}</p>` : ''}
     ${slugs.length ? `<dl class="sum"><div><dt>Đã chơi</dt><dd>${span(secs)}</dd></div><div><dt>Số ván</dt><dd>${vn(runs)}</dd></div><div><dt>Game đã thử</dt><dd>${slugs.length}/${GAME_LIST.length}</dd></div><div><dt>Game có huy chương</dt><dd>${medals}</dd></div></dl>`
-    : `<p class="empty">Chưa có ván nào. Chơi thử một game rồi quay lại đây.</p><p><a class="btn" href="./index.html">Chọn game</a></p>`}
+    : `<p class="empty">Chưa có ván nào. Chơi thử một game rồi quay lại đây.</p><p><a class="btn" href="./index.html">Tất cả game</a></p>`}
     ${secs ? `<h2>Bạn hay chơi kiểu nào</h2><ul class="bars">${segs.map((q) => `<li><b>${SEGMENTS[q.k].name}</b><span class="bar"><i style="width:${(q.s / top) * 100}%"></i></span><span>${q.s ? span(q.s) : 'chưa chơi'}</span></li>`).join('')}</ul>` : ''}
     ${days.size ? `<h2>Theo ngày</h2>${[...days.keys()].sort().reverse().map((d, i) => {
       const list = days.get(d) ?? [];
@@ -164,6 +166,6 @@ app.addEventListener('change', async (e) => {
   box(`<p>Tệp lưu ngày ${file.at.toLocaleDateString('vi-VN')}, có ${file.plays} ván. Máy này đang có ${now} ván. Mở tệp sẽ <b>thay toàn bộ</b> tiến trình trên máy này.</p><p class="acts"><button type="button" class="btn" id="yes">Thay bằng tệp này</button><button type="button" class="btn alt" id="no">Thôi</button></p>`);
 });
 window.addEventListener('pageshow', (e) => { if (e.persisted) draw(); });
+bar(storage, 'lich-su');
 draw();
 if (location.hash === '#so-lieu') document.getElementById('so-lieu')?.scrollIntoView();
-lookButton(storage);

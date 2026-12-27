@@ -12,9 +12,9 @@ const site = 'https://cuhpvn.github.io/game-vat-ly';
 const out = [
   '# Bài học và game', '',
   `${GAME_LIST.length} bài, mỗi bài một game. Tệp này sinh tự động bằng \`npm run docs\`, đừng sửa tay. Bản đọc trên web: ${site}/bai-hoc.html`, '',
-  'Nguồn bài: SGK Kết nối tri thức KHTN 7–9, Vật lí 11–12, Chuyên đề Vật lí 12 và tài liệu *Bài 4. Khảo sát mạch dao động điện từ*. Nội dung được viết lại ngắn gọn, không chép nguyên văn.', '',
+  'Nguồn bài: SGK Kết nối tri thức KHTN 6–9, Vật lí 10–12, Chuyên đề học tập Vật lí 12 (ghi tắt là Chuyên đề Vật lí 12) và tài liệu thực hành *Bài 4. Khảo sát mạch dao động điện từ*. Nội dung được viết lại ngắn gọn, không chép nguyên văn.', '',
   'Nguyên tắc chung: vật lí là **luật chơi**, không phải câu hỏi. Không game nào bắt trả lời trắc nghiệm. Chưa học vẫn chơi được, hiểu bài thì chơi giỏi hơn.', '',
-  '| # | Bài | Game | Lấy ý tưởng từ | Hợp với |', '|---|---|---|---|---|',
+  '| # | Bài | Game | Lấy ý từ | Hợp với |', '|---|---|---|---|---|',
 ];
 const ordered = STAGES.flatMap((_, i) => GAME_LIST.filter((g) => g.stage === i + 1));
 ordered.forEach((g, i) => {
@@ -33,13 +33,13 @@ STAGES.forEach((s, i) => {
     if (l.formulas?.length) out.push('**Công thức**', '', ...l.formulas.map(([f, m]) => `- \`${f}\`: ${m}`), '');
     out.push(`**Thí nghiệm: ${l.lab.name}.** Dụng cụ: ${l.lab.tools}`, '', ...l.lab.steps.map((x, k) => `${k + 1}. ${x}`), '');
     out.push('**Tự kiểm tra**', '', ...l.check.map(([q, a]) => `- ${q} *${a}*`), '', `**Trong mạch RLC:** ${l.rlc}`, '');
-    out.push(`**Game ${g.title}** (${g.genre.toLowerCase()})`, '', ...g.how.map((x) => `- ${plain(x)}`), `- Kiến thức nằm ở đâu: ${l.inGame}`, `- Lấy ý tưởng từ: ${p.from.map(([n, w]) => `*${n}* (${w})`).join('; ')}.`, `- Điểm khác biệt: ${p.only}`, `- Hợp với: ${SEGMENTS[p.seg].name.toLowerCase()}. ${p.fit}`);
+    out.push(`**Game ${g.title}** (${g.genre.toLowerCase()})`, '', ...g.how.map((x) => `- ${plain(x)}`), `- Kiến thức nằm ở đâu: ${l.inGame}`, `- Lấy ý từ: ${p.from.map(([n, w]) => `*${n}* (${w})`).join('; ')}.`, `- Điểm riêng: ${p.only}`, `- Hợp với: ${SEGMENTS[p.seg].name.toLowerCase()}. ${p.fit}`);
   }
 });
 writeFileSync(resolve(root, 'docs/bai-hoc-va-game.md'), `${out.join('\n')}\n`);
 
 const mk = [
-  '# Thị trường và ý tưởng từng game', '',
+  '# Ý tưởng và thị trường', '',
   `Sinh tự động bằng \`npm run docs\` từ \`src/market/data.ts\` và \`src/games/profiles.ts\`. Bản đọc trên web: ${site}/thi-truong.html`, '',
   'Số liệu lấy ngày 25/12/2026.', '', '## Ý tưởng và điểm riêng', '',
   '| Game | Nhóm | Lấy ý từ | Điểm riêng | Hợp với |', '|---|---|---|---|---|',
@@ -54,7 +54,7 @@ const mk = [
 writeFileSync(resolve(root, 'docs/nghien-cuu-thi-truong.md'), `${mk.join('\n')}\n`);
 const t = (s) => GAMES[s].title;
 const lm = [
-  '# Chế độ dài và cách giữ người chơi', '',
+  '# Chế độ dài', '',
   `Sinh tự động bằng \`npm run docs\` từ \`src/longmode/\`. Bản đọc trên web: ${site}/mo-rong.html`, '',
   '| Game | Chế độ | Hướng | Có gì | Thời lượng | Nhìn về Steam |', '|---|---|---|---|---|---|',
   ...Object.entries(LONG).map(([s, l]) => `| [${t(s)}](${site}/${s}.html) | ${l.title} | ${DIRECTIONS[l.dir]} | ${l.size} | ${l.hours} (${l.sim ? 'giả lập' : 'ước lượng'}) | ${l.steam} |`),

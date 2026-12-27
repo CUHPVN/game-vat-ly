@@ -4,7 +4,7 @@ import { clamp, type Input } from '../../core/types';
 const TAU = Math.PI * 2;
 const RIVALS = ['Thuyền Thúng', 'Vịt Đạp', 'Ghe Chuối', 'Xuồng Ba Lá', 'Cano Mèo', 'Tàu Cá Voi', 'Rồng Con', 'Tia Chớp', 'Hải Âu', 'Vua Sông'];
 
-/** Khung dây trong từ trường: mômen = I·B·S·sinθ. Người chơi là cổ góp, bấm để đảo dòng khi khung qua vị trí đứng. */
+/** Khung dây trong từ trường: moment = I·B·S·sinθ. Người chơi là cổ góp, bấm để đảo dòng khi khung qua vị trí đứng. */
 export class DongCoSim extends Sim {
   th = 0.5;
   om = 0;
@@ -60,7 +60,7 @@ export class DongCoSim extends Sim {
     const k = this.th / Math.PI;
     return (k - Math.round(k)) * 180;
   }
-  /** Chiều dòng đúng lúc này để mômen dương. */
+  /** Chiều dòng đúng lúc này để moment dương. */
   get want(): number { return Math.sin(this.th) >= 0 ? 1 : -1; }
   get torque(): number { return this.dir * Math.sin(this.th) * this.B; }
 

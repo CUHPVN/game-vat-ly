@@ -1,6 +1,6 @@
 import { vn } from '../../core/types';
 import { View } from '../../shell/view';
-import { BATTERY, CELL, COLS, type KhuPhoSim, OX, OY, ports, ROWS, SWITCH, type Tile } from './sim';
+import { BATTERY, CELL, COLS, HINT, type KhuPhoSim, OX, OY, ports, ROWS, SWITCH, type Tile } from './sim';
 
 const CREAM = '#F3E9D2';
 const DARK = '#1C2B4A';
@@ -145,7 +145,8 @@ export class KhuPhoView extends View<KhuPhoSim> {
     }[s.status];
     this.text(lines[0], cx, cy + 66, 18, DARK, 'center', 600);
     this.text(lines[1], cx, cy + 90, 18, DARK, 'center', 600);
-    this.text('Phím H: gợi ý', cx, cy + 130, 16, '#5B647A', 'center', 600);
+    this.box(HINT.x, HINT.y, HINT.w, HINT.h, 10, '#fff', DARK, 3);
+    this.text('Gợi ý (phím H)', cx, HINT.y + HINT.h / 2, 16, DARK, 'center', 700);
 
     const ready = s.status === 'ok';
     const pulse = ready ? Math.sin(this.time * 7) * 3 : 0;

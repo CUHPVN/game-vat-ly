@@ -1,7 +1,9 @@
 import { TAU, View } from '../../shell/view';
-import { CX, CY, type Ghost, type GuongMaSim, REACH } from './sim';
+import { CX, CY, type Ghost, type GuongMaSim } from './sim';
 
 const INK = '#140F26';
+/** Tia vẽ dài hơn đường chéo màn hình, để hướng nào cũng chạy hẳn ra ngoài mép. */
+const FAR = 1200;
 
 export class GuongMaView extends View<GuongMaSim> {
   protected draw(c: CanvasRenderingContext2D): void {
@@ -16,7 +18,7 @@ export class GuongMaView extends View<GuongMaSim> {
       const ok = s.bounce(q.a) !== null && !s.wiping;
       this.half(Math.cos(q.a - s.n) > 0 ? 1 : -1, () => this.beam(x, y, CX, CY, ok ? 1 : 0.35, 9));
     }
-    this.half(1, () => { for (const r of s.rays()) this.beam(CX, CY, CX + Math.cos(r.a) * REACH, CY + Math.sin(r.a) * REACH, r.k > 0.5 ? 1 : 0.3, r.k > 0.5 ? s.wide * 2 : 22); });
+    this.half(1, () => { for (const r of s.rays()) this.beam(CX, CY, CX + Math.cos(r.a) * FAR, CY + Math.sin(r.a) * FAR, r.k > 0.5 ? 1 : 0.3, r.k > 0.5 ? s.wide * 2 : 22); });
     if (s.wave <= 3) this.angles();
     for (const g of s.ghosts) this.ghost(g);
     this.hero();

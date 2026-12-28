@@ -3,7 +3,6 @@ import { clamp, type Input } from '../../core/types';
 
 export const CX = 480;
 export const CY = 296;
-export const REACH = 520;
 export type GhostKind = 'nho' | 'to' | 'doi' | 'suong';
 export interface Ghost { a: number; d: number; hp: number; max: number; v: number; kind: GhostKind; ph: number; hot: number; spat: boolean }
 export interface Lamp { a: number; w: number }

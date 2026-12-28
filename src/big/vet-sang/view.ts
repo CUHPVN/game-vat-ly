@@ -212,6 +212,10 @@ export class VetSangView extends View<VetSangSim> {
     const t = meas ? s.off : s.knob;
     this.knob(c, px + 84, 314, 56, t, isR ? 'R₀' : 'Tần số');
     this.knob(c, px + 222, 314, 38, meas ? 0.8 : ((s.amp - 0.1) / 0.9) * 2 - 1, 'Biên độ');
+    // Hai núm vặn bằng gì: ghi ngay dưới núm, vì ai cũng thử nắm vào núm trước
+    const by = (keys: string, way: string): string => (isTouch() ? way : `${keys}, ${way}`);
+    this.text(by('A D', 'kéo ngang'), px + 84, 386, 16, '#5E543F', 'center', 600);
+    if (!meas) this.text(by('W S', 'kéo dọc'), px + 222, 370, 16, '#5E543F', 'center', 600);
     if (meas) {
       const v = s.dial;
       const label = isR ? (v >= 1000 ? `${vn(v / 1000, 3)} kΩ` : `${vn(v, 1)} Ω`) : v >= 1000 ? `${vn(v / 1000, 3)} kHz` : `${vn(v, 0)} Hz`;

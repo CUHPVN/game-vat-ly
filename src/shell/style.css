@@ -47,6 +47,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .card h2 { font-size: 28px; line-height: 1.15; margin: 0 0 6px; font-weight: 800; }
 .tag { margin: 0 0 12px; text-wrap: pretty; }
 .how { margin: 0 0 16px; padding-left: 22px; }
+.brief .how { margin-bottom: 6px; }
+#b-guide { margin: 0; padding: 5px; font-size: 15px; }
 .how li { margin: 5px 0; }
 .how li::marker { font-weight: 800; }
 kbd {
@@ -121,7 +123,11 @@ kbd {
 }
 @container (max-height: 460px) and (min-width: 600px) {
   #s-menu, #s-over { width: min(760px, calc(100% - 24px)); display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-content: safe center; }
-  #s-menu .how { grid-area: 1 / 2 / 3 / 3; align-self: center; margin: 0; font-size: 14px; }
+  #s-menu .brief { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+  #s-menu .how { font-size: 14px; }
+  #s-pause { width: min(520px, calc(100% - 24px)); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: center; }
+  #s-pause h2 { grid-column: 1 / -1; margin: 0; }
+  #s-pause > :is(.go, .alt) { margin: 0; }
   #s-menu .head, #s-menu .foot { grid-column: 1; }
   .learn { font-size: 14px; padding: 8px 12px; }
 }

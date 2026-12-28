@@ -1,6 +1,7 @@
 import { mount } from '../../shell/mount';
 import { GAMES } from '../registry';
+import { GUIDE } from './guide';
 import { TramBienApSim } from './sim';
 import { TramBienApView } from './view';
 
-mount(GAMES['tram-bien-ap'], (m, st, seed) => new TramBienApSim(m, st, seed), (sim) => new TramBienApView(sim));
+mount(GAMES['tram-bien-ap'], GUIDE, (m, st, seed) => new TramBienApSim(m, st, seed), (sim) => new TramBienApView(sim));

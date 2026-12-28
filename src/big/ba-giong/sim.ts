@@ -37,7 +37,7 @@ export class BaGiongSim extends Sim implements BigSim {
   private press: { x: number; y: number } | null = null;
 
   constructor(storage: SafeStorage, seed = 1) {
-    super({ ...META, stage: 0, lesson: '', lessonRef: '', scoreLabel: '' }, storage, seed);
+    super({ ...META, stage: 0, how: [], lesson: '', lessonRef: '', scoreLabel: '' }, storage, seed);
   }
 
   get par(): number { return PAR[this.level]; }

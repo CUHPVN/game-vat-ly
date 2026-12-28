@@ -17,6 +17,6 @@ for (const g of GAME_LIST) {
   if (existsSync(main) || !readdirSync(dir).includes('view.ts')) continue;
   const sim = /export class (\w+) extends Sim/.exec(readFileSync(resolve(dir, 'sim.ts'), 'utf8'))[1];
   const view = /export class (\w+) extends View/.exec(readFileSync(resolve(dir, 'view.ts'), 'utf8'))[1];
-  writeFileSync(main, `import { mount } from '../../shell/mount';\nimport { GAMES } from '../registry';\nimport { ${sim} } from './sim';\nimport { ${view} } from './view';\n\nmount(GAMES['${g.slug}'], (m, st, seed) => new ${sim}(m, st, seed), (sim) => new ${view}(sim));\n`);
+  writeFileSync(main, `import { mount } from '../../shell/mount';\nimport { GAMES } from '../registry';\nimport { GUIDE } from './guide';\nimport { ${sim} } from './sim';\nimport { ${view} } from './view';\n\nmount(GAMES['${g.slug}'], GUIDE, (m, st, seed) => new ${sim}(m, st, seed), (sim) => new ${view}(sim));\n`);
 }
 console.log(GAME_LIST.length, 'trang');

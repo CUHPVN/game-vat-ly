@@ -70,7 +70,7 @@ export class VetSangSim extends Sim implements BigSim {
   private from: { x: number; y: number } | null = null;
   private note = -1;
 
-  constructor(storage: SafeStorage, seed = 1) { super({ ...META, stage: 0, lesson: '', lessonRef: '', scoreLabel: '' }, storage, seed); }
+  constructor(storage: SafeStorage, seed = 1) { super({ ...META, stage: 0, how: [], lesson: '', lessonRef: '', scoreLabel: '' }, storage, seed); }
 
   protected init(): void {
     this.hits = 0;

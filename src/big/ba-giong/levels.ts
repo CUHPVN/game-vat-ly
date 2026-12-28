@@ -1,33 +1,7 @@
-import type { BigMeta, Lines } from '../kind';
-import { BIG_LIST } from '../list.ts';
+import type { Lines } from '../kind';
 import type { Raw } from './rules';
 
-export const META: BigMeta = {
-  ...BIG_LIST[1],
-  how: [
-    'Đi bằng phím mũi tên hoặc <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. Gặp hộp thì đẩy, không kéo được.',
-    'Bấm chuột vào ô muốn tới cũng được. Bấm vào hộp ngay cạnh mình thì đẩy hộp đó.',
-    'Mỗi loa có ba đèn. Đèn viền sáng là giọng nhà ấy muốn nghe. Nghe thiếu hay thừa giọng đều không được.',
-    'Lùi lại bao nhiêu lần cũng được (<kbd>Z</kbd>). Không đếm giờ.',
-  ],
-  howTouch: [
-    'Chạm vào ô muốn tới. Vuốt thì bước một bước.',
-    'Chạm vào hộp ngay cạnh mình thì đẩy hộp đó. Chỉ đẩy, không kéo được.',
-    'Mỗi loa có ba đèn. Đèn viền sáng là giọng nhà ấy muốn nghe. Nghe thiếu hay thừa giọng đều không được.',
-    'Lùi lại bao nhiêu lần cũng được. Không đếm giờ.',
-  ],
-  learn: 'Tụ điện cản mạnh dòng tần số thấp: ZC = 1/(2πfC). Cuộn dây cản mạnh dòng tần số cao: ZL = 2πfL. Mắc nối tiếp thì tần số cộng hưởng f₀ đi qua dễ nhất, mắc song song thì chính f₀ bị chặn.',
-  hud: [{ key: 'level', label: 'Level' }, { key: 'push', label: 'Đẩy' }, { key: 'par', label: 'Gọn nhất' }, { key: 'lit', label: 'Loa' }],
-  tools: [['undo', 'Lùi lại', 'KeyZ'], ['reset', 'Làm lại', 'KeyR'], ['hint', 'Gợi ý', 'KeyH']],
-  stars: ['Qua level', 'Đẩy không quá một lần rưỡi cách gọn nhất', 'Đẩy ít nhất có thể, không xem gợi ý'],
-  theme: { bg: '#1B2440', panel: '#FFF4DF', ink: '#1B2440', accent: '#F2B632', accentInk: '#1B2440' },
-  clusters: [
-    { name: 'Cụm 1. Mỗi hộp giữ một giọng', about: 'Tụ giữ lại giọng Trầm, cuộn dây giữ lại giọng Bổng, khối sứ chặn hết.' },
-    { name: 'Cụm 2. Nối tiếp', about: 'Hai hộp trên cùng một đường sóng. Gương bẻ hướng sóng.' },
-    { name: 'Cụm 3. Song song', about: 'Hai hộp đứng cạnh nhau, ngang đường sóng: giọng Vừa bị chặn.' },
-    { name: 'Cụm 4. Giữ sáng', about: 'Cửa chỉ mở khi loa của nó đang sáng. Gương nửa chia sóng làm hai.' },
-  ],
-};
+export { META } from './meta.ts';
 
 export interface BgLevel extends Lines { raw: Raw; mech: string[] }
 const lv = (map: string[], extra: Partial<Raw> = {}): Raw => ({ name: '', map, ...extra });

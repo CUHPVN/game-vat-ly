@@ -9,7 +9,7 @@ const num = (v: number): string => (v < 1e6 ? Math.floor(v).toLocaleString('vi-V
 /** Ngồi liền một mạch chừng này phút thì nhắc nghỉ mắt. */
 const REST = 45;
 
-interface Host { root: HTMLElement; audio: AudioEngine; play: (s: Stage) => void; close: () => void }
+interface Host { root: HTMLElement; audio: AudioEngine; play: (s: Stage) => void; close: () => void; guide: () => void }
 
 /** Màn hình của chế độ chơi dài: bản đồ màn, cây nâng cấp, thành tích. */
 export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { open: () => void; /** Tính công và hiện kết quả, trả về số sao. */ over: () => number } {
@@ -49,6 +49,7 @@ export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { 
     const s = camp.save;
     return `<ul class="log"><li>Đã chơi <b>${span(s.secs)}</b>, <b>${s.runs}</b> ván</li><li>Qua <b>${camp.cleared}/${camp.stages.length}</b> màn, <b>${camp.allStars}/${camp.stages.length * 3}</b> sao</li>${camp.upgrades.length ? `<li>Kiếm được tổng cộng <b>${num(s.total)}</b> ${esc(camp.coin.name)}</li>` : ''}${camp.facts().map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
       <h3>Cách chơi</h3><ol class="how">${camp.how.map((h) => `<li>${say(h, camp.altButton)}</li>`).join('')}</ol>
+      <p><button type="button" class="alt" id="k-guide">Hướng dẫn đầy đủ</button></p>
       <p>Tiến trình nằm trong trình duyệt này. Nghỉ bao lâu cũng không bị trừ gì. Muốn mang sang máy khác thì vào <a href="./lich-su.html">Lịch sử chơi</a>, bấm Lưu ra tệp.</p>
       <button type="button" class="alt" id="k-reset">Xoá tiến trình và chơi lại từ đầu</button>`;
   };
@@ -79,6 +80,7 @@ export function campaignScreen<S extends Sim>(camp: Campaign<S>, host: Host): { 
     if (b.id !== 'k-reset') sure = false;
     if (b.id === 'k-back') { root.hidden = true; host.close(); return; }
     if (b.id === 'k-go') { go(camp.next().id); return; }
+    if (b.id === 'k-guide') { host.guide(); return; }
     if (b.id === 'k-reset') {
       if (!sure) { sure = true; b.textContent = 'Bấm lần nữa để xoá hẳn'; return; }
       camp.reset(); sure = false; tab = 'map'; draw(); return;

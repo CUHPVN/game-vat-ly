@@ -12,7 +12,9 @@ import { consent, drop, flush, lapsed, online } from '../net/net';
 import { paper, watchLook } from '../shell/look';
 import { Turn } from '../shell/turn';
 import type { View } from '../shell/view';
-import { isTouch } from '../shell/words';
+import { guideHtml } from '../guide/render';
+import { GuideSheet } from '../guide/sheet';
+import type { Guide } from '../guide/types';
 import type { BigMeta, Lines } from './kind';
 
 /** Phần mà trang cần ở một game nhiều level. */
@@ -24,7 +26,7 @@ export const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.c
 export const isOpen = (stars: Record<string, number>, i: number): boolean => i < 1 || !!stars[i] || !!stars[i - 1] || (i > 1 && !!stars[i - 2]);
 
 /** Dựng trang của một game nhiều level: bản đồ level, lời dẫn, thanh trên, tạm dừng, kết quả. */
-export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly Lines[], create: (st: SafeStorage, seed: number) => S, createView: (sim: S) => View<S>): void {
+export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, levels: readonly Lines[], create: (st: SafeStorage, seed: number) => S, createView: (sim: S) => View<S>): void {
   const params = new URLSearchParams(location.search);
   const test = params.get('test') === '1';
   const storage = new SafeStorage();
@@ -58,6 +60,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
     <section class="card small" id="s-pause" hidden>
       <h2>Tạm dừng</h2>
       <button class="go" id="b-resume" type="button">Chơi tiếp</button>
+      <button class="alt" id="b-help" type="button">Hướng dẫn</button>
       <button class="alt" id="b-again" type="button">Chơi lại level này</button>
       <button class="alt" id="b-quit" type="button">Về bản đồ</button>
       <button class="alt" id="b-turn" type="button" hidden></button>
@@ -78,6 +81,9 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
   turnText();
   $('b-turn').onclick = () => { turn.flip(); turnText(); };
   const altBtn = document.getElementById('b-alt');
+  const manual = (): string => guideHtml({ guide, hud: meta.hud, altButton: meta.altButton, scoring: 'Ba sao', goals: meta.stars, inGame: true });
+  const sheet = new GuideSheet(app, meta.title, manual);
+  $('b-help').onclick = () => sheet.open();
   const input = new InputManager(view.canvas, view.toWorld, () => sim.togglePause(), altBtn);
 
   const lines = (list: [string, string][]): string => `<dl>${list.map(([who, what]) => `<dt>${esc(who)}</dt><dd>${esc(what)}</dd>`).join('')}</dl>`;
@@ -97,7 +103,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
   let tab: 'map' | 'how' = 'map';
   const map = (): void => {
     const go = nextLevel();
-    const tabs = [['map', 'Các level'], ['how', 'Cách chơi']] as const;
+    const tabs = [['map', 'Các level'], ['how', 'Hướng dẫn']] as const;
     $('s-map').innerHTML = `<header><a class="alt" href="./index.html">Tất cả game</a>
       <div><h1>${esc(meta.title)}</h1><p>${esc(meta.tagline)}</p></div>
       <span class="purse">★ ${all()}/${levels.length * 3}</span>
@@ -112,8 +118,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
           const open = isOpen(save.stars, n);
           return `<button type="button" class="lvl${n === go ? ' next' : ''}" data-s="${n}" ${open ? '' : 'disabled'}><b>${n + 1}</b><strong>${open ? esc(l.name) : 'Chưa mở'}</strong>${open ? stars(save.stars[n] ?? 0) : ''}</button>`;
         }).join('')}</div>`;
-      }).join('') : `<ol class="how">${(isTouch() ? meta.howTouch : meta.how).map((h) => `<li>${h}</li>`).join('')}</ol>
-        <h3>Ba sao</h3><ul class="how">${meta.stars.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+      }).join('') : `${manual()}
         <h3>Vật lí trong game</h3><p>${esc(meta.learn)}</p>
         <p>Tiến trình được cất trong trình duyệt này.${online() ? ` Số liệu ẩn danh đang ${consent(storage) === 'yes' ? 'bật' : lapsed(storage) ? 'tạm ngừng, chờ bạn trả lời' : 'tắt'}. <a href="./lich-su.html#so-lieu">Xem gửi những gì, bật hoặc tắt</a>` : ''}</p>
         <button type="button" class="alt" id="k-reset">Xoá tiến trình và chơi lại từ đầu</button>`}</div>`;

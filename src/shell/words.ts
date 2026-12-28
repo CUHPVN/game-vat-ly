@@ -4,7 +4,7 @@ const on = isTouch();
 
 const RULES: [RegExp, string][] = [
   // Bỏ hẳn phần dành cho bàn phím và chuột phải
-  [/ \((?:hoặc (?:giữ |phím |<kbd>)|chuột phải)[^)]*\)/g, ''],
+  [/ \((?:hoặc (?:giữ |phím |<kbd>)|phím |chuột phải)[^)]*\)/g, ''],
   [/,? hoặc (?:dùng )?phím (?:mũi tên|<kbd>[^<]+<\/kbd>(?: tới <kbd>[^<]+<\/kbd>)?)/g, ''],
   [/ ?Chuột hay <kbd>Space<\/kbd> đều được\./g, ''],
   [/ hoặc <kbd>Space<\/kbd>/g, ''],
@@ -23,7 +23,6 @@ const RULES: [RegExp, string][] = [
   [/^Phím E kết thúc lượt, phím H xem gợi ý$/g, 'Xong thì bấm Kết thúc lượt, bí thì bấm Gợi ý'],
   [/^(?:phím (?:Space|[A-Z])|E \/ chuột phải)$/g, ''],
   [/, phím [A-Z]$/g, ''],
-  [/ \(phím [A-Z]\)$/g, ''],
   [/^E: /g, 'Nút '],
   [/Phím E /g, 'Nút @ '],
   // Chuột thành ngón tay. Chỉ đổi đúng các cụm này, vì trong vài game con chuột là con vật
@@ -33,6 +32,7 @@ const RULES: [RegExp, string][] = [
   [/([Gg])iữ(<\/kbd>)? chuột/g, '$1iữ$2 tay'],
   [/Bấm chuột/g, 'Chạm'],
   [/(?:thả|nhả) chuột(?: ra)?/g, 'nhấc tay'],
+  [/(?:Thả|Nhả) chuột(?: ra)?/g, 'Nhấc tay'],
   [/Khoảng cách chuột/g, 'Khoảng cách ngón tay'],
   [/về phía chuột/g, 'về phía ngón tay'],
   [/con trỏ/g, 'ngón tay'],

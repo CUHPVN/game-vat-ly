@@ -13,6 +13,11 @@ const browser = await launch();
 async function desktop(slug) {
   const g = await openGame(browser, slug);
   check((await g.state()).phase === 'menu', `${slug}: chưa ở menu`);
+  // Hướng dẫn mở được từ màn đầu và lúc tạm dừng, phím Esc chỉ đóng bảng chứ không cho ván chạy tiếp
+  await g.page.click('#b-guide');
+  check((await g.page.locator('#s-guide tbody tr').count()) >= 2 && (await g.page.locator('#s-guide kbd').count()) >= 2, `${slug}: bảng hướng dẫn trống`);
+  await g.page.keyboard.press('Escape');
+  check(await g.page.locator('#s-guide').isHidden(), `${slug}: Esc không đóng bảng hướng dẫn`);
   await g.page.click('#b-start');
   const r = await botPlay(g.page, slug, 25);
   check(r.score > 0, `${slug}: bot chơi 25 giây mà không có điểm`);
@@ -23,6 +28,9 @@ async function desktop(slug) {
     const before = (await g.state()).tick;
     await g.step(500);
     check((await g.state()).tick === before, `${slug}: tạm dừng mà vẫn chạy`);
+    await g.page.click('#b-help');
+    await g.page.keyboard.press('Escape');
+    check((await g.state()).phase === 'paused', `${slug}: đóng hướng dẫn mà ván tự chạy tiếp`);
     await g.page.click('#b-resume');
     check((await g.state()).phase === 'playing', `${slug}: không chơi tiếp được`);
   }
@@ -90,7 +98,7 @@ async function night() {
   // Màu phải có trước khi phần chính của trang chạy, nếu không sẽ loé nền sáng
   await p.addInitScript(() => { new MutationObserver((_, o) => { if (document.body) { window.som = document.documentElement.dataset.mau; o.disconnect(); } }).observe(document, { childList: true, subtree: true }); });
   const bars = new Set();
-  for (const f of ['index.html', 'bai-hoc.html', 'thi-truong.html', 'mo-rong.html', 'lich-su.html', 'xep-hang.html', 'so-lieu.html']) {
+  for (const f of ['index.html', 'huong-dan.html', 'bai-hoc.html', 'thi-truong.html', 'mo-rong.html', 'lich-su.html', 'xep-hang.html', 'so-lieu.html']) {
     await p.goto(at(f));
     check((await mau()) === 'toi rgb(20, 25, 30)' && (await p.evaluate(() => window.som)) === 'toi', `${f}: máy để nền tối mà trang không tối ngay: ${await mau()}`);
     const hit = await p.evaluate(() => { const b = document.getElementById('nen').getBoundingClientRect(); return [...document.querySelectorAll('h1, #thanh a')].some((e) => { const r = document.createRange(); r.selectNodeContents(e); const line = e.getBoundingClientRect(); return [...r.getClientRects()].some((q) => q.right > b.left && q.left < b.right && Math.min(q.bottom, line.bottom) > b.top && Math.max(q.top, line.top) < b.bottom); }); });
@@ -168,7 +176,7 @@ async function light() {
   const dead = await p.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src));
   check(dead.length === 0, `Ảnh hỏng ở trang chủ: ${dead.slice(0, 3)}`);
   await c.close();
-  for (const f of ['index', 'bai-hoc', 'xep-hang', ...BIG, ...GAMES]) {
+  for (const f of ['index', 'huong-dan', 'bai-hoc', 'xep-hang', ...BIG, ...GAMES]) {
     const html = await readFile(resolve(root, 'choi-ngay', `${f}.html`), 'utf8');
     const img = /property="og:image" content="https:\/\/cuhpvn\.github\.io\/game-vat-ly\/([^"]+)"/.exec(html)?.[1];
     check(img && await access(resolve(root, 'choi-ngay', img)).then(() => true, () => false), `${f}: không có ảnh xem trước`);
@@ -242,7 +250,7 @@ async function many(slug) {
   check((await p.locator('.lvl').count()) === 20 && (await p.locator('.lvl:not([disabled])').count()) === 1, `${slug}: bản đồ level sai`);
   check(!(await p.locator('.kbody').innerText()).includes('chặn'), `${slug}: bản đồ lộ trước cách chơi của cụm sau`);
   await p.click('[data-t="how"]');
-  check((await p.locator('.how li').count()) >= 7, `${slug}: thiếu cách chơi`);
+  check((await p.locator('.kbody .guide tbody tr').count()) >= 5 && (await p.locator('.kbody .guide dl > div').count()) >= 10, `${slug}: thiếu hướng dẫn`);
   await p.click('[data-t="map"]'); await p.click('.lvl');
   check((await p.locator('#s-intro dt').count()) >= 2, `${slug}: không có lời dẫn`);
   await p.click('#i-go');
@@ -279,8 +287,8 @@ async function many(slug) {
   check(inside, `${slug}: điện thoại không thấy nút vào level`);
   await q.screenshot({ path: resolve(shots, `${slug}-loi-dan-nho.png`) });
   await q.goto(q.url().replace('&level=3', '')); await q.click('[data-t="how"]');
-  const how = await q.locator('ol.how').innerText();
-  check(!/phím|chuột|\b[AWSDZ]\b|Space/.test(how), `${slug}: lời hướng dẫn điện thoại còn nhắc bàn phím: ${how}`);
+  const how = await q.locator('.kbody .guide').innerText();
+  check(!/phím|chuột|(?<!\p{L})[AWSDZ](?!\p{L})|Space/u.test(how), `${slug}: lời hướng dẫn điện thoại còn nhắc bàn phím: ${how}`);
   await q.goBack();
   await q.tap('#i-go');
   await q.waitForFunction(() => window.gameSim.phase === 'playing');
@@ -327,6 +335,14 @@ const les = await hub.evaluate(() => [...document.querySelectorAll('article')].m
 check(les.length === GAMES.length, `Trang bài học có ${les.length} bài, cần ${GAMES.length}`);
 for (const l of les) check(l.goals >= 2 && l.content >= 3 && l.play === `./${l.id}.html`, `Bài ${l.id} thiếu nội dung`);
 await hub.screenshot({ path: resolve(shots, 'bai-hoc.png') });
+// Trang hướng dẫn: đủ mọi game, tìm tên không dấu vẫn ra, mỗi bài dẫn đúng sang game
+await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/huong-dan.html')).href);
+const manual = await hub.evaluate(() => [...document.querySelectorAll('article[id]')].map((a) => [a.id, a.querySelector('a.play')?.getAttribute('href'), a.querySelectorAll('h4').length]));
+check(manual.length === GAMES.length + BIG.length && manual.every(([id, to, n]) => to === `./${id}.html` && n >= 5), 'Trang hướng dẫn thiếu game hoặc thiếu phần');
+await hub.fill('#tim', 'vet sang');
+check((await hub.locator('article[id]:visible').count()) === 1, 'Ô tìm game ở trang hướng dẫn không chạy');
+await hub.fill('#tim', '');
+await hub.screenshot({ path: resolve(shots, 'huong-dan.png') });
 // Trang thị trường: game nào cũng có nguồn ý tưởng, số liệu nào cũng có liên kết nguồn, lọc theo nhóm chạy được
 await hub.goto(pathToFileURL(resolve(root, 'choi-ngay/thi-truong.html')).href);
 check((await hub.locator('.ideas article').count()) === GAMES.length, 'Trang thị trường thiếu game');

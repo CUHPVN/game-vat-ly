@@ -12,6 +12,7 @@ import { BETS } from '../../src/market/data';
 import { SENT } from '../../src/net/told';
 import { PAGES, SITE } from '../../src/shell/bar';
 import { forTouch } from '../../src/shell/words';
+import { GUIDES, wordsOf } from './guides';
 import { BayNhieuSim } from '../../src/games/bay-nhieu/sim';
 import { VienChinh } from '../../src/games/bay-nhieu/campaign';
 import { ChayTauSim } from '../../src/games/chay-tau/sim';
@@ -37,7 +38,7 @@ const title = (f: string): string => /<title>([^<]*)/.exec(html[f] ?? '')?.[1] ?
 const about = (f: string): string => /name="description" content="([^"]*)/.exec(html[f] ?? '')?.[1] ?? '';
 
 it('tên trang trên thanh, ở thẻ title và ở tiêu đề lớn là một', () => {
-  const home: Record<string, string> = { 'bai-hoc': 'lessons', 'xep-hang': 'board', 'lich-su': 'history', 'mo-rong': 'longmode', 'thi-truong': 'market' };
+  const home: Record<string, string> = { 'huong-dan': 'guide', 'bai-hoc': 'lessons', 'xep-hang': 'board', 'lich-su': 'history', 'mo-rong': 'longmode', 'thi-truong': 'market' };
   for (const [f, name] of Object.entries(PAGES)) {
     expect(title(f), f).toBe(`${name} – ${SITE}`);
     const main = src[`../../src/${home[f]}/main.ts`];
@@ -53,6 +54,7 @@ it('trang của mỗi game mang đúng tên và lời giới thiệu trong regis
 it('số game nói ra ở đâu cũng đúng', () => {
   expect(about('index')).toContain(`${GAME_LIST.length} game`);
   expect(about('bai-hoc')).toContain(`${GAME_LIST.length} bài`);
+  expect(about('huong-dan')).toContain(`${GAME_LIST.length} game và hai game nhiều level`);
   expect(docs['../../README.md']).toContain(`${GAME_LIST.length} game`);
   expect(about('mo-rong')).toMatch(Object.keys(LONG).length === 8 ? /^Tám game/ : /^$/);
 });
@@ -86,6 +88,7 @@ it('con số của tám chế độ dài khớp với luật trong game', () => 
   expect(Object.keys(make).sort()).toEqual(Object.keys(LONG).sort());
   for (const [slug, l] of Object.entries(LONG)) {
     const c = make[slug]();
+    expect(GUIDES[slug].longHud?.map((x) => x[0]), slug).toEqual(c.hud?.map((x) => x.label));
     const n = [...l.size.matchAll(/\d+/g)].map((m) => Number(m[0]));
     const groups = new Set(c.stages.map((s) => s.group)).size;
     if (slug === 'bay-nhieu') { expect(n[0] * n[1], slug).toBe(c.stages.length); expect(c.upgrades.length, slug).toBe(n[2]); }
@@ -109,6 +112,7 @@ it('trên màn cảm ứng không lời nào nhắc tới chuột hay phím', ()
     if (/<kbd><\/kbd>| {2}|^\s*$| [.,]/.test(t)) bad.push(`${where} hở: "${t}"`);
   };
   for (const g of GAME_LIST) for (const h of g.how) see(g.slug, h, g.altButton);
+  for (const [slug, g] of Object.entries(GUIDES)) for (const h of wordsOf(g)) see(`hướng dẫn ${slug}`, h, GAMES[slug]?.altButton ?? 'Nút');
   for (const [k, s] of Object.entries(src)) if (/games\/.*\/(view|sim|campaign|tower)\.ts$/.test(k)) for (const m of s.matchAll(/'([^'`\n]*(?:[Cc]huột|con trỏ|[Pp]hím )[^'\n]*)'/g)) if (forTouch(m[1])) see(k, m[1], 'Nút');
   expect(bad).toEqual([]);
   // Máy tính thì giữ nguyên lời gốc

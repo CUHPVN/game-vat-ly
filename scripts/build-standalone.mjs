@@ -24,6 +24,7 @@ const card = (file, html) => {
 };
 const pages = [
   { file: 'index.html', entry: 'src/hub/main.ts' },
+  { file: 'huong-dan.html', entry: 'src/guide/main.ts' },
   { file: 'bai-hoc.html', entry: 'src/lessons/main.ts' },
   { file: 'thi-truong.html', entry: 'src/market/main.ts' },
   { file: 'mo-rong.html', entry: 'src/longmode/main.ts' },

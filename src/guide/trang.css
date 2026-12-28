@@ -1,0 +1,19 @@
+@import '../shell/doc.css';
+@import './guide.css';
+.noi > section > h2 { font-size: 30px; line-height: 1.15; margin: 48px 0 14px; scroll-margin-top: 16px; }
+.noi > section:first-child > h2 { margin-top: 0; }
+article { padding: 22px 28px 26px; margin-bottom: 26px; }
+article > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+article h3 { font-size: 27px; }
+.ref { margin: 0; font-size: 15px; opacity: .8; }
+.play { flex: none; border: 3px solid var(--vien); border-radius: 12px; background: var(--c); color: var(--ci); font-size: 18px; padding: 5px 22px; text-decoration: none; }
+.play:hover { filter: brightness(1.07); }
+.tim { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 16px 0 0; }
+.tim label { font-weight: 700; }
+.tim input { flex: 0 1 320px; min-width: 0; font: inherit; color: inherit; background: var(--giay); border: 3px solid var(--vien); border-radius: 12px; padding: 6px 14px; }
+@media (max-width: 640px) {
+  article { padding: 16px 16px 18px; }
+  .noi > section > h2 { font-size: 25px; margin-top: 36px; }
+  .guide dl > div { grid-template-columns: 1fr; }
+  .guide tbody th { width: 40%; }
+}

@@ -5,6 +5,7 @@ import { lookButton } from './look';
 export const SITE = 'Phòng chơi RLC';
 /** Tên các trang, theo thứ tự trên thanh. Thanh, tiêu đề lớn và thẻ title đều lấy từ đây nên không lệch nhau. */
 export const PAGES = {
+  'huong-dan': 'Hướng dẫn',
   'bai-hoc': 'Bài học',
   'xep-hang': 'Bảng xếp hạng',
   'lich-su': 'Lịch sử chơi',

@@ -20,9 +20,6 @@ export interface BigMeta {
   title: string;
   genre: string;
   tagline: string;
-  how: string[];
-  /** Cách chơi khi chỉ có màn cảm ứng. */
-  howTouch: string[];
   learn: string;
   hud: { key: string; label: string }[];
   /** Nút trên thanh đầu trang: [lệnh, chữ, phím tắt]. */

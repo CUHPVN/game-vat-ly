@@ -7,7 +7,7 @@ import { GameLoop } from '../core/loop';
 import type { Sim } from '../core/sim';
 import { SafeStorage } from '../core/storage';
 import type { Choice, GameMeta, Phase } from '../core/types';
-import { daily, dailySeed, dayOf, MEDAL_NAMES, medalAt, medalsOf, saveDay } from '../games/progress';
+import { daily, dailySeed, dayOf, MEDAL_NAMES, medalAt, medalLine, medalsOf, saveDay } from '../games/progress';
 import { type Play, readBook, Recorder, vote } from '../games/history';
 import { askBox } from '../net/ask';
 import { nick } from '../net/names';
@@ -17,6 +17,9 @@ import { GAMES } from '../games/registry';
 import { type Campaign, DIRECTIONS } from '../core/campaign';
 import { campaignScreen } from './campaign';
 import { say } from './words';
+import { guideHtml } from '../guide/render';
+import { GuideSheet } from '../guide/sheet';
+import type { Guide } from '../guide/types';
 import type { View } from './view';
 
 declare global {
@@ -36,6 +39,7 @@ export const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.c
 /** Dựng DOM (menu, HUD, tạm dừng, chọn nâng cấp, kết thúc) quanh một cặp mô phỏng + lớp vẽ. */
 export function mount<S extends Sim>(
   meta: GameMeta,
+  guide: Guide,
   createSim: (meta: GameMeta, storage: SafeStorage, seed: number) => S,
   createView: (sim: S) => View<S>,
   createCampaign?: (sim: S, storage: SafeStorage) => Campaign<S>,
@@ -85,7 +89,8 @@ export function mount<S extends Sim>(
       <div class="head"><a class="back" href="./index.html">Tất cả game</a>
       <h1>${esc(meta.title)}</h1>
       <p class="tag">${esc(meta.tagline)}</p></div>
-      <ol class="how">${meta.how.map((h) => `<li>${say(h, meta.altButton)}</li>`).join('')}</ol>
+      <div class="brief"><ol class="how">${meta.how.map((h) => `<li>${say(h, meta.altButton)}</li>`).join('')}</ol>
+      <button class="alt" id="b-guide" type="button">Hướng dẫn đầy đủ</button></div>
       <div class="foot"><p id="m-day" hidden></p><button class="go" id="b-start" type="button">Chơi</button>${camp ? `<button class="alt long" id="b-camp" type="button"><b>${esc(camp.title)}</b><span>Chế độ dài: ${DIRECTIONS[camp.dir]}, có lưu tiến trình</span></button>` : ''}
       <p class="medals" id="m-medals"></p>
       <p class="src">Từ bài: <a href="./bai-hoc.html#${meta.slug}">${esc(meta.lesson)}</a> <span>(${esc(meta.lessonRef)})</span></p></div>
@@ -93,6 +98,7 @@ export function mount<S extends Sim>(
     <section class="card small" id="s-pause" hidden>
       <h2>Tạm dừng</h2>
       <button class="go" id="b-resume" type="button">Chơi tiếp</button>
+      <button class="alt" id="b-help" type="button">Hướng dẫn</button>
       <button class="alt" id="b-again" type="button">Chơi lại từ đầu</button>
       <button class="alt" id="b-quit" type="button" hidden>Về bản đồ</button>
       <button class="alt" id="b-turn" type="button" hidden></button>
@@ -150,6 +156,9 @@ export function mount<S extends Sim>(
     void ready.then(() => { turning = false; go(); });
   };
   const altBtn = document.getElementById('b-alt');
+  const sheet = new GuideSheet(app, meta.title, () => guideHtml({ guide, hud: meta.hud, altButton: meta.altButton ?? camp?.altButton, goals: [medalLine(meta.slug, meta.scoreUnit)], inGame: true }));
+  $('b-guide').onclick = () => sheet.open();
+  $('b-help').onclick = () => sheet.open(sim.extended);
   const input = new InputManager(view.canvas, view.toWorld, () => sim.togglePause(), altBtn);
 
   /** Gợi ý game kế tiếp, tính lại mỗi khi người chơi xong ván hoặc chấm game. */
@@ -336,6 +345,7 @@ export function mount<S extends Sim>(
       camp.play(st);
     }),
     close: () => { camp.leave(); sim.toMenu(); dress(); view.render(0); },
+    guide: () => sheet.open(true),
   });
   if (screen) {
     $('b-camp').onclick = () => { audio.unlock(); screen.open(); };

@@ -7,6 +7,8 @@ import { GAME_LIST } from './registry';
 
 export const MEDAL_NAMES = ['Đồng', 'Bạc', 'Vàng'] as const;
 export const medalsOf = (slug: string): readonly [number, number, number] => MEDALS[slug] ?? [100, 300, 1000];
+/** Câu kể ba mốc huy chương của một game. */
+export const medalLine = (slug: string, unit = 'điểm'): string => `Huy chương: ${medalsOf(slug).map((m, i) => `${MEDAL_NAMES[i].toLowerCase()} từ ${m.toLocaleString('vi-VN')}`).join(', ')} ${unit}.`;
 /** 0 là chưa có, 1 đồng, 2 bạc, 3 vàng. */
 export const medalAt = (slug: string, score: number): number => medalsOf(slug).filter((m) => score >= m).length;
 

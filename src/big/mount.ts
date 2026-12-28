@@ -63,6 +63,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, to
       <h2>Tạm dừng</h2>
       <button class="go" id="b-resume" type="button">Chơi tiếp</button>
       <button class="alt" id="b-help" type="button">Hướng dẫn</button>
+      <button class="alt" id="b-show" type="button">Chỉ tay cho tôi</button>
       <button class="alt" id="b-again" type="button">Chơi lại level này</button>
       <button class="alt" id="b-quit" type="button">Về bản đồ</button>
       <button class="alt" id="b-turn" type="button" hidden></button>
@@ -84,8 +85,10 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, to
   $('b-turn').onclick = () => { turn.flip(); turnText(); };
   const altBtn = document.getElementById('b-alt');
   const manual = (): string => guideHtml({ guide, hud: meta.hud, altButton: meta.altButton, scoring: 'Ba sao', goals: meta.stars, inGame: true });
-  const sheet = new GuideSheet(app, meta.title, manual, { can: () => !!tours[sim.level], go: () => { sim.togglePause(); point(true); } });
+  const sheet = new GuideSheet(app, meta.title, manual, { can: () => !!tours[sim.level], go: () => again() });
   const hand = new Hand(app, view.canvas, sim, storage, meta.slug, $('b-skip'), meta.altButton);
+  const again = (): void => { sim.togglePause(); point(true); };
+  $('b-show').onclick = again;
   /** Bàn tay chỉ thao tác mới ở level nào có thao tác mới. */
   const point = (forced = false): void => {
     const tour = tours[sim.level];
@@ -127,7 +130,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, to
           const open = isOpen(save.stars, n);
           return `<button type="button" class="lvl${n === go ? ' next' : ''}" data-s="${n}" ${open ? '' : 'disabled'}><b>${n + 1}</b><strong>${open ? esc(l.name) : 'Chưa mở'}</strong>${open ? stars(save.stars[n] ?? 0) : ''}</button>`;
         }).join('')}</div>`;
-      }).join('') : `${manual()}
+      }).join('') : `<p>Level ${Object.keys(tours).map((k) => Number(k) + 1).join(' và ')} có bàn tay chỉ thao tác mới. Muốn xem lại thì vào level đó, bấm Dừng rồi Chỉ tay cho tôi.</p>${manual()}
         <h3>Vật lí trong game</h3><p>${esc(meta.learn)}</p>
         <p>Tiến trình được cất trong trình duyệt này.${online() ? ` Số liệu ẩn danh đang ${consent(storage) === 'yes' ? 'bật' : lapsed(storage) ? 'tạm ngừng, chờ bạn trả lời' : 'tắt'}. <a href="./lich-su.html#so-lieu">Xem gửi những gì, bật hoặc tắt</a>` : ''}</p>
         <button type="button" class="alt" id="k-reset">Xoá tiến trình và chơi lại từ đầu</button>`}</div>`;
@@ -190,6 +193,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, to
   sim.bus.on('phase', (phase: Phase) => {
     $('hud').hidden = phase === 'menu';
     $('s-pause').hidden = phase !== 'paused';
+    $('b-show').hidden = !tours[sim.level];
     $('s-over').hidden = phase !== 'over';
     if (altBtn) altBtn.hidden = phase !== 'playing' || !alt;
     if (phase !== 'playing') input.releaseAll();

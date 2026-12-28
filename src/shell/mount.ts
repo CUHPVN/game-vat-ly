@@ -94,7 +94,7 @@ export function mount<S extends Sim>(
       <h1>${esc(meta.title)}</h1>
       <p class="tag">${esc(meta.tagline)}</p></div>
       <div class="brief"><ol class="how">${meta.how.map((h) => `<li>${say(h, meta.altButton)}</li>`).join('')}</ol>
-      <button class="alt" id="b-guide" type="button">Hướng dẫn đầy đủ</button></div>
+      <div class="two"><button class="alt" id="b-guide" type="button">Hướng dẫn đầy đủ</button><button class="alt" id="b-point" type="button">Chỉ tay cho tôi</button></div></div>
       <div class="foot"><p id="m-day" hidden></p><button class="go" id="b-start" type="button">Chơi</button>${camp ? `<button class="alt long" id="b-camp" type="button"><b>${esc(camp.title)}</b><span>Chế độ dài: ${DIRECTIONS[camp.dir]}, có lưu tiến trình</span></button>` : ''}
       <p class="medals" id="m-medals"></p>
       <p class="src">Từ bài: <a href="./bai-hoc.html#${meta.slug}">${esc(meta.lesson)}</a> <span>(${esc(meta.lessonRef)})</span></p></div>
@@ -103,6 +103,7 @@ export function mount<S extends Sim>(
       <h2>Tạm dừng</h2>
       <button class="go" id="b-resume" type="button">Chơi tiếp</button>
       <button class="alt" id="b-help" type="button">Hướng dẫn</button>
+      <button class="alt" id="b-show" type="button">Chỉ tay cho tôi</button>
       <button class="alt" id="b-again" type="button">Chơi lại từ đầu</button>
       <button class="alt" id="b-quit" type="button" hidden>Về bản đồ</button>
       <button class="alt" id="b-turn" type="button" hidden></button>
@@ -160,17 +161,18 @@ export function mount<S extends Sim>(
     void ready.then(() => { turning = false; go(); });
   };
   const altBtn = document.getElementById('b-alt');
-  const sheet = new GuideSheet(app, meta.title, () => guideHtml({ guide, hud: meta.hud, altButton: meta.altButton ?? camp?.altButton, goals: [medalLine(meta.slug, meta.scoreUnit)], inGame: true }), {
-    can: () => !sim.extended,
-    go: () => {
-      forced = true;
-      if (sim.phase === 'paused') { sim.togglePause(); point(''); } else begin();
-    },
-  });
+  const sheet = new GuideSheet(app, meta.title, () => guideHtml({ guide, hud: meta.hud, altButton: meta.altButton ?? camp?.altButton, goals: [medalLine(meta.slug, meta.scoreUnit)], inGame: true }), { can: () => !sim.extended, go: () => again() });
   $('b-guide').onclick = () => sheet.open();
   const hand = new Hand(app, view.canvas, sim, storage, meta.slug, $('b-skip'), meta.altButton);
   /** Người chơi vừa nhờ chỉ lại, dù đã biết chơi. */
   let forced = false;
+  /** Nhờ chỉ lại: đang dừng thì chỉ tiếp trong ván đó, ở màn đầu thì vào ván mới. */
+  const again = (): void => {
+    forced = true;
+    if (sim.phase === 'paused') { sim.togglePause(); point(''); } else begin();
+  };
+  $('b-point').onclick = again;
+  $('b-show').onclick = again;
   /** Bàn tay chỉ cách chơi ở những ván đầu, cho tới khi làm theo hết hoặc bấm bỏ qua. */
   const point = (day: string): void => {
     const want = !sim.extended && (forced || (!hand.known() && (!test || params.get('tay') === '1')));
@@ -349,6 +351,7 @@ export function mount<S extends Sim>(
     $('hud-chips').innerHTML = hudChips((sim.extended && camp?.hud) || meta.hud);
     if (altBtn) altBtn.textContent = altLabel();
     for (const id of ['b-quit', 'b-map']) $(id).hidden = !sim.extended;
+    $('b-show').hidden = sim.extended;
     $('o-more').hidden = sim.extended;
     $('o-medals').hidden = sim.extended;
     if (!sim.extended) { $('b-next').hidden = true; $('b-restart').className = 'go'; }

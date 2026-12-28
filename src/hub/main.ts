@@ -77,7 +77,7 @@ const app = document.getElementById('app');
 if (app) {
   app.innerHTML = `
     <header><h1>${GAME_LIST.length} game nhỏ, mỗi game một bài vật lí</h1>
-    <p class="lead">Bấm vào là chơi, không cần cài. Chưa học bài vẫn chơi được, hiểu bài thì chơi giỏi hơn.</p>${tally()}</header>
+    <p class="lead">Bấm vào là chơi, không cần cài. Ván đầu có bàn tay chỉ cách chơi. Chưa học bài vẫn chơi được, hiểu bài thì chơi giỏi hơn.</p>${tally()}</header>
     ${forYou()}
     ${today()}
     ${bigs()}

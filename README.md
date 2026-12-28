@@ -2,7 +2,7 @@
 
 80 game web nhỏ, mỗi game lấy ý từ một bài vật lí, từ lò xo lớp 6 tới mạch cộng hưởng RLC lớp 12. Bấm vào là chơi, chưa học bài vẫn chơi được.
 
-**Hướng dẫn đầy đủ của mọi game:** https://cuhpvn.github.io/game-vat-ly/huong-dan.html (trong game: bấm Hướng dẫn đầy đủ ở màn đầu, hoặc Dừng rồi Hướng dẫn). Ván đầu của mỗi game có bàn tay chỉ từng bước, muốn xem lại thì bấm "Chỉ tay cho tôi" trong bảng hướng dẫn
+**Hướng dẫn đầy đủ của mọi game:** https://cuhpvn.github.io/game-vat-ly/huong-dan.html (trong game: bấm Hướng dẫn đầy đủ ở màn đầu, hoặc Dừng rồi Hướng dẫn). Ván đầu của mỗi game có bàn tay chỉ từng bước, muốn xem lại thì bấm "Chỉ tay cho tôi" ở màn đầu hoặc lúc tạm dừng
 
 **Bài học (mục tiêu, nội dung, thí nghiệm, tự kiểm tra):** https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
 

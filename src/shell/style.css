@@ -48,8 +48,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .tag { margin: 0 0 12px; text-wrap: pretty; }
 .how { margin: 0 0 16px; padding-left: 22px; }
 .brief .how { margin-bottom: 6px; }
-#b-guide { margin: 0; padding: 5px; font-size: 15px; }
+.brief .two > .alt { margin: 0; padding: 5px; font-size: 15px; }
 .how li { margin: 5px 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .how li::marker { font-weight: 800; }
 kbd {
   white-space: nowrap;

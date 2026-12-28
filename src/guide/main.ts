@@ -38,7 +38,8 @@ const plain = (s: string): string => s.toLowerCase().normalize('NFD').replace(/[
 
 const touch = isTouch();
 const common: [string, string][] = [
-  ['Vào chơi', 'Bấm vào game ở trang chọn game, đọc ba dòng đầu rồi bấm Chơi. Không cần tài khoản.'],
+  ['Vào chơi', 'Bấm vào game ở trang chọn game rồi bấm Chơi. Không cần tài khoản.'],
+  ['Bàn tay chỉ', 'Ván đầu của mỗi game có bàn tay chỉ từng bước, cứ làm theo là biết chơi. Không cần thì bấm Bỏ qua chỉ tay. Muốn xem lại thì bấm Chỉ tay cho tôi ở màn đầu hoặc lúc tạm dừng. Hai game nhiều level chỉ có bàn tay ở vài level đầu, chế độ dài thì không có.'],
   ['Xem hướng dẫn giữa ván', `Bấm Dừng${touch ? '' : ' (hoặc phím Esc, P)'} rồi bấm Hướng dẫn. Ván đang chơi đứng yên chờ bạn.`],
   ...(touch ? [] : [['Chuột và bàn phím', 'Dùng cái nào cũng được, đổi qua đổi lại giữa ván cũng được. Space thay cho bấm chuột, phím E và chuột phải thay cho nút phụ ở góc dưới.'] as [string, string]]),
   ['Trên điện thoại', 'Bấm Chơi thì màn hình tự chuyển sang ngang. Muốn chơi dọc thì bấm Dừng rồi chọn Chơi dọc màn hình.'],
@@ -55,7 +56,7 @@ const app = document.getElementById('app');
 if (app) {
   app.innerHTML = `
     <header><h1>${PAGES['huong-dan']}</h1>
-      <p class="lead">Cách chơi của cả ${items.size} game: phải làm gì, điều khiển ra sao, từng con số trên màn hình nghĩa là gì, điểm tính thế nào và vài mẹo.</p>
+      <p class="lead">Cách chơi của ${GAME_LIST.length} game nhỏ và hai game nhiều level: phải làm gì, điều khiển ra sao, từng con số trên màn hình nghĩa là gì, điểm tính thế nào và vài mẹo.</p>
       <p class="tim"><label for="tim">Tìm game</label><input id="tim" type="search" autocomplete="off" placeholder="Gõ tên game" /><span id="so" role="status"></span></p></header>
     <div class="hai">${toc(`<h2>Mọi game</h2><ul><li><a href="#chung">Dùng chung cho mọi game</a></li></ul>${groups.map((s) => `<h2>${s.name}</h2><ul>${s.slugs.map((x) => `<li><a href="#${x}">${items.get(x)?.title}</a></li>`).join('')}</ul>`).join('')}`)}
     <div class="noi">

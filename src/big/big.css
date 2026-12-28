@@ -20,7 +20,6 @@
 /* Câu hỏi gửi số liệu nằm sau các nút, để không đẩy nút sang level kế ra khỏi màn hình */
 .card.talk .ask { margin-top: 12px; }
 .kbody > .ask { margin-bottom: 14px; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @container (max-width: 720px) {
   .camp.big .lvls { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
   .camp.big header h1 { font-size: 22px; }

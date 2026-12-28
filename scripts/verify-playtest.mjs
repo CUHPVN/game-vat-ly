@@ -18,6 +18,7 @@ async function desktop(slug) {
   check((await g.page.locator('#s-guide tbody tr').count()) >= 2 && (await g.page.locator('#s-guide kbd').count()) >= 2, `${slug}: bảng hướng dẫn trống`);
   await g.page.keyboard.press('Escape');
   check(await g.page.locator('#s-guide').isHidden(), `${slug}: Esc không đóng bảng hướng dẫn`);
+  check(await g.page.locator('#b-point').isVisible(), `${slug}: màn đầu thiếu nút Chỉ tay cho tôi`);
   await g.page.click('#b-start');
   const r = await botPlay(g.page, slug, 25);
   check(r.score > 0, `${slug}: bot chơi 25 giây mà không có điểm`);
@@ -28,6 +29,7 @@ async function desktop(slug) {
     const before = (await g.state()).tick;
     await g.step(500);
     check((await g.state()).tick === before, `${slug}: tạm dừng mà vẫn chạy`);
+    check(await g.page.locator('#b-show').isVisible(), `${slug}: màn tạm dừng thiếu nút Chỉ tay cho tôi`);
     await g.page.click('#b-help');
     await g.page.keyboard.press('Escape');
     check((await g.state()).phase === 'paused', `${slug}: đóng hướng dẫn mà ván tự chạy tiếp`);

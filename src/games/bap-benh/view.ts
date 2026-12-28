@@ -18,7 +18,7 @@ export class BapBenhView extends View<BapBenhSim> {
     this.beam();
     this.queue();
     this.scales();
-    if (s.phase === 'playing' && s.bal < 2) this.text(s.riders.length ? 'Nặng nhân khoảng cách hai bên bằng nhau thì thăng bằng' : 'Rê để chọn chỗ, bấm để thú nhảy xuống', 480, 522, 20, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.bal < 2) this.cue(s.riders.length ? 'Nặng nhân khoảng cách hai bên bằng nhau thì thăng bằng' : 'Rê để chọn chỗ, bấm để thú nhảy xuống', 480, 522, 20, '#fff', 'center', 800, INK);
   }
 
   private beam(): void {

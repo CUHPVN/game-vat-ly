@@ -26,7 +26,7 @@ export class ChaiHatView extends View<ChaiHatSim> {
       this.line([454, 56, 506, 56, 494, 82, 466, 82], INK, 4, true);
     }
     this.score();
-    if (s.loop === 0 && s.i < 2 && s.slide <= 0) this.text(s.pouring ? 'Nhả khi nước chạm vạch' : 'Giữ để rót nước, nghe tiếng cao dần', 480, 496, 24, '#fff', 'center', 800, INK);
+    if (s.loop === 0 && s.i < 2 && s.slide <= 0) this.cue(s.pouring ? 'Nhả khi nước chạm vạch' : 'Giữ để rót nước, nghe tiếng cao dần', 480, 496, 24, '#fff', 'center', 800, INK);
   }
 
   /** Nửa bề rộng chai theo độ cao. */

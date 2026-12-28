@@ -18,6 +18,8 @@ export abstract class View<S extends Sim> {
   readonly canvas = document.createElement('canvas');
   protected readonly c: CanvasRenderingContext2D;
   protected time = 0;
+  /** Bàn tay đang chỉ cách chơi. */
+  guided = false;
   protected camX = 0;
   protected camY = 0;
   protected tones: Record<Tone, string> = { good: '#5EE3A1', bad: '#FF7A70', gold: '#FFD25A', info: '#9CC8FF' };
@@ -201,6 +203,9 @@ export abstract class View<S extends Sim> {
     }
     return size * Math.max(1, most);
   }
+
+  /** Dòng gợi ý cách chơi trong cảnh. Đang có bàn tay chỉ thì nhường chỗ, để không nói hai lần. */
+  protected cue(...a: Parameters<View<S>['text']>): void { if (!this.guided) this.text(...a); }
 
   protected text(
     s: string, x: number, y: number, size: number, color: string,

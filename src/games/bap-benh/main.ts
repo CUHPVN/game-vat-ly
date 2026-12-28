@@ -2,6 +2,7 @@ import { mount } from '../../shell/mount';
 import { GAMES } from '../registry';
 import { GUIDE } from './guide';
 import { BapBenhSim } from './sim';
+import { TOUR } from './tour';
 import { BapBenhView } from './view';
 
-mount(GAMES['bap-benh'], GUIDE, (m, st, seed) => new BapBenhSim(m, st, seed), (sim) => new BapBenhView(sim));
+mount(GAMES['bap-benh'], GUIDE, TOUR, (m, st, seed) => new BapBenhSim(m, st, seed), (sim) => new BapBenhView(sim));

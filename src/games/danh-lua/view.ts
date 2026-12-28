@@ -133,6 +133,6 @@ export class DanhLuaView extends View<DanhLuaSim> {
 
     this.bar(300, 521, 360, 10, (s.dist - s.legFrom) / (s.legTo - s.legFrom), '#E0493A', '#CDBFA9');
     this.bar(24, 521, 130, 10, s.rps / RED, s.rps > 1.85 ? '#E0493A' : '#4C9BD8', '#CDBFA9');
-    if (s.good < 3) this.text(s.hold0 ? 'Nhả khi kim chạm vùng xanh' : 'Giữ từ vạch xanh dương để nạp cuộn dây', 480, 313, 19, INK, 'center', 800);
+    if (s.good < 3) this.cue(s.hold0 ? 'Nhả khi kim chạm vùng xanh' : 'Giữ từ vạch xanh dương để nạp cuộn dây', 480, 313, 19, INK, 'center', 800);
   }
 }

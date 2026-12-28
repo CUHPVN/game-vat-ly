@@ -31,7 +31,7 @@ export class EchSongView extends View<EchSongSim> {
     this.heron();
     this.frog(fi, k);
     c.restore();
-    if (s.far < 14) this.text(s.far < 4 ? 'Bấm để nhảy một lá, theo ngọn sóng mà đi' : 'Giữ rồi nhả: nhảy xa đúng một bước sóng, đáp xuống lá cùng pha', 480, 516, 22, '#fff', 'center', 800, INK);
+    if (s.far < 14) this.cue(s.far < 4 ? 'Bấm để nhảy một lá, theo ngọn sóng mà đi' : 'Giữ rồi nhả: nhảy xa đúng một bước sóng, đáp xuống lá cùng pha', 480, 516, 22, '#fff', 'center', 800, INK);
     const z = s.here;
     if (z.A && s.far >= 14) this.text(`v = λ·f = ${z.n} × ${z.f.toFixed(2).replace('.', ',')} = ${(z.n * z.f).toFixed(1).replace('.', ',')} lá mỗi giây`, 480, 516, 19, '#fff', 'center', 800, INK);
   }

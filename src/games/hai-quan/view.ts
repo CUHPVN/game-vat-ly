@@ -119,7 +119,7 @@ export class HaiQuanView extends View<HaiQuanSim> {
     this.text('khi đã sạch', OK_X, BAR_Y + 22, 15, INK, 'center', 700);
     const f = clamp(s.time / s.max, 0, 1);
     this.bar(200, 372, 560, 13, f, f < 0.3 ? '#FF6A4D' : '#FFD84D', '#26384B');
-    if (s.done === 0) this.text(s.ray === 'x' ? 'Rê kính tìm dao hoặc súng, thấy thì bấm vào' : 'Bấm nút Tia X bên dưới để soi vali', 480, 56, 20, INK, 'center', 800, '#fff');
+    if (s.done === 0) this.cue(s.ray === 'x' ? 'Rê kính tìm dao hoặc súng, thấy thì bấm vào' : 'Bấm nút Tia X bên dưới để soi vali', 480, 56, 20, INK, 'center', 800, '#fff');
     else if (s.done === 3) this.text('Kính hồng ngoại thấy con vật đang ấm. Đừng rọi tia X vào bé lâu!', 480, 56, 18, INK, 'center', 800, '#fff');
     else if (s.done === 7) this.text('Đèn tử ngoại: tem thật phát sáng hình sóng, tem giả thì không', 480, 56, 18, INK, 'center', 800, '#fff');
   }

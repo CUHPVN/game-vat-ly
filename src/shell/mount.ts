@@ -20,6 +20,8 @@ import { say } from './words';
 import { guideHtml } from '../guide/render';
 import { GuideSheet } from '../guide/sheet';
 import type { Guide } from '../guide/types';
+import { Hand } from '../tour/hand';
+import type { Tour } from '../tour/types';
 import type { View } from './view';
 
 declare global {
@@ -40,6 +42,7 @@ export const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.c
 export function mount<S extends Sim>(
   meta: GameMeta,
   guide: Guide,
+  tour: Tour<S>,
   createSim: (meta: GameMeta, storage: SafeStorage, seed: number) => S,
   createView: (sim: S) => View<S>,
   createCampaign?: (sim: S, storage: SafeStorage) => Campaign<S>,
@@ -80,6 +83,7 @@ export function mount<S extends Sim>(
     <header id="hud" hidden>
       <div class="chips" id="hud-chips">${hudChips(meta.hud)}</div>
       <div class="chips">
+        <button class="chip btn" id="b-skip" type="button" hidden>Bỏ qua chỉ tay</button>
         <button class="chip btn" id="b-mute" type="button"></button>
         <button class="chip btn" id="b-pause" type="button">Dừng</button>
       </div>
@@ -156,8 +160,23 @@ export function mount<S extends Sim>(
     void ready.then(() => { turning = false; go(); });
   };
   const altBtn = document.getElementById('b-alt');
-  const sheet = new GuideSheet(app, meta.title, () => guideHtml({ guide, hud: meta.hud, altButton: meta.altButton ?? camp?.altButton, goals: [medalLine(meta.slug, meta.scoreUnit)], inGame: true }));
+  const sheet = new GuideSheet(app, meta.title, () => guideHtml({ guide, hud: meta.hud, altButton: meta.altButton ?? camp?.altButton, goals: [medalLine(meta.slug, meta.scoreUnit)], inGame: true }), {
+    can: () => !sim.extended,
+    go: () => {
+      forced = true;
+      if (sim.phase === 'paused') { sim.togglePause(); point(''); } else begin();
+    },
+  });
   $('b-guide').onclick = () => sheet.open();
+  const hand = new Hand(app, view.canvas, sim, storage, meta.slug, $('b-skip'), meta.altButton);
+  /** Người chơi vừa nhờ chỉ lại, dù đã biết chơi. */
+  let forced = false;
+  /** Bàn tay chỉ cách chơi ở những ván đầu, cho tới khi làm theo hết hoặc bấm bỏ qua. */
+  const point = (day: string): void => {
+    const want = !sim.extended && (forced || (!hand.known() && (!test || params.get('tay') === '1')));
+    forced = false;
+    if (want) hand.begin(tour, '', !!day); else hand.stop();
+  };
   $('b-help').onclick = () => sheet.open(sim.extended);
   const input = new InputManager(view.canvas, view.toWorld, () => sim.togglePause(), altBtn);
 
@@ -309,6 +328,7 @@ export function mount<S extends Sim>(
     log.close(sim.t, sim.score);
     log.open(sim.extended ? camp?.now?.name : '', Date.now(), day);
     if (sim.extended && camp?.now) camp.play(camp.now); else sim.start();
+    point(day);
   });
   $('b-start').onclick = begin;
   $('b-restart').onclick = begin;
@@ -343,6 +363,7 @@ export function mount<S extends Sim>(
       log.open(st.name);
       dress();
       camp.play(st);
+      hand.stop();
     }),
     close: () => { camp.leave(); sim.toMenu(); dress(); view.render(0); },
     guide: () => sheet.open(true),
@@ -353,7 +374,8 @@ export function mount<S extends Sim>(
     if (location.hash === '#dai') screen.open();
   }
 
-  const loop = new GameLoop(sim, input, (dt) => view.render(dt), test);
+  const loop = new GameLoop(sim, input, (dt) => { hand.draw(dt); view.guided = hand.busy; view.render(dt); }, test);
+  loop.coach = hand;
   window.addEventListener('resize', onResize);
   // Đóng trang, đổi thẻ hay bấm về danh sách giữa ván: ghi phần đã chơi. Chơi tiếp thì lượt đó được ghi đè
   window.addEventListener('pagehide', () => log.save(sim.t, sim.score, true));

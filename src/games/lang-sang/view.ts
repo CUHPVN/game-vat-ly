@@ -36,7 +36,7 @@ export class LangSangView extends View<LangSangSim> {
     this.bubble();
     this.tank();
     this.shop();
-    if (s.has.nuoc === 0 && s.phase === 'playing') this.text('Bấm vào tay quay để phát điện', 250, 516, 21, '#fff', 'center', 800, INK);
+    if (s.has.nuoc === 0 && s.phase === 'playing') this.cue('Bấm vào tay quay để phát điện', 250, 516, 21, '#fff', 'center', 800, INK);
   }
 
   private mills(): void {

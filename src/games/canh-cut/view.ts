@@ -33,7 +33,7 @@ export class CanhCutView extends View<CanhCutSim> {
     this.penguin(dt);
     c.restore();
     this.energy();
-    if (s.t < 7 && s.tick > 0) this.text(s.slope(s.x) > 0.1 ? 'Xuống dốc: GIỮ' : 'Lên dốc: THẢ', 480, 96, 34, s.slope(s.x) > 0.1 ? '#FFE15A' : '#fff', 'center', 800, INK);
+    if (s.t < 7 && s.tick > 0) this.cue(s.slope(s.x) > 0.1 ? 'Xuống dốc: GIỮ' : 'Lên dốc: THẢ', 480, 96, 34, s.slope(s.x) > 0.1 ? '#FFE15A' : '#fff', 'center', 800, INK);
   }
 
   private range(k: number, base: number, amp: number, col: string, f: number): void {
@@ -114,7 +114,7 @@ export class CanhCutView extends View<CanhCutSim> {
   private avalanche(): void {
     const s = this.sim;
     if (s.chase < this.camX - 160) {
-      if (s.x - s.chase < 900) this.text('Tuyết lở phía sau!', this.camX + 24, this.camY + 500, 22, '#fff', 'left', 800, INK);
+      if (s.x - s.chase < 900) this.text('Tuyết lở phía sau!', this.camX + 24, this.camY + 474, 22, '#fff', 'left', 800, INK);
       return;
     }
     for (let i = 0; i < 26; i++) {

@@ -155,7 +155,7 @@ export class NhayTuView extends View<NhayTuSim> {
     this.text(C < 1 ? 'nạp nhanh' : C > 1 ? 'nạp chậm' : 'bình thường', x + 222, y + 80, 15, '#CFCBE6', 'right', 600);
     if (s.jumps === 0 && !s.charging && s.mode === 'stand') {
       c.globalAlpha = 0.75 + Math.sin(this.time * 6) * 0.25;
-      this.text('Giữ để nạp, nhả để nhảy', 400, 190, 32, '#fff', 'center', 800, INK);
+      this.cue('Giữ để nạp, nhả để nhảy', 400, 190, 32, '#fff', 'center', 800, INK);
       c.globalAlpha = 1;
     }
   }

@@ -1,0 +1,12 @@
+/* Bàn tay chỉ chỗ và lời nhắc, đè lên cảnh chơi nhưng không bắt chuột */
+#tay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#tay .ban { fill: #fff; stroke: #1b1f24; stroke-width: 4.5; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
+#tay .song { fill: rgba(255, 210, 74, .28); stroke: #ffd24a; stroke-width: 4; }
+#tay .vet { fill: none; stroke: #ffd24a; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 13; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .7)); }
+#tay-loi {
+  position: absolute; left: 0; top: 0; margin: 0; max-width: min(340px, calc(100% - 16px)); padding: 6px 16px; pointer-events: none;
+  background: #1b1f24; color: #fffdf7; border: 2px solid #ffd24a; border-radius: 14px; text-align: center; text-wrap: balance;
+  font: 700 18px/1.3 "Baloo 2 Variable", "Segoe UI", system-ui, sans-serif;
+}
+#tay-loi.duoc { background: #2f8a57; border-color: #fffdf7; }
+@container (max-height: 460px) { #tay-loi { font-size: 15px; padding: 4px 12px; max-width: min(280px, calc(100% - 16px)); } }

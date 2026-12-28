@@ -57,8 +57,8 @@ export class GonView extends View<GonSim> {
     this.tip();
     this.preview();
     this.ball(dt);
-    if (s.hole === 1 && !(s.course && s.tries) && s.used === 0 && s.tick > 0 && !s.aim) this.text('Kéo ngược từ quả bóng rồi thả tay để đánh', 480, 100, 26, '#fff', 'center', 800, INK);
-    else if (s.moving && !s.flipped && s.hole < 4 && !s.course) this.text('Bấm để đổi dấu bóng (một lần mỗi cú)', 480, 100, 22, '#fff', 'center', 800, INK);
+    if (s.hole === 1 && !(s.course && s.tries) && s.used === 0 && s.tick > 0 && !s.aim) this.cue('Kéo ngược từ quả bóng rồi thả tay để đánh', 480, 100, 26, '#fff', 'center', 800, INK);
+    else if (s.moving && !s.flipped && s.hole < 4 && !s.course) this.cue('Bấm để đổi dấu bóng (một lần mỗi cú)', 480, 100, 22, '#fff', 'center', 800, INK);
   }
 
   /** Cát, nước và tấm chạm của các lỗ thiết kế tay. */

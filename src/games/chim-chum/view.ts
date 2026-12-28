@@ -21,7 +21,7 @@ export class ChimChumView extends View<ChimChumSim> {
     for (const { q } of order) if (!q.bird) this.disc(q.x, q.y + 14, 19, 'rgba(90,130,180,.25)', 'rgba(27,42,68,.35)', 2.5);
     for (const { q, i } of order) if (q.bird) this.penguin(q, i);
     this.side();
-    if (s.phase === 'playing' && s.level === 1) this.text(s.swaps < 3 ? 'Bấm một con lạnh (xanh), rồi bấm một con nóng (đỏ) để đổi chỗ' : 'Con đón gió lạnh nhanh nhất. Con ở giữa thì nóng dần lên', 480, 524, 20, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.level === 1) this.cue(s.swaps < 3 ? 'Bấm một con lạnh (xanh), rồi bấm một con nóng (đỏ) để đổi chỗ' : 'Con đón gió lạnh nhanh nhất. Con ở giữa thì nóng dần lên', 480, 524, 20, '#fff', 'center', 800, INK);
   }
 
   private gale(): void {

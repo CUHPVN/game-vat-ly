@@ -95,6 +95,6 @@ export class DoKimLoaiView extends View<DoKimLoaiSim> {
     this.text('sắt', cx - 104, 470, 18, '#FFB59A', 'right', 800);
     this.text('vàng, bạc, nhôm', cx + 100, 470, 18, '#FFE08A', 'left', 800);
     this.text(`${s.shift > 0 ? '+' : ''}${s.shift} Hz`, cx + 100, 500, 24, '#fff', 'left', 800);
-    if (s.day === 1 && s.bag < 2 && s.phase === 'playing') this.text(s.signal > 0.45 ? 'Đứng yên và GIỮ để đào!' : s.signal > 0.06 ? 'Tiếng cao, kim lệch phải: vào gần nữa' : s.signal < -0.06 ? 'Tiếng trầm, kim lệch trái: sắt vụn, bỏ qua' : 'Rê đi khắp bãi mà nghe', 480, SAND.y1 - 4, 22, '#fff', 'center', 800, INK);
+    if (s.day === 1 && s.bag < 2 && s.phase === 'playing') this.cue(s.signal > 0.45 ? 'Đứng yên và GIỮ để đào!' : s.signal > 0.06 ? 'Tiếng cao, kim lệch phải: vào gần nữa' : s.signal < -0.06 ? 'Tiếng trầm, kim lệch trái: sắt vụn, bỏ qua' : 'Rê đi khắp bãi mà nghe', 480, SAND.y1 - 4, 22, '#fff', 'center', 800, INK);
   }
 }

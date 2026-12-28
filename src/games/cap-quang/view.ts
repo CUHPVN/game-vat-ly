@@ -19,7 +19,7 @@ export class CapQuangView extends View<CapQuangSim> {
     for (const h of s.houses) this.house(h);
     for (const d of s.diggers) this.digger(d.x, d.y, d.v);
     this.panel();
-    if (s.phase === 'playing' && s.linked < 2) this.text(s.drawing ? (s.sig < 0.9 ? 'Bẻ gắt quá, ánh sáng lọt ra ngoài mất rồi' : 'Lượn thật êm tới căn nhà đang chờ') : 'Giữ chuột ở trạm phát rồi kéo sợi cáp tới nhà khách', 480, 522, 20, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.linked < 2) this.cue(s.drawing ? (s.sig < 0.9 ? 'Bẻ gắt quá, ánh sáng lọt ra ngoài mất rồi' : 'Lượn thật êm tới căn nhà đang chờ') : 'Giữ chuột ở trạm phát rồi kéo sợi cáp tới nhà khách', 480, 522, 20, '#fff', 'center', 800, INK);
   }
 
   private fibre(k: Cable, a: number): void {

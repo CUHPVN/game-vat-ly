@@ -84,7 +84,7 @@ export class LuotSongView extends View<LuotSongSim> {
     if (s.locked) this.text('Khoá nhịp', HEAD, s.y - 34, 17, GLOW, 'center', 800);
     if (s.headX < s.segs[0].x0 - 60) {
       this.text(s.songName, 500, 200, 40, '#EFFFF6', 'center', 800);
-      this.text('Chỉnh cho nét đứt trùng các chấm vàng', 500, 372, 22, '#BFEFD3', 'center', 600);
+      this.cue('Chỉnh cho nét đứt trùng các chấm vàng', 500, 372, 22, '#BFEFD3', 'center', 600);
     }
   }
 

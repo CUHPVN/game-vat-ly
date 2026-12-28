@@ -23,7 +23,7 @@ export class DuaPinView extends View<DuaPinSim> {
     this.car(s.me, true);
     this.dash();
     if (s.count > 0) this.text(String(Math.ceil(s.count)), 480, 232, 100, '#fff', 'center', 800, INK);
-    else if (s.t < 7 && s.round === 1) this.text('Giữ để bóp ga, nhả ra trước khúc cua đỏ', 480, 262, 23, '#fff', 'center', 800, INK);
+    else if (s.t < 7 && s.round === 1) this.cue('Giữ để bóp ga, nhả ra trước khúc cua đỏ', 480, 262, 23, '#fff', 'center', 800, INK);
   }
 
   /** Cây chỉ mọc chỗ không có đường. */

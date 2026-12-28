@@ -19,7 +19,7 @@ export class VuonDienView extends View<VuonDienSim> {
     this.palette();
     if (s.rest > 0) {
       this.text(s.wave === 0 ? `Sâu tới sau ${Math.ceil(s.rest)} giây` : `Đợt ${s.wave + 1} sau ${Math.ceil(s.rest)} giây`, 860, 64, 18, '#fff', 'center', 800, INK);
-      if (s.wave === 0) this.text(s.devs.length === 0 ? 'Chọn Bếp ở dưới rồi bấm vào một luống' : 'Mỗi luống một máy trước, có xu thì thêm pin', 500, 64, 21, '#fff', 'center', 800, INK);
+      if (s.wave === 0) this.cue(s.devs.length === 0 ? 'Chọn Bếp ở dưới rồi bấm vào một luống' : 'Mỗi luống một máy trước, có xu thì thêm pin', 500, 64, 21, '#fff', 'center', 800, INK);
     }
   }
 

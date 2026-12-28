@@ -155,7 +155,7 @@ export class KhuPhoView extends View<KhuPhoSim> {
     this.text('phím Space', cx, SWITCH.y + 66, 17, ready ? DARK : CREAM, 'center', 600);
     if (s.t < 8 && s.served === 0) {
       const bx = OX + (BATTERY.c + 0.5) * CELL;
-      this.text('Bắt đầu từ nguồn điện', bx, OY + (BATTERY.r + 0.5) * CELL - 32, 17, '#FFE28A', 'center', 800, DARK);
+      this.cue('Bắt đầu từ nguồn điện', bx, OY + (BATTERY.r + 0.5) * CELL - 32, 17, '#FFE28A', 'center', 800, DARK);
     }
   }
 }

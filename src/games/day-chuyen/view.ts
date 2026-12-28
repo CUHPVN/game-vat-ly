@@ -24,7 +24,7 @@ export class DayChuyenView extends View<DayChuyenSim> {
     if (s.mode === 'gom') { c.beginPath(); c.arc(s.x, s.y, 20, -Math.PI / 2, -Math.PI / 2 + TAU * (s.trap / s.trapMax)); c.strokeStyle = '#FFD25A'; c.lineWidth = 6; c.stroke(); }
     if (s.plant) { this.shift(); return; }
     this.panel(f);
-    if (s.phase === 'playing' && s.round < 4) this.text(s.round < 3 ? 'Giữ chuột để gom hạt nhân lại, thả ra là bắn neutron' : 'Quả Cd nuốt neutron. Đừng gom gần nó', 480, 434, 21, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.round < 4) this.cue(s.round < 3 ? 'Giữ chuột để gom hạt nhân lại, thả ra là bắn neutron' : 'Quả Cd nuốt neutron. Đừng gom gần nó', 480, 434, 21, '#fff', 'center', 800, INK);
   }
 
   private shift(): void {

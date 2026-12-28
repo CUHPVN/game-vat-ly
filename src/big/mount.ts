@@ -15,6 +15,8 @@ import type { View } from '../shell/view';
 import { guideHtml } from '../guide/render';
 import { GuideSheet } from '../guide/sheet';
 import type { Guide } from '../guide/types';
+import { Hand } from '../tour/hand';
+import type { Tour } from '../tour/types';
 import type { BigMeta, Lines } from './kind';
 
 /** Phần mà trang cần ở một game nhiều level. */
@@ -26,7 +28,7 @@ export const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.c
 export const isOpen = (stars: Record<string, number>, i: number): boolean => i < 1 || !!stars[i] || !!stars[i - 1] || (i > 1 && !!stars[i - 2]);
 
 /** Dựng trang của một game nhiều level: bản đồ level, lời dẫn, thanh trên, tạm dừng, kết quả. */
-export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, levels: readonly Lines[], create: (st: SafeStorage, seed: number) => S, createView: (sim: S) => View<S>): void {
+export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, tours: Readonly<Record<number, Tour<S>>>, levels: readonly Lines[], create: (st: SafeStorage, seed: number) => S, createView: (sim: S) => View<S>): void {
   const params = new URLSearchParams(location.search);
   const test = params.get('test') === '1';
   const storage = new SafeStorage();
@@ -52,7 +54,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, le
     <header id="hud" hidden>
       <div class="chips">${meta.hud.map((h) => `<span class="chip">${esc(h.label)} <b data-hud="${h.key}">–</b></span>`).join('')}</div>
       <div class="chips">${meta.tools.map(([id, label]) => `<button class="chip btn tool" type="button" data-tool="${id}">${esc(label)}</button>`).join('')}
-        <button class="chip btn" id="b-mute" type="button"></button><button class="chip btn" id="b-pause" type="button">Dừng</button></div>
+        <button class="chip btn" id="b-skip" type="button" hidden>Bỏ qua chỉ tay</button><button class="chip btn" id="b-mute" type="button"></button><button class="chip btn" id="b-pause" type="button">Dừng</button></div>
     </header>
     ${meta.altButton ? `<button id="b-alt" type="button" hidden>${esc(meta.altButton)}</button>` : ''}
     <section class="camp big" id="s-map"></section>
@@ -82,7 +84,14 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, le
   $('b-turn').onclick = () => { turn.flip(); turnText(); };
   const altBtn = document.getElementById('b-alt');
   const manual = (): string => guideHtml({ guide, hud: meta.hud, altButton: meta.altButton, scoring: 'Ba sao', goals: meta.stars, inGame: true });
-  const sheet = new GuideSheet(app, meta.title, manual);
+  const sheet = new GuideSheet(app, meta.title, manual, { can: () => !!tours[sim.level], go: () => { sim.togglePause(); point(true); } });
+  const hand = new Hand(app, view.canvas, sim, storage, meta.slug, $('b-skip'), meta.altButton);
+  /** Bàn tay chỉ thao tác mới ở level nào có thao tác mới. */
+  const point = (forced = false): void => {
+    const tour = tours[sim.level];
+    const part = String(sim.level + 1);
+    if (tour && (forced || (!hand.known(part) && (!test || params.get('tay') === '1')))) hand.begin(tour, part); else hand.stop();
+  };
   $('b-help').onclick = () => sheet.open();
   const input = new InputManager(view.canvas, view.toWorld, () => sim.togglePause(), altBtn);
 
@@ -147,7 +156,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, le
     if (turning) return;
     audio.unlock();
     (document.activeElement as HTMLElement | null)?.blur();
-    const go = (): void => { show(''); input.releaseAll(); leave(); log.open(String(sim.level + 1)); sim.start(); };
+    const go = (): void => { show(''); input.releaseAll(); leave(); log.open(String(sim.level + 1)); sim.start(); point(); };
     const ready = turn.start();
     if (!ready) { go(); return; }
     turning = true;
@@ -159,7 +168,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, le
     if (!b) return;
     if (b.id === 'k-reset') {
       if (!sure) { sure = true; b.textContent = 'Bấm lần nữa để xoá hẳn'; return; }
-      Object.assign(save, { stars: {}, secs: 0, runs: 0 }); storage.setJson(KEY, save); tab = 'map'; map();
+      Object.assign(save, { stars: {}, secs: 0, runs: 0 }); storage.setJson(KEY, save); hand.forget(Object.keys(tours).map((k) => String(Number(k) + 1))); tab = 'map'; map();
     } else if (b.dataset.t) { tab = b.dataset.t as typeof tab; map(); } else if (b.dataset.s) { audio.unlock(); intro(Number(b.dataset.s)); }
     sure = false;
   });
@@ -221,7 +230,8 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, le
 
   map();
   if (params.get('level')) intro(sim.level);
-  const loop = new GameLoop(sim, input, (dt) => view.render(dt), test);
+  const loop = new GameLoop(sim, input, (dt) => { hand.draw(dt); view.guided = hand.busy; view.render(dt); }, test);
+  loop.coach = hand;
   window.addEventListener('resize', onResize);
   // Đóng trang hay đổi thẻ giữa level: gửi phần đã chơi. Chơi tiếp thì lượt đó được ghi đè
   window.addEventListener('pagehide', () => log.save(sim.t, sim.score, true));

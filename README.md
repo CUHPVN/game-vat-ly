@@ -2,7 +2,7 @@
 
 80 game web nhỏ, mỗi game lấy ý từ một bài vật lí, từ lò xo lớp 6 tới mạch cộng hưởng RLC lớp 12. Bấm vào là chơi, chưa học bài vẫn chơi được.
 
-**Hướng dẫn đầy đủ của mọi game:** https://cuhpvn.github.io/game-vat-ly/huong-dan.html (trong game: bấm Hướng dẫn đầy đủ ở màn đầu, hoặc Dừng rồi Hướng dẫn)
+**Hướng dẫn đầy đủ của mọi game:** https://cuhpvn.github.io/game-vat-ly/huong-dan.html (trong game: bấm Hướng dẫn đầy đủ ở màn đầu, hoặc Dừng rồi Hướng dẫn). Ván đầu của mỗi game có bàn tay chỉ từng bước, muốn xem lại thì bấm "Chỉ tay cho tôi" trong bảng hướng dẫn
 
 **Bài học (mục tiêu, nội dung, thí nghiệm, tự kiểm tra):** https://cuhpvn.github.io/game-vat-ly/bai-hoc.html
 
@@ -35,6 +35,7 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 |---|---|
 | Tên, ba dòng hướng dẫn ở màn đầu, màu, lời giải thích | `src/games/registry.ts` |
 | Hướng dẫn đầy đủ của từng game | `src/games/<tên>/guide.ts`, hai game nhiều level ở `src/big/<tên>/guide.ts`. Khung hiển thị ở `src/guide/`. Kiểm thử giữ cho phím, tên nút và con số trên thanh khớp với game |
+| Bàn tay chỉ cách chơi ở ván đầu | `src/games/<tên>/tour.ts`, hai game nhiều level ở `src/big/<tên>/tour.ts`. Mỗi bước gồm lời nhắc, chỗ tay chỉ và lúc nào là làm được. Khung chung ở `src/tour/`. Kiểm thử có một người máy chỉ biết làm theo bàn tay, bước nào nó không qua được là hỏng |
 | Luật chơi, độ khó | `src/games/<tên>/sim.ts` |
 | Hình vẽ | `src/games/<tên>/view.ts` |
 | Menu, HUD, hộp nâng cấp | `src/shell/` |

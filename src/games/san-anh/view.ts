@@ -20,7 +20,7 @@ export class SanAnhView extends View<SanAnhSim> {
     this.lens();
     this.strip();
     if (s.snap > 0) { c.globalAlpha = s.snap * 4; c.fillStyle = '#fff'; c.fillRect(-20, -20, 1000, 600); c.globalAlpha = 1; }
-    if (s.phase === 'playing' && s.photos < 3) this.text('Rê ngang để ngắm, rê lên xuống để lấy nét. Hết nhoè thì bấm', 520, 520, 20, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.photos < 3) this.cue('Rê ngang để ngắm, rê lên xuống để lấy nét. Hết nhoè thì bấm', 520, 520, 20, '#fff', 'center', 800, INK);
   }
 
   private tree(x: number, y: number, z: number): void {

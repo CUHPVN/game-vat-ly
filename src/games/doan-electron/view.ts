@@ -34,7 +34,7 @@ export class DoanElectronView extends View<DoanElectronSim> {
     this.text(`I = ${vn(s.I, 1)}`, 28, 512, 21, '#FFD84D', 'left', 800);
     this.text('hạt qua mỗi giây', 124, 512, 16, '#D9CFFF', 'left', 700);
     this.bar(334, 504, 610, 14, s.x / s.lampX, '#4FD0F5', INK);
-    if (s.level === 1 && s.x < 520) this.text('Rê lên xuống để dẫn cả đoàn qua cổng có lợi', 560, 128, 24, '#fff', 'center', 800, INK);
+    if (s.level === 1 && s.x < 520) this.cue('Rê lên xuống để dẫn cả đoàn qua cổng có lợi', 560, 128, 24, '#fff', 'center', 800, INK);
   }
 
   private gate(g: Gate): void {

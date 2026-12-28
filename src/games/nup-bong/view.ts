@@ -25,7 +25,7 @@ export class NupBongView extends View<NupBongSim> {
     }
     for (const l of s.lamps) this.lamp(l);
     this.cat();
-    if (s.phase === 'playing' && s.room === 1) this.text(s.lit > 0.05 ? 'Đang bị soi! Nấp ra sau thùng' : s.open ? 'Đủ cá rồi, chạy ra cửa bên phải' : 'Đi trong vùng tối. Bí quá thì giữ chuột để chui vào hộp', 480, 524, 19, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.room === 1) this.cue(s.lit > 0.05 ? 'Đang bị soi! Nấp ra sau thùng' : s.open ? 'Đủ cá rồi, chạy ra cửa bên phải' : 'Đi trong vùng tối. Bí quá thì giữ chuột để chui vào hộp', 480, 524, 19, '#fff', 'center', 800, INK);
   }
 
   /** Vùng nhìn thấy đèn: quét tia tới từng góc thùng. */

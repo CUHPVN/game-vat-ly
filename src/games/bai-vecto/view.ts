@@ -18,7 +18,7 @@ export class BaiVectoView extends View<BaiVectoSim> {
     this.buttons();
     this.jokers();
     s.hand.forEach((k, i) => this.card(k, k.x, k.y, 1, s.picked.includes(k.id), !s.busy && i === s.cursor));
-    if (s.round === 1 && !s.last && !s.picked.length) this.text('Chọn tối đa 5 lá rồi bấm Đánh. Các mũi tên nối đuôi nhau, mũi tên vàng là kết quả.', 480, 538 - 10, 17, '#E7F2DC', 'center', 700, INK);
+    if (s.round === 1 && !s.last && !s.picked.length) this.cue('Chọn tối đa 5 lá rồi bấm Đánh. Các mũi tên nối đuôi nhau, mũi tên vàng là kết quả.', 480, 538 - 10, 17, '#E7F2DC', 'center', 700, INK);
   }
 
   private table(): void {

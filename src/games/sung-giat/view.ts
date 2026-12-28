@@ -18,7 +18,7 @@ export class SungGiatView extends View<SungGiatSim> {
     for (const o of s.orbs) { this.disc(o.x, o.y, 11, 'rgba(255,110,90,.35)'); this.disc(o.x, o.y, 7, '#FF7A5A', '#fff', 2.5); }
     for (const q of s.shots) { const v = Math.hypot(q.vx, q.vy); this.line([q.x - (q.vx / v) * 22, q.y - (q.vy / v) * 22, q.x, q.y], 'rgba(255,215,110,.6)', q.r * 1.3); this.disc(q.x, q.y, q.r, '#FFE08A', INK, 2.5); }
     this.astronaut();
-    if (s.phase === 'playing' && s.level === 1) this.text(s.got < 2 ? 'Bấm là bắn về phía chuột, và bạn bị giật lùi về phía ngược lại' : 'Giữ rồi thả để bắn phát nặng, giật mạnh gấp ba', 480, 494, 20, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.level === 1) this.cue(s.got < 2 ? 'Bấm là bắn về phía chuột, và bạn bị giật lùi về phía ngược lại' : 'Giữ rồi thả để bắn phát nặng, giật mạnh gấp ba', 480, 494, 20, '#fff', 'center', 800, INK);
   }
 
   private battery(x: number, y: number): void { this.disc(x, y, 22, 'rgba(94,227,161,.22)'); this.box(x - 9, y - 13, 18, 26, 4, '#5EE3A1', INK, 3); this.box(x - 4, y - 17, 8, 5, 1.5, '#E8F0FF', INK, 2.5); this.poly([x + 1, y - 8, x - 5, y + 2, x, y + 2, x - 1, y + 9, x + 5, y - 1, x, y - 1], INK); }

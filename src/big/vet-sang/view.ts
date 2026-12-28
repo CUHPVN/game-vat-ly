@@ -36,7 +36,7 @@ export class VetSangView extends View<VetSangSim> {
     this.screen(c, dt);
     this.panel(c);
     if (s.part === 4) return;
-    const say = s.sayT > 0 ? s.say : s.part < 3 && s.wait > 0 && !s.hits && !s.got ? ROOM_NAMES[s.part] : s.level === 0 && s.part === 0 && s.phase === 'playing' ? isTouch() ? 'Kéo ngón tay lên cho vạch dài ra tới hai tia' : 'Giữ W cho vạch dài ra tới hai tia' : '';
+    const say = s.sayT > 0 ? s.say : s.part < 3 && s.wait > 0 && !s.hits && !s.got ? ROOM_NAMES[s.part] : s.level === 0 && s.part === 0 && s.phase === 'playing' && !this.guided ? isTouch() ? 'Kéo ngón tay lên cho vạch dài ra tới hai tia' : 'Giữ W cho vạch dài ra tới hai tia' : '';
     if (say) { c.font = '700 19px "Baloo 2 Variable", sans-serif'; const w = c.measureText(say).width + 44; this.box(CX - w / 2, H - 62, w, 34, 12, '#F1E7D2', '#17140F', 3); this.text(say, CX, H - 44, 19, '#26221E'); }
   }
 

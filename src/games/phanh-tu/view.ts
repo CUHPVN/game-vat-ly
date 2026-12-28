@@ -28,7 +28,7 @@ export class PhanhTuView extends View<PhanhTuSim> {
     c.restore();
     this.gauge();
     if (s.station === 0 && s.t < 9 && s.tick > 0) {
-      this.text('Rê ngang để lách, giữ để phanh', 480, 440, 27, '#fff', 'center', 800, INK);
+      this.cue('Rê ngang để lách, giữ để phanh', 480, 440, 27, '#fff', 'center', 800, INK);
       this.text('Phanh chỉ ăn ở vách đồng, vách nhôm', 480, 472, 20, '#FFD9A8', 'center', 700, INK);
     }
   }

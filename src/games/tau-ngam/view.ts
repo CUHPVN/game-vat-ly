@@ -134,6 +134,6 @@ export class TauNgamView extends View<TauNgamSim> {
     const low = s.air < 10;
     this.bar(330, 512, 300, 16, s.air / s.airMax, low ? '#FF6B5E' : '#8CE3FF', 'rgba(8,20,36,.6)');
     this.text('dưỡng khí', 322, 520, 16, '#fff', 'right', 800, INK);
-    if (s.phase === 'playing' && s.trip === 1) this.text(s.air < 14 ? 'Sắp hết khí: giữ chuột để nổi lên bán đồ' : s.y < 200 ? 'Thả tay là tàu lấy nước vào và chìm. Giữ là xả nước, tàu nổi' : 'Đồ nặng nằm sâu. Chở quá sức nổi thì không lên được', 480, 488, 19, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.trip === 1) this.cue(s.air < 14 ? 'Sắp hết khí: giữ chuột để nổi lên bán đồ' : s.y < 200 ? 'Thả tay là tàu lấy nước vào và chìm. Giữ là xả nước, tàu nổi' : 'Đồ nặng nằm sâu. Chở quá sức nổi thì không lên được', 480, 488, 19, '#fff', 'center', 800, INK);
   }
 }

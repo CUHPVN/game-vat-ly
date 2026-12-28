@@ -22,7 +22,7 @@ export class TauLuonView extends View<TauLuonSim> {
     this.train();
     c.restore();
     this.gauge();
-    if (s.x < 2600 && s.phase === 'playing') this.text(s.x < 1100 ? 'Rê chuột lên xuống để vẽ đường ray' : 'Vạch cam là cơ năng: ray không leo quá vạch đó được', 400, 520, 20, '#fff', 'center', 800, INK);
+    if (s.x < 2600 && s.phase === 'playing') this.cue(s.x < 1100 ? 'Rê chuột lên xuống để vẽ đường ray' : 'Vạch cam là cơ năng: ray không leo quá vạch đó được', 400, 520, 20, '#fff', 'center', 800, INK);
   }
 
   private far(): void {

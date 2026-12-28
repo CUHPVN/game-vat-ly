@@ -28,7 +28,7 @@ export class VuonDuView extends View<VuonDuSim> {
     if (s.dive <= 0) this.ape();
     c.restore();
     if (s.on && s.phase === 'playing') this.text(`dây ${(s.len / 100).toFixed(1).replace('.', ',')} m, T = ${s.T.toFixed(1).replace('.', ',')} s`, s.on.x - this.camX + 54, s.on.y + 26, 17, '#fff', 'left', 800, INK);
-    if (s.dist < 900) this.text(s.swings === 0 ? 'Giữ để bám dây, nhả lúc đang vút lên để bay' : 'Thấy vòng trắng thì giữ để bám cành kế', 480, 520, 22, '#fff', 'center', 800, INK);
+    if (s.dist < 900) this.cue(s.swings === 0 ? 'Giữ để bám dây, nhả lúc đang vút lên để bay' : 'Thấy vòng trắng thì giữ để bám cành kế', 480, 520, 22, '#fff', 'center', 800, INK);
   }
 
   private trees(k: number, col: string, y: number, step: number): void {

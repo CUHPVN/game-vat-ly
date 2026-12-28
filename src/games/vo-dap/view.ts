@@ -23,7 +23,7 @@ export class VoDapView extends View<VoDapSim> {
     this.village();
     this.beaver();
     for (let i = 0; i < 60; i++) { const x = ((i * 97 + this.time * 130) % 1020) - 30; const y = ((i * 61 + this.time * 620) % 580) - 20; this.line([x, y, x + 4, y + 17], 'rgba(200,225,245,.35)', 2); }
-    if (s.phase === 'playing' && s.night === 1 && s.fixed < 6) this.text(s.fixed < 3 ? 'Rê hải ly tới lỗ thủng rồi giữ chuột để đóng nút' : 'Lỗ sâu phun mạnh hơn, bịt trước. Chuột đục đập thì gõ cho nó một cái', 480, 500, 20, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.night === 1 && s.fixed < 6) this.cue(s.fixed < 3 ? 'Rê hải ly tới lỗ thủng rồi giữ chuột để đóng nút' : 'Lỗ sâu phun mạnh hơn, bịt trước. Chuột đục đập thì gõ cho nó một cái', 480, 500, 20, '#fff', 'center', 800, INK);
   }
 
   private ruler(): void {

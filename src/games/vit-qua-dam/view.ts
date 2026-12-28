@@ -68,8 +68,8 @@ export class VitView extends View<VitSim> {
     for (const k of s.crocs) this.croc(k);
     for (const u of s.ducks) if (!u.done) this.duck(u);
     if (s.t < 9 && s.tick > 0) {
-      this.text('Dải nước lặng luôn đi qua con trỏ: đặt nó lên đàn vịt', 520, 84, 26, '#fff', 'center', 800, INK);
-      this.text('Bấm để đổi tần số, các dải sẽ thưa ra hay dày lại', 520, 116, 21, '#fff', 'center', 700, INK);
+      this.cue('Dải nước lặng luôn đi qua con trỏ: đặt nó lên đàn vịt', 520, 84, 26, '#fff', 'center', 800, INK);
+      this.cue('Bấm để đổi tần số, các dải sẽ thưa ra hay dày lại', 520, 116, 21, '#fff', 'center', 700, INK);
     }
   }
 

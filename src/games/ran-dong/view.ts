@@ -25,7 +25,7 @@ export class RanView extends View<RanSim> {
     this.box(AX + 8, BYY - 46, 236, 38, 12, 'rgba(20,12,8,.72)');
     this.text('Đèn đuôi', AX + 22, BYY - 26, 17, '#FBEBD0', 'left', 700);
     this.bar(AX + 104, BYY - 35, 128, 16, g, g > 0.5 ? '#FFD84D' : g > 0.2 ? '#F29A3C' : '#F0533A', 'rgba(255,255,255,.18)');
-    if (s.t < 5 && s.tick > 0) this.text('Rê chuột để lái. Ăn đèn thì dài ra, nhặt đồng thì dây to ra', 480, 110, 25, '#fff', 'center', 800, INK);
+    if (s.t < 5 && s.tick > 0) this.cue('Rê chuột để lái. Ăn đèn thì dài ra, nhặt đồng thì dây to ra', 480, 110, 25, '#fff', 'center', 800, INK);
     if (s.dark > 0) this.text(`Đèn tắt sau ${Math.max(0, Math.ceil(7 - s.dark))} giây`, 480, 110, 30, '#FF8A6B', 'center', 800, INK);
   }
 

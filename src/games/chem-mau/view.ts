@@ -22,7 +22,7 @@ export class ChemMauView extends View<ChemMauSim> {
     for (const f of s.fruits) if (!f.cut) this.fruit(f);
     this.blade();
     this.orders();
-    if (s.phase === 'playing' && s.cut < 8) this.text(s.cut < 2 ? 'Giữ chuột rồi vung ngang qua quả' : 'Đổi đèn là đổi màu. Quả trông đen chưa chắc là quả mực', 480, 516, 20, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.cut < 8) this.cue(s.cut < 2 ? 'Giữ chuột rồi vung ngang qua quả' : 'Đổi đèn là đổi màu. Quả trông đen chưa chắc là quả mực', 480, 516, 20, '#fff', 'center', 800, INK);
   }
 
   private stage(): void {

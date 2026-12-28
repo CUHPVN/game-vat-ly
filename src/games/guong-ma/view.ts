@@ -21,8 +21,8 @@ export class GuongMaView extends View<GuongMaSim> {
     for (const g of s.ghosts) this.ghost(g);
     this.hero();
     for (const q of s.lamps) this.firefly(CX + Math.cos(q.a) * 212, CY + Math.sin(q.a) * 212);
-    if (s.wave === 1 && s.phase === 'playing') this.text(s.killed < 2 ? 'Chĩa gương vào giữa đom đóm và con ma' : 'Góc phản xạ luôn bằng góc tới', 480, 512, 22, '#fff', 'center', 800, INK);
-    if (s.fog > 0.15 && s.phase === 'playing') this.text('Gương mờ: tia sáng toả lung tung. Giữ chuột để lau', 480, 512, 22, '#FFD25A', 'center', 800, INK);
+    if (s.wave === 1 && s.phase === 'playing') this.cue(s.killed < 2 ? 'Chĩa gương vào giữa đom đóm và con ma' : 'Góc phản xạ luôn bằng góc tới', 480, 512, 22, '#fff', 'center', 800, INK);
+    if (s.fog > 0.15 && s.phase === 'playing') this.cue('Gương mờ: tia sáng toả lung tung. Giữ chuột để lau', 480, 512, 22, '#FFD25A', 'center', 800, INK);
   }
 
   private yard(): void {

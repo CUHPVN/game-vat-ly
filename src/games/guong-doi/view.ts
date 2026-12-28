@@ -28,7 +28,7 @@ export class GuongDoiView extends View<GuongDoiSim> {
     }
     this.guide();
     this.kid(s.me, true); this.kid(s.me, false);
-    if (s.phase === 'playing' && s.got < 5) this.text(s.got < 2 ? 'Ngọc chỉ hiện trong gương. Hãy đi tới chỗ thật của nó ở phía bên kia' : 'Ma cũng vậy: nhìn gương mà né. Bấm để soi thấy hết trong chốc lát', 480, 527, 19, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.got < 5) this.cue(s.got < 2 ? 'Ngọc chỉ hiện trong gương. Hãy đi tới chỗ thật của nó ở phía bên kia' : 'Ma cũng vậy: nhìn gương mà né. Bấm để soi thấy hết trong chốc lát', 480, 527, 19, '#fff', 'center', 800, INK);
   }
 
   private half(a: number, fill: string): void {

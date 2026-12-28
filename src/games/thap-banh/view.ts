@@ -47,7 +47,7 @@ export class ThapBanhView extends View<ThapBanhSim> {
     c.restore();
     this.graph(dt);
     if (n === 1 && s.tick > 0) {
-      this.text('Bấm khi bóng bánh nằm đúng giữa tháp', 480, 96, 28, '#fff', 'center', 800, INK);
+      this.cue('Bấm khi bóng bánh nằm đúng giữa tháp', 480, 96, 28, '#fff', 'center', 800, INK);
     } else if (s.damp) this.text('Bánh tắt dần: chờ là dễ hơn', 480, 96, 22, '#fff', 'center', 800, INK);
   }
 

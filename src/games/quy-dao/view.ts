@@ -34,7 +34,7 @@ export class QuyDaoView extends View<QuyDaoSim> {
     this.hero();
     this.storm();
     c.restore();
-    if (s.hops < 3 && s.phase === 'playing') this.text('Buông tay là bay thẳng theo vạch. Bấm khi vạch chĩa vào vòng kế', 480, 522, 21, '#fff', 'center', 800, INK);
+    if (s.hops < 3 && s.phase === 'playing') this.cue('Buông tay là bay thẳng theo vạch. Bấm khi vạch chĩa vào vòng kế', 480, 522, 21, '#fff', 'center', 800, INK);
     else if (s.hops < 7 && s.phase === 'playing') this.text('Nhìn cái bóng dưới đất: nó dao động điều hoà', 480, 522, 21, '#fff', 'center', 800, INK);
   }
 

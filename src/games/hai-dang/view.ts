@@ -148,7 +148,7 @@ export class HaiDangView extends View<HaiDangSim> {
       this.line([gx + 6 + (i - 1) * 1.5, gy - Math.max(-1.7, Math.min(1.7, a)) * 20, gx + 6 + i * 1.5, gy - Math.max(-1.7, Math.min(1.7, b)) * 20], b > 0 ? RED : YEL, 3);
     }
     this.text('Dòng điện cảm ứng', gx + 118, gy + 52, 15, '#B7C7DA', 'center', 600);
-    if (s.t < 6 && s.wave === 1) this.text('Di chuột qua lại để lắc nam châm', 400, 436, 21, '#fff', 'center', 800);
+    if (s.t < 6 && s.wave === 1) this.cue('Di chuột qua lại để lắc nam châm', 400, 436, 21, '#fff', 'center', 800);
   }
 
   private ellipse(x: number, y: number, rx: number, ry: number, color: string, lw: number, a0: number, a1: number): void {

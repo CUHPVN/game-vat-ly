@@ -35,8 +35,8 @@ export class DaoCucView extends View<DaoCucSim> {
     this.ship(dt);
     c.restore();
     if (s.flip === 0) {
-      this.text('Bấm để đổi cực', 480, 200, 34, '#fff', 'center', 800, INK);
-      this.text('Cùng màu với ray thì bị đẩy, khác màu thì bị hút', 480, 240, 22, '#F3E9FF', 'center', 700, INK);
+      this.cue('Bấm để đổi cực', 480, 200, 34, '#fff', 'center', 800, INK);
+      this.cue('Cùng màu với ray thì bị đẩy, khác màu thì bị hút', 480, 240, 22, '#F3E9FF', 'center', 700, INK);
     }
   }
 

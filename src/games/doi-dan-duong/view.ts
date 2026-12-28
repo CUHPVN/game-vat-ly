@@ -45,8 +45,8 @@ export class DoiView extends View<DoiSim> {
     this.bar(360, 512, 240, 14, s.food / 100, s.food < 30 ? '#FF7A5C' : '#F2C14E', 'rgba(255,255,255,.14)');
     this.text('No bụng', 350, 519, 17, '#D9DDF0', 'right', 700);
     if (s.chirps === 0) {
-      this.text('Tối quá! Bấm để kêu, nghe tiếng dội mà bay', 520, 170, 28, '#fff', 'center', 800, DARK);
-      this.text('Rê chuột lên xuống để lượn', 520, 206, 21, '#B9C6EE', 'center', 700, DARK);
+      this.cue('Tối quá! Bấm để kêu, nghe tiếng dội mà bay', 520, 170, 28, '#fff', 'center', 800, DARK);
+      this.cue('Rê chuột lên xuống để lượn', 520, 206, 21, '#B9C6EE', 'center', 700, DARK);
     }
   }
 

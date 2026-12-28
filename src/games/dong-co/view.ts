@@ -37,7 +37,7 @@ export class DongCoView extends View<DongCoSim> {
     this.motor();
     this.graph();
     if (s.count > 0) this.text(String(Math.ceil(s.count)), 480, 200, 100, '#fff', 'center', 800, INK);
-    else if (s.duel === 1 && s.t < 10) this.text('Bấm đúng lúc khung dây dựng đứng!', 480, 100, 28, '#fff', 'center', 800, INK);
+    else if (s.duel === 1 && s.t < 10) this.cue('Bấm đúng lúc khung dây dựng đứng!', 480, 100, 28, '#fff', 'center', 800, INK);
   }
 
   private boat(x: number, y: number, col: string, name: string, v: number): void {

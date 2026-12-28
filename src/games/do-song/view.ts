@@ -14,8 +14,8 @@ export class DoSongView extends View<DoSongSim> {
     this.screen();
     this.panel();
     if (s.level === 1 && s.t < 10 && s.tick > 0) {
-      this.text('Rê ngang để vặn tụ, đưa vạch vào đài đang phát', 480, 210, 24, '#fff', 'center', 800, INK);
-      this.text('Bám được rồi thì giữ nút: mạch nhọn, nghe rõ gấp bội', 480, 240, 19, GREEN, 'center', 700, INK);
+      this.cue('Rê ngang để vặn tụ, đưa vạch vào đài đang phát', 480, 210, 24, '#fff', 'center', 800, INK);
+      this.cue('Bám được rồi thì giữ nút: mạch nhọn, nghe rõ gấp bội', 480, 240, 19, GREEN, 'center', 700, INK);
     }
   }
 

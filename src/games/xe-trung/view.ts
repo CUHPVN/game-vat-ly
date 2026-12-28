@@ -26,7 +26,7 @@ export class XeTrungView extends View<XeTrungSim> {
     this.cart();
     c.restore();
     this.dial();
-    if (s.t < 8 && s.tick > 0) this.text('Rê ngang để chỉnh giảm xóc: gợn dày thì mềm, gợn thưa thì cứng', 480, 92, 25, '#fff', 'center', 800, INK);
+    if (s.t < 8 && s.tick > 0) this.cue('Rê ngang để chỉnh giảm xóc: gợn dày thì mềm, gợn thưa thì cứng', 480, 92, 25, '#fff', 'center', 800, INK);
   }
 
   private hills(k: number, base: number, amp: number, col: string, f: number): void {

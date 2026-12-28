@@ -38,7 +38,7 @@ export class CauCaView extends View<CauCaSim> {
     if (s.hooked) this.fish(s.hooked);
     c.restore();
     this.gauge();
-    if (s.caught < 2) this.text(s.phase2 === 'keo' ? (s.rage ? 'Cá đang vùng: NHẢ tay ra!' : 'Cá mệt rồi: GIỮ để cuộn dây') : 'Rê ngang để lái lưỡi câu, giữ để kéo nó lên một chút', 480, 518, 23, '#fff', 'center', 800, INK);
+    if (s.caught < 2) this.cue(s.phase2 === 'keo' ? (s.rage ? 'Cá đang vùng: NHẢ tay ra!' : 'Cá mệt rồi: GIỮ để cuộn dây') : 'Rê ngang để lái lưỡi câu, giữ để kéo nó lên một chút', 480, 518, 23, '#fff', 'center', 800, INK);
   }
 
   private boat(): void {

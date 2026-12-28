@@ -30,7 +30,7 @@ export class DongDatView extends View<DongDatSim> {
       this.line([s.cx, s.cy - 9, s.cx, s.cy + 9], '#fff', 3);
     }
     this.strips();
-    if (s.round < 3 && !s.guess) this.text(s.q < 0 ? 'Mặt đất đang yên...' : s.known === 0 ? 'Vòng tròn lớn dần cho tới khi sóng S tới trạm' : s.known < 3 ? 'Tâm chấn nằm trên vòng tròn. Chờ các vòng cắt nhau' : 'Bấm vào chỗ ba vòng cắt nhau!', 480, 406, 22, '#fff', 'center', 800, INK);
+    if (s.round < 3 && !s.guess) this.cue(s.q < 0 ? 'Mặt đất đang yên...' : s.known === 0 ? 'Vòng tròn lớn dần cho tới khi sóng S tới trạm' : s.known < 3 ? 'Tâm chấn nằm trên vòng tròn. Chờ các vòng cắt nhau' : 'Bấm vào chỗ ba vòng cắt nhau!', 480, 406, 22, '#fff', 'center', 800, INK);
   }
 
   private ring2(r: number, col: string, w: number): void { if (r > 1) this.disc(this.sim.src.x, this.sim.src.y, r, 'rgba(0,0,0,0)', col, w); }

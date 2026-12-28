@@ -132,7 +132,7 @@ export class LissajousView extends View<LissajousSim> {
       }
     } else {
       this.text('Màn đang tắt', cx, cy - 12, 22, 'rgba(99,242,228,.6)', 'center', 700);
-      this.text('Giữ chuột để bật', cx, cy + 16, 19, 'rgba(99,242,228,.45)', 'center', 600);
+      this.cue('Giữ chuột để bật', cx, cy + 16, 19, 'rgba(99,242,228,.45)', 'center', 600);
     }
     c.restore();
     this.text('X: điện áp trên R₀', 330, 470, 15, '#17151B', 'center', 700);

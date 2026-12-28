@@ -34,8 +34,8 @@ export class BongBanView extends View<BongBanSim> {
     for (const k of s.balls) this.ball(k);
     this.energy(q);
     if (s.wave === 1 && s.t < 9 && s.tick > 0) {
-      this.text('Rê lên xuống: hai vợt cùng chạy theo tay bạn', 480, 116, 24, '#fff', 'center', 800, INK);
-      this.text('Bấm ngay trước khi bóng chạm vợt để bơm năng lượng', 480, 146, 19, '#FFE27A', 'center', 700, INK);
+      this.cue('Rê lên xuống: hai vợt cùng chạy theo tay bạn', 480, 116, 24, '#fff', 'center', 800, INK);
+      this.cue('Bấm ngay trước khi bóng chạm vợt để bơm năng lượng', 480, 146, 19, '#FFE27A', 'center', 700, INK);
     }
   }
 

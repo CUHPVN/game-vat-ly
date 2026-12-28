@@ -25,7 +25,7 @@ export class VoiGuocView extends View<VoiGuocSim> {
     this.spikes(s.ceil);
     c.restore();
     this.meter();
-    if (s.phase === 'playing' && s.deep < 16) this.text(s.deep < 6 ? 'Giữ chuột: đi guốc nhọn, chọc thủng sàn' : 'Tầng gối bông thì thả chuột ra, đi ván cho êm', 480, 518, 21, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.deep < 16) this.cue(s.deep < 6 ? 'Giữ chuột: đi guốc nhọn, chọc thủng sàn' : 'Tầng gối bông thì thả chuột ra, đi ván cho êm', 480, 518, 21, '#fff', 'center', 800, INK);
   }
 
   private tile(q: Cell, x: number, y: number): void {

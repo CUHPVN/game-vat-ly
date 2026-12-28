@@ -43,7 +43,7 @@ export class DoiNangLuongView extends View<DoiNangLuongSim> {
     this.c.lineDashOffset = -this.time * 60;
     this.line(pts, 'rgba(43,34,51,.6)', 7);
     this.c.setLineDash([]);
-    this.text('Kéo một nét từ thác nước, qua các máy, tới khách', 455, 490, 22, '#fff', 'center', 800, INK);
+    this.cue('Kéo một nét từ thác nước, qua các máy, tới khách', 455, 490, 22, '#fff', 'center', 800, INK);
   }
 
   private orb(en: En, x: number, y: number, r: number, t: string): void {

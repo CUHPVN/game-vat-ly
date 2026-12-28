@@ -26,8 +26,8 @@ export class LocBuiView extends View<LocBuiSim> {
     }
     this.lever();
     if (s.t < 9 && s.tick > 0) {
-      this.text('Rê ngang để đổi điện áp giữa hai bản', 480, 200, 26, '#fff', 'center', 800, INK);
-      this.text('Hạt đỏ (+) bị kéo về bản xanh, hạt xanh (−) về bản đỏ', 480, 234, 19, '#fff', 'center', 700, INK);
+      this.cue('Rê ngang để đổi điện áp giữa hai bản', 480, 200, 26, '#fff', 'center', 800, INK);
+      this.cue('Hạt đỏ (+) bị kéo về bản xanh, hạt xanh (−) về bản đỏ', 480, 234, 19, '#fff', 'center', 700, INK);
     }
   }
 

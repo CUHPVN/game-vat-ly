@@ -44,7 +44,7 @@ export class ChayTauView extends View<ChayTauSim> {
     }
     if (s.wreck) for (let i = 0; i < 4; i++) this.disc(RAIL + Math.sin(this.time * 7 + i * 2) * 20, s.wreck.y - 10 - ((this.time * 40 + i * 14) % 50), 12, 'rgba(60,50,50,.4)');
     if (s.phase === 'playing' && !s.hold && s.cx > G.x0) this.disc(s.cx, s.cy, 5, 'rgba(34,48,58,.5)');
-    if (s.board) { if (s.phase === 'playing' && s.plan) this.text(s.hold ? 'Tàu sẽ chờ ở ga đúng bằng đoạn nằm ngang' : s.hint ? s.hint : s.clash.length ? 'Kéo các đường cho hết dấu ✕, chờ càng ít càng nhiều sao' : 'Hết chỗ vướng rồi, bấm Chạy', 520, 521, 21, '#fff', 'center', 800, INK); } else if (s.arrived < 5 && s.phase === 'playing') this.text(s.hold ? 'Tàu sẽ chờ ở ga đúng bằng đoạn nằm ngang' : s.clash.length ? 'Kéo một đường tàu sang phải cho hai đường cắt nhau ở ga' : 'Tốt! Không còn chỗ nào đâm nhau', 575, 521, 21, '#fff', 'center', 800, INK);
+    if (s.board) { if (s.phase === 'playing' && s.plan) this.cue(s.hold ? 'Tàu sẽ chờ ở ga đúng bằng đoạn nằm ngang' : s.hint ? s.hint : s.clash.length ? 'Kéo các đường cho hết dấu ✕, chờ càng ít càng nhiều sao' : 'Hết chỗ vướng rồi, bấm Chạy', 520, 521, 21, '#fff', 'center', 800, INK); } else if (s.arrived < 5 && s.phase === 'playing') this.cue(s.hold ? 'Tàu sẽ chờ ở ga đúng bằng đoạn nằm ngang' : s.clash.length ? 'Kéo một đường tàu sang phải cho hai đường cắt nhau ở ga' : 'Tốt! Không còn chỗ nào đâm nhau', 575, 521, 21, '#fff', 'center', 800, INK);
   }
 
   private land(): void {

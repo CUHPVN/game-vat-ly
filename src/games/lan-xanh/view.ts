@@ -25,7 +25,7 @@ export class LanXanhView extends View<LanXanhSim> {
     for (const q of s.cars) this.car(q, y(q.s));
     if (!(s.safe > 0 && Math.floor(this.time * 12) % 2)) this.rider(480 + s.lane * LANE, CAR);
     this.gauge(); this.board();
-    if (s.phase === 'playing' && s.passed < 4) this.text(s.passed < 2 ? 'Rê lên là đi nhanh, xuống là đi chậm. Giữ kim trong vạch xanh' : 'Lách sang làn trống để vượt xe', 480, 520, 20, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.passed < 4) this.cue(s.passed < 2 ? 'Rê lên là đi nhanh, xuống là đi chậm. Giữ kim trong vạch xanh' : 'Lách sang làn trống để vượt xe', 480, 520, 20, '#fff', 'center', 800, INK);
   }
 
   private house(x: number, y: number, col: string): void { this.box(x - 42, y - 26, 84, 56, 6, col, INK, 3); this.poly([x - 48, y - 24, x, y - 50, x + 48, y - 24], '#C9604C'); this.line([x - 48, y - 24, x, y - 50, x + 48, y - 24], INK, 3, true); this.box(x - 24, y - 10, 16, 16, 3, '#FFF6D8', INK, 2.5); this.box(x + 8, y - 10, 16, 16, 3, '#FFF6D8', INK, 2.5); }

@@ -44,12 +44,16 @@ async function phone(slug) {
   const g = await openGame(browser, slug, { width: 740, height: 360, query: 'seed=42', hasTouch: true, isMobile: true });
   await g.page.tap('#b-start');
   await g.page.waitForTimeout(600);
+  // Máy chưa chơi game này bao giờ thì có bàn tay chỉ, bấm bỏ qua là lần sau không chỉ nữa
+  check(await g.page.locator('#b-skip').isVisible(), `${slug}: ván đầu không có bàn tay chỉ`);
   await g.page.touchscreen.tap(370, 200);
   await g.page.waitForTimeout(900);
   const info = await g.page.evaluate(() => {
     const cv = document.querySelector('canvas').getBoundingClientRect();
     return { hud: !document.getElementById('hud').hidden, fit: cv.width <= innerWidth + 1 && cv.height <= innerHeight + 1, scroll: document.documentElement.scrollWidth <= innerWidth };
   });
+  await g.page.evaluate(() => document.getElementById('b-skip').click());
+  check(await g.page.evaluate((s) => localStorage.getItem(`rlc_${s}_tay`) === '1' && document.getElementById('tay').hasAttribute('hidden'), slug), `${slug}: bấm bỏ qua mà bàn tay còn chỉ`);
   check(info.hud && info.fit && info.scroll, `${slug}: màn hình điện thoại bị lệch ${JSON.stringify(info)}`);
   check(g.errors.length === 0, `${slug} (điện thoại): ${g.errors.join(' | ')}`);
   await g.close();

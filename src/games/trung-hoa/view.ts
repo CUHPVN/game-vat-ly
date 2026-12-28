@@ -74,6 +74,6 @@ export class TrungHoaView extends View<TrungHoaSim> {
     this.box(778, 372, 166, 68, 14, s.hints ? '#FFE08A' : '#CDBFB4', INK, 4);
     this.text('Gợi ý', 861, 396, 21, INK, 'center', 800);
     this.text(`còn ${s.hints}, phím E`, 861, 420, 15, INK, 'center', 700);
-    if (s.level < 3) this.text(s.level < 2 ? 'Kéo qua các ô cạnh nhau, kể cả chéo, sao cho cộng bằng trừ' : 'Ô có số nhỏ ở góc: còn ngần ấy lượt nữa là phóng điện', 480, 514, 21, '#fff', 'center', 800, INK);
+    if (s.level < 3) this.cue(s.level < 2 ? 'Kéo qua các ô cạnh nhau, kể cả chéo, sao cho cộng bằng trừ' : 'Ô có số nhỏ ở góc: còn ngần ấy lượt nữa là phóng điện', 480, 514, 21, '#fff', 'center', 800, INK);
   }
 }

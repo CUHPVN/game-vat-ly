@@ -20,8 +20,8 @@ export class DanBauView extends View<DanBauSim> {
     for (const b of s.bugs) this.bug(b);
     this.hand();
     if (s.t < 8 && s.tick > 0) {
-      this.text('Rê tới vạch chia rồi bấm để gảy', 495, 96, 28, '#fff', 'center', 800, INK);
-      this.text('Hất sâu ở chỗ dây rung mạnh, chừa bọ rùa ở nút', 495, 128, 21, '#fff', 'center', 700, INK);
+      this.cue('Rê tới vạch chia rồi bấm để gảy', 495, 96, 28, '#fff', 'center', 800, INK);
+      this.cue('Hất sâu ở chỗ dây rung mạnh, chừa bọ rùa ở nút', 495, 128, 21, '#fff', 'center', 700, INK);
     }
   }
 

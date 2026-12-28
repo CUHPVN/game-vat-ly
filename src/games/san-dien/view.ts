@@ -28,7 +28,7 @@ export class SanDienView extends View<SanDienSim> {
       this.poly([g.x + g.w / 2 + 14, y, g.x + g.w / 2 + 28, y - 10, g.x + g.w / 2 + 28, y + 10], '#D63A2A');
       this.text(`${num(want)} V`, g.x + g.w / 2 + 31, y + 1, 20 * pulse, '#D63A2A', 'left', 800, '#F4E9DA');
     }
-    if (s.puzzle) this.coach(); else if (s.n === 1 && s.phase === 'playing') this.text(s.sel < 0 ? 'Đưa tụ có cờ đỏ tới đúng vạch. Bấm một tụ trước đã' : 'Giờ bấm tụ kia để nối hai tụ', 480, 78, 21, INK, 'center', 800);
+    if (s.puzzle) this.coach(); else if (s.n === 1 && s.phase === 'playing') this.cue(s.sel < 0 ? 'Đưa tụ có cờ đỏ tới đúng vạch. Bấm một tụ trước đã' : 'Giờ bấm tụ kia để nối hai tụ', 480, 78, 21, INK, 'center', 800);
     else if (s.lv.flip && s.used === 0) this.text('Câu này phải nối ngược cực: điện tích trừ nhau', 480, 78, 19, '#7A3AA8', 'center', 800);
   }
 

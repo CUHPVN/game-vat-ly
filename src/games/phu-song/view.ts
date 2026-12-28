@@ -101,6 +101,6 @@ export class PhuSongView extends View<PhuSongSim> {
     for (let i = 0; i < Math.min(8, s.stock); i++) { this.line([x + i * 24, 518, x + 8 + i * 24, 490, x + 16 + i * 24, 518], '#F4F1E8', 4); this.disc(x + 8 + i * 24, 488, 5, '#FFCF4A'); }
     this.text(s.stock ? `${s.stock} trạm chưa dựng` : 'hết trạm', x + Math.min(8, s.stock) * 24 + 10, 506, 16, '#C7D6DF', 'left', 700);
     this.bar(702, 499, 160, 13, s.clock / s.weekLen, '#FFCF4A', '#1D2A33');
-    if (s.week < 3) this.text(s.towers.length < 2 ? 'Bấm vào đất trống để dựng trạm che được nhiều nhà' : 'Bấm vào trạm để đổi kênh, kéo trạm để dời chỗ', 480, 84, 20, '#fff', 'center', 800, INK);
+    if (s.week < 3) this.cue(s.towers.length < 2 ? 'Bấm vào đất trống để dựng trạm che được nhiều nhà' : 'Bấm vào trạm để đổi kênh, kéo trạm để dời chỗ', 480, 84, 20, '#fff', 'center', 800, INK);
   }
 }

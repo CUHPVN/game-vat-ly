@@ -41,7 +41,7 @@ export class BayNhieuView extends View<BayNhieuSim> {
     c.restore();
     this.bar(14, 522, 932, 10, s.xp / s.need, '#A8F4FF', 'rgba(43,26,61,.7)');
     if (s.osc) this.meter();
-    if (s.t < 6) this.text('Rê chuột để chạy, vũ khí tự đánh. Nhặt hạt sáng để lên cấp', 480, 492, 21, '#fff', 'center', 800, INK);
+    if (s.t < 6) this.cue('Rê chuột để chạy, vũ khí tự đánh. Nhặt hạt sáng để lên cấp', 480, 492, 21, '#fff', 'center', 800, INK);
   }
 
   /** Báo trước cảnh sắp tới, và mũi tên chỉ về thứ đáng chạy tới khi nó ở ngoài màn hình. */

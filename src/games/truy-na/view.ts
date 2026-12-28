@@ -15,7 +15,7 @@ export class TruyNaView extends View<TruyNaSim> {
     if (s.hinting) { c.setLineDash([10, 9]); c.beginPath(); c.arc(s.hint.x, s.hint.y, s.hint.r * 0.75, 0, TAU); c.strokeStyle = 'rgba(229,72,77,.8)'; c.lineWidth = 4; c.stroke(); c.setLineDash([]); this.text('có người thấy quanh đây', s.hint.x, s.hint.y - s.hint.r * 0.75 - 12, 17, '#C7363B', 'center', 800, '#fff'); }
     this.lens();
     this.poster();
-    if (s.phase === 'playing' && s.got < 3) this.text(s.got < 1 ? 'Rê kính chậm lại thì hình mới to. Đúng mặt thì bấm' : 'Phím E đổi kính: 3× nhìn rộng, 6× nhìn kĩ', 560, 494, 20, INK, 'center', 800, '#FBF3DE');
+    if (s.phase === 'playing' && s.got < 3) this.cue(s.got < 1 ? 'Rê kính chậm lại thì hình mới to. Đúng mặt thì bấm' : 'Phím E đổi kính: 3× nhìn rộng, 6× nhìn kĩ', 560, 494, 20, INK, 'center', 800, '#FBF3DE');
   }
 
   private sheet(): void {

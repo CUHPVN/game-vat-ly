@@ -43,7 +43,7 @@ export class CoView extends View<CoSim> {
     this.box(20, 486, 268, 40, 14, 'rgba(58,36,56,.88)');
     this.text('Điện tích', 34, 507, 18, '#FFF3E0', 'left', 700);
     this.bar(120, 497, 154, 18, f, f > 0.8 ? '#FF6B4A' : '#FFD84D', 'rgba(255,255,255,.18)');
-    if (s.t < 6 && s.tick > 0) this.text('Lăn trên thảm len để tích điện, rồi đi hút đồ', 480, 130, 28, '#fff', 'center', 800, INK);
+    if (s.t < 6 && s.tick > 0) this.cue('Lăn trên thảm len để tích điện, rồi đi hút đồ', 480, 130, 28, '#fff', 'center', 800, INK);
     else if (f > 0.82) this.text('Sắp phóng tia lửa, rời thảm ngay!', 480, 130, 26, '#FFD84D', 'center', 800, INK);
     else if (f < 0.06) this.text('Hết điện rồi, tìm thảm len', 480, 130, 26, '#fff', 'center', 800, INK);
   }

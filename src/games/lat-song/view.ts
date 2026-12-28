@@ -27,8 +27,8 @@ export class LatSongView extends View<LatSongSim> {
     this.runner();
     this.side();
     if (s.x < 1300 && s.tick > 0 && s.stage === 1) {
-      this.text('Sóng xuống dưới vạch thì GIỮ để lật lên', 540, 92, 27, '#fff', 'center', 800, INK);
-      this.text('sóng lên trên thì thả ra', 540, 122, 20, '#FFE27A', 'center', 700, INK);
+      this.cue('Sóng xuống dưới vạch thì GIỮ để lật lên', 540, 92, 27, '#fff', 'center', 800, INK);
+      this.cue('sóng lên trên thì thả ra', 540, 122, 20, '#FFE27A', 'center', 700, INK);
     }
     const gx = PX + s.gateX - s.x;
     if (gx < 1000) { this.box(gx, AXIS - AMP - 40, 14, AMP * 2 + 80, 6, '#FFE27A', INK, 4); this.text('TRẠM', gx + 7, AXIS - AMP - 56, 20, '#FFE27A', 'center', 800, INK); }

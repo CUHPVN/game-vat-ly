@@ -21,8 +21,8 @@ export class TramBienApView extends View<TramBienApSim> {
     for (const h of s.houses) this.house(h);
     this.station();
     if (s.served === 0 && s.tick > 0) {
-      this.text('Rê ở thanh dưới để đổi số vòng dây cho kim vào vùng xanh', 480, 88, 23, '#fff', 'center', 800, INK);
-      this.text('Bấm vào nhà để chuyển đường dây', 480, 116, 18, '#FFE9A8', 'center', 700, INK);
+      this.cue('Rê ở thanh dưới để đổi số vòng dây cho kim vào vùng xanh', 480, 88, 23, '#fff', 'center', 800, INK);
+      this.cue('Bấm vào nhà để chuyển đường dây', 480, 116, 18, '#FFE9A8', 'center', 700, INK);
     }
   }
 

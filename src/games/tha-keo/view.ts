@@ -31,7 +31,7 @@ export class ThaKeoView extends View<ThaKeoSim> {
       if (own) { c.beginPath(); c.arc(p.x, p.y, p.L, Math.PI / 2 - p.A, Math.PI / 2 + p.A); c.strokeStyle = 'rgba(58,33,69,.22)'; c.lineWidth = 4; c.stroke(); }
     });
     if (s.candy && !s.candy.gone) this.candy(s.candy.x, s.candy.y, s.candy.free ? this.time * 9 : 0);
-    if (s.fed < 3 && s.phase === 'playing') this.text('Bấm để cắt dây. Kẹo bay tiếp theo vận tốc lúc bị cắt', 480, 512, 23, '#fff', 'center', 800, INK);
+    if (s.fed < 3 && s.phase === 'playing') this.cue('Bấm để cắt dây. Kẹo bay tiếp theo vận tốc lúc bị cắt', 480, 512, 23, '#fff', 'center', 800, INK);
     else if (s.candy && !s.candy.free) { const p = s.pends[s.candy.p]; this.text(`T = ${(TAU / s.om(p)).toFixed(1).replace('.', ',')} s`, 480, 514, 19, '#fff', 'center', 800, INK); }
   }
 

@@ -24,7 +24,7 @@ export class ThaHangView extends View<ThaHangSim> {
     for (const p of s.packs) this.pack(p.x, p.y);
     this.plane();
     c.restore();
-    if (s.phase === 'playing' && s.helped < 4) this.text(s.helped < 2 ? 'Bấm để thả. Thùng hàng vẫn lao tới trước, nên thả sớm một chút' : 'Rê lên cao được nhân điểm, xuống thấp thì dễ trúng', 480, 520, 20, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.helped < 4) this.cue(s.helped < 2 ? 'Bấm để thả. Thùng hàng vẫn lao tới trước, nên thả sớm một chút' : 'Rê lên cao được nhân điểm, xuống thấp thì dễ trúng', 480, 520, 20, '#fff', 'center', 800, INK);
   }
 
   private heights(): void {

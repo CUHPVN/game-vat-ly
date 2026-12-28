@@ -83,7 +83,7 @@ export class BiDienView extends View<BiDienSim> {
     this.c.globalAlpha = 1;
     this.disc(s.ball.x, s.ball.y, R + 1, col, '#fff', 3);
     this.text(s.sign > 0 ? '+' : '−', s.ball.x, s.ball.y + 1, 20, '#fff', 'center', 800);
-    if (s.ready > 0 && s.phase === 'playing') this.text('Bấm để thả bi', 480, 116, 22, '#fff', 'center', 800, INK);
+    if (s.ready > 0 && s.phase === 'playing') this.cue('Bấm để thả bi', 480, 116, 22, '#fff', 'center', 800, INK);
   }
 
   /** Bảng năng lượng: động năng và thế năng đổi qua lại. */

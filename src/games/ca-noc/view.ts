@@ -19,7 +19,7 @@ export class CaNocView extends View<CaNocSim> {
     for (const n of s.nets) this.net(n);
     for (const f of s.foes) this.foe(f);
     this.puffer(dt);
-    if (s.phase === 'playing' && s.level === 1) this.text(s.poked < 1 ? 'Kẻ săn mồi lao tới thì giữ chuột để phồng to. Thả ra mới ăn được tép' : 'Phồng sát lúc bị đớp thì gấp đôi điểm. Gặp lưới thì thon người lại', 480, 524, 19, '#fff', 'center', 800, INK);
+    if (s.phase === 'playing' && s.level === 1) this.cue(s.poked < 1 ? 'Kẻ săn mồi lao tới thì giữ chuột để phồng to. Thả ra mới ăn được tép' : 'Phồng sát lúc bị đớp thì gấp đôi điểm. Gặp lưới thì thon người lại', 480, 524, 19, '#fff', 'center', 800, INK);
   }
 
   private floor(): void {

@@ -19,10 +19,12 @@ export interface GameStat {
   /** Ván vào từ gợi ý. */ tips: number;
 }
 export interface StageStat { g: string; l: string; people: number; plays: number; won: number }
+/** Một level của game nhiều level: số người vào, số lượt, số người qua được, số giây của một lượt qua (trung vị), sao trung bình của người đã qua. */
+export interface LevelStat { g: string; n: number; people: number; plays: number; done: number; mid: number; stars: number }
 export interface StatsReply {
   at: number; days: number; people: number; plays: number; secs: number;
   /** Số người quay lại chơi ở ít nhất hai ngày khác nhau. */ back: number;
   perDay: { day: number; people: number; plays: number }[];
-  games: GameStat[]; stages: StageStat[];
+  games: GameStat[]; stages: StageStat[]; levels: LevelStat[];
   /** Số người lên bảng xếp hạng trong khoảng này. */ ranked: number;
 }

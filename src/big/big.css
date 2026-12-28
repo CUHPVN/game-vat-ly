@@ -17,6 +17,9 @@
 .card.talk .final .st { font-size: 40px; line-height: 1.1; }
 .card.talk .learn { margin: 0 0 12px; }
 [data-hud="level"] i { font-style: normal; }
+/* Câu hỏi gửi số liệu nằm sau các nút, để không đẩy nút sang level kế ra khỏi màn hình */
+.card.talk .ask { margin-top: 12px; }
+.kbody > .ask { margin-bottom: 14px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @container (max-width: 720px) {
   .camp.big .lvls { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
@@ -26,4 +29,9 @@
 @container (max-height: 460px) {
   .card.talk h2 { font-size: 22px; }
   .card.talk dl { font-size: 15px; margin-bottom: 8px; }
+  :is(.talk, .big) .ask { display: flex; gap: 14px; align-items: center; font-size: 13px; line-height: 1.35; padding: 8px 12px; }
+  :is(.talk, .big) .ask p { flex: 1; margin: 0; }
+  :is(.talk, .big) .ask > div { flex-direction: column; flex: 0 0 110px; }
+  :is(.talk, .big) .ask button { flex: none; }
+  #s-over > .ask { grid-column: 1 / -1; }
 }

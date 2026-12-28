@@ -44,7 +44,7 @@ const privacy = (): string => {
   const m = me(storage);
   return `<h2 id="so-lieu">Số liệu ẩn danh</h2><p>${m ? `Đang <b>bật</b>. Tên trên bảng xếp hạng của bạn là ${nick(m.n)}.` : lapsed(storage) ? 'Đang <b>tạm ngừng</b>, vì lần trước trang kể thiếu vài thứ được gửi. Đọc danh sách đầy đủ dưới đây, đồng ý thì bấm Bật.' : 'Đang <b>tắt</b>, không có gì được gửi đi.'} Bật hay tắt thì mọi game vẫn chơi như nhau.</p>
     <ul class="plain"><li><b>Bật thì gửi:</b> ${SENT.join(', ')}.</li>
-    <li><b>Không bao giờ gửi:</b> ${KEPT}, và những ván chơi trước khi bật (trừ ván bạn vừa bấm đưa lên bảng).</li>
+    <li><b>Không bao giờ gửi:</b> ${KEPT}, và những ván chơi trước khi bật (trừ ván vừa chơi, khi trang hỏi ngay sau ván đó).</li>
     <li><b>Để làm gì:</b> biết game nào được thích, chỗ nào nhiều người bỏ, và xếp hạng ba game mỗi ngày. Không quảng cáo, không bán.</li>
     <li><b>Giữ bao lâu:</b> lượt chơi 180 ngày, điểm xếp hạng 60 ngày, biệt danh và lượt chấm 180 ngày từ lần chơi cuối, rồi tự xoá. Máy chủ đặt ở Cloudflare. Như mọi trang web, Cloudflare thấy địa chỉ mạng lúc nhận, nhưng địa chỉ đó không được ghi vào số liệu.</li>
     <li>${KIDS}</li></ul>

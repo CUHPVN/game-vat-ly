@@ -147,6 +147,8 @@ describe('đọc số liệu', () => {
     expect(flags([g({ again: 3 })], [])[0].what).toBe('Chơi một lần rồi thôi');
     expect(flags([g({ people: 3, plays: 3, quick: 3, medals: [0, 0, 0] })], [])).toEqual([]);
     expect(flags([], [{ g: 'gon-culong', l: 'Hố cát', people: 20, plays: 90, won: 4 }])[0].what).toBe('Kẹt ở màn Hố cát');
+    const lv = (people: number, done: number) => flags([], [], [{ g: 'ba-giong', n: 7, people, plays: 50, done, mid: 60, stars: 2 }]).map((f) => f.what);
+    expect([lv(20, 11), lv(20, 15), lv(9, 0)]).toEqual([['Nhiều người dừng ở level 7'], [], []]);
   });
   it('một người khen chưa đủ để đứng đầu', () => {
     expect(love(g({ people: 1, again: 1, up: 1, down: 0 }))).toBeLessThan(love(g({ again: 30, up: 14, down: 1 })));

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { clean, type Env, handle, sane } from '../../server/src/index';
+import { BIG_LIST, levelsOf } from '../../src/big/list';
 import { MEDALS } from '../../src/games/medals';
 import { daily, medalsOf } from '../../src/games/progress';
 import { ANIMALS, GROUP, isNick, nick, TRAITS } from '../../src/net/names';
@@ -135,6 +136,25 @@ describe('trang xem số liệu', () => {
     expect(s.games.find((g) => g.g === 'dao-cuc')).toBeUndefined();
     expect(s.stages).toEqual([{ g: 'gon-culong', l: 'Hố cát', people: 1, plays: 1, won: 0 }, { g: 'gon-culong', l: 'Cú đầu', people: 1, plays: 2, won: 1 }]);
     expect((await ask<StatsReply>(env, '/stats', { key: 'dung', days: 1 })).body.plays).toBe(4);
+  });
+  it('hai game nhiều level: đếm từng level, ai vào, ai qua, ai bỏ dở', async () => {
+    const env = fakeEnv({ STATS_KEY: 'dung' });
+    await play(env, 1, [{ g: 'ba-giong', l: '2', e: 0, s: 9, p: 0 }, { g: 'ba-giong', l: '1', st: 2, s: 50, p: 0 }, { g: 'ba-giong', l: '1', st: 3, s: 30, p: 0 }, { g: 'ba-giong', l: '1', e: 0, s: 12, p: 0 }]);
+    await play(env, 2, [{ g: 'ba-giong', l: '1', st: 1, s: 90, p: 0 }, { g: 'ba-giong', l: '10', st: 1, s: 70, p: 0 }, { g: 'vet-sang', l: '3', e: 0, p: 0 }]);
+    const s = (await ask<StatsReply>(env, '/stats', { key: 'dung' })).body;
+    expect(s.levels).toEqual([
+      { g: 'ba-giong', n: 1, people: 2, plays: 4, done: 2, mid: 50, stars: 2 }, { g: 'ba-giong', n: 2, people: 1, plays: 1, done: 0, mid: 0, stars: 0 },
+      { g: 'ba-giong', n: 10, people: 1, plays: 1, done: 1, mid: 70, stars: 1 }, { g: 'vet-sang', n: 3, people: 1, plays: 1, done: 0, mid: 0, stars: 0 },
+    ]);
+    // Không lẫn vào bảng ván thường và bảng chế độ dài
+    expect([s.plays, s.games, s.stages]).toEqual([7, [], []]);
+  });
+  it('level không có thật thì bỏ qua, và hai game này không lên bảng xếp hạng, không nhận lượt chấm', async () => {
+    const env = fakeEnv();
+    const bad = [undefined, '', '0', '21', '1.5', '01', ' 1', 'Tên Thật', 5 as unknown as string];
+    expect((await play(env, 1, bad.map((l) => ({ g: 'vet-sang', l })))).body.took).toBe(0);
+    expect((await play(env, 1, BIG_LIST.map((g) => ({ g: g.slug, l: String(levelsOf(g.slug)), d: TODAY })), { votes: { 'ba-giong': 1 } })).body.took).toBe(2);
+    expect(['scores', 'votes'].map((t) => env.lite.prepare(`SELECT COUNT(*) n FROM ${t}`).all())).toEqual([[{ n: 0 }], [{ n: 0 }]]);
   });
   it('mười nghìn lượt vẫn trả lời nhanh', async () => {
     const env = fakeEnv({ STATS_KEY: 'dung' });

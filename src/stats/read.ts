@@ -1,4 +1,4 @@
-import type { GameStat, StageStat } from '../net/types';
+import type { GameStat, LevelStat, StageStat } from '../net/types';
 
 /** Dưới chừng này người thì chưa kết luận gì về một game. */
 export const ENOUGH = 10;
@@ -10,7 +10,7 @@ export interface Flag { g: string; what: string; why: string }
 const pc = (v: number): string => `${Math.round(v * 100)}%`;
 const only = (v: number): string => (v ? `Chỉ ${pc(v)} người` : 'Chưa ai');
 /** Những chỗ đáng xem lại, xếp game nhiều người chơi lên trước. */
-export function flags(games: readonly GameStat[], stages: readonly StageStat[]): Flag[] {
+export function flags(games: readonly GameStat[], stages: readonly StageStat[], levels: readonly LevelStat[] = []): Flag[] {
   const out: Flag[] = [];
   for (const g of [...games].sort((a, b) => b.people - a.people)) {
     if (g.people < ENOUGH) continue;
@@ -22,6 +22,8 @@ export function flags(games: readonly GameStat[], stages: readonly StageStat[]):
   }
   // Màn dài mà đông người vào nhưng ít người qua
   for (const s of stages) if (s.people >= ENOUGH && rate(s.won, s.plays) < 0.2) out.push({ g: s.g, what: `Kẹt ở màn ${s.l}`, why: `${s.people} người thử ${s.plays} lần, qua được ${s.won} lần.` });
+  // Level nối nhau, nên một level giữ lại nhiều người là mất luôn các level sau
+  for (const l of levels) if (l.people >= ENOUGH && rate(l.done, l.people) < 0.6) out.push({ g: l.g, what: `Nhiều người dừng ở level ${l.n}`, why: `${l.people} người vào, ${l.done} người qua được.` });
   return out;
 }
 export const csv = (rows: (string | number)[][]): string => `\uFEFF${rows.map((r) => r.map((c) => { const s = String(c); return /^[=+@-]/.test(s) && typeof c === 'string' ? `"'${s.replaceAll('"', '""')}"` : /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s; }).join(',')).join('\r\n')}`;

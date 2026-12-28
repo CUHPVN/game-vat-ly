@@ -67,7 +67,8 @@ export class Recorder {
   private play: Play | null = null;
   /** Gọi mỗi khi vừa ghi. left là trang sắp đóng. */
   onWrite: (p: Play, left: boolean) => void = () => {};
-  constructor(private readonly storage: SafeStorage, private readonly slug: string) {}
+  /** book là có ghi vào lịch sử chơi không. Game nhiều level tự giữ tiến trình nên không ghi. */
+  constructor(private readonly storage: SafeStorage, private readonly slug: string, private readonly book = true) {}
 
   open(stage = '', now = Date.now(), day = ''): void {
     this.play = { g: this.slug, at: now, s: 0, p: 0, e: 0, ...(stage ? { l: stage } : {}), ...(day ? { d: day } : {}) };
@@ -77,7 +78,7 @@ export class Recorder {
     if (!this.play || (secs < 3 && !this.play.e)) return;
     this.play.s = Math.round(secs);
     this.play.p = score;
-    write(this.storage, this.play);
+    if (this.book) write(this.storage, this.play);
     this.onWrite({ ...this.play }, left);
   }
   close(secs: number, score: number, ended = false, stars = 0): void {

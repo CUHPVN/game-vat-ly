@@ -7,7 +7,7 @@ Chạy trên Cloudflare Workers, lưu vào D1 (SQLite của Cloudflare). Trang g
 | Bảng | Có gì | Giữ bao lâu |
 |---|---|---|
 | `players` | mã băm của một số ngẫu nhiên, biệt danh máy bốc (ba con số), mã nhóm | 180 ngày từ lần chơi cuối |
-| `plays` | game, màn, lúc chơi, số giây, điểm, huy chương, vào từ đâu | 180 ngày |
+| `plays` | game, màn hoặc level, lúc chơi, số giây, điểm, huy chương, vào từ đâu | 180 ngày |
 | `votes` | Hay hoặc Không hợp | theo người chơi |
 | `scores` | điểm cao nhất của ba game mỗi ngày | 60 ngày |
 

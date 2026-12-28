@@ -129,6 +129,44 @@ await old.p.click('#forget');
 await old.p.waitForFunction(() => /Đã xoá mọi số liệu/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => fails.push('Tắt rồi thì không xoá được số liệu cũ'));
 check(!(await old.p.locator('#forget').count()), 'Xoá xong vẫn còn nút xoá');
 
+// Hai game nhiều level: chưa đồng ý thì không gửi, đồng ý thì gửi level vừa chơi, bỏ dở cũng biết
+const big = await person(780, 360);
+const level = async (p, slug, n, how) => {
+  await p.goto(url(`${slug}.html`, `&test=1&level=${n}`));
+  await p.click('#i-go');
+  await p.evaluate(() => { window.advanceTime(500); window.gameSim.t = 40; });
+  if (how === 'qua') await p.evaluate(() => { const g = window.gameSim; g.stars = 2; g.end('Xong', [], true); });
+  if (how === 've') { await p.click('#b-pause'); await p.click('#b-quit'); }
+};
+const last = (x) => x.sent.filter(([u]) => u === '/play').flatMap(([, b]) => JSON.parse(b).plays).at(-1);
+await big.p.goto(url('ba-giong.html'));
+check(!(await big.p.locator('.ask').count()), 'Game nhiều level hỏi gửi số liệu khi chưa chơi gì');
+await level(big.p, 'ba-giong', 1, 've');
+check(await big.p.locator('#s-map .ask').isVisible(), 'Bỏ dở level rồi về bản đồ mà không hỏi');
+await level(big.p, 'ba-giong', 1, 'qua');
+check(big.sent.length === 0, 'Game nhiều level chưa đồng ý mà đã gửi');
+check(await big.p.locator('#s-over .ask').isVisible(), 'Qua level không hỏi gửi số liệu');
+check(await big.p.evaluate(() => { const c = document.getElementById('s-over').getBoundingClientRect(); const o = document.getElementById('o-next').getBoundingClientRect(); return o.top >= c.top && o.bottom <= c.bottom; }), 'Câu hỏi đẩy nút sang level kế ra khỏi màn hình điện thoại');
+await big.p.screenshot({ path: resolve(shots, 'hoi-level.png') });
+await big.p.click('#s-over [data-ok="1"]');
+await big.p.waitForTimeout(500);
+check(JSON.stringify(last(big), ['g', 'l', 's', 'e', 'st']) === '{"g":"ba-giong","l":"1","s":40,"e":1,"st":2}', `Đồng ý xong không gửi level vừa qua: ${JSON.stringify(last(big))}`);
+check(big.sent.length === 1 && !(await big.p.locator('.ask').count()), 'Đồng ý xong mà còn hỏi, hoặc gửi cả lượt chơi trước đó');
+await level(big.p, 'vet-sang', 2, 've');
+await big.p.waitForTimeout(500);
+check(last(big)?.g === 'vet-sang' && last(big).l === '2' && last(big).e === 0, `Bỏ dở level không gửi: ${JSON.stringify(last(big))}`);
+await level(big.p, 'vet-sang', 3, '');
+await big.p.goto(url('index.html'));
+await big.p.waitForTimeout(800);
+check(last(big)?.l === '3' && last(big).e === 0, 'Đóng trang giữa level không gửi được');
+check(!(await big.p.evaluate(() => localStorage.getItem('rlc_history'))), 'Game nhiều level ghi nhầm vào lịch sử chơi');
+await no.p.goto(url('vet-sang.html'));
+const quiet = no.sent.length;
+await level(no.p, 'vet-sang', 1, 'qua');
+check(!(await no.p.locator('.ask').count()) && no.sent.length === quiet, 'Đã từ chối mà game nhiều level còn hỏi hoặc còn gửi');
+await no.p.click('#o-map'); await no.p.click('[data-t="how"]');
+check(/Số liệu ẩn danh đang tắt/.test(await no.p.locator('.kbody').innerText()), 'Mục Cách chơi không nói số liệu đang tắt');
+
 // Trang xem số liệu
 const boss = await person(1280, 900);
 await boss.p.goto(url('so-lieu.html'));
@@ -137,6 +175,7 @@ await boss.p.waitForFunction(() => /không đúng/.test(document.body.innerText)
 await boss.p.fill('#key', KEY); await boss.p.click('#in button');
 await boss.p.waitForSelector('.sum');
 check((await boss.p.locator('.wide tbody tr').count()) > 0 && (await boss.p.locator('.cols .col').count()) === 30, 'Trang số liệu thiếu bảng hoặc biểu đồ');
+check((await boss.p.locator('.lv').count()) === 2 && /^1\. Loa/.test(await boss.p.locator('.lv').last().locator('tbody td').first().innerText()), `Trang số liệu thiếu bảng từng level: ${await boss.p.locator('.lv').last().innerText().catch(() => 'không có')}`);
 await boss.p.click('[data-c="people"]');
 check((await boss.p.locator('th[aria-sort="descending"]').innerText()).startsWith('Người'), 'Bấm cột không xếp lại');
 await boss.p.screenshot({ path: resolve(shots, 'so-lieu.png'), fullPage: true });
@@ -152,7 +191,7 @@ await a.p.waitForSelector('#grp'); await a.p.click('#grp');
 await a.p.waitForFunction(() => document.querySelectorAll('.boards article:first-child li').length === 1, null, { timeout: 8000 }).catch(() => fails.push('Đã xoá mà vẫn còn trên bảng'));
 await a.p.goto(url('xep-hang.html')); await a.p.setViewportSize({ width: 1280, height: 900 }); await a.p.waitForSelector('.boards:not(.wait) li.me');
 await a.p.screenshot({ path: resolve(shots, 'xep-hang.png'), fullPage: true });
-for (const x of [a, no, friend, old, boss]) check(x.errs.length === 0, `Lỗi trang: ${x.errs.join(' | ')}`);
+for (const x of [a, no, friend, old, big, boss]) check(x.errs.length === 0, `Lỗi trang: ${x.errs.join(' | ')}`);
 await browser.close();
 if (fails.length) { console.error(`\nHỎNG ${fails.length} mục:\n- ${fails.join('\n- ')}`); process.exit(1); }
-console.log('\nĐạt: xin phép, ván hôm nay, xếp hạng, nhóm, gửi bù, xoá và trang số liệu đều chạy với máy chủ thật.');
+console.log('\nĐạt: xin phép, ván hôm nay, xếp hạng, nhóm, gửi bù, từng level, xoá và trang số liệu đều chạy với máy chủ thật.');

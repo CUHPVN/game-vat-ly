@@ -1,7 +1,8 @@
+import { BIG_LIST, levelsOf } from '../../src/big/list';
 import { daily, medalAt, medalsOf } from '../../src/games/progress';
 import { GAMES } from '../../src/games/registry';
 import { GROUP, isNick, type Nick } from '../../src/net/names';
-import type { BoardReply, GameBoard, GameStat, PlayBody, Sent, StageStat, StatsReply } from '../../src/net/types';
+import type { BoardReply, GameBoard, GameStat, LevelStat, PlayBody, Sent, StageStat, StatsReply } from '../../src/net/types';
 
 /** Phần của D1 mà tệp này dùng, để kiểm thử thay bằng SQLite có sẵn trong Node. */
 export interface Stmt { bind(...v: unknown[]): Stmt; all<T>(): Promise<{ results: T[] }>; first<T>(): Promise<T | null>; run(): Promise<unknown> }
@@ -33,6 +34,10 @@ const boardDay = (d: unknown, now: number, back = 1): string | null => (typeof d
 /** Điểm quá vô lí thì không cho lên bảng. Không chặn được hết người gian, chỉ chặn chuyện lộ liễu. */
 export const sane = (g: string, p: number, s: number): boolean => p > 0 && s >= 5 && p <= medalsOf(g)[2] * 12;
 
+/** Game nhiều level chỉ nhận số thứ tự level có thật, nên không có chữ lạ nào lọt vào. */
+const known = (g: string, l: unknown): boolean => { const n = levelsOf(g); return n ? typeof l === 'string' && /^[1-9]\d?$/.test(l) && Number(l) <= n : Object.hasOwn(GAMES, g); };
+const BIGS = BIG_LIST.map((g) => `'${g.slug}'`).join();
+
 async function play(env: Env, body: Partial<PlayBody>, now: number): Promise<object> {
   const who = await whoIs(body.id);
   const n: Nick = isNick(body.n) ? body.n : [0, 0, 1];
@@ -42,7 +47,7 @@ async function play(env: Env, body: Partial<PlayBody>, now: number): Promise<obj
     WHERE a<>excluded.a OR b<>excluded.b OR c<>excluded.c OR grp<>excluded.grp OR seen<>excluded.seen`).bind(who, ...n, grp, vnDay(now))];
   let took = 0;
   for (const q of plays as Partial<Sent>[]) {
-    if (!q || typeof q.g !== 'string' || !Object.hasOwn(GAMES, q.g)) continue;
+    if (!q || typeof q.g !== 'string' || !known(q.g, q.l)) continue;
     const at = int(q.at, 0, Number.MAX_SAFE_INTEGER);
     if (at > now + 10 * 60_000 || at < now - 7 * DAY) continue;
     const s = int(q.s, 0, 6 * 3600);
@@ -102,7 +107,7 @@ async function stats(env: Env, body: { key?: unknown; days?: unknown }, now: num
   const days = int(body.days ?? 30, 1, KEEP_PLAYS);
   const since = vnDay(now) - days + 1;
   const q = (sql: string): Stmt => env.DB.prepare(sql).bind(since);
-  const [sum, back, perDay, per, again, mid, votes, stages, ranked] = (await env.DB.batch<Record<string, number | string>>([
+  const [sum, back, perDay, per, again, mid, votes, stages, ranked, levels, midL] = (await env.DB.batch<Record<string, number | string>>([
     q('SELECT COUNT(DISTINCT who) people, COUNT(*) plays, COALESCE(SUM(s),0) secs FROM plays WHERE day>=?'),
     q('SELECT COUNT(*) n FROM (SELECT who FROM plays WHERE day>=? GROUP BY who HAVING COUNT(DISTINCT day)>1)'),
     q('SELECT day, COUNT(DISTINCT who) people, COUNT(*) plays FROM plays WHERE day>=? GROUP BY day ORDER BY day'),
@@ -110,8 +115,10 @@ async function stats(env: Env, body: { key?: unknown; days?: unknown }, now: num
     q('SELECT g, SUM(n>1) again, SUM(m>0) m1, SUM(m>1) m2, SUM(m>2) m3 FROM (SELECT g, who, COUNT(*) n, MAX(m) m FROM plays WHERE day>=? AND l IS NULL GROUP BY g, who) GROUP BY g'),
     q('SELECT g, AVG(s) mid FROM (SELECT g, s, ROW_NUMBER() OVER (PARTITION BY g ORDER BY s) r, COUNT(*) OVER (PARTITION BY g) n FROM plays WHERE day>=? AND l IS NULL) WHERE r IN ((n+1)/2, (n+2)/2) GROUP BY g'),
     env.DB.prepare('SELECT g, SUM(v=1) up, SUM(v=-1) down FROM votes GROUP BY g'),
-    q('SELECT g, l, COUNT(DISTINCT who) people, COUNT(*) plays, SUM(st>0) won FROM plays WHERE day>=? AND l IS NOT NULL GROUP BY g, l ORDER BY g, MIN(at) LIMIT 600'),
+    q(`SELECT g, l, COUNT(DISTINCT who) people, COUNT(*) plays, SUM(st>0) won FROM plays WHERE day>=? AND l IS NOT NULL AND g NOT IN (${BIGS}) GROUP BY g, l ORDER BY g, MIN(at) LIMIT 600`),
     env.DB.prepare('SELECT COUNT(DISTINCT who) n FROM scores WHERE day>=?').bind(iso(now - (days - 1) * DAY)),
+    q(`SELECT g, l, COUNT(*) people, SUM(n) plays, SUM(st>0) done, SUM(st) stars FROM (SELECT g, l, who, COUNT(*) n, MAX(st) st FROM plays WHERE day>=? AND g IN (${BIGS}) GROUP BY g, l, who) GROUP BY g, l`),
+    q(`SELECT g, l, AVG(s) mid FROM (SELECT g, l, s, ROW_NUMBER() OVER (PARTITION BY g, l ORDER BY s) r, COUNT(*) OVER (PARTITION BY g, l) n FROM plays WHERE day>=? AND g IN (${BIGS}) AND st>0) WHERE r IN ((n+1)/2, (n+2)/2) GROUP BY g, l`),
   ])).map((r) => r.results);
   const by = (list: Record<string, number | string>[]): Map<string, Record<string, number | string>> => new Map(list.map((r) => [String(r.g), r]));
   const A = by(again); const M = by(mid); const V = by(votes); const P = by(per);
@@ -122,6 +129,7 @@ async function stats(env: Env, body: { key?: unknown; days?: unknown }, now: num
     perDay: perDay.map((r) => ({ day: n(r.day), people: n(r.people), plays: n(r.plays) })),
     games: slugs.map((g): GameStat => { const p = P.get(g); const a = A.get(g); const v = V.get(g); return { g, people: n(p?.people), plays: n(p?.plays), again: n(a?.again), mid: n(M.get(g)?.mid), secs: n(p?.secs), quick: n(p?.quick), medals: [n(a?.m1), n(a?.m2), n(a?.m3)], up: n(v?.up), down: n(v?.down), tips: n(p?.tips) }; }),
     stages: stages.map((r): StageStat => ({ g: String(r.g), l: String(r.l), people: n(r.people), plays: n(r.plays), won: n(r.won) })),
+    levels: levels.map((r): LevelStat => ({ g: String(r.g), n: n(r.l), people: n(r.people), plays: n(r.plays), done: n(r.done), mid: n(midL.find((m) => m.g === r.g && m.l === r.l)?.mid), stars: n(r.done) ? n(r.stars) / n(r.done) : 0 })).sort((a, b) => a.g.localeCompare(b.g) || a.n - b.n),
   };
 }
 

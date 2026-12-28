@@ -1,11 +1,14 @@
 import '../history/history.css';
 import './stats.css';
+import { BIG_LIST } from '../big/list';
+import { LEVELS as BA_GIONG } from '../big/ba-giong/levels';
+import { LEVELS as VET_SANG } from '../big/vet-sang/levels';
 import { SafeStorage } from '../core/storage';
 import { span } from '../games/history';
 import { GAMES } from '../games/registry';
 import { LONG } from '../longmode/long';
 import { online, post, Refused } from '../net/net';
-import type { GameStat, StatsReply } from '../net/types';
+import type { GameStat, LevelStat, StatsReply } from '../net/types';
 import { bar } from '../shell/bar';
 import { csv, ENOUGH, flags, love, rate } from './read';
 
@@ -14,6 +17,8 @@ const KEY = 'so_lieu_khoa';
 const app = document.getElementById('app') as HTMLElement;
 const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
 const vn = (n: number, d = 0): string => n.toLocaleString('vi-VN', { maximumFractionDigits: d });
+const NAMES: Record<string, readonly { name: string }[]> = { 'ba-giong': BA_GIONG, 'vet-sang': VET_SANG };
+const nameOf = (g: string): string => GAMES[g]?.title ?? BIG_LIST.find((b) => b.slug === g)?.title ?? '';
 const pc = (a: number, b: number): string => (b ? `${Math.round((100 * a) / b)}%` : '');
 let key = '';
 try { key = localStorage.getItem(KEY) ?? ''; } catch { /* chặn lưu trữ */ }
@@ -55,6 +60,17 @@ const stages = (r: StatsReply): string => {
     return `<details><summary>${GAMES[g].title}: ${esc(LONG[g]?.title ?? '')} <span>${top} người, ${list.length} màn đã có người vào</span></summary><ul class="bars stages">${list.map((s) => `<li><b>${esc(s.l)}</b><span class="bar"><i style="width:${(s.people / top) * 100}%"></i></span><span>${s.people} người, qua ${pc(s.won, s.plays)}</span></li>`).join('')}</ul></details>`;
   }).join('');
 };
+/** Từng level của hai game nhiều level, theo đúng thứ tự để thấy người chơi rơi rụng ở đâu. */
+const levels = (list: LevelStat[]): string => BIG_LIST.map((b) => {
+  const mine = list.filter((l) => l.g === b.slug);
+  if (!mine.length) return `<h3><a href="./${b.slug}.html">${b.title}</a></h3><p>Chưa ai chơi.</p>`;
+  const top = Math.max(...mine.map((l) => l.people));
+  const far = mine[mine.length - 1].n;
+  // Level bị bỏ qua vẫn có dòng, để nhìn liền mạch
+  const rows = Array.from({ length: far }, (_, i): LevelStat => mine.find((l) => l.n === i + 1) ?? { g: b.slug, n: i + 1, people: 0, plays: 0, done: 0, mid: 0, stars: 0 });
+  return `<h3><a href="./${b.slug}.html">${b.title}</a></h3><div class="scroll"><table class="wide lv"><thead><tr><th>Level</th><th>Người vào</th><th title="Số người đã qua được level này, trên số người vào">Qua được</th><th title="Người vào mà chưa qua được">Bỏ dở</th><th title="Tính cả lượt chơi lại">Lượt mỗi người</th><th title="Nửa số lượt qua dài hơn mức này, nửa ngắn hơn">Một lượt qua</th><th title="Sao cao nhất của từng người, lấy trung bình">Sao</th></tr></thead>
+    <tbody>${rows.map((l) => `<tr class="${l.people < ENOUGH ? 'few' : ''}"><td>${l.n}. ${esc(NAMES[b.slug]?.[l.n - 1]?.name ?? '')}</td><td><span class="meter"><i style="width:${(l.people / top) * 100}%"></i></span>${vn(l.people)}</td><td>${pc(l.done, l.people)}</td><td>${l.people ? vn(l.people - l.done) : ''}</td><td>${l.people ? vn(rate(l.plays, l.people), 1) : ''}</td><td>${l.done ? span(l.mid) : ''}</td><td>${l.done ? vn(l.stars, 1) : ''}</td></tr>`).join('')}</tbody></table></div>${far < b.levels ? `<p class="het">Chưa ai vào từ level ${far + 1} trở đi.</p>` : ''}`;
+}).join('');
 const table = (r: StatsReply): string => {
   const col = COLS.find((c) => c.id === sort) ?? COLS[0];
   // Game ít người luôn nằm dưới, vì số của nó chưa nói lên gì
@@ -71,15 +87,17 @@ function draw(): void {
     return;
   }
   const r = data;
-  const list = flags(r.games, r.stages);
+  const lv = r.levels ?? [];
+  const list = flags(r.games, r.stages, lv);
   app.innerHTML = `<header><h1>Số liệu</h1><p class="lead">Chỉ tính những người đã đồng ý gửi. Cập nhật lúc ${new Date(r.at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}.</p></header>
     <div class="tabs"><div class="chon" role="group" aria-label="Khoảng thời gian">${[7, 30, 90].map((d) => `<button type="button" data-d="${d}" aria-pressed="${d === days}">${d} ngày</button>`).join('')}</div></div>
     <dl class="sum"><div><dt>Người chơi</dt><dd>${vn(r.people)}</dd></div><div><dt>Lượt chơi</dt><dd>${vn(r.plays)}</dd></div><div><dt>Tổng thời gian</dt><dd>${span(r.secs)}</dd></div><div><dt>Quay lại ngày khác</dt><dd>${pc(r.back, r.people) || '0%'}</dd></div><div><dt>Lên bảng xếp hạng</dt><dd>${vn(r.ranked)}</dd></div></dl>
     ${r.people < 30 ? `<p class="say">Mới có ${r.people} người. Từ khoảng 30 người trở lên thì các tỉ lệ dưới đây mới đáng tin.</p>` : ''}
     ${chart(r)}
-    <h2>Chỗ nên xem lại</h2>${list.length ? `<ul class="flags">${list.slice(0, 12).map((f) => `<li><b>${GAMES[f.g]?.title ?? ''}: ${esc(f.what)}</b><span>${esc(f.why)}</span></li>`).join('')}</ul>` : `<p>Chưa thấy gì đáng lo. Mục này chỉ xét game có từ ${ENOUGH} người chơi.</p>`}
+    <h2>Chỗ nên xem lại</h2>${list.length ? `<ul class="flags">${list.slice(0, 12).map((f) => `<li><b>${nameOf(f.g)}: ${esc(f.what)}</b><span>${esc(f.why)}</span></li>`).join('')}</ul>` : `<p>Chưa thấy gì đáng lo. Mục này chỉ xét game và level có từ ${ENOUGH} người chơi.</p>`}
     <h2>Từng game</h2><p>Bấm tên cột để xếp lại. Game chưa đủ ${ENOUGH} người thì in mờ và nằm dưới. Chỉ tính ván thường.</p>${r.games.length ? table(r) : '<p>Chưa có ván nào.</p>'}
     <h2>Chế độ dài: người chơi dừng ở đâu</h2><p>Thanh dài là đông người vào màn đó. Chỗ thanh ngắn lại đột ngột là chỗ nhiều người bỏ.</p>${stages(r)}
+    <h2>Hai game nhiều level</h2><p>Bỏ dở là người đã vào mà chưa qua được level đó. Level chưa đủ ${ENOUGH} người thì in mờ.</p>${levels(lv)}
     <h2>Lấy số liệu ra</h2><p class="acts"><button type="button" class="btn" id="csv">Tải bảng tính CSV</button><button type="button" class="btn alt" id="out">Thoát</button></p>`;
 }
 async function load(): Promise<void> {
@@ -99,7 +117,7 @@ app.addEventListener('click', (e) => {
   else if (b.dataset.c) { if (sort === b.dataset.c) down = !down; else { sort = b.dataset.c; down = true; } const x = app.querySelector('.scroll')?.scrollLeft ?? 0; const y = scrollY; draw(); scrollTo(0, y); const s = app.querySelector('.scroll'); if (s) s.scrollLeft = x; app.querySelector<HTMLElement>(`[data-c="${sort}"]`)?.focus({ preventScroll: true }); }
   else if (b.id === 'out') { key = ''; data = null; try { localStorage.removeItem(KEY); } catch { /* chặn lưu trữ */ } draw(); }
   else if (b.id === 'csv' && data) {
-    const rows = [['Game', 'Được thích', 'Người', 'Ván', 'Người chơi lại', 'Ván bỏ sớm', 'Giây một ván (trung vị)', 'Tổng giây', 'Có đồng', 'Có bạc', 'Có vàng', 'Hay', 'Không hợp', 'Ván từ gợi ý'], ...data.games.map((g) => [GAMES[g.g]?.title ?? g.g, love(g), g.people, g.plays, g.again, g.quick, g.mid, g.secs, ...g.medals, g.up, g.down, g.tips]), [], ['Chế độ dài', 'Màn', 'Người', 'Lượt', 'Lượt qua'], ...data.stages.map((s) => [GAMES[s.g]?.title ?? s.g, s.l, s.people, s.plays, s.won])];
+    const rows = [['Game', 'Được thích', 'Người', 'Ván', 'Người chơi lại', 'Ván bỏ sớm', 'Giây một ván (trung vị)', 'Tổng giây', 'Có đồng', 'Có bạc', 'Có vàng', 'Hay', 'Không hợp', 'Ván từ gợi ý'], ...data.games.map((g) => [GAMES[g.g]?.title ?? g.g, love(g), g.people, g.plays, g.again, g.quick, g.mid, g.secs, ...g.medals, g.up, g.down, g.tips]), [], ['Chế độ dài', 'Màn', 'Người', 'Lượt', 'Lượt qua'], ...data.stages.map((s) => [GAMES[s.g]?.title ?? s.g, s.l, s.people, s.plays, s.won]), [], ['Game nhiều level', 'Level', 'Tên level', 'Người', 'Lượt', 'Người qua được', 'Giây một lượt qua (trung vị)', 'Sao trung bình'], ...(data.levels ?? []).map((l) => [nameOf(l.g), l.n, NAMES[l.g]?.[l.n - 1]?.name ?? '', l.people, l.plays, l.done, l.mid, Math.round(l.stars * 100) / 100])];
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv(rows)], { type: 'text/csv' }));
     a.download = `so-lieu-${new Date().toISOString().slice(0, 10)}.csv`;

@@ -24,6 +24,9 @@ figcaption { font-weight: 700; margin-bottom: 8px; }
 .meter { display: inline-block; vertical-align: middle; width: 64px; height: 10px; border-radius: 4px; background: var(--ranh); margin-right: 8px; overflow: hidden; }
 .meter i { display: block; height: 100%; background: var(--dong); }
 .few .meter i { background: var(--nhe); }
+.lv { max-width: 960px; }
+.lv th:first-child { width: 30%; }
+.het { margin-top: 8px; }
 .stages li { grid-template-columns: 210px 1fr 170px; }
 @media (max-width: 700px) {
   .wide { min-width: 860px; }

@@ -52,6 +52,7 @@ npm run verify    # kiểm tra kiểu, kiểm thử, build, rồi cho bot chơi 
 | Nền tối và nền sáng: bộ màu, nút đổi, màu bảng chọn trong game | `src/shell/page.css`, `src/shell/look.ts` |
 | Gửi số liệu ẩn danh, câu hỏi xin phép, địa chỉ máy chủ | `src/net/`. Lời kể những gì được gửi nằm một chỗ ở `told.ts`; thêm mục thì người đã đồng ý được hỏi lại |
 | Bảng xếp hạng, trang xem số liệu | `src/board/`, `src/stats/` |
+| Hai game nhiều level: danh sách, khung trang, gửi level nào qua hay bỏ dở | `src/big/list.ts`, `src/big/mount.ts` |
 | Máy chủ | `server/`, thử bằng `npm run verify:online` |
 | Ba game hôm nay, chuỗi ngày | `src/games/progress.ts` |
 | Ảnh ở trang chọn game (`public/anh`) và ảnh hiện ra khi gửi liên kết (`public/xem-truoc`) | `node scripts/thumbs.mjs`, rồi build lại. Thẻ cho Zalo, Facebook ở `scripts/build-standalone.mjs` |

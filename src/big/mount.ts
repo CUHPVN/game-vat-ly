@@ -6,6 +6,9 @@ import { GameLoop } from '../core/loop';
 import type { Sim } from '../core/sim';
 import { SafeStorage } from '../core/storage';
 import type { Phase } from '../core/types';
+import { type Play, Recorder } from '../games/history';
+import { askBox } from '../net/ask';
+import { consent, drop, flush, lapsed, online } from '../net/net';
 import { paper, watchLook } from '../shell/look';
 import { Turn } from '../shell/turn';
 import type { View } from '../shell/view';
@@ -80,6 +83,17 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
   const lines = (list: [string, string][]): string => `<dl>${list.map(([who, what]) => `<dt>${esc(who)}</dt><dd>${esc(what)}</dd>`).join('')}</dl>`;
   const stars = (n: number): string => `<span class="st" aria-label="${n} sao">${'★'.repeat(n)}<i>${'★'.repeat(3 - n)}</i></span>`;
   const all = (): number => Object.values(save.stars).reduce((a, b) => a + b, 0);
+  // Gửi ẩn danh level nào được chơi, qua hay bỏ dở. Chưa đồng ý thì chỉ nhớ lượt vừa rồi trong lúc trang còn mở
+  const log = new Recorder(storage, meta.slug, false);
+  let last: Play | null = null;
+  const report = (p: Play, left: boolean): void => { last = p; drop(storage, p); void flush(storage, left); };
+  log.onWrite = report;
+  const leave = (): void => log.close(sim.t, sim.score);
+  /** Câu hỏi xin gửi. Chỉ hỏi người đã chơi thử, trả lời Không thì không hỏi lại. */
+  const permit = (put: (box: HTMLElement) => void): void => {
+    if (!online() || consent(storage) || !(last || all() || lapsed(storage))) return;
+    put(askBox(storage, last ? 'Cho gửi ẩn danh level vừa chơi và các level sau, để biết chỗ nào khó quá nhé?' : 'Cho gửi ẩn danh các level bạn chơi từ giờ, để biết chỗ nào khó quá nhé?', (yes) => { if (yes && last) report(last, false); if (tab === 'how') map(); }));
+  };
   let tab: 'map' | 'how' = 'map';
   const map = (): void => {
     const go = nextLevel();
@@ -101,11 +115,12 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
       }).join('') : `<ol class="how">${(isTouch() ? meta.howTouch : meta.how).map((h) => `<li>${h}</li>`).join('')}</ol>
         <h3>Ba sao</h3><ul class="how">${meta.stars.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
         <h3>Vật lí trong game</h3><p>${esc(meta.learn)}</p>
-        <p>Tiến trình được cất trong trình duyệt này.</p>
+        <p>Tiến trình được cất trong trình duyệt này.${online() ? ` Số liệu ẩn danh đang ${consent(storage) === 'yes' ? 'bật' : lapsed(storage) ? 'tạm ngừng, chờ bạn trả lời' : 'tắt'}. <a href="./lich-su.html#so-lieu">Xem gửi những gì, bật hoặc tắt</a>` : ''}</p>
         <button type="button" class="alt" id="k-reset">Xoá tiến trình và chơi lại từ đầu</button>`}</div>`;
+    permit((box) => $('s-map').querySelector('.kbody')?.prepend(box));
   };
   const show = (which: 's-map' | 's-intro' | ''): void => { for (const id of ['s-map', 's-intro']) $(id).hidden = id !== which; };
-  const toMap = (): void => { sim.toMenu(); map(); show('s-map'); };
+  const toMap = (): void => { leave(); sim.toMenu(); map(); show('s-map'); };
 
   /** Lời dẫn trước mỗi level. Bấm một cái là vào chơi. */
   const intro = (i: number): void => {
@@ -127,7 +142,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
     if (turning) return;
     audio.unlock();
     (document.activeElement as HTMLElement | null)?.blur();
-    const go = (): void => { show(''); input.releaseAll(); sim.start(); };
+    const go = (): void => { show(''); input.releaseAll(); leave(); log.open(String(sim.level + 1)); sim.start(); };
     const ready = turn.start();
     if (!ready) { go(); return; }
     turning = true;
@@ -172,6 +187,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
     save.last = Date.now();
     save.stars[i] = Math.max(save.stars[i] ?? 0, sim.stars);
     storage.setJson(KEY, save);
+    log.close(sim.t, sim.score, true, sim.stars);
     const more = i + 1 < levels.length;
     $('s-over').innerHTML = `<p class="no">Level ${i + 1}. ${esc(l.name)}</p><h2>${esc(sim.result.title)}</h2><p class="final">${stars(sim.stars)}</p>
       ${l.after ? lines(l.after) : ''}
@@ -179,6 +195,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
       <p class="learn"><b>Điều vừa nhận ra.</b> ${esc(l.insight)}</p>
       ${more ? `<button class="go" id="o-next" type="button">Level ${i + 2}: ${esc(levels[i + 1].name)}</button>` : '<p class="tale">Hết rồi. Cảm ơn bạn đã đi tới cuối.</p>'}
       <div class="two"><button class="alt" id="o-again" type="button">Chơi lại</button><button class="alt" id="o-map" type="button">Về bản đồ</button></div>`;
+    permit((box) => $('s-over').append(box));
     if (more) $('o-next').onclick = () => intro(i + 1);
     $('o-again').onclick = play;
     $('o-map').onclick = toMap;
@@ -201,7 +218,9 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
   if (params.get('level')) intro(sim.level);
   const loop = new GameLoop(sim, input, (dt) => view.render(dt), test);
   window.addEventListener('resize', onResize);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && sim.phase === 'playing' && !test) sim.togglePause(); });
+  // Đóng trang hay đổi thẻ giữa level: gửi phần đã chơi. Chơi tiếp thì lượt đó được ghi đè
+  window.addEventListener('pagehide', () => log.save(sim.t, sim.score, true));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') log.save(sim.t, sim.score, true); if (document.visibilityState === 'hidden' && sim.phase === 'playing' && !test) sim.togglePause(); });
   void document.fonts?.load('700 20px "Baloo 2 Variable"', 'Điện áp').then(() => view.render(0));
   if (test || import.meta.env.DEV) {
     window.advanceTime = (ms) => loop.stepManual(ms);
@@ -209,4 +228,5 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, levels: readonly
     window.render_game_to_text = () => JSON.stringify({ game: meta.slug, phase: sim.phase, tick: sim.tick, ...sim.debug() });
   }
   loop.start();
+  void flush(storage);
 }

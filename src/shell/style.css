@@ -120,7 +120,7 @@ kbd {
   #toast { top: 40px; font-size: 18px; }
 }
 @container (max-height: 460px) and (min-width: 600px) {
-  #s-menu, #s-over { width: min(760px, calc(100% - 24px)); display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-content: center; }
+  #s-menu, #s-over { width: min(760px, calc(100% - 24px)); display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-content: safe center; }
   #s-menu .how { grid-area: 1 / 2 / 3 / 3; align-self: center; margin: 0; font-size: 14px; }
   #s-menu .head, #s-menu .foot { grid-column: 1; }
   .learn { font-size: 14px; padding: 8px 12px; }

@@ -4,6 +4,9 @@ import type { Campaign } from '../../src/core/campaign';
 import { GAME_LIST, GAMES } from '../../src/games/registry';
 import { PROFILES } from '../../src/games/profiles';
 import { LESSONS } from '../../src/lessons';
+import { BIG_LIST } from '../../src/big/list';
+import { LEVELS as BA_GIONG } from '../../src/big/ba-giong/levels';
+import { LEVELS as VET_SANG } from '../../src/big/vet-sang/levels';
 import { LONG, SHORT } from '../../src/longmode/data';
 import { BETS } from '../../src/market/data';
 import { SENT } from '../../src/net/told';
@@ -52,6 +55,9 @@ it('số game nói ra ở đâu cũng đúng', () => {
   expect(about('bai-hoc')).toContain(`${GAME_LIST.length} bài`);
   expect(docs['../../README.md']).toContain(`${GAME_LIST.length} game`);
   expect(about('mo-rong')).toMatch(Object.keys(LONG).length === 8 ? /^Tám game/ : /^$/);
+});
+it('máy chủ nhận đúng số level mà hai game nhiều level có', () => {
+  expect(Object.fromEntries(BIG_LIST.map((g) => [g.slug, g.levels]))).toEqual({ 'ba-giong': BA_GIONG.length, 'vet-sang': VET_SANG.length });
 });
 it('tên nguồn bài chỉ có bốn kiểu viết', () => {
   const bad = GAME_LIST.filter((g) => !/^(KHTN [6-9]|Vật lí 1[0-2]|Chuyên đề Vật lí 12|Tài liệu thực hành), Bài \d+/.test(g.lesson) || /(?<!Tài liệu thực hành, |Vật lí 1[0-2], |KHTN \d, |Chuyên đề Vật lí 12, )Tài liệu Bài|VL1[0-2]/.test(`${g.lesson} ${g.lessonRef}`) || /Chuyên đề Vật lí 12|^Bài /.test(g.lessonRef.replace(/đọc thêm .*/, '')));

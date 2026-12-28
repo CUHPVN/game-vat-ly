@@ -49,6 +49,15 @@ describe('lịch sử', () => {
     r.open('Cú đầu tiên', 7); r.close(30, 100, true, 3);
     expect(readBook(s).plays[0]).toMatchObject({ l: 'Cú đầu tiên', st: 3 });
   });
+  it('game nhiều level chỉ báo lượt chơi ra ngoài, không ghi vào lịch sử', () => {
+    const s = st(); const said: unknown[] = [];
+    const r = new Recorder(s, 'ba-giong', false);
+    r.onWrite = (p, left) => said.push([p.l, p.s, p.e, p.st ?? 0, left]);
+    r.open('3', 7); r.save(12, 0, true); r.close(40, 0, true, 2);
+    r.open('4', 8); r.close(20, 0); r.close(20, 0);
+    expect(said).toEqual([['3', 12, 0, 0, true], ['3', 40, 1, 2, false], ['4', 20, 0, 0, false]]);
+    expect(s.getItem('rlc_history')).toBeNull();
+  });
   it('lượt cũ bị dọn bớt mà số cộng dồn vẫn đúng', () => {
     const s = st();
     play(s, 'dao-cuc', 10, { n: KEEP + 50, at: 1 });

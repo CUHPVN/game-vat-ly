@@ -1,6 +1,7 @@
+import { BIG_LIST } from '../big/list';
 import type { SafeStorage } from '../core/storage';
 
-/** Một lượt chơi: ván thường, hoặc một màn của chế độ dài. */
+/** Một lượt chơi: ván thường, một màn của chế độ dài, hoặc một level của game nhiều level. */
 export interface Play {
   g: string;
   /** Lúc bắt đầu, dùng luôn làm mã của lượt chơi. */
@@ -10,7 +11,7 @@ export interface Play {
   p: number;
   /** 1 là chơi tới hết ván, 0 là bỏ dở. */
   e: 0 | 1;
-  /** Tên màn, chỉ có ở chế độ dài. */
+  /** Tên màn ở chế độ dài, hoặc số thứ tự level. */
   l?: string;
   st?: number;
   /** Ngày của ván, nếu chơi ván hôm nay. */
@@ -29,11 +30,26 @@ const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinit
 const zero = (): Stat => ({ n: 0, s: 0, q: 0, last: 0 });
 
 export function readBook(storage: SafeStorage): Book {
-  const raw = storage.getJson<Partial<Book> | null>(KEY, null);
+  const raw = storage.getJson<(Partial<Book> & { big?: 1 }) | null>(KEY, null);
   const plays = Array.isArray(raw?.plays) ? raw.plays.filter((p) => p && typeof p.g === 'string' && num(p.at) && num(p.s) && num(p.p)) : [];
   const by: Record<string, Stat> = {};
   for (const [g, s] of Object.entries(raw?.by ?? {})) if (s && num(s.n) && num(s.s) && num(s.q) && num(s.last)) by[g] = s;
+  // Hai game nhiều level có trước khi được ghi vào đây: lấy lại số lượt và số phút từ tiến trình của chúng
+  if (!raw?.big) for (const { slug } of BIG_LIST) {
+    const e = bigSave(storage, slug);
+    if (!by[slug] && e.runs) by[slug] = { n: e.runs, s: e.secs, q: 0, last: e.last };
+  }
   return { plays, by };
+}
+/** `big` để biết lượt cũ của hai game nhiều level đã được tính vào rồi. */
+const keep = (storage: SafeStorage, b: Book): void => { storage.setJson(KEY, { ...b, big: 1 }); };
+
+/** Tiến trình của một game nhiều level. */
+export function bigSave(storage: SafeStorage, slug: string): { runs: number; secs: number; last: number; stars: Record<string, number>; done: number; sum: number } {
+  const e = storage.getJson<{ runs?: unknown; secs?: unknown; last?: unknown; stars?: Record<string, number> } | null>(`rlc_${slug}_ext`, null);
+  const stars = e?.stars && typeof e.stars === 'object' ? e.stars : {};
+  const got = Object.values(stars).filter((n) => num(n) && n > 0);
+  return { runs: num(e?.runs) ? e.runs : 0, secs: num(e?.secs) ? e.secs : 0, last: num(e?.last) ? e.last : 0, stars, done: got.length, sum: got.reduce((a, n) => a + n, 0) };
 }
 
 const count = (b: Book, p: Play, sign: 1 | -1): void => {
@@ -51,24 +67,23 @@ export function write(storage: SafeStorage, p: Play): void {
   if (i >= 0) { count(b, b.plays[i], -1); b.plays[i] = p; } else b.plays.push(p);
   count(b, p, 1);
   b.plays = b.plays.slice(-KEEP);
-  storage.setJson(KEY, b);
+  keep(storage, b);
 }
 
 export function vote(storage: SafeStorage, slug: string, v: 1 | -1 | 0): void {
   const b = readBook(storage);
   const s = (b.by[slug] ??= zero());
   if (v) s.v = v; else delete s.v;
-  storage.setJson(KEY, b);
+  keep(storage, b);
 }
-export const wipe = (storage: SafeStorage): void => storage.removeItem(KEY);
+export const wipe = (storage: SafeStorage): void => keep(storage, { plays: [], by: {} });
 
 /** Theo dõi lượt đang chơi của một game. Đóng trang giữa chừng vẫn giữ được phần đã chơi. */
 export class Recorder {
   private play: Play | null = null;
   /** Gọi mỗi khi vừa ghi. left là trang sắp đóng. */
   onWrite: (p: Play, left: boolean) => void = () => {};
-  /** book là có ghi vào lịch sử chơi không. Game nhiều level tự giữ tiến trình nên không ghi. */
-  constructor(private readonly storage: SafeStorage, private readonly slug: string, private readonly book = true) {}
+  constructor(private readonly storage: SafeStorage, private readonly slug: string) {}
 
   open(stage = '', now = Date.now(), day = ''): void {
     this.play = { g: this.slug, at: now, s: 0, p: 0, e: 0, ...(stage ? { l: stage } : {}), ...(day ? { d: day } : {}) };
@@ -78,7 +93,7 @@ export class Recorder {
     if (!this.play || (secs < 3 && !this.play.e)) return;
     this.play.s = Math.round(secs);
     this.play.p = score;
-    if (this.book) write(this.storage, this.play);
+    write(this.storage, this.play);
     this.onWrite({ ...this.play }, left);
   }
   close(secs: number, score: number, ended = false, stars = 0): void {
@@ -90,6 +105,12 @@ export class Recorder {
   }
 }
 
+/** Dãy số viết gọn: 1, 2, 3, 5 thành 1–3, 5. */
+export function brief(list: readonly number[]): string {
+  const out: [number, number][] = [];
+  for (const n of [...new Set(list)].sort((a, b) => a - b)) { const z = out[out.length - 1]; if (z && z[1] === n - 1) z[1] = n; else out.push([n, n]); }
+  return out.map(([a, b]) => (a === b ? `${a}` : b === a + 1 ? `${a}, ${b}` : `${a}–${b}`)).join(', ');
+}
 export const span = (secs: number): string => {
   const m = Math.floor(secs / 60);
   return secs < 60 ? `${Math.round(secs)} giây` : m < 60 ? `${m} phút` : `${Math.floor(m / 60)} giờ ${m % 60} phút`;

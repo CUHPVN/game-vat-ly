@@ -45,7 +45,13 @@ export interface Level {
   boxes: Box[];
   start: number;
 }
-export interface Ray { from: number; to: number; dir: number; set: number }
+export interface Ray {
+  from: number; to: number; dir: number; set: number;
+  /** 1 hay -1: ba giọng xếp theo thứ tự thường hay đã bị gương lật. */
+  side: number;
+  /** Đã đi mấy ô từ đài tới `from`, để sóng nối liền qua gương và qua hộp. */
+  run: number;
+}
 export interface Air { heard: number[]; lit: boolean[]; rays: Ray[]; /** Số thứ tự hộp đang đứng song song với bạn khác loại, theo một đường sóng nào đó. */ tank: number[]; hit: number[] }
 export interface State { me: number; at: number[]; open: number }
 
@@ -81,26 +87,29 @@ export function listen(lv: Level, at: readonly number[], open: number, rule: Rul
   const tank = new Set<number>();
   const hit = new Set<number>();
   const seen = new Set<number>();
-  const stack: [number, number, number][] = lv.towers.map((s) => [s.cell, s.dir, s.set]);
+  const stack: [number, number, number, number, number][] = lv.towers.map((s) => [s.cell, s.dir, s.set, 1, 0]);
   while (stack.length) {
-    const [from, dir, start] = stack.pop() as [number, number, number];
+    const [from, dir, start, side, been] = stack.pop() as [number, number, number, number, number];
     let set = start;
     let a = from;
+    let run = been;
+    let gone = been;
     let x = from % lv.w;
     let y = (from / lv.w) | 0;
     for (;;) {
-      x += DX[dir]; y += DY[dir];
+      x += DX[dir]; y += DY[dir]; gone++;
       const i = y * lv.w + x;
-      const stop = (): void => { rays.push({ from: a, to: i, dir, set }); };
+      const stop = (): void => { rays.push({ from: a, to: i, dir, set, side, run }); };
       if (x < 0 || y < 0 || x >= lv.w || y >= lv.h) { stop(); break; }
       if (lv.speakerAt[i]) { heard[lv.speakerAt[i] - 1] |= set; stop(); break; }
       if (lv.mirror[i]) {
         stop();
         const m = lv.mirror[i];
-        const turn = bounce(dir, m === 1 || m === 3);
+        const slash = m === 1 || m === 3;
+        const turn = bounce(dir, slash);
         for (const d of m > 2 ? [dir, turn] : [turn]) {
           const key = ((i * 4 + d) << 3) | set;
-          if (!seen.has(key)) { seen.add(key); stack.push([i, d, set]); }
+          if (!seen.has(key)) { seen.add(key); stack.push([i, d, set, d === turn && slash ? -side : side, gone]); }
         }
         break;
       }
@@ -122,6 +131,7 @@ export function listen(lv: Level, at: readonly number[], open: number, rule: Rul
       if (pair >= 0) { tank.add(k); tank.add(pair); set &= ~V; } else set &= kind === 'C' ? ~T : ~B;
       if (!set) break;
       a = i;
+      run = gone;
     }
   }
   return { heard, lit: heard.map((s, i) => s === lv.speakers[i].want), rays, tank: [...tank], hit: [...hit] };

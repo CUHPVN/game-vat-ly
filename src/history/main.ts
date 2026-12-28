@@ -1,6 +1,7 @@
 import './history.css';
+import { BIG_LIST, levelsOf } from '../big/list';
 import { SafeStorage } from '../core/storage';
-import { ago, daysAgo, pack, type Play, readBook, span, unpack, vote, wipe } from '../games/history';
+import { ago, bigSave, brief, daysAgo, pack, type Play, readBook, span, unpack, vote, wipe } from '../games/history';
 import { PROFILES, SEGMENTS, type Segment } from '../games/profiles';
 import { dayOf, MEDAL_NAMES, medalAt } from '../games/progress';
 import { played, tasteOf } from '../games/recommend';
@@ -19,24 +20,28 @@ app.className = 'hep';
 let say = '';
 
 /** Gộp các lượt cùng game trong một ngày thành một dòng. */
-interface Line { g: string; long: boolean; n: number; s: number; p: number; st: number; l: string; cut: number }
+interface Line { g: string; long: boolean; n: number; s: number; p: number; st: number; l: string; cut: number; /** Level đã chơi: qua hay chưa, chỉ có ở game nhiều level. */ won: number[]; tried: number[] }
+const big = (g: string): (typeof BIG_LIST)[number] | undefined => BIG_LIST.find((b) => b.slug === g);
 function lines(plays: Play[]): Line[] {
   const m = new Map<string, Line>();
   for (const p of [...plays].reverse()) {
-    if (!GAMES[p.g]) continue;
-    const k = `${p.g}${p.l ? '+' : ''}`;
-    const x = m.get(k) ?? { g: p.g, long: !!p.l, n: 0, s: 0, p: 0, st: 0, l: p.l ?? '', cut: 0 };
+    if (!GAMES[p.g] && !big(p.g)) continue;
+    const long = !!p.l && !big(p.g);
+    const k = `${p.g}${long ? '+' : ''}`;
+    const x = m.get(k) ?? { g: p.g, long, n: 0, s: 0, p: 0, st: 0, l: p.l ?? '', cut: 0, won: [], tried: [] };
+    if (big(p.g)) (p.st ? x.won : x.tried).push(Number(p.l));
     x.n += 1; x.s += p.s; x.p = Math.max(x.p, p.p); x.st += p.st ?? 0; x.cut += p.e ? 0 : 1;
     m.set(k, x);
   }
   return [...m.values()];
 }
 const medal = (slug: string, score: number): string => { const m = medalAt(slug, score); return m ? `<i class="m${m - 1}">${MEDAL_NAMES[m - 1]}</i>` : ''; };
-const link = (x: { g: string; long?: boolean }): string => `<a href="./${x.g}.html${x.long ? '#dai' : ''}">${GAMES[x.g].title}</a>`;
+const link = (x: { g: string; long?: boolean }): string => `<a href="./${x.g}.html${x.long ? '#dai' : ''}">${(big(x.g) ?? GAMES[x.g]).title}</a>`;
 const line = (x: Line): string => {
   const g = GAMES[x.g];
-  const what = x.long ? `${LONG[x.g]?.title ?? 'Chế độ dài'}, gần nhất: ${esc(x.l)}` : x.p ? `Cao nhất ${vn(x.p)} ${g.scoreUnit ?? 'điểm'} ${medal(x.g, x.p)}` : '';
-  return `<li style="--c:${g.theme.accent}"><b>${link(x)}</b><span>${what}</span><span class="n">${x.n} ván${x.cut ? `, bỏ dở ${x.cut}` : ''}</span><span class="n">${span(x.s)}</span></li>`;
+  const stuck = x.tried.filter((n) => !x.won.includes(n));
+  const what = big(x.g) ? [x.won.length ? `Qua level ${brief(x.won)}` : '', stuck.length ? `${x.won.length ? 'chưa' : 'Chưa'} qua level ${brief(stuck)}` : ''].filter(Boolean).join(', ') : x.long ? `${LONG[x.g]?.title ?? 'Chế độ dài'}, gần nhất: ${esc(x.l)}` : x.p ? `Cao nhất ${vn(x.p)} ${g.scoreUnit ?? 'điểm'} ${medal(x.g, x.p)}` : '';
+  return `<li style="--c:${g?.theme.accent ?? '#ffd24a'}"><b>${link(x)}</b><span>${what}</span><span class="n">${x.n} ván${x.cut ? `, bỏ dở ${x.cut}` : ''}</span><span class="n">${span(x.s)}</span></li>`;
 };
 
 /** Nói rõ gửi gì, giữ bao lâu, và cho bật tắt, xoá. */
@@ -55,19 +60,21 @@ function draw(): void {
   const t = tasteOf(storage);
   const { plays, by } = t.book;
   const slugs = GAME_LIST.map((g) => g.slug).filter((s) => played(t, s) || by[s]?.v);
+  const bigs = BIG_LIST.map((g) => ({ ...g, q: by[g.slug], save: bigSave(storage, g.slug) })).filter((g) => g.q?.n || g.save.done);
+  const tried = slugs.length + bigs.length;
   const secs = Object.values(by).reduce((a, s) => a + s.s, 0);
   const runs = Object.values(by).reduce((a, s) => a + s.n, 0);
   const medals = GAME_LIST.filter((g) => medalAt(g.slug, t.best[g.slug] ?? 0)).length;
   const days = new Map<string, Play[]>();
   for (const p of plays) { const d = dayOf(new Date(p.at)); days.set(d, [...(days.get(d) ?? []), p]); }
-  const segs = (Object.keys(SEGMENTS) as Segment[]).map((k) => ({ k, s: GAME_LIST.filter((g) => PROFILES[g.slug].seg === k).reduce((a, g) => a + (by[g.slug]?.s ?? 0), 0) })).sort((a, b) => b.s - a.s);
+  const segs = (Object.keys(SEGMENTS) as Segment[]).map((k) => ({ k, s: GAME_LIST.filter((g) => PROFILES[g.slug].seg === k).reduce((a, g) => a + (by[g.slug]?.s ?? 0), 0) + bigs.filter((g) => g.seg === k).reduce((a, g) => a + (g.q?.s ?? 0), 0) })).sort((a, b) => b.s - a.s);
   const top = Math.max(1, segs[0].s);
   const order = [...slugs].sort((a, b) => (by[b]?.last ?? 0) - (by[a]?.last ?? 0));
 
   app.innerHTML = `<header><h1>${PAGES['lich-su']}</h1>
     <p class="lead">Lịch sử được cất trong trình duyệt này. ${!online() ? 'Không có gì được gửi đi.' : `<a href="#so-lieu">Số liệu ẩn danh</a> đang ${consent(storage) === 'yes' ? 'bật' : lapsed(storage) ? 'tạm ngừng, chờ bạn trả lời' : 'tắt'}.`}</p></header>
     ${say ? `<p class="say" role="status">${esc(say)}</p>` : ''}
-    ${slugs.length ? `<dl class="sum"><div><dt>Đã chơi</dt><dd>${span(secs)}</dd></div><div><dt>Số ván</dt><dd>${vn(runs)}</dd></div><div><dt>Game đã thử</dt><dd>${slugs.length}/${GAME_LIST.length}</dd></div><div><dt>Game có huy chương</dt><dd>${medals}</dd></div></dl>`
+    ${tried ? `<dl class="sum"><div><dt>Đã chơi</dt><dd>${span(secs)}</dd></div><div><dt>Số ván</dt><dd>${vn(runs)}</dd></div><div><dt>Game đã thử</dt><dd>${tried}/${GAME_LIST.length + BIG_LIST.length}</dd></div><div><dt>Game có huy chương</dt><dd>${medals}</dd></div></dl>`
     : `<p class="empty">Chưa có ván nào. Chơi thử một game rồi quay lại đây.</p><p><a class="btn" href="./index.html">Tất cả game</a></p>`}
     ${secs ? `<h2>Bạn hay chơi kiểu nào</h2><ul class="bars">${segs.map((q) => `<li><b>${SEGMENTS[q.k].name}</b><span class="bar"><i style="width:${(q.s / top) * 100}%"></i></span><span>${q.s ? span(q.s) : 'chưa chơi'}</span></li>`).join('')}</ul>` : ''}
     ${days.size ? `<h2>Theo ngày</h2>${[...days.keys()].sort().reverse().map((d, i) => {
@@ -82,9 +89,11 @@ function draw(): void {
         return `<tr><td>${link({ g: s })}</td><td>${q?.n ? `${q.n} ván, ${span(q.s)}` : 'Trước khi có lịch sử'}</td><td>${b ? `${vn(b)} ${GAMES[s].scoreUnit ?? 'điểm'} ${medal(s, b)}` : ''}</td><td>${q?.last ? ago(q.last) : ''}</td>
           <td class="vote"><button type="button" data-g="${s}" data-v="1" aria-pressed="${q?.v === 1}">Hay</button><button type="button" data-g="${s}" data-v="-1" aria-pressed="${q?.v === -1}">Không hợp</button></td></tr>`;
       }).join('')}</tbody></table></div>` : ''}
+    ${bigs.length ? `<h2>Game nhiều level</h2>
+      <div class="scroll"><table><thead><tr><th>Game</th><th>Đã chơi</th><th>Đã qua</th><th>Sao</th><th>Lần cuối</th></tr></thead><tbody>${bigs.sort((a, b) => (b.q?.last ?? 0) - (a.q?.last ?? 0)).map((g) => `<tr><td>${link({ g: g.slug })}</td><td>${g.q?.n ? `${g.q.n} ván, ${span(g.q.s)}` : 'Trước khi có lịch sử'}</td><td>${g.save.done}/${levelsOf(g.slug)} level</td><td>${g.save.sum}/${levelsOf(g.slug) * 3}</td><td>${g.q?.last || g.save.last ? ago(g.q?.last || g.save.last) : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
     <h2>Giữ lại tiến trình</h2>
     <p>Đổi máy, đổi trình duyệt hay xoá dữ liệu trang là mất hết. Lưu ra tệp rồi mở lại ở máy mới thì kỉ lục, huy chương, các chế độ dài và lịch sử còn nguyên.</p>
-    <p class="acts"><button type="button" class="btn" id="save">Lưu ra tệp</button><label class="btn alt">Mở tệp đã lưu<input type="file" id="load" accept=".json,application/json" /></label>${slugs.length ? '<button type="button" class="btn alt" id="copy">Chép bản tóm tắt</button>' : ''}${plays.length || Object.keys(by).length ? '<button type="button" class="btn alt" id="wipe">Xoá lịch sử</button>' : ''}</p>
+    <p class="acts"><button type="button" class="btn" id="save">Lưu ra tệp</button><label class="btn alt">Mở tệp đã lưu<input type="file" id="load" accept=".json,application/json" /></label>${tried ? '<button type="button" class="btn alt" id="copy">Chép bản tóm tắt</button>' : ''}${plays.length || Object.keys(by).length ? '<button type="button" class="btn alt" id="wipe">Xoá lịch sử</button>' : ''}</p>
     <div id="ask" hidden></div>${online() ? privacy() : ''}`;
   say = '';
 }
@@ -100,11 +109,13 @@ const summary = (): string => {
   const by = t.book.by;
   const list = GAME_LIST.map((g) => g.slug).filter((s) => played(t, s)).sort((a, b) => (by[b]?.s ?? 0) - (by[a]?.s ?? 0));
   const sum = Object.values(by);
-  return [`Phòng chơi RLC, ${new Date().toLocaleDateString('vi-VN')}`, `Tổng: ${span(sum.reduce((a, s) => a + s.s, 0))}, ${sum.reduce((a, s) => a + s.n, 0)} ván, ${list.length} game`,
+  const bigs = BIG_LIST.map((g) => ({ g, q: by[g.slug], e: bigSave(storage, g.slug) })).filter((x) => x.q?.n || x.e.done);
+  return [`Phòng chơi RLC, ${new Date().toLocaleDateString('vi-VN')}`, `Tổng: ${span(sum.reduce((a, s) => a + s.s, 0))}, ${sum.reduce((a, s) => a + s.n, 0)} ván, ${list.length + bigs.length} game`,
     ...list.map((s) => {
       const q = by[s]; const b = t.best[s] ?? 0; const m = medalAt(s, b); const e = t.ext[s];
       return `- ${GAMES[s].title}: ${[q?.n ? `${q.n} ván, ${span(q.s)}` : '', q?.q ? `bỏ sớm ${q.q} lần` : '', b ? `kỉ lục ${vn(b)}${m ? ` (${MEDAL_NAMES[m - 1].toLowerCase()})` : ''}` : '', e ? `${LONG[s].title} qua ${e.cleared} màn` : '', q?.v === 1 ? 'thấy hay' : q?.v === -1 ? 'không hợp' : ''].filter(Boolean).join(', ')}`;
-    })].join('\n');
+    }),
+    ...bigs.map(({ g, q, e }) => `- ${g.title}: ${[q?.n ? `${q.n} ván, ${span(q.s)}` : '', `qua ${e.done}/${g.levels} level`, `${e.sum}/${g.levels * 3} sao`].filter(Boolean).join(', ')}`)].join('\n');
 };
 
 let sure = false;

@@ -14,9 +14,9 @@ export class GuongMaView extends View<GuongMaSim> {
     for (const q of s.lamps) {
       const x = CX + Math.cos(q.a) * 212; const y = CY + Math.sin(q.a) * 212;
       const ok = s.bounce(q.a) !== null && !s.wiping;
-      this.beam(x, y, CX, CY, ok ? 1 : 0.35, 9);
+      this.half(Math.cos(q.a - s.n) > 0 ? 1 : -1, () => this.beam(x, y, CX, CY, ok ? 1 : 0.35, 9));
     }
-    for (const r of s.rays()) this.beam(CX, CY, CX + Math.cos(r.a) * REACH, CY + Math.sin(r.a) * REACH, r.k > 0.5 ? 1 : 0.3, r.k > 0.5 ? s.wide * 2 : 22);
+    this.half(1, () => { for (const r of s.rays()) this.beam(CX, CY, CX + Math.cos(r.a) * REACH, CY + Math.sin(r.a) * REACH, r.k > 0.5 ? 1 : 0.3, r.k > 0.5 ? s.wide * 2 : 22); });
     if (s.wave <= 3) this.angles();
     for (const g of s.ghosts) this.ghost(g);
     this.hero();
@@ -33,8 +33,17 @@ export class GuongMaView extends View<GuongMaSim> {
       this.box(x - 13, y - 18, 26, 32, 11, '#5B5284', INK, 3);
       this.box(x - 19, y + 12, 38, 8, 3, '#463D6B', INK, 3);
     }
-    this.disc(CX, CY + 6, 58, '#6A5B9C', INK, 4);
-    this.disc(CX, CY + 6, 46, '#7D6DB3');
+    this.disc(CX, CY + 6, 74, '#6A5B9C', INK, 4);
+    this.disc(CX, CY + 6, 60, '#7D6DB3');
+  }
+
+  /** Chỉ vẽ ở một phía của mặt gương: 1 là trước mặt kính, -1 là sau lưng. Nhờ vậy tia sáng dừng đúng ở gương. */
+  private half(side: number, f: () => void): void {
+    const c = this.c; const nx = Math.cos(this.sim.n) * side; const ny = Math.sin(this.sim.n) * side; const R = 1400;
+    c.save();
+    c.beginPath(); c.moveTo(CX - ny * R, CY + nx * R); c.lineTo(CX - ny * R + nx * R, CY + nx * R + ny * R); c.lineTo(CX + ny * R + nx * R, CY - nx * R + ny * R); c.lineTo(CX + ny * R, CY - nx * R); c.clip();
+    f();
+    c.restore();
   }
 
   private beam(x1: number, y1: number, x2: number, y2: number, k: number, w: number): void {
@@ -57,22 +66,28 @@ export class GuongMaView extends View<GuongMaSim> {
     for (const [from, to] of [[s.n - i, s.n], [s.n, s.n + i]]) { c.beginPath(); c.arc(CX, CY, 88, from, to); c.strokeStyle = '#9CC8FF'; c.lineWidth = 4; c.stroke(); const m = (from + to) / 2; if (i > 0.2) this.text(`${Math.round((i * 180) / Math.PI)}°`, CX + Math.cos(m) * 110, CY + Math.sin(m) * 110, 17, '#CFE4FF', 'center', 800, INK); }
   }
 
+  /** Mặt kính đi qua đúng tâm sân, chỗ tia tới gặp tia phản xạ. Chú tiểu đứng sau lưng gương mà cầm. */
   private hero(): void {
     const s = this.sim;
     const c = this.c;
-    // Chú tiểu cầm gương
-    this.box(CX - 17, CY - 2, 34, 30, 12, '#E0862F', INK, 4);
-    this.disc(CX, CY - 14, 18, '#F6CDA3', INK, 4);
-    const lx = Math.cos(s.n) * 4; const ly = Math.sin(s.n) * 3;
-    this.disc(CX - 6 + lx, CY - 14 + ly, 2.6, INK); this.disc(CX + 6 + lx, CY - 14 + ly, 2.6, INK);
+    const nx = Math.cos(s.n); const ny = Math.sin(s.n);
+    const back = 13 + Math.hypot(nx * 19, ny * (ny < 0 ? 33 : 29));
+    const x = CX - nx * back; const y = CY - ny * back;
+    this.box(x - 17, y - 2, 34, 30, 12, '#E0862F', INK, 4);
+    this.disc(x, y - 14, 18, '#F6CDA3', INK, 4);
+    this.disc(x - 6 + nx * 4, y - 14 + ny * 3, 2.6, INK); this.disc(x + 6 + nx * 4, y - 14 + ny * 3, 2.6, INK);
+    const h = Math.min(48, 32 + (s.wide - 7) * 0.8);
     c.save();
-    c.translate(CX + Math.cos(s.n) * 30, CY + Math.sin(s.n) * 30);
+    c.translate(CX, CY);
     c.rotate(s.n);
-    this.box(-7, -32, 13, 64, 6, '#C98A2E', INK, 4);
-    this.box(1, -28, 6, 56, 3, s.fog > 0.15 ? '#8E95A8' : '#E4F6FF');
-    if (s.fog > 0.15) for (let i = 0; i < 6; i++) this.disc(6, -24 + i * 10, 7 * s.fog, 'rgba(190,196,214,.8)');
-    if (s.wiping) this.box(4, Math.sin(this.time * 30) * 22 - 8, 12, 16, 5, '#F0677A', INK, 3);
+    this.box(-13, -h, 13, h * 2, 6, '#C98A2E', INK, 4);
+    this.box(-6, 4 - h, 6, h * 2 - 8, 3, s.fog > 0.15 ? '#8E95A8' : '#E4F6FF');
+    for (const k of [-1, 1]) this.disc(-14, k * 15, 5.5, '#F6CDA3', INK, 3);
+    if (s.fog > 0.15) for (let i = 0; i < 6; i++) this.disc(-1, (i / 2.5 - 1) * (h - 8), 7 * s.fog, 'rgba(190,196,214,.8)');
+    if (s.wiping) this.box(-5, Math.sin(this.time * 30) * 22 - 8, 12, 16, 5, '#F0677A', INK, 3);
     c.restore();
+    // Đốm sáng ngay chỗ tia chạm mặt kính
+    if (s.rays().length) this.half(1, () => this.disc(CX, CY, 9, s.fog > 0.15 ? 'rgba(255,251,224,.45)' : '#FFFBE0'));
   }
 
   private firefly(x: number, y: number): void {

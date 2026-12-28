@@ -102,7 +102,7 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, to
   const stars = (n: number): string => `<span class="st" aria-label="${n} sao">${'★'.repeat(n)}<i>${'★'.repeat(3 - n)}</i></span>`;
   const all = (): number => Object.values(save.stars).reduce((a, b) => a + b, 0);
   // Gửi ẩn danh level nào được chơi, qua hay bỏ dở. Chưa đồng ý thì chỉ nhớ lượt vừa rồi trong lúc trang còn mở
-  const log = new Recorder(storage, meta.slug, false);
+  const log = new Recorder(storage, meta.slug);
   let last: Play | null = null;
   const report = (p: Play, left: boolean): void => { last = p; drop(storage, p); void flush(storage, left); };
   log.onWrite = report;
@@ -200,12 +200,13 @@ export function mountBig<S extends Sim & BigSim>(meta: BigMeta, guide: Guide, to
     if (phase !== 'over') return;
     const i = sim.level;
     const l = levels[i];
+    // Ghi lịch sử trước rồi mới cộng vào tiến trình, vì lịch sử lấy lượt cũ từ tiến trình ra: làm ngược lại thì ván này bị đếm hai lần
+    log.close(sim.t, sim.score, true, sim.stars);
     save.runs += 1;
     save.secs = Math.round(save.secs + sim.t);
     save.last = Date.now();
     save.stars[i] = Math.max(save.stars[i] ?? 0, sim.stars);
     storage.setJson(KEY, save);
-    log.close(sim.t, sim.score, true, sim.stars);
     const more = i + 1 < levels.length;
     $('s-over').innerHTML = `<p class="no">Level ${i + 1}. ${esc(l.name)}</p><h2>${esc(sim.result.title)}</h2><p class="final">${stars(sim.stars)}</p>
       ${l.after ? lines(l.after) : ''}

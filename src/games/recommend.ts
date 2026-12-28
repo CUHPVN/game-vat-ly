@@ -1,3 +1,4 @@
+import { BIG_LIST } from '../big/list';
 import type { SafeStorage } from '../core/storage';
 import { LONG } from '../longmode/long';
 import { ago, type Book, readBook, type Stat } from './history';
@@ -106,7 +107,7 @@ export function tips(storage: SafeStorage, { n = 4, skip = [] as readonly string
   if (deep) add({ slug: deep, tag: 'Chế độ dài', why: `Bạn đã quen game này. Thử ${LONG[deep].title}, chơi được ${LONG[deep].hours.includes('giờ') ? 'vài giờ' : 'lâu hơn'}`, href: `${go(deep)}#dai` });
 
   // Chỗ cuối cho kiểu chơi còn lạ, để gợi ý không quanh quẩn mãi một kiểu
-  const time = (s: Segment): number => GAME_LIST.filter((g) => segOf(g.slug) === s).reduce((a, g) => a + (t.book.by[g.slug]?.s ?? (played(t, g.slug) ? 60 : 0)), 0);
+  const time = (s: Segment): number => GAME_LIST.filter((g) => segOf(g.slug) === s).reduce((a, g) => a + (t.book.by[g.slug]?.s ?? (played(t, g.slug) ? 60 : 0)), 0) + BIG_LIST.filter((g) => g.seg === s).reduce((a, g) => a + (t.book.by[g.slug]?.s ?? 0), 0);
   const odd = [...SEGS].filter((s) => !out.some((o) => segOf(o.slug) === s)).sort((a, b) => time(a) - time(b))[0];
   const probe = odd && (ranked.find((r) => segOf(r.slug) === odd && TOP.includes(r.slug)) ?? ranked.find((r) => segOf(r.slug) === odd));
   const picks = out.slice(0, n - (probe ? 1 : 0));

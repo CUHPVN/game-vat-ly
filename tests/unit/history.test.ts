@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SafeStorage, type StorageLike } from '../../src/core/storage';
-import { ago, KEEP, pack, readBook, Recorder, unpack, vote, wipe, write } from '../../src/games/history';
+import { ago, bigSave, brief, KEEP, pack, readBook, Recorder, unpack, vote, wipe, write } from '../../src/games/history';
 import { KIND } from '../../src/games/kind';
 import { medalsOf } from '../../src/games/progress';
 import { alike, liking, nextUp, played, rank, tasteOf, tips, TOP } from '../../src/games/recommend';
@@ -49,14 +49,33 @@ describe('lịch sử', () => {
     r.open('Cú đầu tiên', 7); r.close(30, 100, true, 3);
     expect(readBook(s).plays[0]).toMatchObject({ l: 'Cú đầu tiên', st: 3 });
   });
-  it('game nhiều level chỉ báo lượt chơi ra ngoài, không ghi vào lịch sử', () => {
+  it('game nhiều level ghi từng level, qua hay bỏ dở', () => {
     const s = st(); const said: unknown[] = [];
-    const r = new Recorder(s, 'ba-giong', false);
+    const r = new Recorder(s, 'ba-giong');
     r.onWrite = (p, left) => said.push([p.l, p.s, p.e, p.st ?? 0, left]);
     r.open('3', 7); r.save(12, 0, true); r.close(40, 0, true, 2);
     r.open('4', 8); r.close(20, 0); r.close(20, 0);
     expect(said).toEqual([['3', 12, 0, 0, true], ['3', 40, 1, 2, false], ['4', 20, 0, 0, false]]);
-    expect(s.getItem('rlc_history')).toBeNull();
+    expect(readBook(s).plays.map((p) => [p.l, p.s, p.e, p.st ?? 0])).toEqual([['3', 40, 1, 2], ['4', 20, 0, 0]]);
+    expect(readBook(s).by['ba-giong']).toEqual({ n: 2, s: 60, q: 1, last: 8 });
+  });
+  it('lượt của game nhiều level có từ trước được lấy lại đúng một lần, xoá lịch sử rồi thì thôi', () => {
+    const s = st(); s.setJson('rlc_vet-sang_ext', { stars: { 0: 3, 1: 2, 2: 0 }, runs: 5, secs: 400, last: 900 });
+    expect(bigSave(s, 'vet-sang')).toMatchObject({ done: 2, sum: 5 });
+    expect(readBook(s).by['vet-sang']).toEqual({ n: 5, s: 400, q: 0, last: 900 });
+    const r = new Recorder(s, 'vet-sang');
+    r.open('3', 1000); r.close(60, 0, true, 1);
+    s.setJson('rlc_vet-sang_ext', { stars: { 0: 3, 1: 2, 2: 1 }, runs: 6, secs: 460, last: 1000 });
+    expect(readBook(s).by['vet-sang']).toEqual({ n: 6, s: 460, q: 0, last: 1000 });
+    wipe(s);
+    expect(readBook(s)).toEqual({ plays: [], by: {} });
+    expect(bigSave(s, 'vet-sang').done).toBe(3);
+  });
+  it('tiến trình hỏng thì coi như chưa chơi', () => {
+    for (const bad of ['{', 'null', '[]', '{"stars":5,"runs":"x"}', '{"stars":{"0":"3"}}']) { const s = st(); s.setItem('rlc_ba-giong_ext', bad); expect(readBook(s).by, bad).toEqual({}); expect(bigSave(s, 'ba-giong').done, bad).toBe(0); }
+  });
+  it('dãy level viết gọn', () => {
+    expect([[3, 1, 2, 5], [1, 2], [7], [], [4, 4, 5, 6, 9, 10]].map(brief)).toEqual(['1–3, 5', '1, 2', '7', '', '4–6, 9, 10']);
   });
   it('lượt cũ bị dọn bớt mà số cộng dồn vẫn đúng', () => {
     const s = st();

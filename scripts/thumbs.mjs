@@ -65,7 +65,7 @@ const MOMENTS = {
   'bi-bang': [50, "s.mode === 'truot' && s.cur.who === 0 && s.stones.filter((q) => q.on).length >= 3 && s.cur.x > 430 && s.cur.x < 640"],
   'doi-nang-luong': [70, 's.orb && s.orb.steps >= 2 && s.sources.length >= 2 && s.guests.filter(Boolean).length >= 2 && s.machines.length >= 6'],
   'chay-tau': [40, 's.trains.length >= 5 && s.clash.length >= 1 && s.hold && s.stations.length >= 5'],
-  'guong-ma': [95, 's.ghosts.filter((g) => g.d < 430).length >= 3 && s.rays().length >= 1 && s.ghosts.some((g) => g.hot > 0.5)'],
+  'guong-ma': [3, 's.ghosts.length >= 5 && s.rays().length >= 1 && s.ghosts.some((g) => g.hot > 0.5)'],
   'tau-luon': [16, "s.feats.some((f) => f.kind === 'nui' && f.x > s.x + 180 && f.x < s.x + 420) && s.feats.some((f) => f.kind !== 'nui' && !f.done && f.x > s.x + 430 && f.x < s.x + 700)"],
   'ca-ban': [26, 's.jets.length >= 1 && s.bugs.length >= 5 && s.goggles <= 0 && s.jets[0].y < 300'],
   'quy-dao': [16, 's.hops >= 6 && !s.flying && s.target() > s.at && s.stars.some((q) => !q.got && q.x > s.x)'],
@@ -89,6 +89,7 @@ const MOMENTS = {
 };
 // Bot quá nhanh nên bàn chơi hay trống: bày sẵn vài khách rồi mới chụp
 const STAGE = {
+  'guong-ma': "s.wave = 3; s.toSpawn = 9; s.spawn = 99; s.lamps = [{ a: -2.55, w: 0 }, { a: 2.3, w: 0 }]; s.ghosts = [['to', -0.42, 300], ['nho', 0.55, 250], ['doi', -1.1, 215], ['nho', 2.75, 330], ['suong', 0.1, 400], ['nho', -2.05, 260]].map(([kind, a, d], i) => ({ a, d, hp: kind === 'to' ? 1.1 : 0.6, max: kind === 'to' ? 1.5 : 0.7, v: 8, kind, ph: i, hot: 0, spat: true }))",
   'sung-giat': "s.x = 430; s.y = 320; s.vx = -60; s.vy = 40; s.safe = 0; s.foes = [['nhay', 640, 210, 20, 1], ['da', 760, 380, 38, 3], ['phun', 210, 170, 22, 2], ['nhay', 180, 420, 20, 1], ['da', 560, 130, 24, 1]].map(([kind, x, y, r, hp]) => ({ kind, x, y, vx: -20, vy: 10, m: 20, r, hp, max: hp, ph: x, wait: 2, dead: false })); s.cells = [[330, 440], [690, 290]].map(([x, y]) => ({ x, y, vx: 6, vy: 4, left: 9 }))",
   'vo-dap': "s.water = 176; s.flood = 34; s.leaks = [[210, 250, 'ro'], [330, 390, 'ro'], [610, 330, 'ro'], [760, 270, 'nut'], [420, 230, 'bit'], [700, 400, 'bit'], [140, 370, 'bit']].map(([x, y, state]) => ({ x, y, size: 1.3, state, t: 1, fix: 0, hold: s.press(y) + 50 })); s.moles = [{ x: 520, y: 220, t: 1, hit: false }]; s.x = 560; s.y = 350",
   'dien-bao': "s.ships = [['SOS', 700, 0], ['R', 480, 1], ['NAM', 620, 2], ['K', 800, 3]].map(([word, x, lane]) => ({ word, at: 0, x, lane, v: 12, col: lane, away: 0 })); s.lock = null; s.code = '';",

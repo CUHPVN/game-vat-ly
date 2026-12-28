@@ -1,14 +1,9 @@
 import { TAU, View } from '../../shell/view';
 import { type Fx, H, W } from '../../core/types';
 import type { BaGiongSim } from './sim';
-import { B, DX, DY, T, V } from './rules';
+import { DX, DY } from './rules';
+import { draw as trace, THICK, VOICE } from './waves';
 
-/** Ba giọng khác nhau cả màu lẫn bước sóng, nên không phân biệt được màu vẫn đọc được. */
-const VOICE = [
-  { bit: T, color: '#FF7A59', wave: 30, amp: 5.5, name: 'T' },
-  { bit: V, color: '#FFD24A', wave: 15, amp: 4.5, name: 'V' },
-  { bit: B, color: '#5FD6E8', wave: 7.5, amp: 3.2, name: 'B' },
-];
 const HAT = '#EAD7A4';
 const ROOF = ['#B5523B', '#A8472F', '#C05F45'];
 
@@ -31,7 +26,7 @@ export class BaGiongView extends View<BaGiongSim> {
     }
     c.globalAlpha = 1;
     this.yard(c, u, ox, oy);
-    this.waves(c, u, ox, oy);
+    this.waves(c, u);
     // Vẽ theo hàng để vật ở dưới che vật ở trên
     const k = s.stepT * (2 - s.stepT);
     const [fx, fy] = s.at(s.from); const [tx, ty] = s.at(s.s.me);
@@ -82,11 +77,10 @@ export class BaGiongView extends View<BaGiongSim> {
       if (lv.doorAt[i]) this.door(c, lv.doorAt[i] - 1, X, Y, u);
     }
   }
-  private mirror(c: CanvasRenderingContext2D, m: number, x: number, y: number, u: number): void {
+  private mirror(c: CanvasRenderingContext2D, m: number, x: number, y: number, u: number, glass = false): void {
     const d = u * 0.34; const s = m === 1 || m === 3 ? 1 : -1;
-    this.line([x - d, y + d * s, x + d, y - d * s], '#24304F', u * 0.2);
-    if (m > 2) c.setLineDash([u * 0.12, u * 0.14]);
-    this.line([x - d, y + d * s, x + d, y - d * s], '#DDF3FF', u * 0.1);
+    if (glass && m > 2) c.setLineDash([u * 0.12, u * 0.14]);
+    this.line([x - d, y + d * s, x + d, y - d * s], glass ? '#DDF3FF' : '#24304F', u * (glass ? 0.09 : 0.2));
     c.setLineDash([]);
   }
   private door(c: CanvasRenderingContext2D, i: number, X: number, Y: number, u: number): void {
@@ -106,34 +100,19 @@ export class BaGiongView extends View<BaGiongSim> {
     }
   }
 
-  private waves(c: CanvasRenderingContext2D, u: number, _ox: number, _oy: number): void {
+  private waves(c: CanvasRenderingContext2D, u: number): void {
     const s = this.sim;
-    for (const r of s.air.rays) {
-      let [x0, y0] = s.at(r.from); let [x1, y1] = s.at(r.to);
-      const dx = DX[r.dir]; const dy = DY[r.dir];
-      const boxEnd = s.s.at.includes(r.to);
-      const start = s.lv.towers.some((t) => t.cell === r.from) ? 0.3 : 0;
-      x0 += dx * u * start; y0 += dy * u * start;
-      const cut = boxEnd ? 0.3 : s.lv.mirror[r.to] ? 0 : s.lv.speakerAt[r.to] ? 0.3 : 0.5;
-      x1 -= dx * u * cut; y1 -= dy * u * cut;
-      const len = Math.abs(x1 - x0) + Math.abs(y1 - y0);
-      if (len < 2) continue;
-      const on = VOICE.filter((v) => r.set & v.bit);
-      c.fillStyle = 'rgba(12,18,38,.35)';
-      c.fillRect(Math.min(x0, x1) - (dx ? 0 : u * 0.22), Math.min(y0, y1) - (dy ? 0 : u * 0.22), dx ? len : u * 0.44, dy ? len : u * 0.44);
-      on.forEach((v) => {
-        const lane = (VOICE.indexOf(v) - 1) * u * 0.135;
-        c.beginPath();
-        for (let a = 0; a <= len; a += 2) {
-          const w = Math.sin(((a - this.time * 60) / v.wave) * TAU) * v.amp * 0.72 + lane;
-          const X = x0 + dx * a - dy * w; const Y = y0 + dy * a + dx * w;
-          if (a) c.lineTo(X, Y); else c.moveTo(X, Y);
-        }
-        c.strokeStyle = v.color;
-        c.lineWidth = 2.6;
-        c.stroke();
-      });
-    }
+    const { lv } = s;
+    const d = trace(lv, s.s.at, s.air.rays, u, (i) => s.at(i), this.time);
+    const path = (p: number[]): void => { c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); };
+    c.beginPath(); d.bands.forEach(path); c.fillStyle = 'rgba(12,18,38,.35)'; c.fill();
+    c.lineJoin = 'round';
+    c.lineWidth = THICK;
+    VOICE.forEach((v, k) => { c.beginPath(); for (const q of d.strands) if (q.voice === k) path(q.pts); c.strokeStyle = v.color; c.stroke(); });
+    for (const p of d.rails) this.line(p, '#1B2440', 2.5);
+    // Mặt kính nằm trên sóng, chấm sáng là chỗ sóng chạm vào
+    lv.mirror.forEach((m, i) => { if (m) this.mirror(c, m, ...s.at(i), u, true); });
+    for (const q of d.touches) this.disc(q.x, q.y, 3.4, VOICE[q.voice].color, '#1B2440', 1.5);
   }
 
   private speaker(c: CanvasRenderingContext2D, i: number, x: number, y: number, u: number): void {

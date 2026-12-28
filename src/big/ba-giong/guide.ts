@@ -24,6 +24,7 @@ export const GUIDE: Guide = {
     ['Tụ và cuộn dây song song', 'Đứng sát cạnh nhau, ngang đường sóng, thì chính giọng Vừa bị chặn.'],
     ['Gương', 'Bẻ sóng sang hướng khác.'],
     ['Gương nửa', 'Chia sóng làm hai: một phần đi thẳng, một phần rẽ.'],
+    ['Hai đường sóng cắt nhau', 'Mỗi đường vẫn đi thẳng, không làm lẫn giọng của nhau.'],
     ['Cửa', 'Chỉ mở khi loa của nó đang sáng. Loa tắt là cửa đóng lại.'],
   ],
   hud: { level: 'Đang ở level nào.', push: 'Số lần đã đẩy hộp. Đi không thì không tính.', par: 'Số lần đẩy ít nhất để qua level.', lit: 'Số loa đang sáng trên tổng số loa.' },
